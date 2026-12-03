@@ -144,15 +144,17 @@ export function ChatBooking({
   if (offer.status === 'unsupported_duration')
     return <p className="chat-note">Choose an available call length.</p>
   const date = formatDay(offer.date)
-  if (offer.status === 'empty')
+  if (offer.status === 'empty') {
+    const times = offer.time ? `slots at ${offer.time}` : 'matching times'
     return (
       <p className="chat-note">
         {offer.through && offer.through !== offer.date
-          ? `No matching times from ${date} through ${formatDay(offer.through)}.`
-          : `No matching times on ${date}.`}{' '}
-        ({offer.timeZone})
+          ? `No ${times} from ${date} through ${formatDay(offer.through)}`
+          : `No ${times} on ${date}`}{' '}
+        ({offer.timeZone}). Try a different date or time.
       </p>
     )
+  }
   return (
     <section className="chat-contact-card" aria-label="Book a meeting">
       <h2 className="section-title">Book an introductory call</h2>

@@ -4,11 +4,14 @@ import { z } from 'zod'
 export const dateSchema = z.iso.date()
 export const startSchema = z.iso.datetime()
 export const bookingSearchDays = 14
+const localTimeSchema = z.iso.time({ precision: -1 })
 const meetingDurations = [15, 30, 60] as const
 export type MeetingDuration = (typeof meetingDurations)[number]
 export const bookingPreferenceSchema = z.object({
   period: z.enum(['morning', 'afternoon', 'any']).optional(),
   date: dateSchema.optional(),
+  nextWeek: z.boolean().optional(),
+  time: localTimeSchema.optional(),
   durationMinutes: z.number().int().positive().optional(),
 })
 export type BookingPreference = z.infer<typeof bookingPreferenceSchema>
@@ -39,6 +42,7 @@ export const bookingOfferSchema = z.discriminatedUnion('status', [
     date: dateSchema,
     through: dateSchema.optional(),
     timeZone: timeZoneSchema,
+    time: localTimeSchema.optional(),
   }),
   z.object({ status: z.literal('outside_window') }),
   z.object({ status: z.literal('unsupported_duration') }),
@@ -72,6 +76,11 @@ export function addCalendarDays(day: string, days: number) {
   const date = new Date(`${day}T00:00:00Z`)
   date.setUTCDate(date.getUTCDate() + days)
   return date.toISOString().slice(0, 10)
+}
+
+export function nextMonday(day: string) {
+  const weekday = new Date(`${day}T00:00:00Z`).getUTCDay()
+  return addCalendarDays(day, 7 - ((weekday + 6) % 7))
 }
 
 export function latestBookingOffer(messages: UIMessage[]) {

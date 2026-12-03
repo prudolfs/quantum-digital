@@ -4,6 +4,7 @@ import {
   addCalendarDays,
   bookingSearchDays,
   calendarDateInZone,
+  nextMonday,
   type BookingOffer,
   type BookingPreference,
   type MeetingDuration,
@@ -44,7 +45,7 @@ type CalMeeting = CalBookingConfig & { durationMinutes: MeetingDuration }
 export async function checkMeetingAvailability(
   config: CalMeeting,
   timeZone: string,
-  { date, period = 'any' }: BookingPreference,
+  { date, nextWeek, time, period = 'any' }: BookingPreference,
   now = new Date(),
 ): Promise<BookingOffer> {
   const localDate = calendarDateInZone(timeZone)
@@ -52,8 +53,9 @@ export async function checkMeetingAvailability(
   const lastDay = addCalendarDays(today, bookingSearchDays)
   if (date && (date < today || date > lastDay))
     return { status: 'outside_window' }
-  const first = date ?? addCalendarDays(today, 1)
-  const last = date ?? lastDay
+  const first =
+    date ?? (nextWeek ? nextMonday(today) : addCalendarDays(today, 1))
+  const last = date ?? (nextWeek ? addCalendarDays(first, 6) : lastDay)
   // Pad UTC boundaries to cover the full range of visitor time zones.
   const query = new URLSearchParams({
     eventTypeId: String(config.eventTypeId),
@@ -66,9 +68,10 @@ export async function checkMeetingAvailability(
     end: `${addCalendarDays(last, 2)}T00:00:00Z`,
     format: 'range',
   })
-  const hourInZone = new Intl.DateTimeFormat('en', {
+  const timeInZone = new Intl.DateTimeFormat('en-GB', {
     timeZone,
-    hour: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
     hourCycle: 'h23',
   })
   try {
@@ -94,14 +97,20 @@ export async function checkMeetingAvailability(
       if (instant <= now) return []
       const day = localDate(instant)
       if (day < first || day > last) return []
-      const hour = Number(hourInZone.format(instant))
-      if (period === 'morning' && hour >= 12) return []
-      if (period === 'afternoon' && (hour < 12 || hour >= 18)) return []
+      const localTime = timeInZone.format(instant)
+      const hour = Number(localTime.slice(0, 2))
+      if (time && localTime !== time) return []
+      if (
+        !time &&
+        ((period === 'morning' && hour >= 12) ||
+          (period === 'afternoon' && (hour < 12 || hour >= 18)))
+      )
+        return []
       return [{ day, start }]
     })
     const nextDay = matches[0]?.day
     if (!nextDay)
-      return { status: 'empty', date: first, through: last, timeZone }
+      return { status: 'empty', date: first, through: last, timeZone, time }
     return {
       status: 'available',
       date: nextDay,

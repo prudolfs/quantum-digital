@@ -96,6 +96,57 @@ it('finds the first day with afternoon slots using local hours after a DST chang
   expect(fetchCal).toHaveBeenCalledTimes(1)
 })
 
+it.each([true, false])(
+  'checks the next calendar week for an exact local time (matching slot: %s)',
+  async (hasMatch) => {
+    const config = {
+      apiKey: 'test-key',
+      eventTypeId: 123,
+      durationMinutes: 15,
+    } as const
+    const fetchCal = vi.fn().mockResolvedValue(
+      Response.json({
+        status: 'success',
+        data: {
+          '2026-10-25': [{ start: '2026-10-25T12:00:00Z' }],
+          '2026-10-26': [
+            { start: '2026-10-26T00:00:00Z' },
+            { start: '2026-10-26T12:15:00Z' },
+          ],
+          '2026-10-27': hasMatch ? [{ start: '2026-10-27T12:00:00Z' }] : [],
+          '2026-11-02': [{ start: '2026-11-02T12:00:00Z' }],
+        },
+      }),
+    )
+    vi.stubGlobal('fetch', fetchCal)
+    expect(
+      await checkMeetingAvailability(
+        config,
+        'Europe/Riga',
+        { nextWeek: true, time: '14:00', period: 'morning' },
+        new Date('2026-10-24T10:00:00Z'),
+      ),
+    ).toEqual(
+      hasMatch
+        ? {
+            status: 'available',
+            date: '2026-10-27',
+            timeZone: 'Europe/Riga',
+            eventTypeId: 123,
+            durationMinutes: 15,
+            starts: ['2026-10-27T12:00:00.000Z'],
+          }
+        : {
+            status: 'empty',
+            date: '2026-10-26',
+            through: '2026-11-01',
+            timeZone: 'Europe/Riga',
+            time: '14:00',
+          },
+    )
+  },
+)
+
 it('creates a booking with the selected UTC start and preserves required host approval', async () => {
   const fetchCal = vi.fn().mockResolvedValue(
     Response.json(

@@ -217,7 +217,7 @@ export const begin = internalMutation({
       updatedAt: Date.now(),
       expiresAt: Date.now() + retention,
     })
-    return { revision, messages }
+    return { revision, messages, bookingReceipts: thread.bookingReceipts ?? {} }
   },
 })
 

@@ -66,7 +66,9 @@ Cal.com booking is configured. When a visitor wants to discuss their project, th
 introductory call and ask for a call length and a morning or afternoon
 preference. The availability tool checks the selected event type and searches
 for the first matching day from tomorrow through 14 days ahead,
-or checks a specific date in that window (including today). It filters by the
+checks the following Monday through Sunday for “next week,” or checks a specific
+date in that window (including today). An exact time such as 14:00 or 2 PM
+filters by local hour and minute. It filters by the
 visitor's browser time zone, with Europe/Riga as a fallback. Morning slots start
 before noon and afternoon slots start from noon until 18:00. The chat displays
 the date and live slots, then reveals the name and email form after a selection.
@@ -75,7 +77,9 @@ Turnstile check and claims the current saved offer before sending the booking
 request to Cal.com. Cal.com applies its configured schedule, calendar conflicts,
 and confirmation settings. Visitors manage changes from their Cal.com booking
 email. The booking receipt can be restored in the same
-chat. Restarting the chat removes its receipt while the booking remains in
+chat, and the assistant uses the server-saved receipt when answering booking
+follow-ups. Dates and weekdays come from the booking card or the receipt’s
+formatted local time. Restarting the chat removes its receipt while the booking remains in
 Cal.com. If Cal.com returns an ambiguous result, chat asks the visitor to check
 their email before trying again.
 

@@ -237,5 +237,10 @@ describe('private conversation persistence', () => {
       start,
       timeZone: 'Europe/Riga',
     })
+    const followUp = await begin(t, restored.revision, [
+      ...restored.messages,
+      user('already-confirmed'),
+    ])
+    expect(followUp.bookingReceipts).toEqual(restored.bookingReceipts)
   })
 })

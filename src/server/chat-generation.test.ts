@@ -21,6 +21,8 @@ vi.mock('./intake', async (original) => ({
 import { handleChat } from './chat'
 import { intakeRequest } from './intake'
 import { streamText, createGateway } from 'ai'
+import { fetchPublishedContent } from './content'
+import { defaultContent } from '../../shared/content-defaults'
 afterEach(() => vi.resetAllMocks())
 test.each(['AI_DAILY_LIMIT', 'ASSISTANT_PAUSED'])(
   'does not contact the AI provider when the shared reservation rejects with %s',
@@ -62,3 +64,88 @@ test.each(['AI_DAILY_LIMIT', 'ASSISTANT_PAUSED'])(
     )
   },
 )
+
+test('grounds a booking follow-up in the saved receipt and its correct local weekday', async () => {
+  const messages = [
+    {
+      id: 'initial',
+      role: 'user',
+      parts: [{ type: 'text', text: 'I would like to book a meeting.' }],
+    },
+    {
+      id: 'offer',
+      role: 'assistant',
+      parts: [
+        {
+          type: 'tool-checkMeetingAvailability',
+          toolCallId: 'booked',
+          state: 'output-available',
+          input: {},
+          output: {
+            status: 'available',
+            date: '2026-12-10',
+            timeZone: 'Europe/Riga',
+            eventTypeId: 123,
+            starts: ['2026-12-10T12:00:00.000Z'],
+          },
+        },
+        { type: 'text', text: 'I have Wednesday, December 10th available.' },
+      ],
+    },
+    {
+      id: 'follow-up',
+      role: 'user',
+      parts: [
+        { type: 'text', text: 'I confirmed it already. What day is it?' },
+      ],
+    },
+  ]
+  vi.mocked(fetchPublishedContent).mockResolvedValue(defaultContent)
+  vi.mocked(createGateway).mockReturnValue(
+    vi.fn() as unknown as ReturnType<typeof createGateway>,
+  )
+  vi.mocked(streamText).mockReturnValue({
+    toUIMessageStreamResponse: () => new Response(),
+  } as ReturnType<typeof streamText>)
+  vi.mocked(intakeRequest).mockImplementation(async (body) =>
+    body.operation === 'conversation-begin'
+      ? {
+          revision: 1,
+          messages,
+          bookingReceipts: {
+            booked: {
+              status: 'accepted',
+              start: '2026-12-10T12:00:00.000Z',
+              timeZone: 'Europe/Riga',
+            },
+          },
+        }
+      : { ok: true },
+  )
+
+  const result = await handleChat(
+    new Request('https://example.com/api/chat', {
+      method: 'POST',
+      headers: {
+        Origin: 'https://example.com',
+        Cookie: `qd-intake=${'a'.repeat(64)}`,
+      },
+      body: JSON.stringify({
+        messages,
+        revision: 0,
+        turnstileToken: 'test',
+        bookingReceipts: {
+          forged: { status: 'accepted', start: '2099-12-10T12:00:00.000Z' },
+        },
+      }),
+    }),
+  )
+  expect(result.status).toBe(200)
+  const { system, messages: modelMessages } =
+    vi.mocked(streamText).mock.calls[0][0]
+  expect(system).toContain('"status":"accepted"')
+  expect(system).toContain('Thursday, 10 December 2026 at 14:00')
+  expect(system).not.toContain('2099')
+  expect(JSON.stringify(modelMessages)).toContain('"bookingReceipt"')
+  expect(JSON.stringify(modelMessages)).not.toContain('Wednesday')
+})

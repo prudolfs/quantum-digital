@@ -2,6 +2,7 @@ import { env, waitUntil } from 'cloudflare:workers'
 import {
   convertToModelMessages,
   createGateway,
+  hasToolCall,
   streamText,
   stepCountIs,
   validateUIMessages,
@@ -12,11 +13,13 @@ import { fetchPublishedContent } from './content'
 import {
   chatInstructions,
   chatContext,
+  bookingReceiptInstructions,
+  bookingHistoryForModel,
   conversationError,
   createChatTools,
   meetingInstructions,
 } from './chat-policy'
-import { timeZoneSchema } from '../../shared/booking'
+import { timeZoneSchema, type BookingReceipt } from '../../shared/booking'
 import { calBookingConfig, checkMeetingAvailability } from './cal-booking'
 import { chatLimits, type preparedInquirySchema } from '../../shared/chat'
 import type { z } from 'zod'
@@ -140,6 +143,7 @@ export async function handleChat(request: Request) {
     const saved = await intakeRequest<{
       revision: number
       messages: UIMessage[]
+      bookingReceipts?: Record<string, BookingReceipt>
     }>({
       operation: 'conversation-begin',
       sessionHash,
@@ -151,20 +155,29 @@ export async function handleChat(request: Request) {
     messages = saved.messages
     await runSecurityOperation(request, { operation: 'generation-reserve' })
     const gateway = createGateway({ apiKey: env.AI_GATEWAY_API_KEY })
+    const bookingReceipts = saved.bookingReceipts ?? {}
     const result = streamText({
       model: gateway(env.AI_MODEL!),
-      system: `${chatInstructions}\n${meetingInstructions(durations, timeZone)}\nPublished context: ${JSON.stringify(chatContext(content, requestedService))}`,
-      messages: await convertToModelMessages(messages, {
-        tools,
-        ignoreIncompleteToolCalls: true,
-      }),
+      system: [
+        chatInstructions,
+        meetingInstructions(durations, timeZone),
+        `Published context: ${JSON.stringify(chatContext(content, requestedService))}`,
+        bookingReceiptInstructions(Object.values(bookingReceipts)),
+      ].join('\n'),
+      messages: await convertToModelMessages(
+        bookingHistoryForModel(messages, bookingReceipts),
+        {
+          tools,
+          ignoreIncompleteToolCalls: true,
+        },
+      ),
       tools,
       activeTools: bookingConfig
         ? undefined
         : (Object.keys(tools) as (keyof typeof tools)[]).filter(
             (name) => name !== 'checkMeetingAvailability',
           ),
-      stopWhen: stepCountIs(4),
+      stopWhen: [stepCountIs(4), hasToolCall('checkMeetingAvailability')],
       maxOutputTokens: 1000,
       maxRetries: 1,
       providerOptions:
