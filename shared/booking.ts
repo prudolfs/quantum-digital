@@ -3,6 +3,15 @@ import { z } from 'zod'
 
 export const dateSchema = z.iso.date()
 export const startSchema = z.iso.datetime()
+export const bookingDetailsSchema = z.object({
+  start: startSchema,
+  name: z.string().trim().min(1, 'Please tell me your name.').max(120),
+  email: z
+    .string()
+    .trim()
+    .max(254)
+    .pipe(z.email('Please provide a valid email address.')),
+})
 export const bookingSearchDays = 14
 const localTimeSchema = z.iso.time({ precision: -1 })
 const meetingDurations = [15, 30, 60] as const

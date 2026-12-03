@@ -1,18 +1,20 @@
-import { useId, useRef, useState, type FormEvent } from 'react'
+import { revalidateLogic, useSelector } from '@tanstack/react-form'
+import { useId, useState } from 'react'
 import {
+  bookingDetailsSchema,
   bookingReceiptSchema,
   type BookingOffer,
   type BookingReceipt,
 } from '../../shared/booking'
+import { useChatForm } from './chat-form-fields'
 import { Button } from './ui/button'
 import {
-  Field,
+  FieldError,
   FieldGroup,
   FieldLabel,
   FieldLegend,
   FieldSet,
 } from './ui/field'
-import { Input } from './ui/input'
 
 function formatTime(start: string, timeZone: string, withDate = false) {
   return new Intl.DateTimeFormat(undefined, {
@@ -59,58 +61,48 @@ export function ChatBooking({
   verified: boolean
   onConsumeToken: () => void
 }) {
-  const id = useId()
+  const startErrorId = useId()
   const [receipt, setReceipt] = useState(restoredReceipt)
-  const [selectedStart, setSelectedStart] = useState('')
-  const [saving, setSaving] = useState(false)
-  const submitting = useRef(false)
   const [error, setError] = useState('')
-
-  async function confirm(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (
-      offer.status !== 'available' ||
-      !active ||
-      busy ||
-      !verified ||
-      !selectedStart ||
-      submitting.current
-    )
-      return
-    const form = new FormData(event.currentTarget)
-    submitting.current = true
-    setSaving(true)
-    setError('')
-    try {
-      const response = await fetch('/api/chat-booking', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          offerId,
-          eventTypeId: offer.eventTypeId,
-          start: form.get('start'),
-          name: form.get('name'),
-          email: form.get('email'),
-          turnstileToken: token,
-        }),
-      })
-      const result = await response.json()
-      const parsed = bookingReceiptSchema.safeParse(result)
-      if (response.ok && parsed.success) setReceipt(parsed.data)
-      else
-        setError(
-          typeof result?.error === 'string'
-            ? result.error
-            : 'Check your email for a booking update before trying again.',
-        )
-    } catch {
-      setError('Check your email for a booking update before trying again.')
-    } finally {
-      submitting.current = false
-      setSaving(false)
-      onConsumeToken()
-    }
-  }
+  const booking = useChatForm({
+    defaultValues: { start: '', name: '', email: '' },
+    validationLogic: revalidateLogic(),
+    validators: { onDynamic: bookingDetailsSchema },
+    onSubmit: async ({ value }) => {
+      if (offer.status !== 'available' || !active || busy || !verified) return
+      setError('')
+      try {
+        const response = await fetch('/api/chat-booking', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...value,
+            offerId,
+            eventTypeId: offer.eventTypeId,
+            turnstileToken: token,
+          }),
+        })
+        const result = await response.json()
+        const parsed = bookingReceiptSchema.safeParse(result)
+        if (response.ok && parsed.success) setReceipt(parsed.data)
+        else
+          setError(
+            typeof result?.error === 'string'
+              ? result.error
+              : 'Check your email for a booking update before trying again.',
+          )
+      } catch {
+        setError('Check your email for a booking update before trying again.')
+      } finally {
+        onConsumeToken()
+      }
+    },
+  })
+  const isSubmitting = useSelector(booking.store, (state) => state.isSubmitting)
+  const selectedStart = useSelector(
+    booking.store,
+    (state) => state.values.start,
+  )
 
   if (receipt) {
     const message = {
@@ -162,58 +154,77 @@ export function ChatBooking({
         {offer.durationMinutes ?? 30} minutes · {date} · {offer.timeZone}
       </p>
       {active ? (
-        <form onSubmit={confirm}>
-          <FieldSet disabled={busy || saving}>
-            <FieldSet>
-              <FieldLegend>Choose a time</FieldLegend>
-              <div className="chat-booking-times">
-                {offer.starts.map((start) => (
-                  <FieldLabel key={start}>
-                    <input
-                      type="radio"
-                      name="start"
-                      value={start}
-                      required
-                      checked={selectedStart === start}
-                      onChange={() => {
-                        setSelectedStart(start)
-                        setError('')
-                      }}
-                    />
-                    {formatTime(start, offer.timeZone)}
-                  </FieldLabel>
-                ))}
-              </div>
-            </FieldSet>
+        <form
+          noValidate
+          onSubmit={(event) => {
+            event.preventDefault()
+            if (!booking.state.isSubmitting) void booking.handleSubmit()
+          }}
+        >
+          <FieldSet disabled={busy || isSubmitting}>
+            <booking.Field name="start">
+              {(field) => {
+                const errors = field.state.meta.errors
+                const invalid = errors.length > 0
+                return (
+                  <FieldSet
+                    aria-describedby={invalid ? startErrorId : undefined}
+                  >
+                    <FieldLegend>Choose a time</FieldLegend>
+                    <div className="chat-booking-times">
+                      {offer.starts.map((start) => (
+                        <FieldLabel key={start}>
+                          <input
+                            type="radio"
+                            name={field.name}
+                            value={start}
+                            required
+                            aria-invalid={invalid || undefined}
+                            checked={field.state.value === start}
+                            onBlur={field.handleBlur}
+                            onChange={() => {
+                              field.handleChange(start)
+                              setError('')
+                            }}
+                          />
+                          {formatTime(start, offer.timeZone)}
+                        </FieldLabel>
+                      ))}
+                    </div>
+                    {invalid && (
+                      <FieldError id={startErrorId} errors={errors} />
+                    )}
+                  </FieldSet>
+                )
+              }}
+            </booking.Field>
             {selectedStart && (
               <>
                 <FieldGroup className="gap-4">
                   <p className="chat-note">
                     Enter your name and email for the invitation.
                   </p>
-                  <div className="chat-contact-optional">
-                    <Field>
-                      <FieldLabel htmlFor={`${id}-name`}>Name</FieldLabel>
-                      <Input
-                        id={`${id}-name`}
-                        name="name"
-                        autoComplete="name"
-                        required
-                        maxLength={120}
-                      />
-                    </Field>
-                    <Field>
-                      <FieldLabel htmlFor={`${id}-email`}>Email</FieldLabel>
-                      <Input
-                        id={`${id}-email`}
-                        name="email"
-                        type="email"
-                        autoComplete="email"
-                        required
-                        maxLength={254}
-                      />
-                    </Field>
-                  </div>
+                  <FieldGroup className="chat-contact-optional">
+                    <booking.AppField name="name">
+                      {(field) => (
+                        <field.TextField
+                          label="Name"
+                          autoComplete="name"
+                          required
+                        />
+                      )}
+                    </booking.AppField>
+                    <booking.AppField name="email">
+                      {(field) => (
+                        <field.TextField
+                          label="Email"
+                          type="email"
+                          autoComplete="email"
+                          required
+                        />
+                      )}
+                    </booking.AppField>
+                  </FieldGroup>
                 </FieldGroup>
                 {error && (
                   <p className="feedback-error" role="alert">
@@ -221,7 +232,7 @@ export function ChatBooking({
                   </p>
                 )}
                 <Button type="submit" disabled={!verified}>
-                  {saving ? 'Booking…' : 'Confirm booking'}
+                  {isSubmitting ? 'Booking…' : 'Confirm booking'}
                 </Button>
               </>
             )}

@@ -460,6 +460,7 @@ test('header contact action opens an editable tool form and requires review plus
   await page.emulateMedia({ reducedMotion: 'reduce' })
   let messages: unknown[] = []
   let confirmed = false
+  let draftPreparations = 0
   let submissions = 0
   const details = {
     name: 'Alex Founder',
@@ -520,6 +521,7 @@ test('header contact action opens an editable tool form and requires review plus
     })
   })
   await page.route('**/api/inquiry-drafts', (route) => {
+    draftPreparations++
     expect(route.request().postDataJSON()).toMatchObject({
       contactFormId: 'contact-form',
       details,
@@ -543,15 +545,32 @@ test('header contact action opens an editable tool form and requires review plus
   await page
     .getByRole('textbox', { name: 'Name', exact: true })
     .fill(details.name)
-  await page
-    .getByRole('textbox', { name: 'Email', exact: true })
-    .fill(details.email)
+  const email = page.getByRole('textbox', { name: 'Email', exact: true })
+  await email.fill('invalid-email')
+  await page.getByRole('button', { name: 'Review inquiry' }).click()
+  await expect(email).toHaveAttribute('aria-invalid', 'true')
+  await expect(email).toHaveAccessibleDescription(
+    'Please provide a valid email address.',
+  )
+  expect(draftPreparations).toBe(0)
+  await email.fill(details.email)
+  await expect(email).not.toHaveAttribute('aria-invalid')
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   await page.getByRole('button', { name: 'Review inquiry' }).click()
   await expect(
     page.getByRole('heading', { name: 'Review your inquiry' }),
   ).toBeVisible()
   expect(submissions).toBe(0)
+  await page.getByRole('button', { name: 'Make changes' }).click()
+  await expect(email).toHaveValue(details.email)
+  await expect(
+    page.getByRole('textbox', { name: 'What would you like to discuss?' }),
+  ).toHaveValue(details.summary)
+  await page.getByRole('button', { name: 'Review inquiry' }).click()
+  await expect(
+    page.getByRole('heading', { name: 'Review your inquiry' }),
+  ).toBeVisible()
+  expect(draftPreparations).toBe(2)
   await page.getByRole('button', { name: 'Confirm and submit inquiry' }).click()
   await expect(page.getByRole('status')).toContainText('Your inquiry is saved')
   expect(submissions).toBe(1)
@@ -686,7 +705,15 @@ test('introductory call preferences and explicit confirmation stay in chat', asy
   await expect(form.getByLabel('Email', { exact: true })).toHaveCount(0)
   await form.getByRole('radio', { name: '14:00' }).check()
   await form.getByLabel('Name', { exact: true }).fill('Alex Founder')
-  await form.getByLabel('Email', { exact: true }).fill('alex@example.com')
+  const email = form.getByLabel('Email', { exact: true })
+  await email.fill('invalid-email')
+  await form.getByRole('button', { name: 'Confirm booking' }).click()
+  await expect(email).toHaveAccessibleDescription(
+    'Please provide a valid email address.',
+  )
+  expect(confirmations).toBe(0)
+  await email.fill('alex@example.com')
+  await expect(email).not.toHaveAttribute('aria-invalid')
   expect(
     (await new AxeBuilder({ page }).include('.chat-contact-card').analyze())
       .violations,

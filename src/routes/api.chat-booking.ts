@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
-import { startSchema, type BookingReceipt } from '../../shared/booking'
+import { bookingDetailsSchema, type BookingReceipt } from '../../shared/booking'
 import { calBookingConfig, createCalBooking } from '@/server/cal-booking'
 import {
   assertSameOrigin,
@@ -11,13 +11,10 @@ import {
 } from '@/server/intake'
 import { verifyTurnstile } from '@/server/turnstile'
 
-const confirmation = z
-  .object({
+const confirmation = bookingDetailsSchema
+  .extend({
     offerId: z.string().regex(/^[a-z0-9_-]{1,160}$/i),
     eventTypeId: z.number().int().positive().optional(),
-    start: startSchema,
-    name: z.string().trim().min(1).max(120),
-    email: z.string().trim().max(254).pipe(z.email()),
     turnstileToken: z.string().max(2048),
   })
   .strict()
