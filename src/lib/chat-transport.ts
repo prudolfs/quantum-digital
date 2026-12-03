@@ -13,6 +13,7 @@ export function createConversationTransport(onTokenConsumed: () => void) {
     body: () => ({
       revision,
       turnstileToken: token,
+      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       ...(serviceContext ? { serviceContext } : {}),
     }),
     fetch: async (url, options) => {

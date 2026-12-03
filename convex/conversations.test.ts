@@ -172,4 +172,70 @@ describe('private conversation persistence', () => {
       await t.run((ctx) => ctx.db.query('chatMessages').collect()),
     ).toEqual([])
   })
+
+  it('claims only an offered future slot once for the owning session and restores its receipt', async () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-11-27T10:00:00Z'))
+    const t = convexTest(schema, modules)
+    const start = '2026-12-01T10:00:00.000Z'
+    const args = {
+      sessionHash: 'visitor',
+      offerId: 'meeting-call',
+      eventTypeId: 123,
+      start,
+    }
+    const first = await begin(t, 0, [user('one')])
+    await t.mutation(internal.conversations.finish, {
+      sessionHash: 'visitor',
+      revision: first.revision,
+      message: JSON.stringify({
+        ...assistant,
+        parts: [
+          {
+            type: 'tool-checkMeetingAvailability',
+            toolCallId: args.offerId,
+            state: 'output-available',
+            input: {},
+            output: {
+              status: 'available',
+              date: '2026-12-01',
+              timeZone: 'Europe/Riga',
+              eventTypeId: args.eventTypeId,
+              starts: [start],
+            },
+          },
+        ],
+      } satisfies UIMessage),
+    })
+    const claim = (overrides = {}) =>
+      t.mutation(internal.conversations.claimBooking, { ...args, ...overrides })
+    expect(await claim({ sessionHash: 'stranger' })).toEqual({
+      status: 'expired',
+    })
+    expect(await claim({ start: '2026-12-01T11:00:00.000Z' })).toEqual({
+      status: 'expired',
+    })
+    expect(await claim({ eventTypeId: 456 })).toEqual({ status: 'expired' })
+    expect(await claim()).toEqual({
+      status: 'claimed',
+      timeZone: 'Europe/Riga',
+    })
+    expect(await claim()).toMatchObject({
+      status: 'existing',
+      receipt: { status: 'unknown' },
+    })
+    await t.mutation(internal.conversations.finishBooking, {
+      sessionHash: args.sessionHash,
+      offerId: args.offerId,
+      status: 'accepted',
+    })
+    const restored = await t.mutation(internal.conversations.load, {
+      sessionHash: args.sessionHash,
+    })
+    expect(restored.bookingReceipts?.[args.offerId]).toEqual({
+      status: 'accepted',
+      start,
+      timeZone: 'Europe/Riga',
+    })
+  })
 })

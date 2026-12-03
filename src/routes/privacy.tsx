@@ -67,6 +67,15 @@ function PrivacyPage() {
         </p>
       </section>
       <section>
+        <h2 className="section-title">Meeting bookings</h2>
+        <p className="body-copy">
+          When you confirm a meeting in chat, your name, email address, chosen
+          time, and time zone are sent to Cal.com to arrange the meeting. Your
+          chat keeps the selected time and booking status so you can see the
+          result when you return.
+        </p>
+      </section>
+      <section>
         <h2 className="section-title">Website analytics</h2>
         <p className="body-copy">
           PostHog helps measure public page visits and the steps from starting

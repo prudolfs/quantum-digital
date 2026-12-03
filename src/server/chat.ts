@@ -14,7 +14,10 @@ import {
   chatContext,
   conversationError,
   createChatTools,
+  meetingInstructions,
 } from './chat-policy'
+import { timeZoneSchema } from '../../shared/booking'
+import { calBookingConfig, checkMeetingAvailability } from './cal-booking'
 import { chatLimits, type preparedInquirySchema } from '../../shared/chat'
 import type { z } from 'zod'
 import { verifyTurnstile } from './turnstile'
@@ -53,6 +56,10 @@ export async function handleChat(request: Request) {
   const session = getSession(request)
   if (!session) return failure('SESSION_EXPIRED', 401)
   const sessionHash = await hash(session)
+  const bookingConfig = calBookingConfig()
+  const durations =
+    bookingConfig?.events.map((event) => event.durationMinutes) ?? []
+  let timeZone = 'Europe/Riga'
   const tools = createChatTools({
     loadContent: fetchPublishedContent,
     prepareInquiry: (details) =>
@@ -61,6 +68,23 @@ export async function handleChat(request: Request) {
         sessionHash,
         details,
       }),
+    checkAvailability: bookingConfig
+      ? async (preference) => {
+          const durationMinutes =
+            preference.durationMinutes ??
+            (durations.includes(30) ? 30 : durations[0])
+          const event = bookingConfig.events.find(
+            (entry) => entry.durationMinutes === durationMinutes,
+          )
+          return event
+            ? checkMeetingAvailability(
+                { apiKey: bookingConfig.apiKey, ...event },
+                timeZone,
+                preference,
+              )
+            : { status: 'unsupported_duration' }
+        }
+      : undefined,
   })
   let messages
   let requestedService: unknown
@@ -79,6 +103,10 @@ export async function handleChat(request: Request) {
       return failure('CONVERSATION_LIMIT', 413)
     requestedService =
       'serviceContext' in body ? body.serviceContext : undefined
+    if ('timeZone' in body) {
+      const parsed = timeZoneSchema.safeParse(body.timeZone)
+      if (parsed.success) timeZone = parsed.data
+    }
     messages = await validateUIMessages({ messages: body.messages, tools })
     const invalid = conversationError(messages)
     if (invalid)
@@ -125,12 +153,17 @@ export async function handleChat(request: Request) {
     const gateway = createGateway({ apiKey: env.AI_GATEWAY_API_KEY })
     const result = streamText({
       model: gateway(env.AI_MODEL!),
-      system: `${chatInstructions}\nPublished context: ${JSON.stringify(chatContext(content, requestedService))}`,
+      system: `${chatInstructions}\n${meetingInstructions(durations, timeZone)}\nPublished context: ${JSON.stringify(chatContext(content, requestedService))}`,
       messages: await convertToModelMessages(messages, {
         tools,
         ignoreIncompleteToolCalls: true,
       }),
       tools,
+      activeTools: bookingConfig
+        ? undefined
+        : (Object.keys(tools) as (keyof typeof tools)[]).filter(
+            (name) => name !== 'checkMeetingAvailability',
+          ),
       stopWhen: stepCountIs(4),
       maxOutputTokens: 1000,
       maxRetries: 1,

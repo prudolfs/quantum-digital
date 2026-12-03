@@ -6,7 +6,13 @@ import { BrandLink } from '@/components/brand-link'
 import { ChatReveal } from '@/components/chat-reveal'
 import { publicWorkRecord } from '../../shared/work-disclosure'
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowUp, Square, RotateCcw, MessageSquare } from 'lucide-react'
+import {
+  ArrowUp,
+  CalendarDays,
+  MessageSquare,
+  RotateCcw,
+  Square,
+} from 'lucide-react'
 import { useChat } from '@ai-sdk/react'
 import { isToolUIPart, type UIMessage } from 'ai'
 import {
@@ -44,6 +50,12 @@ import {
   ChatContactForm,
   type ContactDraft,
 } from '@/components/chat-contact-form'
+import { ChatBooking } from '@/components/chat-booking'
+import {
+  bookingOfferSchema,
+  latestBookingOffer,
+  type BookingReceipt,
+} from '../../shared/booking'
 
 export const Route = createFileRoute('/chat')({
   validateSearch: (search: Record<string, unknown>): { service?: string } =>
@@ -74,12 +86,16 @@ function ChatPage() {
   const [input, setInput] = useState('')
   const [verificationToken, setVerificationToken] = useState('')
   const [verificationRequired, setVerificationRequired] = useState(false)
+  const [bookingAvailable, setBookingAvailable] = useState(false)
   const [verificationAttempt, setVerificationAttempt] = useState(0)
   const [receipts, setReceipts] = useState<Record<string, 'saved' | 'expired'>>(
     {},
   )
   const [contactDrafts, setContactDrafts] = useState<
     Record<string, ContactDraft>
+  >({})
+  const [bookingReceipts, setBookingReceipts] = useState<
+    Record<string, BookingReceipt>
   >({})
   const [sessionVersion, setSessionVersion] = useState(0)
   const [restoringResponse, setRestoringResponse] = useState(false)
@@ -186,6 +202,7 @@ function ChatPage() {
     messages.length >= chatLimits.messages ||
     conversationSize >= chatLimits.conversationCharacters
   const failure = error ? chatErrorNotice(error.message) : null
+  const bookingOfferId = latestBookingOffer(messages)?.toolCallId
   const activeDraft = messages
     .flatMap((message) =>
       message.parts.filter(
@@ -240,8 +257,10 @@ function ChatPage() {
           messages?: UIMessage[]
           receipts?: Record<string, 'saved' | 'expired'>
           contactDrafts?: Record<string, ContactDraft>
+          bookingReceipts?: Record<string, BookingReceipt>
           generating?: boolean
           verificationRequired?: boolean
+          bookingAvailable?: boolean
         }
         if (abort.signal.aborted) return
         connection.setRevision(result.revision ?? 0)
@@ -271,7 +290,9 @@ function ChatPage() {
         setMessages(result.messages ?? [])
         setReceipts(result.receipts ?? {})
         setContactDrafts(result.contactDrafts ?? {})
+        setBookingReceipts(result.bookingReceipts ?? {})
         setVerificationRequired(Boolean(result.verificationRequired))
+        setBookingAvailable(Boolean(result.bookingAvailable))
         setRestoringResponse(Boolean(result.generating))
         setAvailability(
           response.ok && result.available ? 'ready' : 'unavailable',
@@ -297,17 +318,16 @@ function ChatPage() {
     if (followLatest.current && (conversationSize > 2 || busy))
       latest.current?.scrollIntoView({ block: 'nearest' })
   }, [conversationSize, busy])
+  const canSend =
+    availability === 'ready' &&
+    verified &&
+    !busy &&
+    !reconnecting &&
+    !restoringResponse &&
+    !atLimit
+
   async function send(text: string) {
-    if (
-      !text.trim() ||
-      busy ||
-      reconnecting ||
-      atLimit ||
-      availability !== 'ready' ||
-      restoringResponse ||
-      !verified
-    )
-      return
+    if (!text.trim() || !canSend) return
     followLatest.current = true
     setResponseNotice(null)
     clearError()
@@ -346,6 +366,7 @@ function ChatPage() {
       setMessages([])
       setReceipts({})
       setContactDrafts({})
+      setBookingReceipts({})
       clearError()
       setInput('')
       setResponseNotice(null)
@@ -378,18 +399,11 @@ function ChatPage() {
           <BrandLink />
           <div className="chat-topbar-actions">
             <button
-              className="chat-contact-action"
+              className="chat-header-action chat-header-action--contact"
               type="button"
               aria-label="Contact Rudolfs"
               title="Contact Rudolfs"
-              disabled={
-                busy ||
-                reconnecting ||
-                restoringResponse ||
-                !verified ||
-                atLimit ||
-                availability !== 'ready'
-              }
+              disabled={!canSend}
               onClick={() =>
                 void send(
                   'I’d like to contact Rudolfs directly. Please open the contact details form.',
@@ -399,6 +413,19 @@ function ChatPage() {
               <span>Contact Rudolfs</span>
               <ActionIcon icon={MessageSquare} />
             </button>
+            {bookingAvailable && (
+              <button
+                className="chat-header-action chat-header-action--booking"
+                type="button"
+                disabled={!canSend}
+                onClick={() =>
+                  void send('I’d like to book a meeting with Rudolfs.')
+                }
+              >
+                <span>Book a meeting</span>
+                <ActionIcon icon={CalendarDays} />
+              </button>
+            )}
             <button
               className="chat-restart"
               title="Restart chat"
@@ -577,6 +604,27 @@ function ChatPage() {
                         )
                       : null
                   }
+                  if (
+                    part.type === 'tool-checkMeetingAvailability' &&
+                    part.state === 'output-available'
+                  ) {
+                    const parsed = bookingOfferSchema.safeParse(part.output)
+                    return parsed.success
+                      ? toolResult(
+                          <ChatBooking
+                            key={part.toolCallId}
+                            offerId={part.toolCallId}
+                            offer={parsed.data}
+                            restoredReceipt={bookingReceipts[part.toolCallId]}
+                            active={bookingOfferId === part.toolCallId}
+                            busy={busy || reconnecting || restoringResponse}
+                            token={verificationToken}
+                            verified={verified}
+                            onConsumeToken={consumeToken}
+                          />,
+                        )
+                      : null
+                  }
                   if (isToolUIPart(part) && part.state === 'output-available')
                     return toolResult(
                       <ChatReference
@@ -601,7 +649,9 @@ function ChatPage() {
                           ? 'Preparing details for your review…'
                           : part.type === 'tool-requestContactDetails'
                             ? 'Opening the contact form…'
-                            : 'Looking up the published details…'}
+                            : part.type === 'tool-checkMeetingAvailability'
+                              ? 'Checking meeting availability…'
+                              : 'Looking up the published details…'}
                       </p>,
                     )
                   if (isToolUIPart(part) && part.state === 'output-error')

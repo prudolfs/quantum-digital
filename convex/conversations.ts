@@ -3,6 +3,11 @@ import { internalMutation, type MutationCtx } from './_generated/server'
 import type { Doc, Id } from './_generated/dataModel'
 import type { UIMessage } from 'ai'
 import { chatLimits } from '../shared/chat'
+import {
+  bookingOfferSchema,
+  latestBookingOffer,
+  calendarDateInZone,
+} from '../shared/booking'
 
 const retention = 30 * 86_400_000
 const rows = (ctx: MutationCtx, threadId: Id<'chatThreads'>) =>
@@ -128,6 +133,7 @@ export const load = internalMutation({
       messages,
       receipts: await receipts(ctx, sessionHash, messages),
       contactDrafts: await contactDrafts(ctx, sessionHash, messages),
+      bookingReceipts: thread.bookingReceipts ?? {},
       generating: (thread.generatingUntil ?? 0) > now,
     }
   },
@@ -143,6 +149,7 @@ export const restart = internalMutation({
     await ctx.db.patch(thread._id, {
       revision,
       generatingUntil: undefined,
+      bookingReceipts: undefined,
       updatedAt: Date.now(),
       expiresAt: Date.now() + retention,
     })
@@ -211,6 +218,76 @@ export const begin = internalMutation({
       expiresAt: Date.now() + retention,
     })
     return { revision, messages }
+  },
+})
+
+export const claimBooking = internalMutation({
+  args: {
+    sessionHash: v.string(),
+    offerId: v.string(),
+    eventTypeId: v.number(),
+    start: v.string(),
+  },
+  handler: async (ctx, args) => {
+    const thread = await find(ctx, args.sessionHash)
+    const now = new Date()
+    if (!thread || thread.expiresAt <= now.getTime())
+      return { status: 'expired' as const }
+
+    const prior =
+      thread.bookingReceipts &&
+      Object.hasOwn(thread.bookingReceipts, args.offerId)
+        ? thread.bookingReceipts[args.offerId]
+        : undefined
+    if (prior) return { status: 'existing' as const, receipt: prior }
+    if ((thread.generatingUntil ?? 0) > now.getTime())
+      return { status: 'busy' as const }
+    const messages = (await rows(ctx, thread._id)).map(
+      (row) => JSON.parse(row.message) as UIMessage,
+    )
+    const part = latestBookingOffer(messages)
+    const offer = bookingOfferSchema.safeParse(part?.output)
+    if (
+      part?.toolCallId !== args.offerId ||
+      !offer.success ||
+      offer.data.status !== 'available' ||
+      offer.data.eventTypeId !== args.eventTypeId ||
+      !offer.data.starts.includes(args.start) ||
+      Date.parse(args.start) <= now.getTime() ||
+      offer.data.date !==
+        calendarDateInZone(offer.data.timeZone)(new Date(args.start))
+    )
+      return { status: 'expired' as const }
+
+    const timeZone = offer.data.timeZone
+    await ctx.db.patch(thread._id, {
+      bookingReceipts: {
+        ...thread.bookingReceipts,
+        [args.offerId]: { status: 'unknown', start: args.start, timeZone },
+      },
+    })
+    return { status: 'claimed' as const, timeZone }
+  },
+})
+
+export const finishBooking = internalMutation({
+  args: {
+    sessionHash: v.string(),
+    offerId: v.string(),
+    status: v.union(
+      v.literal('accepted'),
+      v.literal('pending'),
+      v.literal('rejected'),
+    ),
+  },
+  handler: async (ctx, args) => {
+    const thread = await find(ctx, args.sessionHash)
+    const prior = thread?.bookingReceipts?.[args.offerId]
+    if (!thread || prior?.status !== 'unknown') return
+    const bookingReceipts = { ...thread.bookingReceipts }
+    if (args.status === 'rejected') delete bookingReceipts[args.offerId]
+    else bookingReceipts[args.offerId] = { ...prior, status: args.status }
+    await ctx.db.patch(thread._id, { bookingReceipts })
   },
 })
 

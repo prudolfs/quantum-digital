@@ -2,6 +2,10 @@ import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { caseStudies, engagements } from '../src/content/site'
 
+const careCoordination = caseStudies.find(
+  (study) => study.slug === 'care-coordination',
+)!
+
 function stream(events: Record<string, unknown>[]) {
   return (
     events.map((event) => `data: ${JSON.stringify(event)}\n\n`).join('') +
@@ -22,6 +26,7 @@ const headers = {
 test('starter prompts show published case-study and engagement references with safe clickable text', async ({
   page,
 }, testInfo) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.route('**/api/chat-session', (route) =>
     route.fulfill({ json: { available: true } }),
   )
@@ -39,7 +44,7 @@ test('starter prompts show published case-study and engagement references with s
       requests === 1
         ? {
             available: true,
-            study: caseStudies[0],
+            study: careCoordination,
             url: '/work/care-coordination',
           }
         : { engagements, url: '/#engagements' }
@@ -405,6 +410,8 @@ test('conversation restores after navigation and reload, with a bottom composer 
     })
   })
   await page.goto('/')
+  if (testInfo.project.use.isMobile)
+    await expect(page.getByRole('button', { name: 'Open menu' })).toBeVisible()
   const homeLogo = await page
     .getByRole('link', { name: 'Quantum Digital home' })
     .boundingBox()
@@ -450,6 +457,7 @@ test('conversation restores after navigation and reload, with a bottom composer 
 test('header contact action opens an editable tool form and requires review plus explicit confirmation', async ({
   page,
 }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   let messages: unknown[] = []
   let confirmed = false
   let submissions = 0
@@ -554,16 +562,158 @@ test('header contact action opens an editable tool form and requires review plus
   ).toHaveCount(0)
 })
 
+test('introductory call preferences and explicit confirmation stay in chat', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const viewport = page.viewportSize()
+  if (viewport && viewport.width <= 480)
+    await page.setViewportSize({ width: 320, height: viewport.height })
+  const start = '2026-11-24T12:00:00.000Z'
+  const timeZone = 'Europe/Riga'
+  const output = {
+    status: 'available',
+    date: '2026-11-24',
+    timeZone,
+    eventTypeId: 8047768,
+    durationMinutes: 60,
+    starts: ['2026-11-24T11:00:00.000Z', start, '2026-11-24T13:30:00.000Z'],
+  }
+  const receipt = { status: 'accepted', start, timeZone }
+  const toolCallId = 'meeting-offer'
+  const input = { period: 'afternoon', durationMinutes: 60 }
+  let messages: unknown[] = []
+  let confirmations = 0
+  await page.route('**/api/chat-session', (route) =>
+    route.fulfill({
+      json: {
+        available: true,
+        messages,
+        bookingAvailable: true,
+        bookingReceipts: confirmations ? { [toolCallId]: receipt } : {},
+      },
+    }),
+  )
+  await page.route('**/api/chat', (route) => {
+    const body = route.request().postDataJSON()
+    expect(body.timeZone).toBeTruthy()
+    const userText = body.messages.at(-1).parts[0].text
+    if (userText === 'I’d like to book a meeting with Rudolfs.') {
+      return route.fulfill({
+        headers,
+        body: stream([
+          ...textEvents('Would you prefer a 15-, 30-, or 60-minute call?'),
+          { type: 'finish', finishReason: 'stop' },
+        ]),
+      })
+    }
+    expect(userText).toBe('60 minutes in the afternoon, please.')
+    messages = [
+      ...body.messages,
+      {
+        id: 'booking-answer',
+        role: 'assistant',
+        parts: [
+          {
+            type: 'tool-checkMeetingAvailability',
+            toolCallId,
+            state: 'output-available',
+            input,
+            output,
+          },
+        ],
+      },
+    ]
+    return route.fulfill({
+      headers,
+      body: stream([
+        { type: 'start', messageId: 'booking-answer' },
+        {
+          type: 'tool-input-available',
+          toolCallId,
+          toolName: 'checkMeetingAvailability',
+          input,
+        },
+        { type: 'tool-output-available', toolCallId, output },
+        { type: 'finish', finishReason: 'stop' },
+      ]),
+    })
+  })
+  await page.route('**/api/chat-booking', (route) => {
+    confirmations++
+    expect(route.request().postDataJSON()).toMatchObject({
+      offerId: toolCallId,
+      eventTypeId: output.eventTypeId,
+      start,
+      name: 'Alex Founder',
+      email: 'alex@example.com',
+    })
+    return route.fulfill({ json: receipt })
+  })
+
+  await page.goto('/chat')
+  const book = page.getByRole('button', { name: 'Book a meeting', exact: true })
+  await expect(book).toBeEnabled()
+  if (page.viewportSize()?.width === 320) {
+    const buttons = await page
+      .locator('.chat-topbar-actions button')
+      .evaluateAll((elements) =>
+        elements.map((button) => {
+          const { left, right, top, height } = button.getBoundingClientRect()
+          return { left, right, center: top + height / 2 }
+        }),
+      )
+    expect(buttons).toHaveLength(3)
+    for (const button of buttons) {
+      expect(button.left).toBeGreaterThanOrEqual(0)
+      expect(button.right).toBeLessThanOrEqual(320)
+      expect(button.center).toBeCloseTo(buttons[0].center, 0)
+    }
+  }
+  await book.click()
+  await expect(
+    page.getByText('Would you prefer a 15-, 30-, or 60-minute call?'),
+  ).toBeVisible()
+  await page
+    .getByRole('textbox', { name: 'Message the assistant' })
+    .fill('60 minutes in the afternoon, please.')
+  await page.getByRole('button', { name: 'Send', exact: true }).click()
+  const form = page.getByRole('region', { name: 'Book a meeting' })
+  await expect(
+    form.getByText('60 minutes · Tuesday, November 24 · Europe/Riga'),
+  ).toBeVisible()
+  await expect(form.getByRole('radio')).toHaveCount(3)
+  await expect(form.getByLabel('Email', { exact: true })).toHaveCount(0)
+  await form.getByRole('radio', { name: '14:00' }).check()
+  await form.getByLabel('Name', { exact: true }).fill('Alex Founder')
+  await form.getByLabel('Email', { exact: true }).fill('alex@example.com')
+  expect(
+    (await new AxeBuilder({ page }).include('.chat-contact-card').analyze())
+      .violations,
+  ).toEqual([])
+  expect(confirmations).toBe(0)
+  await form.getByRole('button', { name: 'Confirm booking' }).click()
+  await expect(
+    page.getByText('Meeting booked. Check your email for the invite.'),
+  ).toBeVisible()
+  expect(confirmations).toBe(1)
+  await page.reload()
+  await expect(
+    page.getByText('Meeting booked. Check your email for the invite.'),
+  ).toBeVisible()
+  await expect(form).toHaveCount(0)
+})
+
 test('restored tool results cannot reactivate unpublished or abstract project links', async ({
   page,
 }) => {
   const oldStudy = {
-    ...caseStudies[0],
+    ...careCoordination,
     slug: 'no-longer-published',
     repositoryUrl: 'https://private.example/old-repository',
   }
   const abstractStudy = {
-    ...caseStudies[0],
+    ...careCoordination,
     demoUrl: 'https://private.example/client-demo',
   }
   await page.route('**/api/chat-session', (route) =>

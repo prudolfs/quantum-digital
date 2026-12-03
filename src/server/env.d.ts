@@ -6,5 +6,9 @@ declare module 'cloudflare:workers' {
     TURNSTILE_SECRET_KEY?: string
     AI_MODEL?: string
     AI_CHAT_ENABLED?: string
+    CAL_API_KEY?: string
+    CAL_EVENT_TYPE_ID?: string
+    CAL_EVENT_TYPE_ID_15?: string
+    CAL_EVENT_TYPE_ID_60?: string
   }
 }

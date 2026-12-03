@@ -227,6 +227,7 @@ describe('published chat tools', () => {
     })
     expect(fixture.prepare).not.toHaveBeenCalled()
     expect(Object.keys(fixture.tools)).toEqual([
+      'checkMeetingAvailability',
       'flagOffTopicRequest',
       'requestContactDetails',
       'getCaseStudy',

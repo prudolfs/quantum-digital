@@ -59,6 +59,21 @@ http.route({
             ...(body.message ? { message: body.message } : {}),
           })
           break
+        case 'booking-claim':
+          result = await ctx.runMutation(internal.conversations.claimBooking, {
+            sessionHash: body.sessionHash,
+            offerId: body.offerId,
+            eventTypeId: body.eventTypeId,
+            start: body.start,
+          })
+          break
+        case 'booking-finish':
+          result = await ctx.runMutation(internal.conversations.finishBooking, {
+            sessionHash: body.sessionHash,
+            offerId: body.offerId,
+            status: body.status,
+          })
+          break
         case 'rate':
           result = await ctx.runMutation(internal.inquiries.checkChatRate, {
             ipHash: body.ipHash,

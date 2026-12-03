@@ -17,6 +17,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ApiChatRouteImport } from './routes/api.chat'
+import { Route as ApiChatBookingRouteImport } from './routes/api.chat-booking'
 import { Route as ApiChatSessionRouteImport } from './routes/api.chat-session'
 import { Route as ApiInquiriesRouteImport } from './routes/api.inquiries'
 import { Route as ApiInquiryDraftsRouteImport } from './routes/api.inquiry-drafts'
@@ -64,6 +65,11 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiChatBookingRoute = ApiChatBookingRouteImport.update({
+  id: '/api/chat-booking',
+  path: '/api/chat-booking',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiChatSessionRoute = ApiChatSessionRouteImport.update({
   id: '/api/chat-session',
   path: '/api/chat-session',
@@ -104,6 +110,7 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/chat-booking': typeof ApiChatBookingRoute
   '/api/chat-session': typeof ApiChatSessionRoute
   '/api/inquiries': typeof ApiInquiriesRoute
   '/api/inquiry-drafts': typeof ApiInquiryDraftsRoute
@@ -120,6 +127,7 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/chat-booking': typeof ApiChatBookingRoute
   '/api/chat-session': typeof ApiChatSessionRoute
   '/api/inquiries': typeof ApiInquiriesRoute
   '/api/inquiry-drafts': typeof ApiInquiryDraftsRoute
@@ -137,6 +145,7 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/chat-booking': typeof ApiChatBookingRoute
   '/api/chat-session': typeof ApiChatSessionRoute
   '/api/inquiries': typeof ApiInquiriesRoute
   '/api/inquiry-drafts': typeof ApiInquiryDraftsRoute
@@ -155,6 +164,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/api/chat'
+    | '/api/chat-booking'
     | '/api/chat-session'
     | '/api/inquiries'
     | '/api/inquiry-drafts'
@@ -171,6 +181,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/api/chat'
+    | '/api/chat-booking'
     | '/api/chat-session'
     | '/api/inquiries'
     | '/api/inquiry-drafts'
@@ -187,6 +198,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/api/chat'
+    | '/api/chat-booking'
     | '/api/chat-session'
     | '/api/inquiries'
     | '/api/inquiry-drafts'
@@ -204,6 +216,7 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiChatRoute: typeof ApiChatRoute
+  ApiChatBookingRoute: typeof ApiChatBookingRoute
   ApiChatSessionRoute: typeof ApiChatSessionRoute
   ApiInquiriesRoute: typeof ApiInquiriesRoute
   ApiInquiryDraftsRoute: typeof ApiInquiryDraftsRoute
@@ -270,6 +283,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/chat-booking': {
+      id: '/api/chat-booking'
+      path: '/api/chat-booking'
+      fullPath: '/api/chat-booking'
+      preLoaderRoute: typeof ApiChatBookingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/chat-session': {
       id: '/api/chat-session'
       path: '/api/chat-session'
@@ -324,6 +344,7 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiChatRoute: ApiChatRoute,
+  ApiChatBookingRoute: ApiChatBookingRoute,
   ApiChatSessionRoute: ApiChatSessionRoute,
   ApiInquiriesRoute: ApiInquiriesRoute,
   ApiInquiryDraftsRoute: ApiInquiryDraftsRoute,

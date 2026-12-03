@@ -17,6 +17,7 @@ export function requestKind(
     return method === 'GET' ? 'session' : method === 'POST' ? 'restart' : null
   if (pathname === '/api/inquiry-drafts' && method === 'POST') return 'draft'
   if (pathname === '/api/inquiries' && method === 'POST') return 'confirm'
+  if (pathname === '/api/chat-booking' && method === 'POST') return 'confirm'
   if (pathname.startsWith('/api/auth/') && method === 'POST') return 'auth'
   return null
 }

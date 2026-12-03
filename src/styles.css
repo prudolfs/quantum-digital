@@ -2215,6 +2215,27 @@ nav {
 .chat-contact-card fieldset:disabled {
   opacity: 0.65;
 }
+.chat-booking-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chat-booking-times label {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.chat-booking-times label:has(:checked) {
+  border-color: var(--color-primary);
+}
+.chat-booking-times input[type='radio'] {
+  width: auto;
+  padding: 0;
+  accent-color: var(--color-primary);
+}
 @media (max-width: 600px) {
   .chat-contact-optional {
     grid-template-columns: 1fr;
@@ -2281,7 +2302,7 @@ nav {
   align-items: center;
   gap: 24px;
 }
-.chat-contact-action {
+.chat-header-action {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -2289,17 +2310,18 @@ nav {
   background: transparent;
   color: var(--color-ice);
   font-size: 1rem;
+  white-space: nowrap;
   cursor: pointer;
 }
-.chat-contact-action:disabled {
+.chat-header-action:disabled {
   opacity: 0.5;
   cursor: default;
 }
-@media (max-width: 600px) {
+@media (max-width: 850px) {
   .chat-topbar-actions {
     gap: 12px;
   }
-  .chat-contact-action > span:first-child,
+  .chat-header-action--contact > span:first-child,
   .chat-restart > span:first-child {
     display: none;
   }
@@ -2310,14 +2332,39 @@ nav {
 
 /* Match the marketing header's 36px desktop actions and 44px mobile toggle. */
 .chat-restart,
-.chat-contact-action {
+.chat-header-action {
   min-height: 36px;
   padding-block: 0;
 }
 @media (max-width: 850px) {
   .chat-restart,
-  .chat-contact-action {
+  .chat-header-action {
     min-height: 44px;
+  }
+}
+@media (max-width: 480px) {
+  .chat-topbar-surface:has(.chat-header-action--booking) {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .chat-topbar-surface:has(.chat-header-action--booking) > .brand-link {
+    min-height: 44px;
+  }
+  .chat-topbar-surface:has(.chat-header-action--booking) .chat-topbar-actions {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 8px;
+    width: 100%;
+    justify-items: center;
+  }
+  .chat-topbar-surface:has(.chat-header-action--booking) .chat-restart {
+    width: 44px;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .chat-header-action--contact {
+    min-width: 44px;
+    justify-content: center;
   }
 }
 

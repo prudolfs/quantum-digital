@@ -1,0 +1,129 @@
+import { afterEach, expect, it, vi } from 'vitest'
+
+vi.mock('cloudflare:workers', () => ({ env: {} }))
+import { checkMeetingAvailability, createCalBooking } from './cal-booking'
+
+afterEach(() => vi.unstubAllGlobals())
+
+it('filters provider slots to tomorrow in the visitor time zone across UTC midnight', async () => {
+  const fetchCal = vi.fn().mockResolvedValue(
+    Response.json({
+      status: 'success',
+      data: {
+        '2026-11-27': [
+          { start: '2026-11-27T21:30:00Z' },
+          { start: '2026-11-27T22:30:00Z' },
+        ],
+        '2026-11-28': [
+          { start: '2026-11-28T10:00:00Z' },
+          { start: '2026-11-28T22:00:00Z' },
+        ],
+      },
+    }),
+  )
+  vi.stubGlobal('fetch', fetchCal)
+  expect(
+    await checkMeetingAvailability(
+      { apiKey: 'test-key', eventTypeId: 123, durationMinutes: 30 },
+      'Europe/Riga',
+      { date: '2026-11-28' },
+      new Date('2026-11-27T07:00:00Z'),
+    ),
+  ).toEqual({
+    status: 'available',
+    date: '2026-11-28',
+    timeZone: 'Europe/Riga',
+    eventTypeId: 123,
+    durationMinutes: 30,
+    starts: ['2026-11-27T22:30:00.000Z', '2026-11-28T10:00:00.000Z'],
+  })
+  expect(fetchCal).toHaveBeenCalledWith(
+    expect.stringContaining('https://api.cal.com/v2/slots?eventTypeId=123'),
+    expect.objectContaining({
+      headers: expect.objectContaining({ Authorization: 'Bearer test-key' }),
+    }),
+  )
+})
+
+it('finds the first day with afternoon slots using local hours after a DST change', async () => {
+  const config = {
+    apiKey: 'test-key',
+    eventTypeId: 456,
+    durationMinutes: 60,
+  } as const
+  const now = new Date('2026-10-24T10:00:00Z')
+  const fetchCal = vi.fn().mockImplementation(async () =>
+    Response.json({
+      status: 'success',
+      data: {
+        '2026-10-25': [
+          { start: '2026-10-25T09:30:00Z' },
+          { start: '2026-10-25T16:00:00Z' },
+        ],
+        '2026-10-26': [
+          { start: '2026-10-26T14:00:00+02:00' },
+          { start: '2026-10-26T10:00:00Z' },
+          { start: '2026-10-26T12:00:00+02:00' },
+        ],
+        '2026-10-27': [{ start: '2026-10-27T12:00:00Z' }],
+      },
+    }),
+  )
+  vi.stubGlobal('fetch', fetchCal)
+  expect(
+    await checkMeetingAvailability(
+      config,
+      'Europe/Riga',
+      { period: 'afternoon' },
+      now,
+    ),
+  ).toEqual({
+    status: 'available',
+    date: '2026-10-26',
+    timeZone: 'Europe/Riga',
+    eventTypeId: 456,
+    durationMinutes: 60,
+    starts: ['2026-10-26T10:00:00.000Z', '2026-10-26T12:00:00.000Z'],
+  })
+  expect(
+    await checkMeetingAvailability(
+      config,
+      'Europe/Riga',
+      { date: '2026-11-30' },
+      now,
+    ),
+  ).toEqual({ status: 'outside_window' })
+  expect(fetchCal).toHaveBeenCalledTimes(1)
+})
+
+it('creates a booking with the selected UTC start and preserves required host approval', async () => {
+  const fetchCal = vi.fn().mockResolvedValue(
+    Response.json(
+      {
+        status: 'success',
+        data: { uid: 'booking-id', status: 'pending' },
+      },
+      { status: 201 },
+    ),
+  )
+  vi.stubGlobal('fetch', fetchCal)
+  const start = '2026-11-28T10:00:00.000Z'
+  const attendee = {
+    name: 'Visitor',
+    email: 'visitor@example.com',
+    timeZone: 'Europe/Riga',
+  }
+  const config = { apiKey: 'test-key', eventTypeId: 123 }
+  expect(await createCalBooking(config, start, attendee)).toBe('pending')
+  expect(fetchCal).toHaveBeenCalledWith(
+    'https://api.cal.com/v2/bookings',
+    expect.objectContaining({
+      method: 'POST',
+      headers: expect.objectContaining({ Authorization: 'Bearer test-key' }),
+      body: JSON.stringify({ eventTypeId: 123, start, attendee }),
+    }),
+  )
+  fetchCal.mockRejectedValue(new Error('network timeout'))
+  expect(await createCalBooking(config, start, attendee)).toBe('unknown')
+  expect(fetchCal).toHaveBeenCalledTimes(2)
+})

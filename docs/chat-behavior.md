@@ -51,6 +51,34 @@ The latest draft is the active review. A conversation length limit stops further
 
 Restart chat stops client generation and deletes the current thread’s messages through the protected Convex bridge before clearing the UI. A revision guard prevents late streams from restoring deleted messages. Restart never submits or deletes a confirmed inquiry. Unconfirmed drafts expire after one hour. Confirmed draft snapshots are retained for at least 30 days and while their conversation stays active to restore truthful receipts, while confirmed inquiries remain separate.
 
+## Introductory call bookings
+
+The Worker maps `CAL_EVENT_TYPE_ID_15`, `CAL_EVENT_TYPE_ID`, and
+`CAL_EVENT_TYPE_ID_60` to the 15-, 30-, and 60-minute Cal.com event types.
+Store `CAL_API_KEY` as a Cloudflare Worker secret or in `.dev.vars` for local
+development. Choose event types that accept name and
+email without additional required booking fields or a separate Cal.com email
+verification step. Booking is available when the key and at least one event type
+are set and the Convex booking bridge is deployed.
+
+The **Book a meeting** header action starts the booking conversation when
+Cal.com booking is configured. When a visitor wants to discuss their project, the assistant can offer an
+introductory call and ask for a call length and a morning or afternoon
+preference. The availability tool checks the selected event type and searches
+for the first matching day from tomorrow through 14 days ahead,
+or checks a specific date in that window (including today). It filters by the
+visitor's browser time zone, with Europe/Riga as a fallback. Morning slots start
+before noon and afternoon slots start from noon until 18:00. The chat displays
+the date and live slots, then reveals the name and email form after a selection.
+**Confirm booking** runs the
+Turnstile check and claims the current saved offer before sending the booking
+request to Cal.com. Cal.com applies its configured schedule, calendar conflicts,
+and confirmation settings. Visitors manage changes from their Cal.com booking
+email. The booking receipt can be restored in the same
+chat. Restarting the chat removes its receipt while the booking remains in
+Cal.com. If Cal.com returns an ambiguous result, chat asks the visitor to check
+their email before trying again.
+
 ## Persistence
 
 `chatThreads` binds one active conversation to a hash of the anonymous HttpOnly `qd-intake` cookie; `chatMessages` stores ordered AI SDK UI messages, including tool outputs. There are no public Convex transcript queries. `/api/chat-session` restores messages, revision, contact-form drafts, confirmed/expired receipts, and generation state. The cookie is renewed for 30 days. Threads expire after 30 days of inactivity and an hourly job removes their messages. There is no cross-device identity or history list.

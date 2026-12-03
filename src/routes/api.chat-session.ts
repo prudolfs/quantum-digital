@@ -8,6 +8,7 @@ import {
 } from '@/server/intake'
 import { publicEnv } from '@/env'
 import { env } from 'cloudflare:workers'
+import { calBookingConfig } from '@/server/cal-booking'
 
 export const Route = createFileRoute('/api/chat-session')({
   server: {
@@ -37,6 +38,7 @@ export const Route = createFileRoute('/api/chat-session')({
                   publicEnv.VITE_TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET_KEY,
                 ),
               verificationRequired: true,
+              bookingAvailable: Boolean(calBookingConfig()),
               ...conversation,
             },
             { headers },

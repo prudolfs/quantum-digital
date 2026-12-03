@@ -17,6 +17,20 @@ export default defineSchema({
     updatedAt: v.number(),
     expiresAt: v.number(),
     generatingUntil: v.optional(v.number()),
+    bookingReceipts: v.optional(
+      v.record(
+        v.string(),
+        v.object({
+          status: v.union(
+            v.literal('unknown'),
+            v.literal('accepted'),
+            v.literal('pending'),
+          ),
+          start: v.string(),
+          timeZone: v.string(),
+        }),
+      ),
+    ),
   })
     .index('by_session', ['sessionHash'])
     .index('by_expiresAt', ['expiresAt']),
