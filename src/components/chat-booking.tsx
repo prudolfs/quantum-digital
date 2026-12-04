@@ -137,13 +137,25 @@ export function ChatBooking({
     return <p className="chat-note">Choose an available call length.</p>
   const date = formatDay(offer.date)
   if (offer.status === 'empty') {
+    if (offer.closedDay) {
+      const reason =
+        offer.closedDay === 'weekend'
+          ? 'a weekend'
+          : 'a public holiday in Latvia'
+      return (
+        <p className="chat-note">
+          {date} falls on {reason} and has no available meetings. What other day
+          would work for you?
+        </p>
+      )
+    }
     const times = offer.time ? `slots at ${offer.time}` : 'matching times'
     return (
       <p className="chat-note">
         {offer.through && offer.through !== offer.date
           ? `No ${times} from ${date} through ${formatDay(offer.through)}`
           : `No ${times} on ${date}`}{' '}
-        ({offer.timeZone}). Try a different date or time.
+        ({offer.timeZone}). What other day would work for you?
       </p>
     )
   }

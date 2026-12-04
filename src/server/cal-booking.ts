@@ -3,12 +3,15 @@ import { z } from 'zod'
 import {
   addCalendarDays,
   bookingSearchDays,
+  bookingWeekdays,
   calendarDateInZone,
   nextMonday,
+  weekdayIndex,
   type BookingOffer,
   type BookingPreference,
   type MeetingDuration,
 } from '../../shared/booking'
+import { isLatvianPublicHoliday } from './latvia-holidays'
 
 const base = 'https://api.cal.com/v2'
 const slotsSchema = z.object({
@@ -45,17 +48,25 @@ type CalMeeting = CalBookingConfig & { durationMinutes: MeetingDuration }
 export async function checkMeetingAvailability(
   config: CalMeeting,
   timeZone: string,
-  { date, nextWeek, time, period = 'any' }: BookingPreference,
+  { date, weekday, nextWeek, time, period = 'any' }: BookingPreference,
   now = new Date(),
 ): Promise<BookingOffer> {
   const localDate = calendarDateInZone(timeZone)
   const today = localDate(now)
   const lastDay = addCalendarDays(today, bookingSearchDays)
-  if (date && (date < today || date > lastDay))
+  const weekStart = nextWeek ? nextMonday(today) : today
+  const requestedDate =
+    date ??
+    (weekday &&
+      addCalendarDays(
+        weekStart,
+        (bookingWeekdays.indexOf(weekday) - weekdayIndex(weekStart) + 7) % 7,
+      ))
+  if (requestedDate && (requestedDate < today || requestedDate > lastDay))
     return { status: 'outside_window' }
   const first =
-    date ?? (nextWeek ? nextMonday(today) : addCalendarDays(today, 1))
-  const last = date ?? (nextWeek ? addCalendarDays(first, 6) : lastDay)
+    requestedDate ?? (nextWeek ? weekStart : addCalendarDays(today, 1))
+  const last = requestedDate ?? (nextWeek ? addCalendarDays(first, 6) : lastDay)
   // Pad UTC boundaries to cover the full range of visitor time zones.
   const query = new URLSearchParams({
     eventTypeId: String(config.eventTypeId),
@@ -92,25 +103,37 @@ export async function checkMeetingAvailability(
       ),
     ]
     starts.sort()
-    const matches = starts.flatMap((start) => {
+    const localStarts = starts.flatMap((start) => {
       const instant = new Date(start)
       if (instant <= now) return []
       const day = localDate(instant)
       if (day < first || day > last) return []
-      const localTime = timeInZone.format(instant)
+      return [{ day, start, localTime: timeInZone.format(instant) }]
+    })
+    const matches = localStarts.filter(({ localTime }) => {
       const hour = Number(localTime.slice(0, 2))
-      if (time && localTime !== time) return []
-      if (
-        !time &&
-        ((period === 'morning' && hour >= 12) ||
-          (period === 'afternoon' && (hour < 12 || hour >= 18)))
-      )
-        return []
-      return [{ day, start }]
+      if (time) return localTime === time
+      if (period === 'morning') return hour < 12
+      if (period === 'afternoon') return hour >= 12 && hour < 18
+      return true
     })
     const nextDay = matches[0]?.day
-    if (!nextDay)
-      return { status: 'empty', date: first, through: last, timeZone, time }
+    if (!nextDay) {
+      let closedDay: 'public_holiday' | 'weekend' | undefined
+      if (requestedDate && !localStarts.length) {
+        if (isLatvianPublicHoliday(requestedDate)) closedDay = 'public_holiday'
+        else if ([0, 6].includes(weekdayIndex(requestedDate)))
+          closedDay = 'weekend'
+      }
+      return {
+        status: 'empty',
+        date: first,
+        through: last,
+        timeZone,
+        time,
+        closedDay,
+      }
+    }
     return {
       status: 'available',
       date: nextDay,

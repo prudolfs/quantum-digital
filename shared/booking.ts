@@ -15,10 +15,20 @@ export const bookingDetailsSchema = z.object({
 export const bookingSearchDays = 14
 const localTimeSchema = z.iso.time({ precision: -1 })
 const meetingDurations = [15, 30, 60] as const
+export const bookingWeekdays = [
+  'sunday',
+  'monday',
+  'tuesday',
+  'wednesday',
+  'thursday',
+  'friday',
+  'saturday',
+] as const
 export type MeetingDuration = (typeof meetingDurations)[number]
 export const bookingPreferenceSchema = z.object({
   period: z.enum(['morning', 'afternoon', 'any']).optional(),
   date: dateSchema.optional(),
+  weekday: z.enum(bookingWeekdays).optional(),
   nextWeek: z.boolean().optional(),
   time: localTimeSchema.optional(),
   durationMinutes: z.number().int().positive().optional(),
@@ -52,6 +62,7 @@ export const bookingOfferSchema = z.discriminatedUnion('status', [
     through: dateSchema.optional(),
     timeZone: timeZoneSchema,
     time: localTimeSchema.optional(),
+    closedDay: z.enum(['weekend', 'public_holiday']).optional(),
   }),
   z.object({ status: z.literal('outside_window') }),
   z.object({ status: z.literal('unsupported_duration') }),
@@ -87,9 +98,12 @@ export function addCalendarDays(day: string, days: number) {
   return date.toISOString().slice(0, 10)
 }
 
+export function weekdayIndex(day: string) {
+  return new Date(`${day}T00:00:00Z`).getUTCDay()
+}
+
 export function nextMonday(day: string) {
-  const weekday = new Date(`${day}T00:00:00Z`).getUTCDay()
-  return addCalendarDays(day, 7 - ((weekday + 6) % 7))
+  return addCalendarDays(day, 7 - ((weekdayIndex(day) + 6) % 7))
 }
 
 export function latestBookingOffer(messages: UIMessage[]) {

@@ -67,7 +67,11 @@ introductory call and ask for a call length and a morning or afternoon
 preference. The availability tool checks the selected event type and searches
 for the first matching day from tomorrow through 14 days ahead,
 checks the following Monday through Sunday for “next week,” or checks a specific
-date in that window (including today). An exact time such as 14:00 or 2 PM
+date or named weekday in that window (including today). A named day such as
+“this Sunday” stays on that date even when Cal.com has no slots. The card identifies
+a weekend or a [Latvian public holiday](https://likumi.lv/ta/id/72608) when
+that day has no remaining slots, and asks what other day would work. The next
+check preserves the chosen duration and time preferences. An exact time such as 14:00 or 2 PM
 filters by local hour and minute. It filters by the
 visitor's browser time zone, with Europe/Riga as a fallback. Morning slots start
 before noon and afternoon slots start from noon until 18:00. The chat displays

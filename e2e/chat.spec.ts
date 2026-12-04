@@ -600,7 +600,8 @@ test('introductory call preferences and explicit confirmation stay in chat', asy
   }
   const receipt = { status: 'accepted', start, timeZone }
   const toolCallId = 'meeting-offer'
-  const input = { period: 'afternoon', durationMinutes: 60 }
+  const sundayRequest = '60 minutes on Sunday afternoon, please.'
+  const nextDayRequest = 'Tuesday works.'
   let messages: unknown[] = []
   let confirmations = 0
   await page.route('**/api/chat-session', (route) =>
@@ -626,19 +627,35 @@ test('introductory call preferences and explicit confirmation stay in chat', asy
         ]),
       })
     }
-    expect(userText).toBe('60 minutes in the afternoon, please.')
+    const sunday = userText === sundayRequest
+    if (!sunday) expect(userText).toBe(nextDayRequest)
+    const answerId = sunday ? 'sunday-answer' : 'booking-answer'
+    const responseToolId = sunday ? 'sunday-unavailable' : toolCallId
+    const input = {
+      weekday: sunday ? 'sunday' : 'tuesday',
+      period: 'afternoon',
+      durationMinutes: 60,
+    }
+    const result = sunday
+      ? {
+          status: 'empty',
+          date: '2026-11-22',
+          timeZone,
+          closedDay: 'weekend',
+        }
+      : output
     messages = [
       ...body.messages,
       {
-        id: 'booking-answer',
+        id: answerId,
         role: 'assistant',
         parts: [
           {
             type: 'tool-checkMeetingAvailability',
-            toolCallId,
+            toolCallId: responseToolId,
             state: 'output-available',
             input,
-            output,
+            output: result,
           },
         ],
       },
@@ -646,14 +663,18 @@ test('introductory call preferences and explicit confirmation stay in chat', asy
     return route.fulfill({
       headers,
       body: stream([
-        { type: 'start', messageId: 'booking-answer' },
+        { type: 'start', messageId: answerId },
         {
           type: 'tool-input-available',
-          toolCallId,
+          toolCallId: responseToolId,
           toolName: 'checkMeetingAvailability',
           input,
         },
-        { type: 'tool-output-available', toolCallId, output },
+        {
+          type: 'tool-output-available',
+          toolCallId: responseToolId,
+          output: result,
+        },
         { type: 'finish', finishReason: 'stop' },
       ]),
     })
@@ -693,9 +714,18 @@ test('introductory call preferences and explicit confirmation stay in chat', asy
   await expect(
     page.getByText('Would you prefer a 15-, 30-, or 60-minute call?'),
   ).toBeVisible()
-  await page
-    .getByRole('textbox', { name: 'Message the assistant' })
-    .fill('60 minutes in the afternoon, please.')
+  const composer = page.getByRole('textbox', { name: 'Message the assistant' })
+  await composer.fill(sundayRequest)
+  await page.getByRole('button', { name: 'Send', exact: true }).click()
+  await expect(
+    page.getByText(
+      'Sunday, November 22 falls on a weekend and has no available meetings. What other day would work for you?',
+    ),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('region', { name: 'Book a meeting' }),
+  ).toHaveCount(0)
+  await composer.fill(nextDayRequest)
   await page.getByRole('button', { name: 'Send', exact: true }).click()
   const form = page.getByRole('region', { name: 'Book a meeting' })
   await expect(

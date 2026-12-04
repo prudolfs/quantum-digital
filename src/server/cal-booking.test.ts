@@ -147,6 +147,63 @@ it.each([true, false])(
   },
 )
 
+it.each([
+  {
+    preference: { weekday: 'sunday' } as const,
+    now: '2026-12-04T10:00:00Z',
+    requestedDate: '2026-12-06',
+    followingSlot: '2026-12-07T12:00:00Z',
+    closedDay: 'weekend',
+  },
+  {
+    preference: { weekday: 'sunday', nextWeek: true } as const,
+    now: '2026-12-04T10:00:00Z',
+    requestedDate: '2026-12-13',
+    followingSlot: '2026-12-14T12:00:00Z',
+    closedDay: 'weekend',
+  },
+  {
+    preference: { date: '2026-12-24' },
+    now: '2026-12-20T10:00:00Z',
+    requestedDate: '2026-12-24',
+    followingSlot: '2026-12-25T12:00:00Z',
+    closedDay: 'public_holiday',
+  },
+  {
+    preference: { date: '2027-03-26' },
+    now: '2027-03-20T10:00:00Z',
+    requestedDate: '2027-03-26',
+    followingSlot: '2027-03-27T12:00:00Z',
+    closedDay: 'public_holiday',
+  },
+])(
+  'reports $requestedDate as $closedDay without offering a slot on another day',
+  async ({ preference, now, requestedDate, followingSlot, closedDay }) => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(
+        Response.json({
+          status: 'success',
+          data: { [followingSlot.slice(0, 10)]: [{ start: followingSlot }] },
+        }),
+      ),
+    )
+    expect(
+      await checkMeetingAvailability(
+        { apiKey: 'test-key', eventTypeId: 123, durationMinutes: 15 },
+        'Europe/Riga',
+        preference,
+        new Date(now),
+      ),
+    ).toMatchObject({
+      status: 'empty',
+      date: requestedDate,
+      through: requestedDate,
+      closedDay,
+    })
+  },
+)
+
 it('creates a booking with the selected UTC start and preserves required host approval', async () => {
   const fetchCal = vi.fn().mockResolvedValue(
     Response.json(
