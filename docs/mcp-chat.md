@@ -39,12 +39,41 @@ The live slots API returned no 30-minute starts inside the first 24 hours or in 
 
 ## Phase 2 — Add a private remote MCP pilot
 
-- [ ] Add a protected `/mcp` Streamable HTTP endpoint to the Cloudflare Worker.
-- [ ] Add the shareable `/connect-agent` page with supported-client setup instructions, available permissions, pilot access instructions, and **Copy MCP URL** with copy feedback. Link to it under the chat introduction when MCP is enabled. Verify that direct navigation, opening the link while Turnstile is pending, and copying the URL work on desktop and mobile.
-- [ ] For an invited pilot, issue a short-lived opaque bearer credential to an invited tester with a client that supports authorization headers. Check the credential on each MCP call. Store the credential hash, scopes, expiry, usage, and revocation in Convex. Keep the secret out of URLs, logs, and analytics.
-- [ ] Expose `ask_quantum` and `find_call_times`. Reuse the assistant’s published context and Cal.com availability logic. Keep agent conversations scoped to their grants and bound model spend and availability queries per grant and across the endpoint.
-- [ ] Give MCP a bounded list of available slots across the requested date range so the visitor’s agent can compare them with its calendar. Return exact starts and time zones with short-lived slot identifiers. Use Cal.com’s lead time and booking window as the source of truth. If the range is empty, offer alternatives separately so the agent can respect the visitor’s instructions.
-- [ ] Test setup with the pilot client, grant expiry and revocation, and isolation between different visitors. Keep access limited to invited testers while evaluating the connection flow.
+- [x] Add a protected `/mcp` Streamable HTTP endpoint to the Cloudflare Worker.
+- [x] Add the shareable `/connect-agent` page with supported-client setup instructions, available permissions, pilot access instructions, and a yellow **Copy MCP URL** button with a robot icon and copy feedback. Link to it under the chat introduction when MCP is enabled. Verify that direct navigation, opening the link while Turnstile is pending, and copying the URL work on desktop and mobile.
+- [x] Add operator issuance and revocation of short-lived opaque bearer credentials for invited testers with clients that support authorization headers. Check the credential on each MCP call. Store the credential hash, scopes, expiry, usage, and revocation in Convex. Keep the secret out of URLs, logs, and analytics.
+- [x] Expose `ask_quantum` and `find_call_times`. Reuse the assistant’s published context and Cal.com availability logic. Keep agent conversations scoped to their grants and bound model spend and availability queries per grant and across the endpoint.
+- [x] Give MCP a bounded list of available slots across the requested date range so the visitor’s agent can compare them with its calendar. Return exact starts and time zones with short-lived slot identifiers. Use Cal.com’s lead time and booking window as the source of truth. If the range is empty, offer alternatives separately so the agent can respect the visitor’s instructions.
+- [x] Test setup with the pilot client, grant expiry and revocation, and isolation between different visitors. Keep access limited to invited testers while evaluating the connection flow.
+
+Claude Code connected to the locally built Worker using a test credential and a controlled bridge. Chromium and iPhone 16 WebKit checks verified the public setup page, clipboard feedback, and access from chat while its actions waited for Turnstile. Automated tests cover tool scopes, model context, calendar results, expiry, quotas, revocation, and grant isolation. The public Worker has yet to enable the pilot.
+
+### Enable the pilot and invite a tester
+
+Deploy the Convex schema and functions before enabling `MCP_PILOT_ENABLED=true` on the Worker. Set `VITE_SITE_URL` to the canonical public origin before building the site. The setup page is public and the chat intro link appears when the pilot is enabled. The Worker returns 404 for `/mcp` while the pilot is disabled.
+
+For local development, set `MCP_PILOT_ENABLED=true` in `.dev.vars`, restart `pnpm dev`, and open `http://localhost:3000/chat`. The setup page uses the local origin for its server address and client configuration. An MCP request without a token returns 401 when the pilot is enabled.
+
+Generate a separate token for each invited tester. This command writes the token to a private temporary file and prints the file path and digest.
+
+```sh
+node --input-type=module -e '
+  import { createHash, randomBytes } from "node:crypto"
+  import { mkdtempSync, writeFileSync } from "node:fs"
+  import { tmpdir } from "node:os"
+  import { join } from "node:path"
+  const token = "qdmcp_" + randomBytes(32).toString("hex")
+  const file = join(mkdtempSync(join(tmpdir(), "qd-mcp-")), "token")
+  writeFileSync(file, token, { mode: 0o600, flag: "wx" })
+  console.log(file)
+  console.log(createHash("sha256").update(token).digest("hex"))
+'
+pnpm exec convex run mcpGrants:issue '{"tokenHash":"<digest>","scopes":["ask","availability"],"minutes":60}'
+```
+
+Run the Convex command against the deployment used by the Worker. Use `--prod` for the production deployment. Record the returned grant ID to revoke the token with `pnpm exec convex run mcpGrants:revoke '{"grantId":"<grant-id>"}'`. Share `/connect-agent` by email or message and deliver the token separately through a private channel. The tester adds the token through an `Authorization: Bearer …` header. The setup page includes a Claude Code configuration that reads it from a local environment variable. [Claude Code MCP setup](https://code.claude.com/docs/en/mcp)
+
+Each grant allows eight replies and 20 availability checks during its lifetime. The pilot allows up to 40 replies and 150 availability checks per UTC day across grants. Replies also count toward the website’s shared generation limit. Each grant keeps up to four exchanges. Slot IDs last up to ten minutes, expire with the grant or slot start, and are separate from booking receipts.
 
 ## Phase 3 — Let the agent book the call
 

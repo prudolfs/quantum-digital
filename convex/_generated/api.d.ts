@@ -15,6 +15,8 @@ import type * as conversations from "../conversations.js";
 import type * as crons from "../crons.js";
 import type * as http from "../http.js";
 import type * as inquiries from "../inquiries.js";
+import type * as mcpGrants from "../mcpGrants.js";
+import type * as mcpValidators from "../mcpValidators.js";
 import type * as owner from "../owner.js";
 
 import type {
@@ -31,6 +33,8 @@ declare const fullApi: ApiFromModules<{
   crons: typeof crons;
   http: typeof http;
   inquiries: typeof inquiries;
+  mcpGrants: typeof mcpGrants;
+  mcpValidators: typeof mcpValidators;
   owner: typeof owner;
 }>;
 

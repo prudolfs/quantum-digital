@@ -43,6 +43,7 @@ import { profileLinks } from '@/content/site'
 import { publicEnv } from '@/env'
 import { captureAnalytics, captureAnalyticsOnce } from '@/lib/analytics'
 import { ChatTurnstile } from '@/components/chat-turnstile'
+import { loadMcpPilot } from '@/server/mcp-config'
 import { portfolioLinks } from '@/content/professional-background'
 import { ActionIcon } from '@/components/action-icon'
 import { createConversationTransport } from '@/lib/chat-transport'
@@ -62,7 +63,13 @@ export const Route = createFileRoute('/chat')({
     typeof search.service === 'string' && search.service.length <= 80
       ? { service: search.service }
       : {},
-  loader: () => loadPublishedContent(),
+  loader: async () => {
+    const [content, pilot] = await Promise.all([
+      loadPublishedContent(),
+      loadMcpPilot(),
+    ])
+    return { ...content, mcpEnabled: pilot.enabled }
+  },
   head: () =>
     pageHead(
       'Let’s talk | Quantum Digital',
@@ -76,6 +83,7 @@ function ChatPage() {
   const {
     caseStudies,
     services,
+    mcpEnabled,
     settings: { contactEmail },
   } = Route.useLoaderData()
   const { service: requestedService } = Route.useSearch()
@@ -463,6 +471,15 @@ function ChatPage() {
                 Start with what you want to build or improve. I’ll help you
                 explore the offer and prepare an inquiry for Rudolfs.
               </p>
+              {mcpEnabled && (
+                <p className="chat-privacy chat-agent-intro">
+                  Using your own AI assistant?{' '}
+                  <Link to="/connect-agent" className="chat-agent-link">
+                    Connect your agent
+                  </Link>
+                  .
+                </p>
+              )}
             </header>
           )}
           {serviceContext && (

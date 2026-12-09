@@ -45,6 +45,54 @@ export function calBookingConfig() {
 type CalBookingConfig = { apiKey: string; eventTypeId: number }
 type CalMeeting = CalBookingConfig & { durationMinutes: MeetingDuration }
 
+export async function listMeetingStarts(
+  config: CalBookingConfig,
+  timeZone: string,
+  first: string,
+  last: string,
+  now: Date,
+  signal?: AbortSignal,
+) {
+  const localDate = calendarDateInZone(timeZone)
+  // Pad UTC boundaries to cover the full range of visitor time zones.
+  const query = new URLSearchParams({
+    eventTypeId: String(config.eventTypeId),
+    start: new Date(
+      Math.max(
+        now.getTime(),
+        Date.parse(`${addCalendarDays(first, -1)}T00:00:00Z`),
+      ),
+    ).toISOString(),
+    end: `${addCalendarDays(last, 2)}T00:00:00Z`,
+    format: 'range',
+  })
+  const timeout = AbortSignal.timeout(8000)
+  const response = await fetch(`${base}/slots?${query}`, {
+    headers: {
+      'cal-api-version': '2024-09-04',
+      Authorization: `Bearer ${config.apiKey}`,
+    },
+    signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+  })
+  if (!response.ok) throw new Error('Cal.com availability is unavailable.')
+
+  const { data } = slotsSchema.parse(await response.json())
+  const starts = [
+    ...new Set(
+      Object.values(data).flatMap((slots) =>
+        slots.map(({ start }) => new Date(start).toISOString()),
+      ),
+    ),
+  ]
+  starts.sort()
+  return starts.flatMap((start) => {
+    const instant = new Date(start)
+    if (instant <= now) return []
+    const day = localDate(instant)
+    return day >= first && day <= last ? [{ day, start }] : []
+  })
+}
+
 export async function checkMeetingAvailability(
   config: CalMeeting,
   timeZone: string,
@@ -67,18 +115,6 @@ export async function checkMeetingAvailability(
   const first =
     requestedDate ?? (nextWeek ? weekStart : addCalendarDays(today, 1))
   const last = requestedDate ?? (nextWeek ? addCalendarDays(first, 6) : lastDay)
-  // Pad UTC boundaries to cover the full range of visitor time zones.
-  const query = new URLSearchParams({
-    eventTypeId: String(config.eventTypeId),
-    start: new Date(
-      Math.max(
-        now.getTime(),
-        Date.parse(`${addCalendarDays(first, -1)}T00:00:00Z`),
-      ),
-    ).toISOString(),
-    end: `${addCalendarDays(last, 2)}T00:00:00Z`,
-    format: 'range',
-  })
   const timeInZone = new Intl.DateTimeFormat('en-GB', {
     timeZone,
     hour: '2-digit',
@@ -86,30 +122,13 @@ export async function checkMeetingAvailability(
     hourCycle: 'h23',
   })
   try {
-    const response = await fetch(`${base}/slots?${query}`, {
-      headers: {
-        'cal-api-version': '2024-09-04',
-        Authorization: `Bearer ${config.apiKey}`,
-      },
-      signal: AbortSignal.timeout(8000),
-    })
-    if (!response.ok) return { status: 'unavailable' }
-    const { data } = slotsSchema.parse(await response.json())
-    const starts = [
-      ...new Set(
-        Object.values(data).flatMap((slots) =>
-          slots.map(({ start }) => new Date(start).toISOString()),
-        ),
-      ),
-    ]
-    starts.sort()
-    const localStarts = starts.flatMap((start) => {
-      const instant = new Date(start)
-      if (instant <= now) return []
-      const day = localDate(instant)
-      if (day < first || day > last) return []
-      return [{ day, start, localTime: timeInZone.format(instant) }]
-    })
+    const localStarts = (
+      await listMeetingStarts(config, timeZone, first, last, now)
+    ).map(({ day, start }) => ({
+      day,
+      start,
+      localTime: timeInZone.format(new Date(start)),
+    }))
     const matches = localStarts.filter(({ localTime }) => {
       const hour = Number(localTime.slice(0, 2))
       if (time) return localTime === time

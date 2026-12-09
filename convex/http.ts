@@ -35,6 +35,30 @@ http.route({
             {},
           )
           break
+        case 'mcp-authorize':
+          result = await ctx.runQuery(internal.mcpGrants.authorize, {
+            tokenHash: body.tokenHash,
+          })
+          break
+        case 'mcp-reserve':
+          result = await ctx.runMutation(internal.mcpGrants.reserve, {
+            tokenHash: body.tokenHash,
+            scope: body.scope,
+          })
+          break
+        case 'mcp-finish-ask':
+          result = await ctx.runMutation(internal.mcpGrants.finishAsk, {
+            tokenHash: body.tokenHash,
+            leaseId: body.leaseId,
+            ...(body.exchange ? { exchange: body.exchange } : {}),
+          })
+          break
+        case 'mcp-record-slots':
+          result = await ctx.runMutation(internal.mcpGrants.recordSlots, {
+            tokenHash: body.tokenHash,
+            slots: body.slots,
+          })
+          break
         case 'conversation-load':
           result = await ctx.runMutation(internal.conversations.load, {
             sessionHash: body.sessionHash,
@@ -110,6 +134,9 @@ http.route({
         'INVALID_CONVERSATION',
         'ASSISTANT_PAUSED',
         'AI_DAILY_LIMIT',
+        'MCP_GRANT_UNAVAILABLE',
+        'MCP_USAGE_LIMIT',
+        'MCP_ASK_BUSY',
       ].find((code) => message.includes(code))
       return Response.json(
         {
@@ -120,7 +147,13 @@ http.route({
               : 'The inquiry could not be processed. Please retry.'),
         },
         {
-          status: limited || conversationError === 'AI_DAILY_LIMIT' ? 429 : 400,
+          status:
+            limited ||
+            ['AI_DAILY_LIMIT', 'MCP_USAGE_LIMIT'].includes(
+              conversationError ?? '',
+            )
+              ? 429
+              : 400,
         },
       )
     }

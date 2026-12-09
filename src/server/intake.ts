@@ -99,6 +99,9 @@ export async function intakeRequest<T>(
         'INVALID_CONVERSATION',
         'ASSISTANT_PAUSED',
         'AI_DAILY_LIMIT',
+        'MCP_GRANT_UNAVAILABLE',
+        'MCP_USAGE_LIMIT',
+        'MCP_ASK_BUSY',
       ].includes(result.error)
     )
       throw new Error(result.error)

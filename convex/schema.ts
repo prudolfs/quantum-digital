@@ -1,6 +1,7 @@
 import { defineSchema, defineTable } from 'convex/server'
 import { v } from 'convex/values'
 import { caseFields, serviceFields, settingsFields } from './contentFields'
+import { mcpScope, mcpSlot } from './mcpValidators'
 
 const fields = {
   name: v.string(),
@@ -11,6 +12,18 @@ const fields = {
 }
 
 export default defineSchema({
+  mcpGrants: defineTable({
+    tokenHash: v.string(),
+    scopes: v.array(mcpScope),
+    expiresAt: v.number(),
+    revokedAt: v.optional(v.number()),
+    usage: v.object({ ask: v.number(), availability: v.number() }),
+    askLease: v.optional(v.object({ id: v.string(), until: v.number() })),
+    exchanges: v.array(v.object({ question: v.string(), answer: v.string() })),
+    slots: v.array(v.object({ ...mcpSlot.fields, expiresAt: v.number() })),
+  })
+    .index('by_token', ['tokenHash'])
+    .index('by_expiry', ['expiresAt']),
   chatThreads: defineTable({
     sessionHash: v.string(),
     revision: v.number(),

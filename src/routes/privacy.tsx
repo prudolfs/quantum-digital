@@ -67,6 +67,18 @@ function PrivacyPage() {
         </p>
       </section>
       <section>
+        <h2 className="section-title">Agent connections</h2>
+        <p className="body-copy">
+          During the MCP pilot, your agent’s questions go to the configured AI
+          service through Vercel AI Gateway. Convex keeps up to four exchanges
+          with your temporary grant so your agent can ask follow-up questions.
+          Availability checks send date ranges to Cal.com and store the offered
+          times with the grant. Convex clears those exchanges and slots when
+          access is revoked and removes expired grants in an hourly cleanup.
+          Avoid sharing confidential project details or your access token.
+        </p>
+      </section>
+      <section>
         <h2 className="section-title">Meeting bookings</h2>
         <p className="body-copy">
           When you confirm a meeting in chat, your name, email address, chosen

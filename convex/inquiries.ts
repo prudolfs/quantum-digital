@@ -29,7 +29,7 @@ const detailFields = {
   budget: v.optional(v.string()),
 }
 
-async function consumeRate(
+export async function consumeRate(
   ctx: MutationCtx,
   key: string,
   limit: number,
@@ -79,28 +79,30 @@ export const checkRequestRate = internalMutation({
   },
 })
 
+export async function reserveDailyGeneration(ctx: MutationCtx) {
+  if (process.env.AI_CHAT_ENABLED === 'false')
+    throw new ConvexError('ASSISTANT_PAUSED')
+  const configured = Number(process.env.AI_CHAT_DAILY_LIMIT ?? '200')
+  if (
+    !Number.isSafeInteger(configured) ||
+    configured < 1 ||
+    configured > 10_000
+  )
+    throw new ConvexError('ASSISTANT_PAUSED')
+  // A shared UTC-day counter, independent of visitor IP or session.
+  const day = new Date().toISOString().slice(0, 10)
+  await consumeRate(
+    ctx,
+    `generation:${day}`,
+    configured,
+    86_400_000,
+    'AI_DAILY_LIMIT',
+  )
+}
+
 export const reserveGeneration = internalMutation({
   args: {},
-  handler: async (ctx) => {
-    if (process.env.AI_CHAT_ENABLED === 'false')
-      throw new ConvexError('ASSISTANT_PAUSED')
-    const configured = Number(process.env.AI_CHAT_DAILY_LIMIT ?? '200')
-    if (
-      !Number.isSafeInteger(configured) ||
-      configured < 1 ||
-      configured > 10_000
-    )
-      throw new ConvexError('ASSISTANT_PAUSED')
-    // A shared UTC-day counter, independent of visitor IP or session.
-    const day = new Date().toISOString().slice(0, 10)
-    await consumeRate(
-      ctx,
-      `generation:${day}`,
-      configured,
-      86_400_000,
-      'AI_DAILY_LIMIT',
-    )
-  },
+  handler: reserveDailyGeneration,
 })
 
 export const prepare = internalMutation({
