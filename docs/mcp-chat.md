@@ -25,9 +25,17 @@ For the pilot, offer the 30-minute event type to MCP and keep the three duration
 ## Phase 1 — Verify the booking baseline
 
 - [ ] Run a controlled end-to-end booking against a test event type and inbox. Check the Cal.com status, host calendar entry, attendee email, join link, RSVP, and cancellation or rescheduling links.
-- [ ] Document the settings needed for immediate booking and attendee email on the event type used by MCP. Preserve the `pending` result for event types that require host approval.
-- [ ] Cover the 24-hour boundary, a next-day time inside that boundary, and a requested range beyond the Cal.com window. Check times in Europe/Riga and a visitor time zone across a date boundary.
-- [ ] Confirm the chat keeps the correct local time and receipt after reload and handles a stale slot, concurrent requests, and an ambiguous Cal.com response without creating a duplicate.
+- [x] Document the settings needed for immediate booking and attendee email on the event type used by MCP. Preserve the `pending` result for event types that require host approval.
+- [x] Cover the 24-hour boundary, a next-day time inside that boundary, and a requested range beyond the Cal.com window. Check times in Europe/Riga and a visitor time zone across a date boundary.
+- [x] Confirm the chat keeps the correct local time and receipt after reload and handles a stale slot, concurrent requests, and an ambiguous Cal.com response without creating a duplicate.
+
+### Cal.com settings for the 30-minute pilot
+
+Use the standard Cal.com booking endpoint so the event type’s notice, booking window, and calendar conflicts apply. For immediate booking, keep **Requires confirmation** off. Keep Cal.com’s separate **Requires booker email verification** option off for this API flow and verify the attendee’s email during MCP setup. The event type should accept name and email with no additional required booking fields. Leave attendee confirmation emails enabled, and configure a destination calendar and a meeting location that provides a join link. Check that the attendee can cancel or reschedule from the booking email. [Cal.com event type setup](https://cal.com/blog/event-types-guide-calcom) · [Cal.com booking API](https://cal.com/docs/api-reference/v2/bookings/create-a-booking) · [Cal.com host confirmation](https://website.cal.com/features/requires-confirmation)
+
+The read-only API check confirmed the current 30-minute event type has host confirmation and Cal.com booker email verification disabled. The API omitted the attendee email suppression setting. Chat continues to report `pending` as awaiting host approval if a configured event type requires approval. Run the live check with a dedicated test event, host calendar, and attendee inbox to verify delivery and RSVP.
+
+The live slots API returned no 30-minute starts inside the first 24 hours or in the sampled range beyond five business days. It returned slots between 24 and 48 hours out. The automated tests cover a slot at exactly 24 hours, a next-day request inside the limit, dates in Europe/Riga and America/Los_Angeles, concurrent Convex claims, and Worker responses to a provider rejection or timeout. The browser test verifies the local booking time and receipt before and after reload.
 
 ## Phase 2 — Add a private remote MCP pilot
 

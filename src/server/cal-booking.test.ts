@@ -5,6 +5,73 @@ import { checkMeetingAvailability, createCalBooking } from './cal-booking'
 
 afterEach(() => vi.unstubAllGlobals())
 
+it.each([
+  {
+    timeZone: 'Europe/Riga',
+    date: '2026-12-11',
+    tooSoon: '00:00',
+    atCutoff: '00:30',
+  },
+  {
+    timeZone: 'America/Los_Angeles',
+    date: '2026-12-10',
+    tooSoon: '14:00',
+    atCutoff: '14:30',
+  },
+])(
+  'uses Cal.com availability limits and the local date in $timeZone',
+  async ({ timeZone, date, tooSoon, atCutoff }) => {
+    const now = new Date('2026-12-09T22:30:00Z')
+    const start = '2026-12-10T22:30:00.000Z'
+    const config = {
+      apiKey: 'test-key',
+      eventTypeId: 123,
+      durationMinutes: 30,
+    } as const
+    // The provider exposes a slot at exactly 24 hours and withholds earlier
+    // slots and those beyond its booking window.
+    const fetchCal = vi.fn(async (url: string) => {
+      const { searchParams } = new URL(url)
+      const includesStart =
+        searchParams.get('start')! <= start && start < searchParams.get('end')!
+      return Response.json({
+        status: 'success',
+        data: includesStart ? { '2026-12-10': [{ start }] } : {},
+      })
+    })
+    vi.stubGlobal('fetch', fetchCal)
+    expect(
+      await checkMeetingAvailability(
+        config,
+        timeZone,
+        { date, time: tooSoon },
+        now,
+      ),
+    ).toMatchObject({ status: 'empty', date, timeZone, time: tooSoon })
+    expect(
+      await checkMeetingAvailability(
+        config,
+        timeZone,
+        { date, time: atCutoff },
+        now,
+      ),
+    ).toMatchObject({ status: 'available', date, timeZone, starts: [start] })
+    expect(
+      await checkMeetingAvailability(
+        config,
+        timeZone,
+        { date: '2026-12-18' },
+        now,
+      ),
+    ).toMatchObject({
+      status: 'empty',
+      date: '2026-12-18',
+      through: '2026-12-18',
+      timeZone,
+    })
+  },
+)
+
 it('filters provider slots to tomorrow in the visitor time zone across UTC midnight', async () => {
   const fetchCal = vi.fn().mockResolvedValue(
     Response.json({

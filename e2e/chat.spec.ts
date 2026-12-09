@@ -766,11 +766,18 @@ test('introductory call preferences and explicit confirmation stay in chat', asy
   await expect(
     page.getByText('Meeting booked. Check your email for the invite.'),
   ).toBeVisible()
+  await expect(
+    page.getByRole('status', { name: 'Meeting booking' }),
+  ).toContainText(/60 minutes · .*Nov 24.*14:00/)
   expect(confirmations).toBe(1)
   await page.reload()
   await expect(
     page.getByText('Meeting booked. Check your email for the invite.'),
   ).toBeVisible()
+  await expect(
+    page.getByRole('status', { name: 'Meeting booking' }),
+  ).toContainText(/60 minutes · .*Nov 24.*14:00/)
+  expect(confirmations).toBe(1)
   await expect(form).toHaveCount(0)
 })
 

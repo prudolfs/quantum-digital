@@ -216,8 +216,25 @@ describe('private conversation persistence', () => {
       status: 'expired',
     })
     expect(await claim({ eventTypeId: 456 })).toEqual({ status: 'expired' })
-    expect(await claim()).toEqual({
-      status: 'claimed',
+    vi.setSystemTime(new Date(start))
+    expect(await claim()).toEqual({ status: 'expired' })
+    vi.setSystemTime(new Date('2026-11-27T10:00:00Z'))
+    const claims = await Promise.all([claim(), claim()])
+    expect(claims).toEqual(
+      expect.arrayContaining([
+        { status: 'claimed', timeZone: 'Europe/Riga' },
+        {
+          status: 'existing',
+          receipt: { status: 'unknown', start, timeZone: 'Europe/Riga' },
+        },
+      ]),
+    )
+    const unresolved = await t.mutation(internal.conversations.load, {
+      sessionHash: args.sessionHash,
+    })
+    expect(unresolved.bookingReceipts?.[args.offerId]).toEqual({
+      status: 'unknown',
+      start,
       timeZone: 'Europe/Riga',
     })
     expect(await claim()).toMatchObject({
