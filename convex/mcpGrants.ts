@@ -5,7 +5,7 @@ import {
   type QueryCtx,
 } from './_generated/server'
 import { consumeRate, reserveDailyGeneration } from './inquiries'
-import { mcpScope, mcpSlot } from './mcpValidators'
+import { mcpReadScope, mcpScope, mcpSlot } from './mcpValidators'
 
 const dayMs = 86_400_000
 const slotLifetime = 10 * 60_000
@@ -17,7 +17,7 @@ function findGrant(ctx: QueryCtx, tokenHash: string) {
     .unique()
 }
 
-async function activeGrant(ctx: QueryCtx, tokenHash: string) {
+export async function activeGrant(ctx: QueryCtx, tokenHash: string) {
   const grant = await findGrant(ctx, tokenHash)
   return grant && !grant.revokedAt && grant.expiresAt > Date.now()
     ? grant
@@ -29,8 +29,9 @@ export const issue = internalMutation({
     tokenHash: v.string(),
     scopes: v.array(mcpScope),
     minutes: v.number(),
+    bookingAttendeeId: v.optional(v.id('mcpBookingAttendees')),
   },
-  handler: async (ctx, { tokenHash, scopes, minutes }) => {
+  handler: async (ctx, { tokenHash, scopes, minutes, bookingAttendeeId }) => {
     if (
       !/^[a-f0-9]{64}$/.test(tokenHash) ||
       !Number.isInteger(minutes) ||
@@ -42,6 +43,19 @@ export const issue = internalMutation({
     )
       throw new ConvexError('Invalid pilot grant.')
 
+    if (scopes.includes('booking')) {
+      if (
+        !scopes.includes('availability') ||
+        !bookingAttendeeId ||
+        !(await ctx.db.get(bookingAttendeeId))
+      )
+        throw new ConvexError(
+          'Booking requires availability and a verified attendee.',
+        )
+    } else if (bookingAttendeeId) {
+      throw new ConvexError('Only booking grants can have an attendee.')
+    }
+
     return ctx.db.insert('mcpGrants', {
       tokenHash,
       scopes,
@@ -49,6 +63,7 @@ export const issue = internalMutation({
       usage: { ask: 0, availability: 0 },
       exchanges: [],
       slots: [],
+      ...(bookingAttendeeId ? { bookingAttendeeId } : {}),
     })
   },
 })
@@ -75,7 +90,7 @@ export const authorize = internalQuery({
 })
 
 export const reserve = internalMutation({
-  args: { tokenHash: v.string(), scope: mcpScope },
+  args: { tokenHash: v.string(), scope: mcpReadScope },
   handler: async (ctx, { tokenHash, scope }) => {
     const grant = await activeGrant(ctx, tokenHash)
     if (!grant?.scopes.includes(scope))

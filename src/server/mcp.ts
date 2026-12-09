@@ -14,8 +14,9 @@ import { calBookingConfig, listMeetingStarts } from './cal-booking'
 import { chatContext } from './chat-policy'
 import { fetchPublishedContent } from './content'
 import { hash, intakeAvailable, intakeRequest } from './intake'
+import { bookCall } from './mcp-booking'
 
-type Scope = 'ask' | 'availability'
+type Scope = 'ask' | 'availability' | 'booking'
 type Exchange = { question: string; answer: string }
 type Lease = { leaseId: string; exchanges: Exchange[] }
 type IssuedSlot = {
@@ -32,6 +33,9 @@ const availabilitySchema = z.object({
   from: dateSchema.describe('First local calendar date, inclusive'),
   through: dateSchema.describe('Last local calendar date, inclusive'),
   timeZone: timeZoneSchema.describe('IANA time zone, for example Europe/Riga'),
+})
+const bookingSchema = z.strictObject({
+  slotId: z.uuid().describe('A current slot ID returned by find_call_times'),
 })
 
 const toolFailure = (message: string) => ({
@@ -263,6 +267,28 @@ export async function handleMcp(request: Request) {
             async (input, { mcpReq }) => {
               try {
                 return await findCallTimes(tokenHash, input, mcpReq.signal)
+              } catch (error) {
+                return toolFailure(failureMessage(error))
+              }
+            },
+          )
+        if (env.MCP_BOOKING_ENABLED === 'true' && scopes.includes('booking'))
+          server.registerTool(
+            'book_call',
+            {
+              description:
+                'Book one 30-minute introductory call for the verified attendee on this grant. Call this only when the attendee has delegated booking within their requested time or range. If a slot is an alternative outside that range, ask for a new preference first. Pass only a current slot ID from find_call_times. Use the returned receipt as the source of truth. If the result is unknown, do not attempt a second booking.',
+              inputSchema: bookingSchema,
+              annotations: {
+                readOnlyHint: false,
+                destructiveHint: false,
+                idempotentHint: true,
+                openWorldHint: true,
+              },
+            },
+            async ({ slotId }) => {
+              try {
+                return await bookCall(tokenHash, slotId)
               } catch (error) {
                 return toolFailure(failureMessage(error))
               }

@@ -3,6 +3,11 @@ import { internal } from './_generated/api'
 
 const crons = cronJobs()
 crons.interval(
+  'Remove old resolved MCP bookings',
+  { hours: 24 },
+  internal.mcpBookings.prune,
+)
+crons.interval(
   'Remove expired MCP pilot grants',
   { hours: 1 },
   internal.mcpGrants.prune,

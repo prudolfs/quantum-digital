@@ -77,11 +77,35 @@ Each grant allows eight replies and 20 availability checks during its lifetime. 
 
 ## Phase 3 — Let the agent book the call
 
-- [ ] Add `book_call` behind a booking scope. Explain at connection time that the agent may book one introductory call for the attendee. Bind the grant to the attendee’s name and an email already verified for that visitor, using an allowlisted verified identity for the pilot.
-- [ ] Reuse the Cal.com booking integration and the Convex claim pattern. Accept a future slot issued to the same grant for an allowed event type. Cal.com remains authoritative if availability changes between lookup and booking.
-- [ ] Make the booking claim atomic and store the Cal.com booking UID when available. Return the existing receipt on retries. Keep ambiguous outcomes protected against duplicate submissions and define how to reconcile them before releasing the claim.
-- [ ] Return distinct results for booked, awaiting host approval, stale slot, and unknown outcome. Show local date and time in the receipt. Tell the visitor where to look for the invite after an accepted booking without reporting an RSVP or claiming delivery from the API result alone.
-- [ ] Verify a controlled agent booking, email receipt, and RSVP end to end. Exercise duplicate calls, a changed attendee email, a revoked grant, and a timeout after Cal.com receives the request.
+- [x] Add `book_call` behind a booking scope. Explain at connection time that the agent may book one introductory call for the attendee. Bind the grant to the attendee’s name and an email already verified for that visitor, using an allowlisted verified identity for the pilot.
+- [x] Reuse the Cal.com booking integration and the Convex claim pattern. Accept a future slot issued to the same grant for an allowed event type. Cal.com remains authoritative if availability changes between lookup and booking.
+- [x] Make the booking claim atomic and store the Cal.com booking UID when available. Return the existing receipt on retries. Keep ambiguous outcomes protected against duplicate submissions and define how to reconcile them before releasing the claim.
+- [x] Return distinct results for booked, awaiting host approval, stale slot, and unknown outcome. Show local date and time in the receipt. Tell the visitor where to look for the invite after an accepted booking without reporting an RSVP or claiming delivery from the API result alone.
+- [x] Exercise duplicate calls, a changed attendee email, a revoked grant, and an ambiguous timeout using the MCP endpoint, Convex test database, and simulated Cal.com responses.
+- [x] Verify a controlled live agent booking for the AI integration intro scenario. On December 9, 2026, the local Worker booked the earliest slot returned by Cal.com. Cal.com confirmed the 30-minute booking and provided a meeting link. Convex stored the matching booking UID, and repeating the call returned the same receipt without creating another booking.
+- [x] Confirm that the attendee received the calendar invite and can RSVP from it.
+
+### Enable booking for an invited tester
+
+Set `MCP_BOOKING_ENABLED=true` on the Worker alongside `MCP_PILOT_ENABLED=true`. Keep the booking flag off while testing the other MCP tools against an event type that can send real invites. Both flags default to off. Deploy the Convex schema and functions before enabling the pilot in the target environment.
+
+For the pilot, verify ownership of the attendee’s inbox out of band and confirm that the attendee wants to delegate one booking before adding them to the allowlist. Run the internal commands against the Convex deployment used by the Worker. Use the resulting attendee ID when issuing the temporary grant as described above.
+
+```sh
+pnpm exec convex run mcpBookings:allowVerifiedAttendee '{"name":"<verified attendee name>","email":"<verified attendee email>"}'
+pnpm exec convex run mcpGrants:issue '{"tokenHash":"<digest>","scopes":["ask","availability","booking"],"minutes":60,"bookingAttendeeId":"<attendee-id>"}'
+```
+
+The agent passes only the slot ID from a current `find_call_times` response. The Worker uses the attendee on the grant and the configured 30-minute Cal.com event. There is one booking per grant. A retry returns the saved receipt. A new grant for the same verified attendee also waits while an earlier request is unresolved or there is an upcoming booking. Revoking a grant blocks new calls without undoing a booking already sent to Cal.com.
+
+### Reconcile an unknown outcome
+
+The receipt’s reference identifies the claim and is included in Cal.com booking metadata as `quantumDigitalMcpBooking`. If Cal.com may have received the request, keep the claim and check the Cal.com dashboard or bookings API for the same reference, event type, start, and attendee. The operator can inspect the claim with `pnpm exec convex run mcpBookings:review '{"bookingId":"<reference>"}'`. If Cal.com has the booking, record its UID and `accepted` or `pending` status. Use `not_created` only after verifying that no booking was created. Reconciliation becomes available after two minutes to let the original request settle. An unresolved claim stays blocked until reviewed, even if the original grant expires. Resolved records are pruned 30 days after the selected meeting time. [Cal.com booking creation](https://cal.com/docs/api-reference/v2/bookings/create-a-booking) · [Cal.com booking lookup](https://cal.com/docs/api-reference/v2/bookings/get-all-bookings)
+
+```sh
+pnpm exec convex run mcpBookings:reconcile '{"bookingId":"<reference>","outcome":{"status":"accepted","uid":"<cal-booking-uid>"}}'
+pnpm exec convex run mcpBookings:reconcile '{"bookingId":"<reference>","outcome":{"status":"not_created"}}'
+```
 
 ## Phase 4 — Choose public connection support
 

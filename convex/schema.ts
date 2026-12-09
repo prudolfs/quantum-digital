@@ -1,7 +1,7 @@
 import { defineSchema, defineTable } from 'convex/server'
 import { v } from 'convex/values'
 import { caseFields, serviceFields, settingsFields } from './contentFields'
-import { mcpScope, mcpSlot } from './mcpValidators'
+import { mcpBookingState, mcpScope, mcpSlot } from './mcpValidators'
 
 const fields = {
   name: v.string(),
@@ -17,6 +17,7 @@ export default defineSchema({
     scopes: v.array(mcpScope),
     expiresAt: v.number(),
     revokedAt: v.optional(v.number()),
+    bookingAttendeeId: v.optional(v.id('mcpBookingAttendees')),
     usage: v.object({ ask: v.number(), availability: v.number() }),
     askLease: v.optional(v.object({ id: v.string(), until: v.number() })),
     exchanges: v.array(v.object({ question: v.string(), answer: v.string() })),
@@ -24,6 +25,26 @@ export default defineSchema({
   })
     .index('by_token', ['tokenHash'])
     .index('by_expiry', ['expiresAt']),
+  mcpBookingAttendees: defineTable({
+    name: v.string(),
+    email: v.string(),
+    verifiedAt: v.number(),
+  }).index('by_email', ['email']),
+  mcpBookings: defineTable({
+    grantId: v.id('mcpGrants'),
+    attendeeId: v.id('mcpBookingAttendees'),
+    slotId: v.string(),
+    eventTypeId: v.number(),
+    start: v.string(),
+    timeZone: v.string(),
+    attemptedAt: v.number(),
+    status: mcpBookingState,
+    uid: v.optional(v.string()),
+  })
+    .index('by_grant', ['grantId'])
+    .index('by_attendee_status', ['attendeeId', 'status'])
+    .index('by_attendee_start', ['attendeeId', 'start'])
+    .index('by_status_start', ['status', 'start']),
   chatThreads: defineTable({
     sessionHash: v.string(),
     revision: v.number(),

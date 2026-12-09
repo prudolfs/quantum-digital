@@ -77,6 +77,14 @@ function PrivacyPage() {
           access is revoked and removes expired grants in an hourly cleanup.
           Avoid sharing confidential project details or your access token.
         </p>
+        <p className="body-copy">
+          If you delegate booking to your agent, we bind that permission to your
+          verified name and email address. We send those details and your chosen
+          time and time zone to Cal.com when the agent books. Convex keeps a
+          booking reference to prevent duplicates and help resolve uncertain
+          outcomes. Resolved references are removed after the meeting retention
+          period, and uncertain requests are kept until reviewed.
+        </p>
       </section>
       <section>
         <h2 className="section-title">Meeting bookings</h2>

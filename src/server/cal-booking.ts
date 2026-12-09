@@ -173,6 +173,25 @@ export async function createCalBooking(
   start: string,
   attendee: { name: string; email: string; timeZone: string },
 ): Promise<'accepted' | 'pending' | 'rejected' | 'unknown'> {
+  const result = await createCalBookingResult(config, start, attendee)
+  return result.status
+}
+
+type CalBookingResult =
+  | { status: 'accepted' | 'pending'; uid: string }
+  | { status: 'rejected'; staleSlot: boolean }
+  | { status: 'unknown' }
+
+const calErrorSchema = z.object({
+  error: z.object({ message: z.string() }),
+})
+
+export async function createCalBookingResult(
+  config: CalBookingConfig,
+  start: string,
+  attendee: { name: string; email: string; timeZone: string },
+  reference?: string,
+): Promise<CalBookingResult> {
   try {
     const response = await fetch(`${base}/bookings`, {
       method: 'POST',
@@ -185,16 +204,31 @@ export async function createCalBooking(
         eventTypeId: config.eventTypeId,
         start,
         attendee,
+        ...(reference
+          ? { metadata: { quantumDigitalMcpBooking: reference } }
+          : {}),
       }),
       signal: AbortSignal.timeout(10_000),
     })
-    if (!response.ok)
-      return [400, 401, 403, 404, 409, 422, 429].includes(response.status)
-        ? 'rejected'
-        : 'unknown'
+    if (!response.ok) {
+      if (![400, 401, 403, 404, 409, 422, 429].includes(response.status))
+        return { status: 'unknown' }
+      let staleSlot = response.status === 409
+      if (reference && [400, 422].includes(response.status)) {
+        const parsed = calErrorSchema.safeParse(
+          await response.json().catch(() => null),
+        )
+        staleSlot =
+          parsed.success &&
+          /not available|already (?:has (?:a )?booking|booked)|slot (?:is )?unavailable/i.test(
+            parsed.data.error.message,
+          )
+      }
+      return { status: 'rejected', staleSlot }
+    }
     const parsed = resultSchema.safeParse(await response.json())
-    return parsed.success ? parsed.data.data.status : 'unknown'
+    return parsed.success ? parsed.data.data : { status: 'unknown' }
   } catch {
-    return 'unknown'
+    return { status: 'unknown' }
   }
 }

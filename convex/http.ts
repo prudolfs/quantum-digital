@@ -59,6 +59,21 @@ http.route({
             slots: body.slots,
           })
           break
+        case 'mcp-claim-booking':
+          result = await ctx.runMutation(internal.mcpBookings.claim, {
+            tokenHash: body.tokenHash,
+            slotId: body.slotId,
+            ...(body.eventTypeId === undefined
+              ? {}
+              : { eventTypeId: body.eventTypeId }),
+          })
+          break
+        case 'mcp-finish-booking':
+          result = await ctx.runMutation(internal.mcpBookings.finish, {
+            bookingId: body.bookingId,
+            result: body.result,
+          })
+          break
         case 'conversation-load':
           result = await ctx.runMutation(internal.conversations.load, {
             sessionHash: body.sessionHash,

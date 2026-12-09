@@ -11,6 +11,8 @@ export const loadMcpPilot = createServerFn({ method: 'GET' }).handler(
     )
     return {
       enabled: env.MCP_PILOT_ENABLED === 'true',
+      bookingEnabled:
+        env.MCP_PILOT_ENABLED === 'true' && env.MCP_BOOKING_ENABLED === 'true',
       endpoint: new URL(
         '/mcp',
         local ? requestUrl.origin : publicEnv.VITE_SITE_URL,

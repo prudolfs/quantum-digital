@@ -27,7 +27,7 @@ export const Route = createFileRoute('/connect-agent')({
 })
 
 function ConnectAgentPage() {
-  const { enabled, endpoint } = Route.useLoaderData()
+  const { enabled, bookingEnabled, endpoint } = Route.useLoaderData()
   const hydrated = useHydrated()
   const [copyStatus, setCopyStatus] = useState('')
   const [client, setClient] = useState('claude')
@@ -149,6 +149,13 @@ function ConnectAgentPage() {
               Once connected, ask your assistant to tell you about Quantum
               Digital’s work or find a time for an introductory call.
             </li>
+            {bookingEnabled && (
+              <li>
+                If your invitation includes booking access, you can ask your
+                agent to book one call for the verified attendee. Check your
+                email to RSVP once the calendar invite arrives.
+              </li>
+            )}
           </ol>
           <Link to="/chat" className="agent-setup__booking">
             Book a meeting in chat
