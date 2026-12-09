@@ -417,6 +417,7 @@ function ChatPage() {
               <button
                 className="chat-header-action chat-header-action--booking"
                 type="button"
+                aria-label="Book a meeting"
                 disabled={!canSend}
                 onClick={() =>
                   void send('I’d like to book a meeting with Rudolfs.')

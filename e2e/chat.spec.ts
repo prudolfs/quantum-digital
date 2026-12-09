@@ -420,7 +420,10 @@ test('conversation restores after navigation and reload, with a bottom composer 
     .getByRole('link', { name: 'Quantum Digital home' })
     .boundingBox()
   expect(Math.abs(homeLogo!.x - chatLogo!.x)).toBeLessThan(1)
-  expect(Math.abs(homeLogo!.y - chatLogo!.y)).toBeLessThan(1)
+  expect(homeLogo!.y + homeLogo!.height / 2).toBeCloseTo(
+    chatLogo!.y + chatLogo!.height / 2,
+    0,
+  )
   await expect(page.locator('.site-header, .site-footer')).toHaveCount(0)
   const input = page.getByRole('textbox', { name: 'Message the assistant' })
   await input.fill('Explain relevant experience')
@@ -585,9 +588,6 @@ test('introductory call preferences and explicit confirmation stay in chat', asy
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  const viewport = page.viewportSize()
-  if (viewport && viewport.width <= 480)
-    await page.setViewportSize({ width: 320, height: viewport.height })
   const start = '2026-11-24T12:00:00.000Z'
   const timeZone = 'Europe/Riga'
   const output = {
@@ -694,20 +694,33 @@ test('introductory call preferences and explicit confirmation stay in chat', asy
   await page.goto('/chat')
   const book = page.getByRole('button', { name: 'Book a meeting', exact: true })
   await expect(book).toBeEnabled()
-  if (page.viewportSize()?.width === 320) {
-    const buttons = await page
-      .locator('.chat-topbar-actions button')
-      .evaluateAll((elements) =>
-        elements.map((button) => {
-          const { left, right, top, height } = button.getBoundingClientRect()
-          return { left, right, center: top + height / 2 }
-        }),
-      )
-    expect(buttons).toHaveLength(3)
-    for (const button of buttons) {
-      expect(button.left).toBeGreaterThanOrEqual(0)
-      expect(button.right).toBeLessThanOrEqual(320)
-      expect(button.center).toBeCloseTo(buttons[0].center, 0)
+  const viewport = page.viewportSize()
+  if (viewport && viewport.width <= 480) {
+    for (const screenWidth of [viewport.width, 320]) {
+      await page.setViewportSize({
+        width: screenWidth,
+        height: viewport.height,
+      })
+      const logo = await page
+        .getByRole('link', { name: 'Quantum Digital home' })
+        .boundingBox()
+      const buttons = await page
+        .locator('.chat-topbar-actions button')
+        .evaluateAll((elements) =>
+          elements.map((button) => {
+            const { left, right, top, width, height } =
+              button.getBoundingClientRect()
+            return { left, right, width, height, center: top + height / 2 }
+          }),
+        )
+      expect(buttons).toHaveLength(3)
+      for (const button of buttons) {
+        expect(button.left).toBeGreaterThanOrEqual(logo!.x + logo!.width)
+        expect(button.right).toBeLessThanOrEqual(screenWidth)
+        expect(button.width).toBeGreaterThanOrEqual(44)
+        expect(button.height).toBeGreaterThanOrEqual(44)
+        expect(button.center).toBeCloseTo(logo!.y + logo!.height / 2, 0)
+      }
     }
   }
   await book.click()

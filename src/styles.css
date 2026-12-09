@@ -2264,26 +2264,6 @@ nav {
     padding-inline: 32px;
   }
 }
-@media (max-width: 600px) {
-  .chat-restart > span:first-child {
-    display: inline;
-  }
-  .chat-restart {
-    width: auto;
-    padding-left: 16px;
-    font-size: 0.9rem;
-  }
-  .chat-topbar-surface {
-    gap: 12px;
-  }
-}
-
-@media (max-width: 359px) {
-  .chat-restart > span:first-child {
-    display: none;
-  }
-}
-
 .chat-topbar-surface {
   background: transparent;
 }
@@ -2343,28 +2323,33 @@ nav {
   }
 }
 @media (max-width: 480px) {
-  .chat-topbar-surface:has(.chat-header-action--booking) {
-    flex-wrap: wrap;
-    row-gap: 8px;
+  .chat-topbar-surface {
+    gap: 8px;
   }
-  .chat-topbar-surface:has(.chat-header-action--booking) > .brand-link {
+  .chat-topbar-surface > .brand-link {
     min-height: 44px;
   }
-  .chat-topbar-surface:has(.chat-header-action--booking) .chat-topbar-actions {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr) 44px;
-    gap: 8px;
-    width: 100%;
-    justify-items: center;
+  .chat-topbar-surface .brand-logo {
+    width: 140px;
   }
-  .chat-topbar-surface:has(.chat-header-action--booking) .chat-restart {
+  .chat-topbar-actions {
+    flex-shrink: 0;
+    gap: 4px;
+  }
+  .chat-header-action--booking > span:first-child {
+    display: none;
+  }
+  .chat-header-action,
+  .chat-restart {
     width: 44px;
-    padding-left: 0;
-    border-left: 0;
-  }
-  .chat-header-action--contact {
-    min-width: 44px;
+    padding-inline: 0;
+    border: 0;
     justify-content: center;
+  }
+  .chat-topbar-actions .action-icon {
+    width: 32px;
+    height: 32px;
+    padding: 7px;
   }
 }
 
