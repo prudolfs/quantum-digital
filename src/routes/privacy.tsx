@@ -69,21 +69,23 @@ function PrivacyPage() {
       <section>
         <h2 className="section-title">Agent connections</h2>
         <p className="body-copy">
-          During the MCP pilot, your agent’s questions go to the configured AI
-          service through Vercel AI Gateway. Convex keeps up to four exchanges
-          with your temporary grant so your agent can ask follow-up questions.
-          Availability checks send date ranges to Cal.com and store the offered
-          times with the grant. Convex clears those exchanges and slots when
-          access is revoked and removes expired grants in an hourly cleanup.
-          Avoid sharing confidential project details or your access token.
+          Your agent’s questions go to the configured AI service through Vercel
+          AI Gateway. Convex keeps up to four exchanges with your temporary
+          grant so your agent can ask follow-up questions. Availability checks
+          send date ranges to Cal.com and store the offered times with the
+          grant. Convex clears those exchanges and slots when access is revoked
+          and removes expired grants in an hourly cleanup. Avoid sharing
+          confidential project details or your access token.
         </p>
         <p className="body-copy">
-          If you delegate booking to your agent, we bind that permission to your
-          verified name and email address. We send those details and your chosen
-          time and time zone to Cal.com when the agent books. Convex keeps a
-          booking reference to prevent duplicates and help resolve uncertain
-          outcomes. Resolved references are removed after the meeting retention
-          period, and uncertain requests are kept until reviewed.
+          If you delegate booking to your agent, we bind that permission to the
+          name and email address you provide. We send those details and your
+          chosen time and time zone to Cal.com when the agent books. Convex
+          keeps the booking reference and attendee email to prevent duplicates
+          and help resolve uncertain outcomes. Resolved bookings are removed
+          after the meeting retention period, and uncertain requests are kept
+          until reviewed. Connection limits use hashed IP addresses, and booking
+          limits use hashed email addresses.
         </p>
       </section>
       <section>

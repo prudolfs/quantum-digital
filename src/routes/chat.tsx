@@ -44,6 +44,7 @@ import { publicEnv } from '@/env'
 import { captureAnalytics, captureAnalyticsOnce } from '@/lib/analytics'
 import { ChatTurnstile } from '@/components/chat-turnstile'
 import { loadMcpPilot } from '@/server/mcp-config'
+import { registerChatTools } from '@/lib/web-mcp'
 import { portfolioLinks } from '@/content/professional-background'
 import { ActionIcon } from '@/components/action-icon'
 import { createConversationTransport } from '@/lib/chat-transport'
@@ -68,7 +69,11 @@ export const Route = createFileRoute('/chat')({
       loadPublishedContent(),
       loadMcpPilot(),
     ])
-    return { ...content, mcpEnabled: pilot.enabled }
+    return {
+      ...content,
+      mcpEnabled: pilot.enabled,
+      webMcpEnabled: pilot.webEnabled,
+    }
   },
   head: () =>
     pageHead(
@@ -84,8 +89,12 @@ function ChatPage() {
     caseStudies,
     services,
     mcpEnabled,
+    webMcpEnabled,
     settings: { contactEmail },
   } = Route.useLoaderData()
+  useEffect(() => {
+    if (webMcpEnabled) return registerChatTools()
+  }, [webMcpEnabled])
   const { service: requestedService } = Route.useSearch()
   const serviceContext = serviceChatContext(services, requestedService)
   const [availability, setAvailability] = useState<

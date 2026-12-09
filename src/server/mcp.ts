@@ -7,9 +7,11 @@ import {
   addCalendarDays,
   bookingSearchDays,
   calendarDateInZone,
-  dateSchema,
-  timeZoneSchema,
 } from '../../shared/booking'
+import {
+  mcpAvailabilitySchema,
+  mcpQuestionSchema,
+} from '../../shared/mcp-connection'
 import { calBookingConfig, listMeetingStarts } from './cal-booking'
 import { chatContext } from './chat-policy'
 import { fetchPublishedContent } from './content'
@@ -26,14 +28,6 @@ type IssuedSlot = {
   expiresAt: number
 }
 
-const questionSchema = z.object({
-  question: z.string().trim().min(1).max(1600),
-})
-const availabilitySchema = z.object({
-  from: dateSchema.describe('First local calendar date, inclusive'),
-  through: dateSchema.describe('Last local calendar date, inclusive'),
-  timeZone: timeZoneSchema.describe('IANA time zone, for example Europe/Riga'),
-})
 const bookingSchema = z.strictObject({
   slotId: z.uuid().describe('A current slot ID returned by find_call_times'),
 })
@@ -48,9 +42,11 @@ function failureMessage(error: unknown) {
   switch (code) {
     case 'MCP_USAGE_LIMIT':
     case 'AI_DAILY_LIMIT':
-      return 'The pilot usage limit has been reached.'
+      return 'The usage limit has been reached. Try again later.'
+    case 'MCP_BOOKING_LIMIT':
+      return 'The booking attempt limit has been reached. Try again later.'
     case 'MCP_GRANT_UNAVAILABLE':
-      return 'This pilot grant is no longer available for this tool.'
+      return 'This connection is no longer available for this tool.'
     case 'MCP_ASK_BUSY':
       return 'A reply is already in progress. Try again when it finishes.'
     default:
@@ -139,7 +135,7 @@ function sampleAcrossDays(
 
 async function findCallTimes(
   tokenHash: string,
-  { from, through, timeZone }: z.infer<typeof availabilitySchema>,
+  { from, through, timeZone }: z.infer<typeof mcpAvailabilitySchema>,
   signal: AbortSignal,
 ) {
   const now = new Date()
@@ -201,7 +197,8 @@ async function findCallTimes(
 
 export async function handleMcp(request: Request) {
   const headers = { 'Cache-Control': 'no-store' }
-  if (env.MCP_PILOT_ENABLED !== 'true')
+  const publicEnabled = env.MCP_PUBLIC_ENABLED === 'true'
+  if (!publicEnabled && env.MCP_PILOT_ENABLED !== 'true')
     return new Response('Not found', { status: 404, headers })
   const origin = request.headers.get('Origin')
   if (origin && origin !== new URL(request.url).origin)
@@ -216,7 +213,7 @@ export async function handleMcp(request: Request) {
     .get('Authorization')
     ?.match(/^Bearer (qdmcp_[a-f0-9]{64})$/i)?.[1]
   const unauthorized = () =>
-    new Response('A valid Quantum Digital pilot token is required.', {
+    new Response('A valid Quantum Digital connection token is required.', {
       status: 401,
       headers: {
         ...headers,
@@ -229,6 +226,7 @@ export async function handleMcp(request: Request) {
     const { scopes } = await intakeRequest<{ scopes: Scope[] }>({
       operation: 'mcp-authorize',
       tokenHash,
+      ...(publicEnabled && { publicEnabled }),
     })
     if (!scopes.length) return unauthorized()
 
@@ -243,8 +241,8 @@ export async function handleMcp(request: Request) {
             'ask_quantum',
             {
               description:
-                'Ask the Quantum Digital assistant about a project, published work, or services. This pilot token keeps the last four exchanges as context.',
-              inputSchema: questionSchema,
+                'Ask the Quantum Digital assistant about a project, published work, or services. This connection keeps the last four exchanges as context.',
+              inputSchema: mcpQuestionSchema,
               annotations: { readOnlyHint: true },
             },
             async ({ question }, { mcpReq }) => {
@@ -261,7 +259,7 @@ export async function handleMcp(request: Request) {
             {
               description:
                 'Find live 30-minute Cal.com slots in a local date range. Later alternatives are listed separately when there are no matches. Slot IDs expire and no meeting is booked by this tool.',
-              inputSchema: availabilitySchema,
+              inputSchema: mcpAvailabilitySchema,
               annotations: { readOnlyHint: true },
             },
             async (input, { mcpReq }) => {
@@ -277,7 +275,7 @@ export async function handleMcp(request: Request) {
             'book_call',
             {
               description:
-                'Book one 30-minute introductory call for the verified attendee on this grant. Call this only when the attendee has delegated booking within their requested time or range. If a slot is an alternative outside that range, ask for a new preference first. Pass only a current slot ID from find_call_times. Use the returned receipt as the source of truth. If the result is unknown, do not attempt a second booking.',
+                'Book one 30-minute introductory call for the attendee on this connection. Call this only when the attendee has delegated booking within their requested time or range. If a slot is an alternative outside that range, ask for a new preference first. Pass only a current slot ID from find_call_times. Use the returned receipt as the source of truth. If the result is unknown, do not attempt a second booking.',
               inputSchema: bookingSchema,
               annotations: {
                 readOnlyHint: false,
@@ -306,7 +304,7 @@ export async function handleMcp(request: Request) {
     output.headers.set('Cache-Control', 'no-store')
     return output
   } catch {
-    return new Response('The MCP pilot is temporarily unavailable.', {
+    return new Response('MCP is temporarily unavailable.', {
       status: 503,
       headers,
     })

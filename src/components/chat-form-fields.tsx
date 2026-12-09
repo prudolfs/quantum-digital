@@ -12,12 +12,16 @@ function TextField({
   autoComplete,
   required,
   rows,
+  maxLength,
+  describedBy,
 }: {
   label: string
   type?: 'text' | 'email'
   autoComplete?: 'name' | 'email'
   required?: boolean
   rows?: number
+  maxLength?: number
+  describedBy?: string
 }) {
   const field = useFieldContext<string | undefined>()
   const id = useId()
@@ -27,12 +31,15 @@ function TextField({
     id,
     name: field.name,
     required,
+    maxLength,
     value: field.state.value ?? '',
     onBlur: field.handleBlur,
     onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
       field.handleChange(event.target.value),
     'aria-invalid': invalid || undefined,
-    'aria-describedby': invalid ? `${id}-error` : undefined,
+    'aria-describedby':
+      [describedBy, invalid && `${id}-error`].filter(Boolean).join(' ') ||
+      undefined,
   }
 
   return (

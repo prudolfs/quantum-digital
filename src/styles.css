@@ -1102,18 +1102,6 @@ nav {
   width: min(100%, 68rem);
   margin-inline: auto;
 }
-.agent-setup__back {
-  display: inline-flex;
-  min-height: 36px;
-  align-items: center;
-  gap: 8px;
-  color: var(--color-muted);
-  font-size: 0.875rem;
-}
-.agent-setup__back:hover,
-.agent-setup__back:focus-visible {
-  color: var(--color-ice);
-}
 .agent-setup__intro,
 .agent-setup__guide {
   display: grid;
@@ -1122,7 +1110,6 @@ nav {
 }
 .agent-setup__intro {
   align-items: center;
-  margin-top: clamp(12px, 2vw, 24px);
 }
 .agent-setup .display-title {
   font-size: clamp(2.5rem, 4.7vw, 3.75rem);
@@ -1161,7 +1148,7 @@ nav {
   font-size: 0.875rem;
   overflow-wrap: anywhere;
 }
-.agent-setup__copy {
+.agent-setup__icon-button {
   display: grid;
   width: 44px;
   height: 44px;
@@ -1169,7 +1156,7 @@ nav {
   border-radius: 8px;
   cursor: pointer;
 }
-.agent-setup__copy:disabled {
+.agent-setup__icon-button:disabled {
   opacity: 0.5;
   cursor: default;
 }
@@ -1193,6 +1180,12 @@ nav {
 .agent-setup__client {
   min-width: 0;
 }
+.agent-setup__connection {
+  --color-card: var(--color-surface);
+  --color-input: var(--color-action-secondary);
+  --color-ring: var(--color-action-secondary);
+  --color-primary: var(--color-action-secondary);
+}
 .agent-setup__steps {
   display: grid;
   gap: 14px;
@@ -1214,7 +1207,6 @@ nav {
   text-underline-offset: 4px;
 }
 .agent-setup__examples {
-  margin-top: 24px;
   background: var(--color-surface);
 }
 .agent-setup__example {

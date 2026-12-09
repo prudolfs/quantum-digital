@@ -1,5 +1,9 @@
 import { ConvexError, v } from 'convex/values'
 import {
+  mcpAttendeeSchema,
+  mcpConnectionLimits,
+} from '../shared/mcp-connection'
+import {
   internalMutation,
   internalQuery,
   type QueryCtx,
@@ -68,6 +72,69 @@ export const issue = internalMutation({
   },
 })
 
+export const connect = internalMutation({
+  args: {
+    tokenHash: v.string(),
+    ipHash: v.string(),
+    attendee: v.optional(v.object({ name: v.string(), email: v.string() })),
+  },
+  handler: async (ctx, { tokenHash, ipHash, attendee }) => {
+    const identity = attendee && mcpAttendeeSchema.parse(attendee)
+    if (
+      !/^[a-f0-9]{64}$/.test(tokenHash) ||
+      !/^[a-f0-9]{64}$/.test(ipHash) ||
+      (await findGrant(ctx, tokenHash))
+    )
+      throw new ConvexError('Invalid connection.')
+
+    const { issueByIp, issueTotal, lifetime } = mcpConnectionLimits
+    await consumeRate(
+      ctx,
+      `mcp:connect:ip:${ipHash}`,
+      issueByIp,
+      lifetime,
+      'MCP_CONNECTION_LIMIT',
+    )
+    await consumeRate(
+      ctx,
+      'mcp:connect:total',
+      issueTotal,
+      lifetime,
+      'MCP_CONNECTION_LIMIT',
+    )
+    const expiresAt = Date.now() + lifetime
+    await ctx.db.insert('mcpGrants', {
+      tokenHash,
+      publicConnection: true,
+      scopes: identity
+        ? ['ask', 'availability', 'booking']
+        : ['ask', 'availability'],
+      expiresAt,
+      usage: { ask: 0, availability: 0 },
+      exchanges: [],
+      slots: [],
+      ...(identity && {
+        attendee: { ...identity, email: identity.email.toLowerCase() },
+      }),
+    })
+    return { expiresAt }
+  },
+})
+
+export const disconnect = internalMutation({
+  args: { tokenHash: v.string() },
+  handler: async (ctx, { tokenHash }) => {
+    const grant = await activeGrant(ctx, tokenHash)
+    if (grant?.publicConnection)
+      await ctx.db.patch(grant._id, {
+        revokedAt: Date.now(),
+        exchanges: [],
+        slots: [],
+        attendee: undefined,
+      })
+  },
+})
+
 export const revoke = internalMutation({
   args: { grantId: v.id('mcpGrants') },
   handler: async (ctx, { grantId }) => {
@@ -82,9 +149,10 @@ export const revoke = internalMutation({
 })
 
 export const authorize = internalQuery({
-  args: { tokenHash: v.string() },
-  handler: async (ctx, { tokenHash }) => {
+  args: { tokenHash: v.string(), publicEnabled: v.optional(v.boolean()) },
+  handler: async (ctx, { tokenHash, publicEnabled }) => {
     const grant = await activeGrant(ctx, tokenHash)
+    if (grant?.publicConnection && !publicEnabled) return { scopes: [] }
     return { scopes: grant?.scopes ?? [] }
   },
 })

@@ -9,10 +9,13 @@ export const loadMcpPilot = createServerFn({ method: 'GET' }).handler(
     const local = ['localhost', '127.0.0.1', '[::1]'].includes(
       requestUrl.hostname,
     )
+    const publicEnabled = env.MCP_PUBLIC_ENABLED === 'true'
+    const enabled = publicEnabled || env.MCP_PILOT_ENABLED === 'true'
     return {
-      enabled: env.MCP_PILOT_ENABLED === 'true',
-      bookingEnabled:
-        env.MCP_PILOT_ENABLED === 'true' && env.MCP_BOOKING_ENABLED === 'true',
+      enabled,
+      publicEnabled,
+      webEnabled: publicEnabled && env.MCP_WEB_ENABLED === 'true',
+      bookingEnabled: enabled && env.MCP_BOOKING_ENABLED === 'true',
       endpoint: new URL(
         '/mcp',
         local ? requestUrl.origin : publicEnv.VITE_SITE_URL,

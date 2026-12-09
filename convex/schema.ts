@@ -18,6 +18,8 @@ export default defineSchema({
     expiresAt: v.number(),
     revokedAt: v.optional(v.number()),
     bookingAttendeeId: v.optional(v.id('mcpBookingAttendees')),
+    publicConnection: v.optional(v.literal(true)),
+    attendee: v.optional(v.object({ name: v.string(), email: v.string() })),
     usage: v.object({ ask: v.number(), availability: v.number() }),
     askLease: v.optional(v.object({ id: v.string(), until: v.number() })),
     exchanges: v.array(v.object({ question: v.string(), answer: v.string() })),
@@ -32,7 +34,8 @@ export default defineSchema({
   }).index('by_email', ['email']),
   mcpBookings: defineTable({
     grantId: v.id('mcpGrants'),
-    attendeeId: v.id('mcpBookingAttendees'),
+    attendeeId: v.optional(v.id('mcpBookingAttendees')),
+    attendeeEmail: v.optional(v.string()),
     slotId: v.string(),
     eventTypeId: v.number(),
     start: v.string(),
@@ -44,7 +47,9 @@ export default defineSchema({
     .index('by_grant', ['grantId'])
     .index('by_attendee_status', ['attendeeId', 'status'])
     .index('by_attendee_start', ['attendeeId', 'start'])
-    .index('by_status_start', ['status', 'start']),
+    .index('by_status_start', ['status', 'start'])
+    .index('by_email_status', ['attendeeEmail', 'status'])
+    .index('by_email_start', ['attendeeEmail', 'start']),
   chatThreads: defineTable({
     sessionHash: v.string(),
     revision: v.number(),

@@ -35,9 +35,22 @@ http.route({
             {},
           )
           break
+        case 'mcp-connect':
+          result = await ctx.runMutation(internal.mcpGrants.connect, {
+            tokenHash: body.tokenHash,
+            ipHash: body.ipHash,
+            ...(body.attendee === undefined ? {} : { attendee: body.attendee }),
+          })
+          break
+        case 'mcp-disconnect':
+          result = await ctx.runMutation(internal.mcpGrants.disconnect, {
+            tokenHash: body.tokenHash,
+          })
+          break
         case 'mcp-authorize':
           result = await ctx.runQuery(internal.mcpGrants.authorize, {
             tokenHash: body.tokenHash,
+            ...(body.publicEnabled === true ? { publicEnabled: true } : {}),
           })
           break
         case 'mcp-reserve':
@@ -151,6 +164,8 @@ http.route({
         'AI_DAILY_LIMIT',
         'MCP_GRANT_UNAVAILABLE',
         'MCP_USAGE_LIMIT',
+        'MCP_CONNECTION_LIMIT',
+        'MCP_BOOKING_LIMIT',
         'MCP_ASK_BUSY',
       ].find((code) => message.includes(code))
       return Response.json(
@@ -164,9 +179,12 @@ http.route({
         {
           status:
             limited ||
-            ['AI_DAILY_LIMIT', 'MCP_USAGE_LIMIT'].includes(
-              conversationError ?? '',
-            )
+            [
+              'AI_DAILY_LIMIT',
+              'MCP_USAGE_LIMIT',
+              'MCP_CONNECTION_LIMIT',
+              'MCP_BOOKING_LIMIT',
+            ].includes(conversationError ?? '')
               ? 429
               : 400,
         },

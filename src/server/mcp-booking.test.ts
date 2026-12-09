@@ -3,6 +3,11 @@ import { convexTest } from 'convex-test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { env } from 'cloudflare:workers'
 import { handleMcp } from './mcp'
+import { handleMcpConnection } from './mcp-connection'
+import {
+  mcpConnectionLimits,
+  type McpConnection,
+} from '../../shared/mcp-connection'
 import { hash } from './intake'
 import { internal } from '../../convex/_generated/api'
 import schema from '../../convex/schema'
@@ -34,6 +39,7 @@ afterEach(() => {
   vi.unstubAllEnvs()
   vi.unstubAllGlobals()
   vi.useRealTimers()
+  env.MCP_PUBLIC_ENABLED = undefined
   env.MCP_BOOKING_ENABLED = 'true'
   env.CAL_API_KEY = 'test-key'
 })
@@ -287,4 +293,190 @@ it('blocks repeat posts after an ambiguous timeout even across grants until an o
     (await book(replacement, secondToken)).result.structuredContent.status,
   ).toBe('booked')
   expect(providerCreate).toHaveBeenCalledTimes(2)
+})
+
+function connect(
+  attendee?: typeof identity,
+  ip = '192.0.2.1',
+  origin = 'https://quantum.example',
+) {
+  return handleMcpConnection(
+    new Request('https://quantum.example/api/mcp-connection', {
+      method: 'POST',
+      headers: { Origin: origin, 'CF-Connecting-IP': ip },
+      body: JSON.stringify(attendee ? { attendee } : {}),
+    }),
+  )
+}
+
+async function connection(attendee?: typeof identity) {
+  const response = await connect(attendee)
+  expect(response.status).toBe(201)
+  expect(response.headers.get('Cache-Control')).toBe('no-store')
+  return (await response.json()) as McpConnection
+}
+
+it('issues scoped public connections and revokes them through the Worker without an allowlist entry', async () => {
+  const { t, providerCreate } = await setup()
+  expect((await connect()).status).toBe(404)
+  env.MCP_PUBLIC_ENABLED = 'true'
+  expect(
+    (await connect(identity, undefined, 'https://other.example')).status,
+  ).toBe(403)
+  expect((await connect({ ...identity, email: 'invalid' })).status).toBe(400)
+  env.MCP_BOOKING_ENABLED = 'false'
+  expect((await connect(identity)).status).toBe(403)
+  const readOnly = await connection()
+  expect(readOnly.expiresAt).toBe(
+    Date.parse(now) + mcpConnectionLimits.lifetime,
+  )
+  env.MCP_BOOKING_ENABLED = 'true'
+  const { token: publicToken } = await connection({
+    ...identity,
+    email: 'New-Attendee@example.com',
+  })
+  const list = (bearer: string) => call('tools/list', {}, bearer)
+  expect(
+    (await list(readOnly.token)).result.tools.map(
+      (tool: { name: string }) => tool.name,
+    ),
+  ).toEqual(['ask_quantum', 'find_call_times'])
+  expect(
+    (await list(publicToken)).result.tools.map(
+      (tool: { name: string }) => tool.name,
+    ),
+  ).toEqual(['ask_quantum', 'find_call_times', 'book_call'])
+  env.MCP_PUBLIC_ENABLED = 'false'
+  expect(await list(publicToken)).toEqual({ httpStatus: 401 })
+  env.MCP_PUBLIC_ENABLED = 'true'
+
+  providerCreate.mockResolvedValueOnce(
+    Response.json({
+      status: 'success',
+      data: { uid: 'public-cal-uid', status: 'accepted' },
+    }),
+  )
+  const slot = await findSlot(publicToken)
+  const booked = (await book(slot, publicToken)).result.structuredContent
+  expect(booked.status).toBe('booked')
+  expect(providerCreate).toHaveBeenCalledWith(
+    expect.objectContaining({
+      attendee: {
+        name: identity.name,
+        email: 'new-attendee@example.com',
+        timeZone: 'Europe/Riga',
+      },
+    }),
+  )
+  const duplicate = await connection({
+    ...identity,
+    email: 'NEW-ATTENDEE@example.com',
+  })
+  const newSlot = await findSlot(duplicate.token)
+  expect(
+    (await book(newSlot, duplicate.token)).result.structuredContent.status,
+  ).toBe('unavailable')
+  expect((await book(slot, publicToken)).result.structuredContent).toEqual(
+    booked,
+  )
+  expect(providerCreate).toHaveBeenCalledTimes(1)
+  expect(
+    await t.query(internal.mcpBookings.review, { bookingId: booked.reference }),
+  ).toMatchObject({
+    attendeeEmail: 'new-attendee@example.com',
+    uid: 'public-cal-uid',
+  })
+
+  const revoked = await handleMcpConnection(
+    new Request('https://quantum.example/api/mcp-connection', {
+      method: 'DELETE',
+      headers: {
+        Origin: 'https://quantum.example',
+        Authorization: `Bearer ${publicToken}`,
+      },
+    }),
+  )
+  expect(revoked.status).toBe(204)
+  expect(await list(publicToken)).toEqual({ httpStatus: 401 })
+  vi.setSystemTime(new Date(Date.parse(now) + mcpConnectionLimits.lifetime))
+  expect(await list(readOnly.token)).toEqual({ httpStatus: 401 })
+  expect(
+    await t.run((ctx) => ctx.db.query('mcpBookingAttendees').collect()),
+  ).toHaveLength(1)
+})
+
+it('limits public issuance per IP and across clients', async () => {
+  const { t } = await setup()
+  env.MCP_PUBLIC_ENABLED = 'true'
+  for (let i = 0; i < mcpConnectionLimits.issueByIp; i++) await connection()
+  const limited = await connect()
+  expect(limited.status).toBe(429)
+  expect(limited.headers.get('Retry-After')).toBe('3600')
+
+  await t.run(async ({ db }) => {
+    const limit = await db
+      .query('rateLimits')
+      .withIndex('by_key', (index) => index.eq('key', 'mcp:connect:total'))
+      .unique()
+    await db.patch(limit!._id, { count: mcpConnectionLimits.issueTotal })
+  })
+  expect((await connect(undefined, '192.0.2.2')).status).toBe(429)
+  vi.setSystemTime(new Date(Date.parse(now) + mcpConnectionLimits.lifetime))
+  expect((await connect()).status).toBe(201)
+})
+
+it('limits new Cal.com attempts across tokens while allowing saved receipts after the global limit', async () => {
+  const { t, providerCreate } = await setup()
+  env.MCP_PUBLIC_ENABLED = 'true'
+  const first = await connection(identity)
+  const second = await connection({
+    ...identity,
+    email: identity.email.toUpperCase(),
+  })
+  providerCreate.mockImplementation(
+    async () => new Response(null, { status: 409 }),
+  )
+  for (let i = 0; i < mcpConnectionLimits.bookingByEmail; i++) {
+    const bearer = i === 0 ? first.token : second.token
+    expect(
+      (await book(await findSlot(bearer), bearer)).result.structuredContent
+        .status,
+    ).toBe('stale_slot')
+  }
+  expect(
+    (await book(await findSlot(second.token), second.token)).result.content[0]
+      .text,
+  ).toContain('booking attempt limit')
+  expect(providerCreate).toHaveBeenCalledTimes(
+    mcpConnectionLimits.bookingByEmail,
+  )
+
+  const third = await connection({ ...identity, email: 'other@example.com' })
+  providerCreate.mockResolvedValueOnce(
+    Response.json({
+      status: 'success',
+      data: { uid: 'last-allowed', status: 'accepted' },
+    }),
+  )
+  await t.run(async ({ db }) => {
+    const limit = await db
+      .query('rateLimits')
+      .withIndex('by_key', (index) => index.eq('key', 'mcp:book:total'))
+      .unique()
+    await db.patch(limit!._id, { count: mcpConnectionLimits.bookingTotal - 1 })
+  })
+  const slot = await findSlot(third.token)
+  const booked = (await book(slot, third.token)).result.structuredContent
+  expect(booked.status).toBe('booked')
+  const fourth = await connection({ ...identity, email: 'another@example.com' })
+  expect(
+    (await book(await findSlot(fourth.token), fourth.token)).result.content[0]
+      .text,
+  ).toContain('booking attempt limit')
+  expect((await book(slot, third.token)).result.structuredContent).toEqual(
+    booked,
+  )
+  expect(providerCreate).toHaveBeenCalledTimes(
+    mcpConnectionLimits.bookingByEmail + 1,
+  )
 })

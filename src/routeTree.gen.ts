@@ -23,6 +23,7 @@ import { Route as ApiChatBookingRouteImport } from './routes/api.chat-booking'
 import { Route as ApiChatSessionRouteImport } from './routes/api.chat-session'
 import { Route as ApiInquiriesRouteImport } from './routes/api.inquiries'
 import { Route as ApiInquiryDraftsRouteImport } from './routes/api.inquiry-drafts'
+import { Route as ApiMcpConnectionRouteImport } from './routes/api.mcp-connection'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
 import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
@@ -97,6 +98,11 @@ const ApiInquiryDraftsRoute = ApiInquiryDraftsRouteImport.update({
   path: '/api/inquiry-drafts',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiMcpConnectionRoute = ApiMcpConnectionRouteImport.update({
+  id: '/api/mcp-connection',
+  path: '/api/mcp-connection',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesSlugRoute = ServicesSlugRouteImport.update({
   id: '/services/$slug',
   path: '/services/$slug',
@@ -128,6 +134,7 @@ export interface FileRoutesByFullPath {
   '/api/chat-session': typeof ApiChatSessionRoute
   '/api/inquiries': typeof ApiInquiriesRoute
   '/api/inquiry-drafts': typeof ApiInquiryDraftsRoute
+  '/api/mcp-connection': typeof ApiMcpConnectionRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -147,6 +154,7 @@ export interface FileRoutesByTo {
   '/api/chat-session': typeof ApiChatSessionRoute
   '/api/inquiries': typeof ApiInquiriesRoute
   '/api/inquiry-drafts': typeof ApiInquiryDraftsRoute
+  '/api/mcp-connection': typeof ApiMcpConnectionRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -167,6 +175,7 @@ export interface FileRoutesById {
   '/api/chat-session': typeof ApiChatSessionRoute
   '/api/inquiries': typeof ApiInquiriesRoute
   '/api/inquiry-drafts': typeof ApiInquiryDraftsRoute
+  '/api/mcp-connection': typeof ApiMcpConnectionRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -188,6 +197,7 @@ export interface FileRouteTypes {
     | '/api/chat-session'
     | '/api/inquiries'
     | '/api/inquiry-drafts'
+    | '/api/mcp-connection'
     | '/services/$slug'
     | '/work/$slug'
     | '/api/auth/$'
@@ -207,6 +217,7 @@ export interface FileRouteTypes {
     | '/api/chat-session'
     | '/api/inquiries'
     | '/api/inquiry-drafts'
+    | '/api/mcp-connection'
     | '/services/$slug'
     | '/work/$slug'
     | '/api/auth/$'
@@ -226,6 +237,7 @@ export interface FileRouteTypes {
     | '/api/chat-session'
     | '/api/inquiries'
     | '/api/inquiry-drafts'
+    | '/api/mcp-connection'
     | '/services/$slug'
     | '/work/$slug'
     | '/api/auth/$'
@@ -246,6 +258,7 @@ export interface RootRouteChildren {
   ApiChatSessionRoute: typeof ApiChatSessionRoute
   ApiInquiriesRoute: typeof ApiInquiriesRoute
   ApiInquiryDraftsRoute: typeof ApiInquiryDraftsRoute
+  ApiMcpConnectionRoute: typeof ApiMcpConnectionRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   WorkSlugRoute: typeof WorkSlugRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
@@ -351,6 +364,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiInquiryDraftsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/mcp-connection': {
+      id: '/api/mcp-connection'
+      path: '/api/mcp-connection'
+      fullPath: '/api/mcp-connection'
+      preLoaderRoute: typeof ApiMcpConnectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/$slug': {
       id: '/services/$slug'
       path: '/services/$slug'
@@ -390,6 +410,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiChatSessionRoute: ApiChatSessionRoute,
   ApiInquiriesRoute: ApiInquiriesRoute,
   ApiInquiryDraftsRoute: ApiInquiryDraftsRoute,
+  ApiMcpConnectionRoute: ApiMcpConnectionRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   WorkSlugRoute: WorkSlugRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,

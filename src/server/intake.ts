@@ -101,6 +101,8 @@ export async function intakeRequest<T>(
         'AI_DAILY_LIMIT',
         'MCP_GRANT_UNAVAILABLE',
         'MCP_USAGE_LIMIT',
+        'MCP_CONNECTION_LIMIT',
+        'MCP_BOOKING_LIMIT',
         'MCP_ASK_BUSY',
       ].includes(result.error)
     )

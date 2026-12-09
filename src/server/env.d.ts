@@ -7,6 +7,8 @@ declare module 'cloudflare:workers' {
     AI_MODEL?: string
     AI_CHAT_ENABLED?: string
     MCP_PILOT_ENABLED?: string
+    MCP_PUBLIC_ENABLED?: string
+    MCP_WEB_ENABLED?: string
     MCP_BOOKING_ENABLED?: string
     CAL_API_KEY?: string
     CAL_EVENT_TYPE_ID?: string

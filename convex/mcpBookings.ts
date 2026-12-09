@@ -5,12 +5,14 @@ import type {
   McpBookingFinish,
   McpBookingReceipt,
 } from '../shared/mcp-booking'
+import { mcpConnectionLimits } from '../shared/mcp-connection'
 import type { Doc } from './_generated/dataModel'
 import {
   internalMutation,
   internalQuery,
   type MutationCtx,
 } from './_generated/server'
+import { consumeRate } from './inquiries'
 import { activeGrant } from './mcpGrants'
 
 const minimumReviewDelay = 2 * 60_000
@@ -68,9 +70,12 @@ export const claim = internalMutation({
     { tokenHash, slotId, eventTypeId },
   ): Promise<McpBookingClaim> => {
     const grant = await activeGrant(ctx, tokenHash)
-    if (!grant?.scopes.includes('booking') || !grant.bookingAttendeeId)
+    if (!grant?.scopes.includes('booking'))
       throw new ConvexError('MCP_GRANT_UNAVAILABLE')
-    const attendee = await ctx.db.get(grant.bookingAttendeeId)
+    const legacyAttendee = grant.bookingAttendeeId
+      ? await ctx.db.get(grant.bookingAttendeeId)
+      : null
+    const attendee = grant.attendee ?? legacyAttendee
     if (!attendee) throw new ConvexError('MCP_GRANT_UNAVAILABLE')
 
     const existing = await ctx.db
@@ -91,26 +96,84 @@ export const claim = internalMutation({
 
     // Keep an ambiguous attempt blocked even if the original grant expired or
     // the visitor got a new token. Future confirmed requests also block duplicates.
-    const unresolved = await ctx.db
+    const email = attendee.email
+    const startBoundary = new Date(now).toISOString()
+    const legacy =
+      legacyAttendee ??
+      (await ctx.db
+        .query('mcpBookingAttendees')
+        .withIndex('by_email', (index) => index.eq('email', email))
+        .unique())
+    const publicUnresolved = await ctx.db
       .query('mcpBookings')
-      .withIndex('by_attendee_status', (index) =>
-        index.eq('attendeeId', attendee._id).eq('status', 'unknown'),
+      .withIndex('by_email_status', (index) =>
+        index.eq('attendeeEmail', email).eq('status', 'unknown'),
       )
       .first()
-    const upcoming = await ctx.db
+    const publicUpcoming = await ctx.db
       .query('mcpBookings')
-      .withIndex('by_attendee_start', (index) =>
-        index
-          .eq('attendeeId', attendee._id)
-          .gte('start', new Date(now).toISOString()),
+      .withIndex('by_email_start', (index) =>
+        index.eq('attendeeEmail', email).gte('start', startBoundary),
       )
       .first()
-    if (unresolved || upcoming) return { status: 'already_scheduled' }
+    const legacyUnresolved =
+      legacy &&
+      (await ctx.db
+        .query('mcpBookings')
+        .withIndex('by_attendee_status', (index) =>
+          index.eq('attendeeId', legacy._id).eq('status', 'unknown'),
+        )
+        .first())
+    const legacyUpcoming =
+      legacy &&
+      (await ctx.db
+        .query('mcpBookings')
+        .withIndex('by_attendee_start', (index) =>
+          index.eq('attendeeId', legacy._id).gte('start', startBoundary),
+        )
+        .first())
+    if (
+      publicUnresolved ||
+      publicUpcoming ||
+      legacyUnresolved ||
+      legacyUpcoming
+    )
+      return {
+        status: grant.publicConnection ? 'unavailable' : 'already_scheduled',
+      }
+
+    if (grant.publicConnection) {
+      const { bookingByEmail, bookingTotal, bookingWindow } =
+        mcpConnectionLimits
+      const emailDigest = await crypto.subtle.digest(
+        'SHA-256',
+        new TextEncoder().encode(email),
+      )
+      const emailHash = Array.from(new Uint8Array(emailDigest), (byte) =>
+        byte.toString(16).padStart(2, '0'),
+      ).join('')
+      await consumeRate(
+        ctx,
+        `mcp:book:email:${emailHash}`,
+        bookingByEmail,
+        bookingWindow,
+        'MCP_BOOKING_LIMIT',
+      )
+      await consumeRate(
+        ctx,
+        'mcp:book:total',
+        bookingTotal,
+        bookingWindow,
+        'MCP_BOOKING_LIMIT',
+      )
+    }
 
     const { start, timeZone } = slot
     const reference = await ctx.db.insert('mcpBookings', {
       grantId: grant._id,
-      attendeeId: attendee._id,
+      ...(legacyAttendee
+        ? { attendeeId: legacyAttendee._id }
+        : { attendeeEmail: email }),
       slotId,
       eventTypeId,
       start,
@@ -177,12 +240,14 @@ export const review = internalQuery({
   handler: async (ctx, { bookingId }) => {
     const booking = await ctx.db.get(bookingId)
     if (!booking) return null
-    const attendee = await ctx.db.get(booking.attendeeId)
+    const attendee = booking.attendeeId
+      ? await ctx.db.get(booking.attendeeId)
+      : null
     return {
       ...receipt(booking),
       attemptedAt: booking.attemptedAt,
       eventTypeId: booking.eventTypeId,
-      attendeeEmail: attendee?.email,
+      attendeeEmail: booking.attendeeEmail ?? attendee?.email,
       uid: booking.uid,
     }
   },

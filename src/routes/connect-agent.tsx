@@ -1,7 +1,8 @@
-import { createFileRoute, Link, useHydrated } from '@tanstack/react-router'
-import { ArrowLeft, Bot } from 'lucide-react'
+import { createFileRoute, useHydrated } from '@tanstack/react-router'
+import { Bot } from 'lucide-react'
 import { useState } from 'react'
 import { ActionIcon } from '@/components/action-icon'
+import { McpConnectionForm } from '@/components/mcp-connection-form'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Field, FieldLabel } from '@/components/ui/field'
 import {
@@ -27,7 +28,8 @@ export const Route = createFileRoute('/connect-agent')({
 })
 
 function ConnectAgentPage() {
-  const { enabled, bookingEnabled, endpoint } = Route.useLoaderData()
+  const { enabled, publicEnabled, bookingEnabled, endpoint } =
+    Route.useLoaderData()
   const hydrated = useHydrated()
   const [copyStatus, setCopyStatus] = useState('')
   const [client, setClient] = useState('claude')
@@ -97,10 +99,6 @@ function ConnectAgentPage() {
 
   return (
     <article className="agent-setup">
-      <Link to="/chat" className="agent-setup__back">
-        <ArrowLeft size={16} aria-hidden="true" />
-        Back to chat
-      </Link>
       <header className="agent-setup__intro">
         <div>
           <h1 className="display-title">Connect your agent</h1>
@@ -114,7 +112,7 @@ function ConnectAgentPage() {
           <div className="agent-setup__endpoint">
             <code>{endpoint}</code>
             <button
-              className="agent-setup__copy"
+              className="agent-setup__icon-button"
               type="button"
               aria-label="Copy MCP URL"
               title="Copy MCP URL"
@@ -136,32 +134,36 @@ function ConnectAgentPage() {
           </h2>
           <ol className="agent-setup__steps">
             <li>
-              {enabled
-                ? 'Use the temporary access token supplied with your pilot invitation.'
-                : 'The private pilot is currently closed. You can save the address for later.'}
+              {publicEnabled
+                ? 'Create a connection to get an access token that lasts one hour.'
+                : enabled
+                  ? 'Use your existing temporary access token.'
+                  : 'Agent connections are currently closed.'}
             </li>
             <li>
-              Choose your client to see its setup example. For other clients,
-              use Streamable HTTP and send <code>Bearer YOUR_TOKEN</code> in the{' '}
-              <code>Authorization</code> header.
+              Copy the server address and choose your client for a setup
+              example. For other clients, choose Streamable HTTP and use your
+              access token for bearer authentication.
             </li>
             <li>
               Once connected, ask your assistant to tell you about Quantum
               Digital’s work or find a time for an introductory call.
             </li>
-            {bookingEnabled && (
+            {publicEnabled && bookingEnabled && (
               <li>
-                If your invitation includes booking access, you can ask your
-                agent to book one call for the verified attendee. Check your
-                email to RSVP once the calendar invite arrives.
+                If you enabled booking, ask your agent to book one call. Check
+                your email to RSVP once the calendar invite arrives.
               </li>
             )}
           </ol>
-          <Link to="/chat" className="agent-setup__booking">
-            Book a meeting in chat
-          </Link>
         </div>
-        <div className="agent-setup__client">
+        <div className="agent-setup__client flex flex-col gap-6">
+          {publicEnabled && (
+            <McpConnectionForm
+              bookingEnabled={bookingEnabled}
+              hydrated={hydrated}
+            />
+          )}
           <Field>
             <FieldLabel htmlFor="agent-client">MCP client</FieldLabel>
             <Select
@@ -202,7 +204,7 @@ function ConnectAgentPage() {
               </h3>
               <p className="text-sm text-muted-foreground wrap-anywhere">
                 Set <code>QUANTUM_DIGITAL_MCP_TOKEN</code> in your environment
-                using the token from your invitation.
+                using your access token.
               </p>
             </CardHeader>
             <CardContent className="agent-setup__example px-4 sm:px-6">

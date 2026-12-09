@@ -33,7 +33,7 @@ function describeReceipt({
   if (status === 'accepted')
     return bookingResult(
       'booked',
-      `Booked for ${localTime} (${timeZone}). Check the verified attendee’s email for the calendar invite and RSVP there.`,
+      `Booked for ${localTime} (${timeZone}). Check the attendee’s email for the calendar invite and RSVP there.`,
       details,
     )
   if (status === 'pending')
@@ -73,7 +73,7 @@ export async function bookCall(tokenHash: string, slotId: string) {
   if (claim.status === 'already_scheduled')
     return bookingResult(
       'already_scheduled',
-      'This attendee already has an upcoming booking or an unresolved request. Check their email or contact Quantum Digital before trying again.',
+      'There is already an upcoming booking or an unresolved request for this attendee. Check their email or contact Quantum Digital before trying again.',
     )
   if (claim.status !== 'claimed' || !config || !event)
     throw new Error('Booking claim is unavailable.')
