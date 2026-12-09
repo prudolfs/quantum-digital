@@ -60,6 +60,11 @@
 :root {
   --pattern-hexagon-size: 55.4256px 96px;
   --pattern-diamond-size: 64px 64px;
+  --hero-glow: radial-gradient(
+    ellipse at 83% 45%,
+    rgb(0 123 255 / 8%),
+    transparent 55%
+  );
   color-scheme: dark;
   scrollbar-color: var(--color-portal-gold) var(--color-surface);
   scrollbar-width: thin;
@@ -452,11 +457,7 @@ nav {
 .hero-section {
   position: relative;
   isolation: isolate;
-  background: radial-gradient(
-    ellipse at 83% 45%,
-    rgb(0 123 255 / 8%),
-    transparent 55%
-  );
+  background: var(--hero-glow);
   min-height: 100svh;
 }
 .hero-section::before {
@@ -2131,6 +2132,7 @@ nav {
 .chat-page--live {
   position: relative;
   isolation: isolate;
+  background-image: var(--hero-glow);
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -2537,11 +2539,7 @@ nav {
   pointer-events: none;
 }
 .work-hero::before {
-  background: radial-gradient(
-    ellipse at 83% 45%,
-    rgb(0 123 255 / 8%),
-    transparent 55%
-  );
+  background: var(--hero-glow);
 }
 .work-hero::after {
   background: url('/hero-hexagons.svg') 20px 0 / var(--pattern-hexagon-size);

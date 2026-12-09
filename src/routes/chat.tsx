@@ -9,12 +9,14 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import {
   ArrowUp,
   CalendarDays,
+  LoaderCircle,
   MessageSquare,
   RotateCcw,
   Square,
 } from 'lucide-react'
 import { useChat } from '@ai-sdk/react'
 import { isToolUIPart, type UIMessage } from 'ai'
+import { motion, useReducedMotion } from 'motion/react'
 import {
   useCallback,
   useEffect,
@@ -85,6 +87,7 @@ export const Route = createFileRoute('/chat')({
 })
 
 function ChatPage() {
+  const reducedMotion = useReducedMotion()
   const {
     caseStudies,
     services,
@@ -700,26 +703,49 @@ function ChatPage() {
             )}
             <div ref={latest} />
           </div>
-          {restoringResponse && (
+          {restoringResponse && messages.length > 0 && (
             <p className="chat-note" role="status">
               Restoring the assistant’s response…
             </p>
           )}
-          {messages.length === 0 && availability === 'ready' && (
-            <div className="starter-prompts">
-              {starterPrompts.map((prompt) => (
-                <button
-                  key={prompt}
-                  disabled={
-                    busy || reconnecting || restoringResponse || !verified
-                  }
-                  onClick={() => void send(prompt)}
-                >
-                  {prompt}
-                </button>
-              ))}
-            </div>
-          )}
+          {messages.length === 0 &&
+            (availability === 'loading' ||
+              (availability === 'ready' && restoringResponse)) && (
+              <div
+                className="my-6 flex h-14 items-center justify-center"
+                role="status"
+              >
+                <LoaderCircle
+                  className="size-6 text-action-secondary motion-safe:animate-spin"
+                  aria-hidden="true"
+                />
+                <span className="sr-only">
+                  {restoringResponse
+                    ? 'Restoring the assistant’s response…'
+                    : 'Loading chat options…'}
+                </span>
+              </div>
+            )}
+          {messages.length === 0 &&
+            availability === 'ready' &&
+            !restoringResponse && (
+              <motion.div
+                className="starter-prompts"
+                initial={reducedMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.24, ease: 'easeOut' }}
+              >
+                {starterPrompts.map((prompt) => (
+                  <button
+                    key={prompt}
+                    disabled={busy || reconnecting || !verified}
+                    onClick={() => void send(prompt)}
+                  >
+                    {prompt}
+                  </button>
+                ))}
+              </motion.div>
+            )}
           {responseNotice &&
             messages.at(-1)?.id === responseNotice.id &&
             !busy &&
