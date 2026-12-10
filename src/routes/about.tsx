@@ -9,6 +9,9 @@ import {
 } from '@/content/about'
 import { loadPublishedContent } from '@/server/content'
 import { ActionIcon } from '@/components/action-icon'
+import { ChatLink } from '@/components/chat-link'
+import { ConversationSection } from '@/components/conversation-section'
+import { Button } from '@/components/ui/button'
 import { WorkModel } from '@/components/work-model'
 import { aboutModelArt } from '@/lib/about-model-config'
 import { pageHead } from '@/lib/seo'
@@ -83,7 +86,7 @@ function AboutPage() {
           </p>
         </div>
         <ol className="about-journey">
-          {careerJourney.map((entry) => (
+          {[...careerJourney].reverse().map((entry) => (
             <li key={entry.years}>
               <span className="about-years">{entry.years}</span>
               <div>
@@ -174,37 +177,26 @@ function AboutPage() {
         </div>
       </section>
 
-      <section
-        className="work-closing section-shell about-closing"
-        aria-labelledby="about-closing-heading"
+      <ConversationSection
+        id="about-closing"
+        eyebrow="Your next product"
+        description="Tell me about the people, the problem, and what a useful first version could do."
       >
-        <p className="eyebrow">Your next product</p>
-        <h2 id="about-closing-heading">
-          What are you
-          <br />
-          <span>working towards?</span>
-        </h2>
-        <p className="body-copy">
-          Tell me about the people, the problem, and what a useful first version
-          could do.
-        </p>
-        <Link className="text-link work-action" to="/chat">
-          Tell me about your project
-          <ActionIcon icon={MessageSquare} />
-        </Link>
-        <div className="about-profile-links">
-          {profileLinks.map((profile) => (
-            <a
-              className="text-link work-action"
-              href={profile.url}
-              key={profile.url}
-            >
-              {profile.label}
-              <ActionIcon icon={ArrowUpRight} />
-            </a>
-          ))}
-        </div>
-      </section>
+        <ChatLink />
+        {profileLinks.map((profile) => (
+          <Button
+            key={profile.url}
+            render={<a href={profile.url} />}
+            nativeButton={false}
+            role="link"
+            variant="outline"
+            size="lg"
+          >
+            {profile.label}{' '}
+            <ArrowUpRight aria-hidden="true" data-icon="inline-end" />
+          </Button>
+        ))}
+      </ConversationSection>
     </article>
   )
 }

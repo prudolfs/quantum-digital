@@ -14,7 +14,13 @@ test('About explains the career journey, contributions and current work accessib
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'I’m Rudolfs.Product to engineering.',
   )
-  await expect(page.locator('.about-journey li')).toHaveCount(5)
+  await expect(page.locator('.about-journey .about-years')).toHaveText([
+    '2024–present',
+    '2022–2024',
+    '2020–2022',
+    '2016–2020',
+    '2009–2016',
+  ])
   await expect(
     page.locator('.about-contribution').filter({
       hasText: 'Team contributions · leadership on selected projects',
@@ -30,14 +36,12 @@ test('About explains the career journey, contributions and current work accessib
   await page.getByRole('link', { name: 'Explore the journey' }).focus()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/#experience$/)
-  const profiles = page.locator('.about-profile-links')
-  await expect(profiles.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+  const closing = page.locator('#about-closing')
+  await expect(closing.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
     'href',
     'https://github.com/prudolfs',
   )
-  await expect(
-    profiles.getByRole('link', { name: 'LinkedIn' }),
-  ).toHaveAttribute(
+  await expect(closing.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
     'href',
     'https://www.linkedin.com/in/rudolfs-pukitis-33027a154',
   )
@@ -54,8 +58,7 @@ test('About explains the career journey, contributions and current work accessib
     .click()
   await expect(page).toHaveURL(/\/work\/robotics-lab$/)
   await page.goBack()
-  await page
-    .locator('.about-closing')
+  await closing
     .getByRole('link', { name: 'Tell me about your project' })
     .click()
   await expect(page).toHaveURL(/\/chat$/)

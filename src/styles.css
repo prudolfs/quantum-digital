@@ -2537,8 +2537,7 @@ nav {
   font-size: 1.625rem;
   margin-bottom: 16px;
 }
-.work-story h1 span,
-.work-closing h2 span {
+.work-story h1 span {
   color: var(--color-brand);
 }
 .work-hero {
@@ -2906,21 +2905,6 @@ nav {
 .work-related p {
   margin-top: 16px;
 }
-.work-closing {
-  padding-block: 100px 112px;
-  text-align: center;
-  background: radial-gradient(ellipse at center, #0c294a60, transparent 65%);
-}
-.work-closing h2 {
-  max-width: 49rem;
-  margin-inline: auto;
-}
-.work-closing > p {
-  margin-inline: auto;
-}
-.work-closing .work-action {
-  margin-top: 20px;
-}
 @media (max-width: 1000px) {
   .work-hero-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -2960,16 +2944,14 @@ nav {
   .work-actions {
     gap: 12px;
   }
-  .work-actions .work-action,
-  .work-closing .work-action {
+  .work-actions .work-action {
     width: 100%;
     justify-content: center;
     position: relative;
     padding: 8px 44px;
     text-align: center;
   }
-  .work-actions .action-icon,
-  .work-closing .action-icon {
+  .work-actions .action-icon {
     position: absolute;
     right: 0;
   }
@@ -3013,9 +2995,6 @@ nav {
   }
   .work-related {
     gap: 22px;
-  }
-  .work-closing {
-    padding-block: 64px 80px;
   }
 }
 @media (max-width: 370px) {
@@ -3151,12 +3130,6 @@ nav {
 .about-explorations .body-copy {
   font-size: 1.125rem;
 }
-.about-profile-links {
-  display: flex;
-  gap: 36px;
-  justify-content: center;
-  margin-top: 38px;
-}
 @media (max-width: 1000px) {
   .about-intro-note {
     flex-direction: column;
@@ -3183,22 +3156,16 @@ nav {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
-  .about-practice-grid .work-action,
-  .about-profile-links .work-action {
+  .about-practice-grid .work-action {
     width: 100%;
     position: relative;
     justify-content: center;
     padding: 8px 44px;
     text-align: center;
   }
-  .about-practice-grid .action-icon,
-  .about-profile-links .action-icon {
+  .about-practice-grid .action-icon {
     position: absolute;
     right: 0;
-  }
-  .about-profile-links {
-    flex-direction: column;
-    gap: 12px;
   }
 }
 

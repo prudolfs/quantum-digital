@@ -36,7 +36,7 @@ test('reveals cards once and removes transforms after settling', async ({
   await expect(entry).toHaveCSS('transform', 'none')
 
   // A client navigation gets its own reveals, without carrying hidden styles.
-  await page.locator('.work-closing a[href="/chat"]').click()
+  await page.locator('#about-closing a[href="/chat"]').click()
   await expect(page).toHaveURL('/chat')
   await expect(page.locator('.chat-page')).toHaveCSS('opacity', '1')
   await expect(page.locator('.chat-page')).toHaveCSS('transform', 'none')

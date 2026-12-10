@@ -26,7 +26,6 @@ const revealTargets = [
   '.about-practice-grid > section',
   '.about-explorations > a',
   '.faq-list > details',
-  '.work-closing',
   '.case-study > header',
   '.case-study > .display-title',
   '.case-study > section',
