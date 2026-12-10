@@ -2329,6 +2329,9 @@ nav {
 .chat-contact-card form {
   margin-top: 20px;
 }
+.chat-inquiry-form {
+  padding: clamp(12px, 2vw, 16px);
+}
 .chat-contact-card fieldset {
   display: grid;
   gap: 16px;
@@ -2353,6 +2356,16 @@ nav {
 }
 .chat-contact-card textarea {
   resize: vertical;
+}
+.chat-inquiry-form :is(input, textarea) {
+  padding: 14px 16px;
+}
+.chat-inquiry-form input {
+  height: auto;
+  min-height: 52px;
+}
+.chat-inquiry-form :is(input, textarea)[aria-invalid='true'] {
+  border-color: var(--color-destructive);
 }
 .chat-contact-optional {
   display: grid;

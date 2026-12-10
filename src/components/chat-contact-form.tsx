@@ -42,7 +42,7 @@ export function ChatContactForm({
   }
   const contact = useChatForm({
     defaultValues,
-    validationLogic: revalidateLogic(),
+    validationLogic: revalidateLogic({ mode: 'blur' }),
     validators: { onDynamic: inquirySchema },
     onSubmit: async ({ value }) => {
       if (busy || !active || !verified) return
@@ -98,17 +98,26 @@ export function ChatContactForm({
         your inquiry before sending it.
       </p>
       <form
+        className="chat-inquiry-form"
         noValidate
-        onSubmit={(event) => {
+        onSubmit={async (event) => {
           event.preventDefault()
-          if (!contact.state.isSubmitting) void contact.handleSubmit()
+          if (contact.state.isSubmitting) return
+          // A blur error can block the first review before submit validation.
+          if (!contact.state.isValid) await contact.validate('submit')
+          await contact.handleSubmit()
         }}
       >
         <FieldSet disabled={!active || busy || isSubmitting}>
           <FieldGroup className="gap-4">
             <contact.AppField name="name">
               {(field) => (
-                <field.TextField label="Name" autoComplete="name" required />
+                <field.TextField
+                  label="Name"
+                  autoComplete="name"
+                  required
+                  showRequiredMark
+                />
               )}
             </contact.AppField>
             <contact.AppField name="email">
@@ -118,6 +127,7 @@ export function ChatContactForm({
                   type="email"
                   autoComplete="email"
                   required
+                  showRequiredMark
                 />
               )}
             </contact.AppField>
@@ -127,15 +137,16 @@ export function ChatContactForm({
                   label="What would you like to discuss?"
                   rows={3}
                   required
+                  showRequiredMark
                 />
               )}
             </contact.AppField>
             <FieldGroup className="chat-contact-optional">
               <contact.AppField name="timing">
-                {(field) => <field.TextField label="Timing (optional)" />}
+                {(field) => <field.TextField label="Timing" />}
               </contact.AppField>
               <contact.AppField name="budget">
-                {(field) => <field.TextField label="Budget (optional)" />}
+                {(field) => <field.TextField label="Budget" />}
               </contact.AppField>
             </FieldGroup>
           </FieldGroup>

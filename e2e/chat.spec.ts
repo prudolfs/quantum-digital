@@ -542,21 +542,37 @@ test('header contact action opens an editable tool form and requires review plus
   await page
     .getByRole('button', { name: 'Contact Rudolfs', exact: true })
     .click()
-  await expect(
-    page.getByRole('textbox', { name: 'What would you like to discuss?' }),
-  ).toHaveValue(details.summary)
-  await page
-    .getByRole('textbox', { name: 'Name', exact: true })
-    .fill(details.name)
-  const email = page.getByRole('textbox', { name: 'Email', exact: true })
+  const form = page.getByRole('region', { name: 'Contact Rudolfs' })
+  const name = form.getByRole('textbox', { name: 'Name', exact: true })
+  const email = form.getByRole('textbox', { name: 'Email', exact: true })
+  const summary = form.getByRole('textbox', {
+    name: 'What would you like to discuss?',
+  })
+  await expect(form.locator('label')).toHaveText([
+    'Name *',
+    'Email *',
+    'What would you like to discuss? *',
+    'Timing',
+    'Budget',
+  ])
+  await expect(summary).toHaveValue(details.summary)
   await email.fill('invalid-email')
-  await page.getByRole('button', { name: 'Review inquiry' }).click()
+  await email.blur()
   await expect(email).toHaveAttribute('aria-invalid', 'true')
   await expect(email).toHaveAccessibleDescription(
     'Please provide a valid email address.',
   )
+  await expect(name).not.toHaveAttribute('aria-invalid')
+  await summary.fill('Short note')
+  await page.getByRole('button', { name: 'Review inquiry' }).click()
+  await expect(name).toHaveAccessibleDescription('Please tell me your name.')
+  await expect(summary).toHaveAccessibleDescription(
+    'Please add a little more about the project.',
+  )
   expect(draftPreparations).toBe(0)
+  await name.fill(details.name)
   await email.fill(details.email)
+  await summary.fill(details.summary)
   await expect(email).not.toHaveAttribute('aria-invalid')
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   await page.getByRole('button', { name: 'Review inquiry' }).click()
