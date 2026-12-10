@@ -5,6 +5,7 @@ import { ChatLink } from './chat-link'
 import { ConversationSection } from './conversation-section'
 import { FaqItem } from './faq-item'
 import { WorkModel } from './work-model'
+import { WorkflowSteps } from './workflow-steps'
 import { serviceArt } from '@/lib/service-model-config'
 import type { findPublishedServicePage } from '@/content/service-pages'
 
@@ -149,15 +150,7 @@ export function ServicePage({
           </div>
           <p className="body-copy">{narrative.processIntro}</p>
         </div>
-        <ol className="service-process">
-          {narrative.steps.map((step, index) => (
-            <li key={step.title}>
-              <span className="work-number">0{index + 1}</span>
-              <h3>{step.title}</h3>
-              <p className="body-copy">{step.description}</p>
-            </li>
-          ))}
-        </ol>
+        <WorkflowSteps steps={narrative.steps} label="How we work" />
       </section>
       {related.length > 0 && (
         <section

@@ -21,7 +21,6 @@ const revealTargets = [
   '.work-steps',
   '.work-evidence-grid > figure',
   '.work-decisions > li',
-  '.service-process > li',
   '.work-related > a',
   '.about-journey > li',
   '.about-practice-grid > section',

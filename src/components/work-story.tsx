@@ -7,6 +7,7 @@ import { ActionIcon } from './action-icon'
 import { ChatLink } from './chat-link'
 import { ConversationSection } from './conversation-section'
 import { WorkModel } from './work-model'
+import { WorkflowSteps } from './workflow-steps'
 import type { WorkModelArt } from '@/lib/work-model-config'
 
 function SectionHeading({
@@ -77,24 +78,7 @@ function Workflow({ story }: { story: Story }) {
           intro={story.workflowIntro}
           id="workflow-heading"
         />
-        <ol
-          className="work-steps"
-          data-steps={story.steps.length}
-          role="list"
-          aria-label="Workflow steps"
-        >
-          {story.steps.map((step, index) => (
-            <li className="work-step" key={step.title}>
-              <h3 className="work-step-heading">
-                <span className="work-step-number" aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <span>{step.title}</span>
-              </h3>
-              <p>{step.description}</p>
-            </li>
-          ))}
-        </ol>
+        <WorkflowSteps steps={story.steps} />
       </div>
     </section>
   )
