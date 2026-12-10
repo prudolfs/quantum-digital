@@ -221,7 +221,7 @@ export function createHeroScene({
     effectsOnly ? '.conversation-copy' : '.hero-copy',
   )
   const heading = copy?.querySelector<HTMLElement>(
-    effectsOnly ? '#conversation-heading' : '#hero-heading',
+    effectsOnly ? '[data-conversation-heading]' : '#hero-heading',
   )
   const description = copy?.querySelector<HTMLElement>(
     '.hero-fluid-copy__description',

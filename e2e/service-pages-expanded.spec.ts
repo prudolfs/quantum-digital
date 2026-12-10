@@ -120,7 +120,10 @@ for (const service of services) {
     await page.getByRole('link', { name: new RegExp(service.related) }).click()
     await expect(page).toHaveURL(/\/work\//)
     await page.goto(`/services/${service.slug}`)
-    await page.getByRole('link', { name: service.action }).first().click()
+    await page
+      .locator('#service-closing')
+      .getByRole('link', { name: service.action })
+      .click()
     await expect(page).toHaveURL(`/chat?service=${service.slug}`)
     await expect(page.locator('.chat-service-context')).toContainText(
       service.label,

@@ -1,5 +1,6 @@
 import {
   Component,
+  Fragment,
   lazy,
   Suspense,
   useEffect,
@@ -14,7 +15,6 @@ import { ChatLink } from '@/components/chat-link'
 import { Button } from '@/components/ui/button'
 
 const Experience = lazy(() => import('@/components/conversation-experience'))
-const phrase = 'working towards?'
 
 class EffectsBoundary extends Component<
   { children: ReactNode },
@@ -29,11 +29,27 @@ class EffectsBoundary extends Component<
   }
 }
 
-export function ConversationSection() {
+export function ConversationSection({
+  id = 'conversation',
+  eyebrow = 'A good place to start',
+  heading = 'What are you',
+  highlight = 'working towards?',
+  description = 'Bring the idea, the workflow, or the problem you’re trying to solve. Let’s talk about what building it could look like.',
+  children,
+}: {
+  id?: string
+  eyebrow?: string
+  heading?: string
+  highlight?: string
+  description?: string
+  children?: ReactNode
+} = {}) {
   const [host, setHost] = useState<HTMLElement | null>(null)
   const [enhance, setEnhance] = useState(false)
-  const [typed, setTyped] = useState(phrase.length)
+  const [typed, setTyped] = useState(highlight.length)
   const [copyReady, setCopyReady] = useState(false)
+  const headingId = `${id}-heading`
+  const words = [...highlight.matchAll(/\S+/g)]
   useEffect(() => {
     const preference = matchMedia('(prefers-reduced-motion: reduce)')
     let started = false
@@ -42,7 +58,7 @@ export function ConversationSection() {
       if (preference.matches) {
         control?.stop()
         setEnhance(false)
-        setTyped(phrase.length)
+        setTyped(highlight.length)
         setCopyReady(false)
       } else if (started) {
         setEnhance(true)
@@ -56,12 +72,12 @@ export function ConversationSection() {
         if (preference.matches) return
         setEnhance(true)
         setTyped(0)
-        control = animate(0, phrase.length, {
-          duration: phrase.length * 0.065,
+        control = animate(0, highlight.length, {
+          duration: highlight.length * 0.065,
           ease: 'linear',
           onUpdate: (value) => setTyped(Math.floor(value)),
           onComplete: () => {
-            setTyped(phrase.length)
+            setTyped(highlight.length)
             setCopyReady(true)
           },
         })
@@ -75,63 +91,67 @@ export function ConversationSection() {
       control?.stop()
       preference.removeEventListener('change', update)
     }
-  }, [host])
+  }, [host, highlight])
 
   return (
     <section
       ref={setHost}
-      id="conversation"
+      id={id}
       className="conversation-section section-pattern section-pattern--hexagons"
-      aria-labelledby="conversation-heading"
+      aria-labelledby={headingId}
     >
       <div
         className="section-shell conversation-copy"
         data-hero-copy-ready={copyReady}
-        data-typing-complete={typed === phrase.length}
+        data-typing-complete={typed === highlight.length}
       >
-        <p className="eyebrow">A good place to start</p>
-        <h2 id="conversation-heading" className="marketing-title">
-          What are you
+        <p className="eyebrow">{eyebrow}</p>
+        <h2
+          id={headingId}
+          className="marketing-title"
+          data-conversation-heading
+        >
+          {heading}
           <br />
           <span>
-            <span className="sr-only">{phrase}</span>
+            <span className="sr-only">{highlight}</span>
             <span aria-hidden="true">
-              {phrase.split(' ').map((word, wordIndex, words) => (
-                <span className="reveal-word" key={word}>
-                  {Array.from(word).map((letter, index) => (
-                    <span
-                      key={index}
-                      style={{
-                        opacity:
-                          index + (wordIndex ? words[0]!.length + 1 : 0) < typed
-                            ? 1
-                            : 0,
-                      }}
-                    >
-                      {letter}
-                    </span>
-                  ))}
+              {words.map(({ 0: word, index: offset }, wordIndex) => (
+                <Fragment key={offset}>
+                  <span className="reveal-word">
+                    {Array.from(word).map((letter, index) => (
+                      <span
+                        key={index}
+                        style={{
+                          opacity: index + offset < typed ? 1 : 0,
+                        }}
+                      >
+                        {letter}
+                      </span>
+                    ))}
+                  </span>
                   {wordIndex < words.length - 1 ? ' ' : ''}
-                </span>
+                </Fragment>
               ))}
             </span>
           </span>
         </h2>
-        <p className="body-copy">
-          Bring the idea, the workflow, or the problem you’re trying to solve.
-          Let’s talk about what building it could look like.
-        </p>
+        <p className="body-copy">{description}</p>
         <div className="action-row">
-          <ChatLink />
-          <Button
-            render={<Link to="/chat" />}
-            nativeButton={false}
-            role="link"
-            variant="outline"
-            size="lg"
-          >
-            Visit the chat page <ActionIcon icon={MessageSquare} />
-          </Button>
+          {children ?? (
+            <>
+              <ChatLink />
+              <Button
+                render={<Link to="/chat" />}
+                nativeButton={false}
+                role="link"
+                variant="outline"
+                size="lg"
+              >
+                Visit the chat page <ActionIcon icon={MessageSquare} />
+              </Button>
+            </>
+          )}
         </div>
       </div>
       {enhance && host ? (

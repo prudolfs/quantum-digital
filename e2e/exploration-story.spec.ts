@@ -108,7 +108,7 @@ for (const story of stories) {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       story.headline,
     )
-    await page.locator('.work-closing a').click()
+    await page.locator('#work-closing a').click()
     await expect(page).toHaveURL(/\/chat$/)
   })
 

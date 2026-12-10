@@ -1,9 +1,11 @@
 import { FaqItem } from './faq-item'
 import { Link } from '@tanstack/react-router'
-import { ArrowDown, ArrowLeft, ArrowUpRight, MessageSquare } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowUpRight } from 'lucide-react'
 import type { ManagedCaseStudy } from '../../shared/content'
 import type { WorkStory as Story } from '../../shared/work-story'
 import { ActionIcon } from './action-icon'
+import { ChatLink } from './chat-link'
+import { ConversationSection } from './conversation-section'
 import { WorkModel } from './work-model'
 import type { WorkModelArt } from '@/lib/work-model-config'
 
@@ -199,27 +201,6 @@ function RelatedWork({ related }: { related: ManagedCaseStudy[] }) {
   )
 }
 
-function Closing({ story }: { story: Story }) {
-  return (
-    <section
-      className="work-closing section-shell"
-      aria-labelledby="work-closing-heading"
-    >
-      <p className="eyebrow">Your next product</p>
-      <h2 id="work-closing-heading">
-        {story.closingHeading}
-        <br />
-        <span>{story.closingHighlight}</span>
-      </h2>
-      <p className="body-copy">{story.closingDescription}</p>
-      <Link className="text-link work-action" to="/chat">
-        {story.chatLabel}
-        <ActionIcon icon={MessageSquare} />
-      </Link>
-    </section>
-  )
-}
-
 export function WorkStoryPage({
   study,
   story,
@@ -323,7 +304,16 @@ export function WorkStoryPage({
         </div>
       </section>
       <RelatedWork related={related} />
-      <Closing story={story} />
+      <ConversationSection
+        key={study.slug}
+        id="work-closing"
+        eyebrow="Your next product"
+        heading={story.closingHeading}
+        highlight={story.closingHighlight}
+        description={story.closingDescription}
+      >
+        <ChatLink label={story.chatLabel} />
+      </ConversationSection>
     </article>
   )
 }

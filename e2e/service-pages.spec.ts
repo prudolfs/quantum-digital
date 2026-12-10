@@ -59,8 +59,8 @@ test('product service is reachable, responsive, accessible, and uses optimized s
   await expect(page).toHaveURL(/\/work\/care-coordination$/)
   await page.goto('/services/product-development')
   await page
+    .locator('#service-closing')
     .getByRole('link', { name: 'Tell me about your product' })
-    .first()
     .click()
   await expect(page).toHaveURL(/\/chat\?service=product-development$/)
 })

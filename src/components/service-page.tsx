@@ -1,6 +1,8 @@
 import { Link } from '@tanstack/react-router'
 import { ArrowDown, ArrowLeft, ArrowRight, MessageSquare } from 'lucide-react'
 import { ActionIcon } from './action-icon'
+import { ChatLink } from './chat-link'
+import { ConversationSection } from './conversation-section'
 import { FaqItem } from './faq-item'
 import { WorkModel } from './work-model'
 import { serviceArt } from '@/lib/service-model-config'
@@ -201,12 +203,16 @@ export function ServicePage({
           ))}
         </div>
       </section>
-      <footer className="work-closing section-shell">
-        <p className="eyebrow">Build something useful</p>
-        <h2>{narrative.closing}</h2>
-        <p className="body-copy">{narrative.closingIntro}</p>
-        <ServiceAction slug={route.slug}>{narrative.action}</ServiceAction>
-      </footer>
+      <ConversationSection
+        key={route.slug}
+        id="service-closing"
+        eyebrow="Build something useful"
+        heading={narrative.closing[0]}
+        highlight={narrative.closing[1]}
+        description={narrative.closingIntro}
+      >
+        <ChatLink label={narrative.action} service={route.slug} />
+      </ConversationSection>
     </article>
   )
 }

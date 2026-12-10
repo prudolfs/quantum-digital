@@ -17,7 +17,7 @@ export type ServiceNarrative = {
   steps: { title: string; description: string }[]
   questions: { question: string; answer: string }[]
   relatedSlugs: string[]
-  closing: string
+  closing: [heading: string, highlight: string]
   action: string
 }
 
@@ -124,7 +124,7 @@ const product: ServiceNarrative = {
     'accounting-workflows',
     'service-operations-copilot',
   ],
-  closing: 'What should your first useful version do?',
+  closing: ['What should your first', 'useful version do?'],
   action: 'Tell me about your product',
 }
 
@@ -230,7 +230,7 @@ const ai: ServiceNarrative = {
     'service-operations-copilot',
     'research-workflow',
   ],
-  closing: 'Where would assistance be useful?',
+  closing: ['Where would assistance', 'be useful?'],
   action: 'Tell me about your AI task',
 }
 
@@ -336,7 +336,7 @@ const workflow: ServiceNarrative = {
     'service-operations-copilot',
     'guided-business-builder',
   ],
-  closing: 'Which handoff would you improve first?',
+  closing: ['Which handoff would you', 'improve first?'],
   action: 'Tell me about your workflow',
 }
 
@@ -442,7 +442,7 @@ const integration: ServiceNarrative = {
     'finance-document-assistant',
     'robotics-lab',
   ],
-  closing: 'What needs to work together?',
+  closing: ['What needs to', 'work together?'],
   action: 'Tell me about your systems',
 }
 
