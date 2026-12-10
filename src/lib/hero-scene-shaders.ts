@@ -79,11 +79,14 @@ export const shapeFragment = `
   void main() {
     vec2 disc = (gl_PointCoord-.5)*2.;
     float r = length(disc);
+    float feather = clamp(fwidth(r)*.55,.04,.2);
     if(r>1.) discard;
+    float core = 1.-smoothstep(.72-feather,.72+feather,r);
+    float halo = 1.-smoothstep(.68,1.,r);
     float blend = vLight*.75*smoothstep(.3,.65,vLight);
     vec3 color = mix(uPrimary,uMid,blend);
     color = mix(color,uSecondary,pow(1.-r,3.)*.65);
-    gl_FragColor=vec4(color*(1.25+uGlow*.6),(1.-smoothstep(.45,1.,r))*uOpacity);
+    gl_FragColor=vec4(color*(1.25+uGlow*.6),mix(halo,core,.84)*uOpacity);
     #include <colorspace_fragment>
   }
 `

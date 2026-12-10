@@ -27,7 +27,7 @@ export type HeroQualityProfile =
 
 export const defaultHeroParameters: HeroParameters = {
   version: 1,
-  scene: { particleCount: 1800, particleSize: 0.026, cameraZ: 4.8 },
+  scene: { particleCount: 1800, particleSize: 0.024, cameraZ: 4.8 },
   fluid: {
     enabled: true,
     force: 7,
