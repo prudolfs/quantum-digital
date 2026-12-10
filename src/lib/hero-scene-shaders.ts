@@ -51,6 +51,7 @@ export const shapeVertex = `
   uniform vec4 uRect;
   uniform sampler2D uVelocity;
   varying float vLight;
+  varying float vAccent;
   void main() {
     float spread = sin(uMorph*3.14159265);
     vec3 p = mix(position,aNext,smoothstep(0.,1.,uMorph));
@@ -66,27 +67,37 @@ export const shapeVertex = `
     float baseSize = clamp(uSize*uDpr*(1.+p.z*.2),1.,28.);
     gl_PointSize = baseSize * mix(uSizeRange.x,uSizeRange.y,aSeed);
     vLight = clamp(.5+p.z*.25+aSeed*.3,0.,1.);
+    vAccent = smoothstep(.82,.94,fract(aSeed*13.));
   }
 `
 
 export const shapeFragment = `
   uniform vec3 uPrimary;
-  uniform vec3 uMid;
   uniform vec3 uSecondary;
   uniform float uOpacity;
   uniform float uGlow;
   varying float vLight;
+  varying float vAccent;
   void main() {
     vec2 disc = (gl_PointCoord-.5)*2.;
     float r = length(disc);
     float feather = clamp(fwidth(r)*.55,.04,.2);
     if(r>1.) discard;
-    float core = 1.-smoothstep(.72-feather,.72+feather,r);
-    float halo = 1.-smoothstep(.68,1.,r);
-    float blend = vLight*.75*smoothstep(.3,.65,vLight);
-    vec3 color = mix(uPrimary,uMid,blend);
-    color = mix(color,uSecondary,pow(1.-r,3.)*.65);
-    gl_FragColor=vec4(color*(1.25+uGlow*.6),mix(halo,core,.84)*uOpacity);
+    float alpha = 1.-smoothstep(.86-feather,.86+feather,r);
+    if(alpha<.03) discard;
+
+    // Shade the point sprite like a small sphere with light from the upper left.
+    vec2 sphere = vec2(disc.x,-disc.y)/.86;
+    vec3 normal = vec3(sphere,sqrt(max(0.,1.-dot(sphere,sphere))));
+    float diffuse = max(dot(normal,vec3(-.44,.55,.71)),0.);
+    float specular = pow(max(dot(normal,vec3(-.23,.29,.93)),0.),12.);
+    float brightness = mix(.62,1.08,smoothstep(.32,.88,vLight));
+    vec3 ice = mix(uSecondary,vec3(1.),vAccent*.28);
+    vec3 base = mix(uPrimary,ice,vAccent*.92);
+    vec3 color = base*brightness*(.48+diffuse*.82);
+    vec3 highlight = mix(uSecondary,vec3(1.),vAccent*.75);
+    color = mix(color,highlight,specular*min(.52,.23+uGlow*.18));
+    gl_FragColor = vec4(color,alpha*uOpacity);
     #include <colorspace_fragment>
   }
 `

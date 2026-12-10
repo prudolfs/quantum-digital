@@ -17,7 +17,11 @@ import {
   type WebGLRenderer,
 } from 'three'
 import { FluidSimulation } from 'three-fluid-fx'
-import type { HeroParameters, HeroQualityProfile } from '@/lib/hero-config'
+import {
+  defaultHeroParameters,
+  type HeroParameters,
+  type HeroQualityProfile,
+} from '@/lib/hero-config'
 import { paintHeroText } from '@/lib/hero-fluid-text'
 import { HERO_SHAPE_ORDER, loadHeroShapeTargets } from '@/lib/hero-shape-assets'
 import * as shaders from '@/lib/hero-scene-shaders'
@@ -139,9 +143,8 @@ export function createHeroScene({
     vertexShader: shaders.shapeVertex,
     fragmentShader: shaders.shapeFragment,
     transparent: true,
+    // Let antialiased edges blend over neighboring particles without cutting holes.
     depthWrite: false,
-    depthTest: false,
-    blending: AdditiveBlending,
     uniforms: {
       ...shared,
       uMorph: { value: 0 },
@@ -149,11 +152,14 @@ export function createHeroScene({
       uIdle: { value: reducedMotion ? 0 : p.motion.idleSpeed },
       uSize: { value: p.scene.particleSize * 245 },
       uSizeRange: { value: new Vector2(1, 2) },
-      uMid: { value: color('--color-portal-cyan', '#398FFF') },
       uPrimary: {
         value:
-          p.appearance.primaryColor.toLowerCase() === '#00aeef'
-            ? color('--color-portal-blue', '#007BFF')
+          p.appearance.primaryColor.toLowerCase() ===
+          defaultHeroParameters.appearance.primaryColor
+            ? color(
+                '--color-brand',
+                defaultHeroParameters.appearance.primaryColor,
+              )
             : new Color(p.appearance.primaryColor),
       },
       uSecondary: {
