@@ -59,7 +59,7 @@ for (const [slug, headline, art] of [
   ['care-coordination', 'One request.Everyone connected.', 'care'],
   ['accounting-workflows', 'From a receipt.To the next step.', 'accounting'],
 ]) {
-  test(`${slug} discloses its reconstructions and supports keyboard review`, async ({
+  test(`${slug} discloses its reconstructions and shows the full workflow`, async ({
     page,
   }, testInfo) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -79,10 +79,9 @@ for (const [slug, headline, art] of [
       .locator('.work-evidence-grid figcaption')
       .allTextContents())
       expect(caption).toContain('Reconstructed workflow')
-    const third = page.locator('.work-steps button').nth(2)
-    await third.focus()
-    await page.keyboard.press('Enter')
-    await expect(third).toHaveAttribute('aria-pressed', 'true')
+    const workflow = page.getByRole('list', { name: 'Workflow steps' })
+    await expect(workflow.getByRole('heading', { level: 3 })).toHaveCount(4)
+    await expect(workflow.getByRole('button')).toHaveCount(0)
     await expect(page.locator('.work-steps li p')).toHaveCount(4)
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
     await page.screenshot({

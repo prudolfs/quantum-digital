@@ -18,7 +18,7 @@ const revealTargets = [
   '.about-intro-note',
   '.work-section-intro',
   '.work-applications > section',
-  '.work-steps > li',
+  '.work-steps',
   '.work-evidence-grid > figure',
   '.work-decisions > li',
   '.service-process > li',

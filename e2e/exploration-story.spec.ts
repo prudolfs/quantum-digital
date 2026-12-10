@@ -50,11 +50,11 @@ for (const story of stories) {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       story.headline,
     )
-    await expect(page.locator('.work-steps button')).toHaveCount(story.steps)
-    const last = page.locator('.work-steps button').last()
-    await last.focus()
-    await page.keyboard.press('Enter')
-    await expect(last).toHaveAttribute('aria-pressed', 'true')
+    const workflow = page.getByRole('list', { name: 'Workflow steps' })
+    await expect(workflow.getByRole('heading', { level: 3 })).toHaveCount(
+      story.steps,
+    )
+    await expect(workflow.getByRole('button')).toHaveCount(0)
     await expect(page.locator('.work-steps li p')).toHaveCount(story.steps)
     if (story.repository)
       await expect(

@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright'
 
 const path = '/work/finance-document-assistant'
 
-test('finance story stays readable with reduced motion and its walkthrough works by keyboard', async ({
+test('finance story and its walkthrough stay readable with reduced motion', async ({
   page,
 }, testInfo) => {
   const requests: string[] = []
@@ -17,12 +17,12 @@ test('finance story stays readable with reduced motion and its walkthrough works
     'data-model-stage',
     'static',
   )
-  await expect(page.locator('.work-steps li')).toHaveCount(4)
-  await page.getByRole('button', { name: '03 Ask a question.' }).focus()
-  await page.keyboard.press('Enter')
+  const workflow = page.getByRole('list', { name: 'Workflow steps' })
+  await expect(workflow.getByRole('listitem')).toHaveCount(4)
   await expect(
-    page.getByRole('button', { name: '03 Ask a question.' }),
-  ).toHaveAttribute('aria-pressed', 'true')
+    workflow.getByRole('heading', { name: 'Ask a question.' }),
+  ).toBeVisible()
+  await expect(workflow.getByRole('button')).toHaveCount(0)
   await expect(page.locator('.work-steps li p')).toHaveCount(4)
   await page.locator('#inside-product').scrollIntoViewIfNeeded()
   await expect(

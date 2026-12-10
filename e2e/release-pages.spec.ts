@@ -76,6 +76,11 @@ test('every homepage work card reaches its complete published story', async ({
     await link.click()
     await expect(page).toHaveURL(new RegExp(`/work/${study.slug}$`))
     await expect(page.locator('.work-hero .eyebrow')).toContainText(study.title)
-    await expect(page.locator('.work-steps button').first()).toBeVisible()
+    await expect(
+      page
+        .getByRole('list', { name: 'Workflow steps' })
+        .getByRole('heading')
+        .first(),
+    ).toBeVisible()
   }
 })

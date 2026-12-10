@@ -2696,47 +2696,117 @@ nav {
   align-self: end;
   margin-bottom: 4px;
 }
+.work-workflow {
+  border-block: 1px solid var(--color-border);
+  background: var(--color-surface);
+  scroll-margin-top: 72px;
+}
 .work-steps {
+  --step-gap: clamp(24px, 3vw, 44px);
+  --step-marker: 40px;
+  --step-line: color-mix(in srgb, var(--color-brand) 30%, var(--color-border));
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px;
+  gap: var(--step-gap);
   padding: 0;
   margin: 0;
   list-style: none;
 }
-.work-steps[data-steps='6'] {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.work-step {
+  position: relative;
+  min-width: 0;
 }
-.work-steps li {
-  border-top: 1px solid var(--color-border);
-  padding-top: 22px;
+.work-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(var(--step-marker) / 2);
+  inset-inline: var(--step-marker) calc(-1 * var(--step-gap));
+  block-size: 1px;
+  background: var(--step-line);
+  pointer-events: none;
 }
-.work-steps li[data-selected='true'] {
-  border-color: var(--color-portal-gold);
+.work-story .work-step-heading {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  margin: 0;
+  color: var(--color-white);
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  line-height: 1.18;
+}
+.work-step-number {
+  display: grid;
+  place-items: center;
+  inline-size: var(--step-marker);
+  aspect-ratio: 1;
+  border: 1px solid var(--step-line);
+  border-radius: 50%;
+  color: var(--color-action-secondary);
+  background: var(--color-surface);
+  font: 0.875rem var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.work-step p {
+  margin-block-start: 10px;
+  max-inline-size: 50ch;
+  line-height: 1.65;
+}
+@media (width > 1000px) {
+  .work-steps[data-steps='1'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .work-steps[data-steps='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .work-steps:is([data-steps='3'], [data-steps='5'], [data-steps='6']) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .work-steps:is([data-steps='5'], [data-steps='6'])
+    .work-step:nth-child(3n)::before {
+    display: none;
+  }
+}
+@media (700px < width <= 1000px) {
+  .work-steps:not([data-steps='1']) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .work-steps[data-steps='1'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .work-step:nth-child(2n)::before {
+    display: none;
+  }
+}
+@media (width <= 700px) {
+  .work-steps {
+    --step-gap: 28px;
+    --step-marker: 36px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .work-step {
+    --step-inset: 14px;
+  }
+  .work-story .work-step-heading {
+    grid-template-columns: var(--step-marker) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--step-inset);
+  }
+  .work-step:not(:last-child)::before {
+    inset-block: var(--step-marker) calc(-1 * var(--step-gap));
+    inset-inline: calc(var(--step-marker) / 2) auto;
+    inline-size: 1px;
+    block-size: auto;
+  }
+  .work-step p {
+    margin-inline-start: calc(var(--step-marker) + var(--step-inset));
+  }
 }
 .work-number {
   display: block;
   font-size: 0.875rem;
   color: var(--color-portal-gold);
 }
-.work-steps button {
-  display: block;
-  width: 100%;
-  text-align: left;
-  cursor: pointer;
-  background: none;
-  border: 0;
-  padding: 0;
-  color: var(--color-white);
-}
-.work-step-title {
-  display: block;
-  font-size: 1.625rem;
-  letter-spacing: -0.035em;
-  line-height: 1.12;
-  margin-block: 28px 16px;
-}
-.work-steps p,
+.work-step p,
 .work-evidence figcaption p,
 .work-related p {
   font-size: 1rem;
@@ -2875,9 +2945,6 @@ nav {
   .work-section-intro {
     gap: 32px;
   }
-  .work-steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .work-decisions li {
     grid-template-columns: 42px 1fr 1fr;
     gap: 22px;
@@ -2931,13 +2998,6 @@ nav {
   .work-section-intro h2 {
     margin-bottom: 20px;
   }
-  .work-steps {
-    gap: 24px;
-  }
-  .work-step-title {
-    font-size: 1.4375rem;
-    margin-top: 20px;
-  }
   .work-evidence-grid,
   .work-related {
     grid-template-columns: minmax(0, 1fr);
@@ -2971,15 +3031,6 @@ nav {
   .work-hero h1 span {
     display: inline-block;
     max-width: 9ch;
-  }
-  .work-steps {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 1000px) {
-  .work-steps[data-steps='6'] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

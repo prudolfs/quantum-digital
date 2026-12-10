@@ -1,5 +1,4 @@
 import { FaqItem } from './faq-item'
-import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowDown, ArrowLeft, ArrowUpRight, MessageSquare } from 'lucide-react'
 import type { ManagedCaseStudy } from '../../shared/content'
@@ -62,37 +61,39 @@ function Applications({ story }: { story: Story }) {
 }
 
 function Workflow({ story }: { story: Story }) {
-  const [selected, setSelected] = useState(0)
   return (
     <section
-      className="work-section section-shell"
+      className="work-section work-workflow"
       id="workflow"
       aria-labelledby="workflow-heading"
     >
-      <SectionHeading
-        number="01"
-        label="The workflow"
-        heading={story.workflowHeading}
-        intro={story.workflowIntro}
-        id="workflow-heading"
-      />
-      <ol className="work-steps" data-steps={story.steps.length}>
-        {story.steps.map((step, index) => (
-          <li key={step.title} data-selected={selected === index}>
-            <button
-              type="button"
-              aria-pressed={selected === index}
-              onClick={() => setSelected(index)}
-            >
-              <span className="work-number">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <span className="work-step-title">{step.title}</span>
-            </button>
-            <p>{step.description}</p>
-          </li>
-        ))}
-      </ol>
+      <div className="section-shell">
+        <SectionHeading
+          number="01"
+          label="The workflow"
+          heading={story.workflowHeading}
+          intro={story.workflowIntro}
+          id="workflow-heading"
+        />
+        <ol
+          className="work-steps"
+          data-steps={story.steps.length}
+          role="list"
+          aria-label="Workflow steps"
+        >
+          {story.steps.map((step, index) => (
+            <li className="work-step" key={step.title}>
+              <h3 className="work-step-heading">
+                <span className="work-step-number" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span>{step.title}</span>
+              </h3>
+              <p>{step.description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   )
 }
