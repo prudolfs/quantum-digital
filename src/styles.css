@@ -1093,10 +1093,6 @@ nav {
   font-size: 1rem;
   margin-top: 20px;
 }
-.privacy-page {
-  max-width: 68rem;
-  margin-inline: auto;
-}
 .privacy-header {
   padding: clamp(24px, 5vw, 64px) clamp(20px, 5vw, 64px);
   margin-bottom: clamp(32px, 5vw, 64px);
