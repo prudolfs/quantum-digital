@@ -93,7 +93,8 @@ export function HorizontalSection({
     const gap = parseFloat(getComputedStyle(row).columnGap)
     const stride = row.firstElementChild.getBoundingClientRect().width + gap
     const target = byPage
-      ? row.scrollLeft + direction * (row.clientWidth + gap)
+      ? row.scrollLeft +
+        direction * Math.round(row.clientWidth / stride) * stride
       : (Math.round(row.scrollLeft / stride) + direction) * stride
     const next = Math.max(0, Math.min(layout.distance, target))
     if (layout.pinned) {

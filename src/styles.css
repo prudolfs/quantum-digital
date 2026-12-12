@@ -886,6 +886,18 @@ nav {
   position: sticky;
 }
 .horizontal-track {
+  /* The fade occupies the gutter beyond the aligned cards. */
+  --gutter: 20px;
+  margin: 24px calc(-1 * var(--gutter)) 0;
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black calc(var(--gutter) - 4px),
+    black calc(100% - var(--gutter) + 4px),
+    transparent
+  );
   display: flex;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -895,6 +907,7 @@ nav {
   padding-bottom: 16px;
 }
 .horizontal-track:focus-visible {
+  mask-image: none;
   outline-offset: -2px;
 }
 .horizontal-track > * {
@@ -922,9 +935,6 @@ nav {
 .work-controls {
   display: flex;
   gap: 8px;
-}
-.horizontal-track {
-  margin-top: 24px;
 }
 .work-card h3 {
   min-height: 2.5em;

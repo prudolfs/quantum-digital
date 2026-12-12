@@ -1,6 +1,6 @@
 import { FaqItem } from './faq-item'
 import { Link } from '@tanstack/react-router'
-import { ArrowDown, ArrowLeft, ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import type { ManagedCaseStudy } from '../../shared/content'
 import type { WorkStory as Story } from '../../shared/work-story'
 import { ActionIcon } from './action-icon'
@@ -175,7 +175,7 @@ function RelatedWork({ related }: { related: ManagedCaseStudy[] }) {
           <Link key={entry.slug} to="/work/$slug" params={{ slug: entry.slug }}>
             <span className="work-related-title">
               {entry.title}
-              <ActionIcon icon={ArrowUpRight} />
+              <ActionIcon icon={ArrowRight} />
             </span>
             <p>{entry.summary}</p>
           </Link>

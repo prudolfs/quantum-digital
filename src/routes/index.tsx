@@ -1,6 +1,6 @@
 import { ActionIcon } from '@/components/action-icon'
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { ChatLink } from '@/components/chat-link'
 import { ConversationSection } from '@/components/conversation-section'
 import { HorizontalSection } from '@/components/horizontal-section'
@@ -63,7 +63,7 @@ function HomePage() {
             ) : (
               <div className="work-empty">
                 <span className="work-empty__mark" aria-hidden="true">
-                  ↗
+                  →
                 </span>
                 <div>
                   <h3>Case studies are on the way.</h3>
@@ -158,7 +158,7 @@ function HomePage() {
               explicit, and build towards something people can use.
             </p>
             <Link className="text-link" to="/about">
-              Get to know the approach <ActionIcon icon={ArrowUpRight} />
+              Get to know the approach <ActionIcon icon={ArrowRight} />
             </Link>
           </div>
         </div>

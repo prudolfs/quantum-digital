@@ -1,5 +1,10 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowDown, ArrowUpRight, MessageSquare } from 'lucide-react'
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  MessageSquare,
+} from 'lucide-react'
 import { profileLinks } from '@/content/site'
 import {
   aboutIntroduction,
@@ -132,7 +137,7 @@ function AboutPage() {
                       params={{ slug: example.slug }}
                     >
                       {example.title}
-                      <ActionIcon icon={ArrowUpRight} />
+                      <ActionIcon icon={ArrowRight} />
                     </Link>
                   )}
                 </section>
@@ -168,7 +173,7 @@ function AboutPage() {
               >
                 <h3>
                   {study.title}
-                  <ActionIcon icon={ArrowUpRight} />
+                  <ActionIcon icon={ArrowRight} />
                 </h3>
                 <p className="body-copy">{entry.description}</p>
               </Link>

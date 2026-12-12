@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { workArtBySlug } from '@/lib/work-model-config'
 import type { CaseStudy } from '@/content/site'
 import { ActionIcon } from '@/components/action-icon'
@@ -41,7 +41,7 @@ export function WorkCard({ study }: { study: CaseStudy }) {
         <CardFooter>
           <span className="text-link">
             Read the case study
-            <ActionIcon icon={ArrowUpRight} />
+            <ActionIcon icon={ArrowRight} />
           </span>
         </CardFooter>
       </Card>

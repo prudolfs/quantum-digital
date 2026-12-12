@@ -4,7 +4,7 @@ import type { FunctionReturnType } from 'convex/server'
 import type { DateRange } from 'react-day-picker'
 import { format } from 'date-fns'
 import {
-  ArrowUpRight,
+  ArrowRight,
   CalendarDays,
   Check,
   Copy,
@@ -329,7 +329,7 @@ export function AdminInbox({
                     onClick={() => setSelected(inquiry)}
                   >
                     View inquiry
-                    <ArrowUpRight data-icon="inline-end" />
+                    <ArrowRight data-icon="inline-end" />
                   </Button>
                   <div className="flex items-center gap-2">
                     {inquiry.hasSummary && (

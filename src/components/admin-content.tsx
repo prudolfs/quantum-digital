@@ -455,7 +455,7 @@ export function ContentEditor({
             target="_blank"
             rel="noreferrer"
           >
-            View published page ↗
+            View published page →
           </a>
         )}
     </div>
