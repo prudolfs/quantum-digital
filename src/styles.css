@@ -1075,6 +1075,86 @@ nav {
   font-size: 1rem;
   margin-top: 20px;
 }
+.privacy-page {
+  max-width: 68rem;
+  margin-inline: auto;
+}
+.privacy-header {
+  padding: clamp(24px, 5vw, 64px) clamp(20px, 5vw, 64px);
+  margin-bottom: clamp(32px, 5vw, 64px);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: linear-gradient(115deg, var(--color-surface), transparent);
+  overflow: hidden;
+}
+.privacy-header .display-title {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+}
+.privacy-layout {
+  display: grid;
+  grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 88px);
+}
+.privacy-contents {
+  display: block;
+  padding: 18px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  font-size: 0.9375rem;
+}
+.privacy-contents h2 {
+  margin-bottom: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-ice);
+}
+.privacy-contents a {
+  display: block;
+  padding-block: 8px;
+  line-height: 1.4;
+}
+.privacy-contents a:is(:hover, :focus-visible) {
+  color: var(--color-ice);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.privacy-sections section {
+  padding-block: clamp(24px, 4vw, 42px);
+  border-top: 1px solid var(--color-border);
+}
+.privacy-sections .section-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.privacy-sections .body-copy {
+  max-width: 65ch;
+  margin-top: 16px;
+  font-size: 1rem;
+}
+.privacy-sections .body-copy a {
+  color: var(--color-ice);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.privacy-sections .analytics-preferences-link {
+  margin-top: 20px;
+}
+@media (min-width: 761px) and (min-height: 620px) {
+  .privacy-contents {
+    position: sticky;
+    top: 128px;
+  }
+}
+@media (max-width: 760px) {
+  .page-content:has(> .privacy-page) {
+    padding-top: 116px;
+  }
+  .privacy-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .case-study {
   max-width: 52rem;
   margin: 24px auto;
@@ -3207,8 +3287,15 @@ nav {
   background: var(--color-surface);
   box-shadow: 0 12px 40px rgb(0 0 0 / 35%);
 }
-.analytics-consent h2 {
+.analytics-consent-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
   margin: 0 0 12px;
+}
+.analytics-consent h2 {
+  margin: 0;
   color: var(--color-ice);
   font-size: 1.125rem;
   font-weight: 500;

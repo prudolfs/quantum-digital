@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link, useRouterState } from '@tanstack/react-router'
+import { X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   analyticsAllowed,
@@ -20,8 +21,12 @@ export function AnalyticsPreferencesButton() {
     <button
       type="button"
       className="analytics-preferences-link"
-      onClick={() =>
-        window.dispatchEvent(new Event('qd:analytics-preferences'))
+      onClick={(event) =>
+        window.dispatchEvent(
+          new CustomEvent('qd:analytics-preferences', {
+            detail: event.currentTarget,
+          }),
+        )
       }
     >
       Cookie preferences
@@ -41,13 +46,14 @@ export function SiteAnalytics() {
   )
   const previous = useRef<string | undefined>(undefined)
   const [preferencesOpen, setPreferencesOpen] = useState(false)
+  const [dismissed, setDismissed] = useState(false)
   const panel = useRef<HTMLElement>(null)
   const returnFocus = useRef<HTMLElement | null>(null)
   useEffect(() => {
-    const open = () => {
+    const open = (event: Event) => {
       returnFocus.current =
-        document.activeElement instanceof HTMLElement
-          ? document.activeElement
+        event instanceof CustomEvent && event.detail instanceof HTMLElement
+          ? event.detail
           : null
       setPreferencesOpen(true)
     }
@@ -55,7 +61,7 @@ export function SiteAnalytics() {
     return () => window.removeEventListener('qd:analytics-preferences', open)
   }, [])
   useEffect(() => {
-    if (preferencesOpen) panel.current?.focus()
+    if (preferencesOpen) panel.current?.focus({ preventScroll: true })
   }, [preferencesOpen])
   useEffect(() => {
     if (consent !== 'accepted') {
@@ -67,8 +73,11 @@ export function SiteAnalytics() {
     captureAnalytics('$pageview')
   }, [pathname, consent])
   const close = () => {
+    setDismissed(true)
     setPreferencesOpen(false)
-    if (returnFocus.current?.isConnected) returnFocus.current.focus()
+    if (returnFocus.current?.isConnected)
+      returnFocus.current.focus({ preventScroll: true })
+    returnFocus.current = null
   }
   const choose = (choice: 'accepted' | 'rejected') => {
     setAnalyticsConsent(choice)
@@ -77,7 +86,8 @@ export function SiteAnalytics() {
   if (!analyticsConfigured || consent === null || !analyticsPath(pathname))
     return null
   const available = analyticsAllowed()
-  if (!preferencesOpen && (consent !== 'unknown' || !available)) return null
+  if (!preferencesOpen && (dismissed || consent !== 'unknown' || !available))
+    return null
   return (
     <section
       ref={panel}
@@ -86,10 +96,21 @@ export function SiteAnalytics() {
       aria-labelledby="analytics-consent-title"
       className={`analytics-consent${pathname === '/chat' ? ' analytics-consent--chat' : ''}`}
       onKeyDown={(event) => {
-        if (event.key === 'Escape' && preferencesOpen) close()
+        if (event.key === 'Escape') close()
       }}
     >
-      <h2 id="analytics-consent-title">Analytics cookies</h2>
+      <div className="analytics-consent-header">
+        <h2 id="analytics-consent-title">Analytics cookies</h2>
+        <Button
+          type="button"
+          size="icon"
+          variant="ghost"
+          aria-label="Close cookie preferences"
+          onClick={close}
+        >
+          <X aria-hidden="true" />
+        </Button>
+      </div>
       <p>
         Allow cookies for website analytics and error reporting, including
         visitor locations, referral sources, and inquiry steps.{' '}
@@ -110,15 +131,6 @@ export function SiteAnalytics() {
         >
           Accept analytics
         </Button>
-        {preferencesOpen ? (
-          <button
-            type="button"
-            className="analytics-preferences-link"
-            onClick={close}
-          >
-            Close
-          </button>
-        ) : null}
       </div>
     </section>
   )

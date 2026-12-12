@@ -6,7 +6,7 @@ test('work, service, and privacy pages reveal their own content', async ({
   for (const [url, selector] of [
     ['/work/finance-document-assistant', '.work-decisions > li'],
     ['/services/product-development', '.work-steps'],
-    ['/privacy', '.case-study > section'],
+    ['/privacy', '.privacy-sections > section'],
   ]) {
     await page.goto(url)
     const content = page.locator(selector).last()

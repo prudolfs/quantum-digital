@@ -429,6 +429,36 @@ test('tracks inline contact request, draft review and confirmed submission', asy
   ).toBe(true)
 })
 
+test('closes cookie preferences and restores focus without scrolling to the footer', async ({
+  page,
+}) => {
+  await interceptAnalytics(page)
+  await page.goto('/privacy')
+  const dialog = page.getByRole('dialog', { name: 'Analytics cookies' })
+  await dialog.getByRole('button', { name: 'Close cookie preferences' }).click()
+  await expect(dialog).toHaveCount(0)
+  expect(
+    await page.evaluate(() => localStorage.getItem('qd-analytics-consent:v1')),
+  ).toBeNull()
+
+  const footerTrigger = page
+    .getByRole('button', { name: 'Cookie preferences', exact: true })
+    .last()
+  for (const action of ['Close cookie preferences', 'Reject analytics']) {
+    await footerTrigger.evaluate((element) => {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      element.focus({ preventScroll: true })
+    })
+    await page.keyboard.press('Enter')
+    await expect(dialog).toBeFocused()
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+    await dialog.getByRole('button', { name: action }).click()
+    await expect(dialog).toHaveCount(0)
+    await expect(footerTrigger).toBeFocused()
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+  }
+})
+
 test('rejects tracking, remembers consent, and clears cookies when consent is withdrawn', async ({
   page,
 }) => {

@@ -26,7 +26,7 @@ test('public page containers remain centered', async ({ page }) => {
   for (const [path, selector] of [
     ['/', '.hero-layout'],
     ['/about', '.work-hero > .section-shell'],
-    ['/privacy', '.case-study'],
+    ['/privacy', '.privacy-page'],
     ...caseStudies.map((study) => [
       `/work/${study.slug}`,
       '.work-hero > .section-shell',
