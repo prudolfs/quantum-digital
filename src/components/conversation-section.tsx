@@ -8,11 +8,10 @@ import {
   type ReactNode,
 } from 'react'
 import { animate } from 'motion/react'
-import { Link } from '@tanstack/react-router'
-import { MessageSquare } from 'lucide-react'
-import { ActionIcon } from '@/components/action-icon'
+import { ArrowUpRight } from 'lucide-react'
 import { ChatLink } from '@/components/chat-link'
 import { Button } from '@/components/ui/button'
+import { profileLinks } from '@/content/site'
 
 const Experience = lazy(() => import('@/components/conversation-experience'))
 
@@ -141,15 +140,19 @@ export function ConversationSection({
           {children ?? (
             <>
               <ChatLink />
-              <Button
-                render={<Link to="/chat" />}
-                nativeButton={false}
-                role="link"
-                variant="outline"
-                size="lg"
-              >
-                Visit the chat page <ActionIcon icon={MessageSquare} />
-              </Button>
+              {profileLinks.map(({ label, url }) => (
+                <Button
+                  key={url}
+                  render={<a href={url} />}
+                  nativeButton={false}
+                  role="link"
+                  variant="outline"
+                  size="lg"
+                >
+                  {label}{' '}
+                  <ArrowUpRight aria-hidden="true" data-icon="inline-end" />
+                </Button>
+              ))}
             </>
           )}
         </div>

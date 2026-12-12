@@ -1,11 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  MessageSquare,
-} from 'lucide-react'
-import { profileLinks } from '@/content/site'
+import { ArrowDown, ArrowRight, MessageSquare } from 'lucide-react'
 import {
   aboutIntroduction,
   careerJourney,
@@ -14,9 +8,7 @@ import {
 } from '@/content/about'
 import { loadPublishedContent } from '@/server/content'
 import { ActionIcon } from '@/components/action-icon'
-import { ChatLink } from '@/components/chat-link'
 import { ConversationSection } from '@/components/conversation-section'
-import { Button } from '@/components/ui/button'
 import { WorkModel } from '@/components/work-model'
 import { aboutModelArt } from '@/lib/about-model-config'
 import { pageHead } from '@/lib/seo'
@@ -186,22 +178,7 @@ function AboutPage() {
         id="about-closing"
         eyebrow="Your next product"
         description="Tell me about the people, the problem, and what a useful first version could do."
-      >
-        <ChatLink />
-        {profileLinks.map((profile) => (
-          <Button
-            key={profile.url}
-            render={<a href={profile.url} />}
-            nativeButton={false}
-            role="link"
-            variant="outline"
-            size="lg"
-          >
-            {profile.label}{' '}
-            <ArrowUpRight aria-hidden="true" data-icon="inline-end" />
-          </Button>
-        ))}
-      </ConversationSection>
+      />
     </article>
   )
 }
