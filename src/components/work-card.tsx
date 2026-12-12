@@ -40,7 +40,8 @@ export function WorkCard({ study }: { study: CaseStudy }) {
         </CardContent>
         <CardFooter>
           <span className="text-link">
-            Read the case study <ActionIcon icon={ArrowUpRight} />
+            Read the case study
+            <ActionIcon icon={ArrowUpRight} />
           </span>
         </CardFooter>
       </Card>

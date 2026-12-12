@@ -753,12 +753,11 @@ nav {
 }
 .work-card [data-slot='card-footer'] {
   margin-inline: 24px;
+}
+.work-card [data-slot='card-footer'],
+.service-detail-link {
   padding: 14px 0 16px;
   border-top: 1px solid var(--color-border);
-}
-.work-card .text-link {
-  width: 100%;
-  justify-content: space-between;
 }
 .work-card:is(:hover, :focus-visible) .text-link {
   color: var(--color-brand);
@@ -832,10 +831,11 @@ nav {
   border-radius: 4px;
 }
 .service-card__body {
+  --service-card-padding: 32px;
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 32px;
+  padding: var(--service-card-padding);
 }
 .service-card .eyebrow {
   font-size: 0.875rem;
@@ -849,8 +849,16 @@ nav {
 .service-detail {
   font: 0.875rem/1.8 var(--font-mono);
   color: var(--color-muted);
-  border-top: 1px solid var(--color-border);
-  padding-top: 20px;
+}
+.work-card .text-link,
+.service-detail-link {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  text-align: start;
+}
+.service-detail-link {
+  margin-block: 18px calc(-1 * var(--service-card-padding));
 }
 /* Share content rows within each desktop pair, including wrapped copy. */
 @supports (grid-template-rows: subgrid) {
@@ -1468,7 +1476,7 @@ nav {
     margin-top: 32px;
   }
   .service-card__body {
-    padding: 28px;
+    --service-card-padding: 28px;
   }
   .service-card__visual {
     height: 200px;
@@ -2729,9 +2737,6 @@ nav {
   width: 100%;
   height: auto;
   border-radius: 16px;
-}
-.service-detail-link {
-  margin-top: 18px;
 }
 .service-illustration .work-model-host {
   overflow: hidden;

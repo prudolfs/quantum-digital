@@ -99,33 +99,36 @@ function HomePage() {
             </p>
           </div>
           <div className="service-grid">
-            {services.map((service) => (
-              <article className="service-card" key={service.id}>
-                <div className="service-card__visual">
-                  <span className="service-number">{service.number}</span>
-                  <ServiceArt theme={service.art} />
-                  <span className="illustration-caption">
-                    Conceptual illustration
-                  </span>
-                </div>
-                <div className="service-card__body">
-                  <p className="eyebrow">{service.theme}</p>
-                  <h3>{service.title}</h3>
-                  <p className="body-copy">{service.description}</p>
-                  <p className="service-detail">{service.detail}</p>
-                  {servicePageRoute(service) && (
-                    <Link
-                      className="text-link service-detail-link"
-                      to="/services/$slug"
-                      params={{ slug: servicePageRoute(service)!.slug }}
-                    >
-                      Explore {servicePageRoute(service)!.label.toLowerCase()}
-                      <ActionIcon icon={ArrowRight} />
-                    </Link>
-                  )}
-                </div>
-              </article>
-            ))}
+            {services.map((service) => {
+              const route = servicePageRoute(service)
+              return (
+                <article className="service-card" key={service.id}>
+                  <div className="service-card__visual">
+                    <span className="service-number">{service.number}</span>
+                    <ServiceArt theme={service.art} />
+                    <span className="illustration-caption">
+                      Conceptual illustration
+                    </span>
+                  </div>
+                  <div className="service-card__body">
+                    <p className="eyebrow">{service.theme}</p>
+                    <h3>{service.title}</h3>
+                    <p className="body-copy">{service.description}</p>
+                    <p className="service-detail">{service.detail}</p>
+                    {route && (
+                      <Link
+                        className="text-link service-detail-link"
+                        to="/services/$slug"
+                        params={{ slug: route.slug }}
+                      >
+                        Explore {route.label.toLowerCase()}
+                        <ActionIcon icon={ArrowRight} />
+                      </Link>
+                    )}
+                  </div>
+                </article>
+              )
+            })}
           </div>
         </div>
       </section>
