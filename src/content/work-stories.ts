@@ -7,16 +7,7 @@ import {
 } from './work-exploration-stories'
 import type { PublishedContent } from '../../shared/content'
 import type { WorkStory } from '../../shared/work-story'
-import {
-  accountingModelArt,
-  builderModelArt,
-  careModelArt,
-  financeModelArt,
-  researchModelArt,
-  servicesModelArt,
-  roboticsModelArt,
-  type WorkModelArt,
-} from '../lib/work-model-config'
+import { workArtBySlug } from '../lib/work-model-config'
 
 const financeStory: WorkStory = {
   headline: 'Ask the question.',
@@ -250,13 +241,11 @@ const accountingStory: WorkStory = {
 
 type Presentation = {
   story: WorkStory
-  art: WorkModelArt
   related: string[]
 }
 const presentations: Record<string, Presentation> = {
   'guided-business-builder': {
     story: builderStory,
-    art: builderModelArt,
     related: [
       'research-workflow',
       'finance-document-assistant',
@@ -266,7 +255,6 @@ const presentations: Record<string, Presentation> = {
   },
   'robotics-lab': {
     story: roboticsStory,
-    art: roboticsModelArt,
     related: [
       'service-operations-copilot',
       'finance-document-assistant',
@@ -276,7 +264,6 @@ const presentations: Record<string, Presentation> = {
   },
   'service-operations-copilot': {
     story: servicesStory,
-    art: servicesModelArt,
     related: [
       'care-coordination',
       'research-workflow',
@@ -286,7 +273,6 @@ const presentations: Record<string, Presentation> = {
   },
   'research-workflow': {
     story: researchStory,
-    art: researchModelArt,
     related: [
       'guided-business-builder',
       'finance-document-assistant',
@@ -296,7 +282,6 @@ const presentations: Record<string, Presentation> = {
   },
   'finance-document-assistant': {
     story: financeStory,
-    art: financeModelArt,
     related: [
       'accounting-workflows',
       'research-workflow',
@@ -306,7 +291,6 @@ const presentations: Record<string, Presentation> = {
   },
   'care-coordination': {
     story: careStory,
-    art: careModelArt,
     related: [
       'service-operations-copilot',
       'accounting-workflows',
@@ -316,7 +300,6 @@ const presentations: Record<string, Presentation> = {
   },
   'accounting-workflows': {
     story: accountingStory,
-    art: accountingModelArt,
     related: [
       'finance-document-assistant',
       'care-coordination',
@@ -337,5 +320,5 @@ export function findPublishedWork(content: PublishedContent, slug: string) {
         presentation.related.includes(entry.slug),
       )
     : []
-  return { study, story, related, art: presentation?.art }
+  return { study, story, related, art: workArtBySlug[slug] }
 }

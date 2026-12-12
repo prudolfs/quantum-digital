@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useMotionValueEvent, useScroll } from 'motion/react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { Button } from './ui/button'
 
 const pinTop = 104
 
@@ -12,7 +14,7 @@ export function HorizontalSection({
   id: string
   heading: string
   className?: string
-  children: ReactNode
+  children: (controls: ReactNode) => ReactNode
 }) {
   const runway = useRef<HTMLDivElement>(null)
   const panel = useRef<HTMLDivElement>(null)
@@ -22,6 +24,7 @@ export function HorizontalSection({
     distance: 0,
     height: 0,
   })
+  const [edges, setEdges] = useState({ start: true, end: true })
   const { scrollY } = useScroll()
   const sync = () => {
     if (!layout.pinned || !track.current || !runway.current) return
@@ -43,10 +46,12 @@ export function HorizontalSection({
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     let disposed = false
     const updateEdges = () => {
-      row.style.setProperty('--scroll-left', `${Math.max(0, row.scrollLeft)}px`)
-      row.style.setProperty(
-        '--scroll-right',
-        `${Math.max(0, row.scrollWidth - row.clientWidth - row.scrollLeft)}px`,
+      const start = row.scrollLeft <= 1
+      const end = row.scrollWidth - row.clientWidth - row.scrollLeft <= 1
+      setEdges((previous) =>
+        previous.start === start && previous.end === end
+          ? previous
+          : { start, end },
       )
     }
     const measure = () => {
@@ -82,6 +87,52 @@ export function HorizontalSection({
   }, [])
   useEffect(sync, [layout])
 
+  const move = (direction: number, byPage = false) => {
+    const row = track.current
+    if (!row?.firstElementChild || !runway.current) return
+    const gap = parseFloat(getComputedStyle(row).columnGap)
+    const stride = row.firstElementChild.getBoundingClientRect().width + gap
+    const target = byPage
+      ? row.scrollLeft + direction * (row.clientWidth + gap)
+      : (Math.round(row.scrollLeft / stride) + direction) * stride
+    const next = Math.max(0, Math.min(layout.distance, target))
+    if (layout.pinned) {
+      window.scrollTo({
+        top:
+          runway.current.getBoundingClientRect().top +
+          window.scrollY -
+          pinTop +
+          next,
+        behavior: 'instant',
+      })
+    } else {
+      row.scrollTo({ left: next, behavior: 'instant' })
+    }
+  }
+
+  const controls = layout.distance > 0 && (
+    <div className="work-controls">
+      <Button
+        variant="outline"
+        size="icon"
+        aria-label="Previous project"
+        disabled={edges.start}
+        onClick={() => move(-1)}
+      >
+        <ArrowLeft />
+      </Button>
+      <Button
+        variant="outline"
+        size="icon"
+        aria-label="Next project"
+        disabled={edges.end}
+        onClick={() => move(1)}
+      >
+        <ArrowRight />
+      </Button>
+    </div>
+  )
+
   return (
     <section
       id={id}
@@ -115,24 +166,7 @@ export function HorizontalSection({
                   : 0
             if (!direction) return
             event.preventDefault()
-            const pageWidth =
-              track.current.clientWidth +
-              parseFloat(getComputedStyle(track.current).columnGap)
-            const next = Math.max(
-              0,
-              Math.min(
-                layout.distance,
-                track.current.scrollLeft + direction * pageWidth,
-              ),
-            )
-            window.scrollTo({
-              top:
-                runway.current.getBoundingClientRect().top +
-                scrollY.get() -
-                pinTop +
-                next,
-              behavior: 'instant',
-            })
+            move(direction, true)
           }}
           onFocusCapture={(event) => {
             if (
@@ -157,7 +191,7 @@ export function HorizontalSection({
             })
           }}
         >
-          {children}
+          {children(controls)}
         </div>
       </div>
     </section>

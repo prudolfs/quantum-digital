@@ -31,48 +31,54 @@ function HomePage() {
     <>
       <Hero description={settings.heroDescription} />
       <HorizontalSection id="work" heading="work-heading">
-        <div className="section-shell">
-          <div className="section-intro">
-            <p className="eyebrow">01 / Selected work</p>
-            <h2 id="work-heading" className="marketing-title">
-              The work behind
-              <br />
-              the words.
-            </h2>
-            <p className="body-copy">
-              Mobile products, business workflows, and practical AI. A closer
-              look at what each application needed and how the work came
-              together.
-            </p>
-          </div>
-          {caseStudies.length ? (
-            <div
-              className="work-grid horizontal-track"
-              tabIndex={0}
-              role="region"
-              aria-label="Selected work cards"
-            >
-              {caseStudies.map((study) => (
-                <WorkCard key={study.slug} study={study} />
-              ))}
-            </div>
-          ) : (
-            <div className="work-empty">
-              <span className="work-empty__mark" aria-hidden="true">
-                ↗
-              </span>
-              <div>
-                <h3>Case studies are on the way.</h3>
-                <p className="body-copy">
-                  I’m preparing a selection of work with the context and details
-                  I can share publicly. In the meantime, we can discuss your
-                  project and relevant experience in a conversation.
-                </p>
-                <ChatLink />
+        {(controls) => (
+          <div className="section-shell">
+            <div className="section-intro">
+              <div className="work-intro-row">
+                <p className="eyebrow">01 / Selected work</p>
+                {controls}
               </div>
+              <h2 id="work-heading" className="marketing-title">
+                The work behind
+                <br />
+                the words.
+              </h2>
+              <p className="body-copy">
+                Mobile products, business workflows, and practical AI. A closer
+                look at what each application needed and how the work came
+                together.
+              </p>
             </div>
-          )}
-        </div>
+            {caseStudies.length ? (
+              <div
+                className="work-grid horizontal-track"
+                tabIndex={0}
+                role="region"
+                aria-label="Selected work cards"
+              >
+                {caseStudies.map((study) => (
+                  <WorkCard key={study.slug} study={study} />
+                ))}
+              </div>
+            ) : (
+              <div className="work-empty">
+                <span className="work-empty__mark" aria-hidden="true">
+                  ↗
+                </span>
+                <div>
+                  <h3>Case studies are on the way.</h3>
+                  <p className="body-copy">
+                    I’m preparing a selection of work with the context and
+                    details I can share publicly. In the meantime, we can
+                    discuss your project and relevant experience in a
+                    conversation.
+                  </p>
+                  <ChatLink />
+                </div>
+              </div>
+            )}
+          </div>
+        )}
       </HorizontalSection>
       <section
         id="services"

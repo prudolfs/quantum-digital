@@ -105,3 +105,13 @@ export const roboticsModelArt: WorkModelArt = {
   alt: 'A conceptual warehouse diorama with a gold forklift, storage racks, a blue route, and illustrative sensor rays.',
   caption: 'Conceptual warehouse illustration · simulated scene',
 }
+
+export const workArtBySlug: Partial<Record<string, WorkModelArt>> = {
+  'guided-business-builder': builderModelArt,
+  'robotics-lab': roboticsModelArt,
+  'service-operations-copilot': servicesModelArt,
+  'research-workflow': researchModelArt,
+  'finance-document-assistant': financeModelArt,
+  'care-coordination': careModelArt,
+  'accounting-workflows': accountingModelArt,
+}
