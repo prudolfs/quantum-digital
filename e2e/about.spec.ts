@@ -37,11 +37,13 @@ test('About explains the career journey, contributions and current work accessib
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/#experience$/)
   const closing = page.locator('#about-closing')
-  await expect(closing.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+  await expect(closing.getByRole('link')).toHaveCount(1)
+  const footer = page.getByRole('contentinfo')
+  await expect(footer.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
     'href',
     'https://github.com/prudolfs',
   )
-  await expect(closing.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+  await expect(footer.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
     'href',
     'https://www.linkedin.com/in/rudolfs-pukitis-33027a154',
   )

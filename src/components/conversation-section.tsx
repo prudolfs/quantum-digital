@@ -8,10 +8,7 @@ import {
   type ReactNode,
 } from 'react'
 import { animate } from 'motion/react'
-import { ArrowUpRight } from 'lucide-react'
 import { ChatLink } from '@/components/chat-link'
-import { Button } from '@/components/ui/button'
-import { profileLinks } from '@/content/site'
 
 const Experience = lazy(() => import('@/components/conversation-experience'))
 
@@ -136,26 +133,7 @@ export function ConversationSection({
           </span>
         </h2>
         <p className="body-copy">{description}</p>
-        <div className="action-row">
-          {children ?? (
-            <>
-              <ChatLink />
-              {profileLinks.map(({ label, url }) => (
-                <Button
-                  key={url}
-                  render={<a href={url} />}
-                  nativeButton={false}
-                  role="link"
-                  variant="outline"
-                  size="lg"
-                >
-                  {label}{' '}
-                  <ArrowUpRight aria-hidden="true" data-icon="inline-end" />
-                </Button>
-              ))}
-            </>
-          )}
-        </div>
+        <div className="action-row">{children ?? <ChatLink />}</div>
       </div>
       {enhance && host ? (
         <EffectsBoundary>

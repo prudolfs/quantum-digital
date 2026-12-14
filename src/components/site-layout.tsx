@@ -78,13 +78,21 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <p>© {new Date().getFullYear()} Quantum Digital.</p>
           <p className="footer-description">Product Engineering & Applied AI</p>
           <div className="footer-links">
-            {profileLinks.map((profile) => (
-              <a key={profile.url} href={profile.url}>
-                {profile.label}
-              </a>
-            ))}
-            <Link to="/privacy">Privacy</Link>
-            <AnalyticsPreferencesButton />
+            <div className="footer-profiles">
+              {profileLinks.map(({ label, url }) => (
+                <a key={url} href={url}>
+                  <span
+                    aria-hidden="true"
+                    style={{ maskImage: `url(/${label.toLowerCase()}.svg)` }}
+                  />
+                  {label}
+                </a>
+              ))}
+            </div>
+            <div className="footer-policies">
+              <Link to="/privacy">Privacy</Link>
+              <AnalyticsPreferencesButton />
+            </div>
           </div>
         </div>
       </footer>
