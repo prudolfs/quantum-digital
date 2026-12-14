@@ -1,1 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080"><rect width="1080" height="1080" rx="32" fill="#07182B"/><text x="72" y="82" font-family="Inter,Arial,sans-serif" font-size="34" fill="#F5B85B">RECONSTRUCTED WORKFLOW</text><text x="72" y="164" font-family="Inter,Arial,sans-serif" font-size="60" fill="#F7FBFF">A shared request.</text><rect x="130" y="224" width="820" height="650" rx="44" fill="#030812" stroke="#17334A" stroke-width="4"/><rect x="160" y="256" width="760" height="136" rx="24" fill="#0A2038"/><text x="194" y="304" font-family="Inter,Arial,sans-serif" font-size="38" fill="#8FA8BA">SENIOR</text><text x="194" y="359" font-family="Inter,Arial,sans-serif" font-size="48" fill="#F7FBFF">Shopping request created</text><rect x="160" y="418" width="760" height="136" rx="24" fill="#0A2038"/><text x="194" y="466" font-family="Inter,Arial,sans-serif" font-size="38" fill="#8FA8BA">FAMILY</text><text x="194" y="521" font-family="Inter,Arial,sans-serif" font-size="48" fill="#F7FBFF">Approved access to the request</text><rect x="160" y="580" width="760" height="136" rx="24" fill="#0A2038"/><text x="194" y="628" font-family="Inter,Arial,sans-serif" font-size="38" fill="#8FA8BA">HELPER</text><text x="194" y="683" font-family="Inter,Arial,sans-serif" font-size="48" fill="#F7FBFF">Request accepted</text><text x="166" y="800" font-family="Inter,Arial,sans-serif" font-size="40" fill="#CCE9FA">Conversation stays with the request.</text><path d="M540 894v50m-16-16 16 16 16-16" fill="none" stroke="#F5B85B" stroke-width="5"/><text x="72" y="1020" font-family="Inter,Arial,sans-serif" font-size="34" fill="#8FA8BA">Synthetic details · illustrative interface</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" font-family="Inter, Arial, sans-serif">
+  <title>A shared request — reconstructed workflow with synthetic details</title>
+  <rect x="0" y="0" width="1080" height="1080" rx="30" fill="#04111F"/>
+  <rect x="60" y="69" width="18" height="18" rx="9" fill="#F5B85B"/>
+  <text x="100" y="91" font-size="36" font-weight="600" fill="#39C5F6" text-anchor="start">Care coordination</text>
+  <text x="60" y="188" font-size="68" font-weight="600" fill="#F7FBFF" text-anchor="start">A shared request</text>
+  <path d="M133 326V695" stroke="#21445F" stroke-width="5"/>
+    <rect x="60" y="247" width="960" height="156" rx="24" fill="#0A2038"/>
+        <rect x="84" y="276" width="98" height="98" rx="49" fill="#103552"/>
+        <path transform="translate(107 299) scale(2.1666666666666665)" d="M17 7a5 5 0 1 1-10 0a5 5 0 1 1 10 0M3 22v-2a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6v2" fill="none" stroke="#39C5F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="218" y="311" font-size="43" font-weight="600" fill="#F7FBFF" text-anchor="start">Senior</text>
+        <text x="218" y="366" font-size="40" font-weight="400" fill="#A2BDCF" text-anchor="start">Requests help with shopping</text>
+<rect x="60" y="429" width="960" height="156" rx="24" fill="#0A2038"/>
+        <rect x="84" y="458" width="98" height="98" rx="49" fill="#103552"/>
+        <path transform="translate(107 481) scale(2.1666666666666665)" d="M13 8a4 4 0 1 1-8 0a4 4 0 1 1 8 0M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M17 4a4 4 0 0 1 0 8M18 15q4 1 4 6" fill="none" stroke="#39C5F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="218" y="493" font-size="43" font-weight="600" fill="#F7FBFF" text-anchor="start">Family</text>
+        <text x="218" y="548" font-size="40" font-weight="400" fill="#A2BDCF" text-anchor="start">Has permission to view the request</text>
+<rect x="60" y="611" width="960" height="156" rx="24" fill="#0A2038"/>
+        <rect x="84" y="640" width="98" height="98" rx="49" fill="#103552"/>
+        <path transform="translate(107 663) scale(2.1666666666666665)" d="M4 12l5 5L20 6" fill="none" stroke="#39C5F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="218" y="675" font-size="43" font-weight="600" fill="#F7FBFF" text-anchor="start">Helper</text>
+        <text x="218" y="730" font-size="40" font-weight="400" fill="#A2BDCF" text-anchor="start">Accepts the shopping request</text>
+    <rect x="60" y="817" width="960" height="133" rx="24" fill="#102B40"/>
+    <path transform="translate(108 855) scale(2.1666666666666665)" d="M5 3h14q3 0 3 3v10q0 3-3 3H9l-7 4V6q0-3 3-3ZM7 9h10M7 13h6" fill="none" stroke="#F5B85B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="204" y="899" font-size="40" font-weight="500" fill="#F7FBFF" text-anchor="start">One conversation for this request</text>
+  <text x="540" y="1020" font-size="34" font-weight="400" fill="#A2BDCF" text-anchor="middle">Reconstructed workflow · Synthetic details</text>
+</svg>

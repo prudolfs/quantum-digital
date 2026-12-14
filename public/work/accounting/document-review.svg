@@ -1,1 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080"><rect width="1080" height="1080" rx="32" fill="#07182B"/><text x="72" y="82" font-family="Inter,Arial,sans-serif" font-size="34" fill="#F5B85B">RECONSTRUCTED WORKFLOW</text><text x="72" y="164" font-family="Inter,Arial,sans-serif" font-size="60" fill="#F7FBFF">Document to details.</text><rect x="130" y="224" width="820" height="722" rx="44" fill="#030812" stroke="#17334A" stroke-width="4"/><text x="166" y="297" font-family="Inter,Arial,sans-serif" font-size="48" fill="#CCE9FA">Example receipt</text><text x="166" y="357" font-family="Inter,Arial,sans-serif" font-size="40" fill="#8FA8BA">Extracted information to inspect</text><rect x="160" y="402" width="760" height="136" rx="24" fill="#0A2038"/><text x="194" y="450" font-family="Inter,Arial,sans-serif" font-size="38" fill="#8FA8BA">SUPPLIER</text><text x="194" y="505" font-family="Inter,Arial,sans-serif" font-size="48" fill="#F7FBFF">Example supplier</text><rect x="160" y="566" width="760" height="136" rx="24" fill="#0A2038"/><text x="194" y="614" font-family="Inter,Arial,sans-serif" font-size="38" fill="#8FA8BA">TOTAL</text><text x="194" y="669" font-family="Inter,Arial,sans-serif" font-size="48" fill="#F7FBFF">EUR 35.40</text><rect x="160" y="730" width="760" height="136" rx="24" fill="#0A2038"/><text x="194" y="778" font-family="Inter,Arial,sans-serif" font-size="38" fill="#8FA8BA">DOCUMENT</text><text x="194" y="833" font-family="Inter,Arial,sans-serif" font-size="48" fill="#F7FBFF">Receipt</text><text x="72" y="1020" font-family="Inter,Arial,sans-serif" font-size="34" fill="#8FA8BA">Synthetic details · illustrative interface</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" font-family="Inter, Arial, sans-serif">
+  <title>From receipt to record — reconstructed workflow with synthetic details</title>
+  <rect x="0" y="0" width="1080" height="1080" rx="30" fill="#04111F"/>
+  <rect x="60" y="69" width="18" height="18" rx="9" fill="#F5B85B"/>
+  <text x="100" y="91" font-size="36" font-weight="600" fill="#39C5F6" text-anchor="start">Bookkeeping</text>
+  <text x="60" y="188" font-size="68" font-weight="600" fill="#F7FBFF" text-anchor="start">From receipt to record</text>
+  <rect x="60" y="242" width="960" height="348" rx="24" fill="#0A2038"/>
+  <path d="M385 590V294h310v296" fill="#CCE9FA"/>
+  <rect x="425" y="336" width="138" height="19" rx="5" fill="#17334A"/>
+  <rect x="425" y="384" width="225" height="11" rx="4" fill="#7F9EB2"/>
+  <rect x="425" y="419" width="178" height="11" rx="4" fill="#7F9EB2"/>
+  <text x="653" y="541" font-size="52" font-weight="700" fill="#07182B" text-anchor="end">€35.40</text>
+  <path d="M292 370v-62h62m372 0h62v62M292 470v62h62m372 0h62v-62" stroke="#39C5F6" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <rect x="256" y="452" width="568" height="6" rx="3" fill="#39C5F6"/>
+  <text x="60" y="670" font-size="44" font-weight="600" fill="#F7FBFF" text-anchor="start">Extracted details</text>
+  <path transform="translate(92 715) scale(2.1666666666666665)" d="M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6M9 17h4" fill="none" stroke="#39C5F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="174" y="756" font-size="39" font-weight="400" fill="#A2BDCF" text-anchor="start">Document</text>
+    <text x="982" y="756" font-size="42" font-weight="600" fill="#F7FBFF" text-anchor="end">Receipt</text>
+  <path transform="translate(92 807) scale(2.1666666666666665)" d="M4 7h16l1 14H3ZM8 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="#39C5F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="174" y="848" font-size="39" font-weight="400" fill="#A2BDCF" text-anchor="start">Supplier</text>
+    <text x="982" y="848" font-size="42" font-weight="600" fill="#F7FBFF" text-anchor="end">Example supplier</text>
+  <path transform="translate(92 899) scale(2.1666666666666665)" d="M3 3h10l9 9-10 10-9-9ZM8 8h.1" fill="none" stroke="#39C5F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="174" y="940" font-size="39" font-weight="400" fill="#A2BDCF" text-anchor="start">Total</text>
+    <text x="982" y="940" font-size="42" font-weight="600" fill="#F7FBFF" text-anchor="end">EUR 35.40</text>
+  <text x="540" y="1020" font-size="34" font-weight="400" fill="#A2BDCF" text-anchor="middle">Reconstructed workflow · Synthetic details</text>
+</svg>
