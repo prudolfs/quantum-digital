@@ -60,6 +60,20 @@ Use the résumé for employers, role dates, individual versus team contributions
 
 Describe these by their actual titles and issuer. Rudolfs states that he can run and integrate Claude models through Amazon Bedrock and Google Cloud Vertex AI, supported by the relevant Anthropic training certificates. Keep that stated capability distinct from a separate Google Cloud or AWS certification, a particular production deployment, or a general “Anthropic-certified engineer” designation. No credential IDs, verification URLs, or expiry dates have been supplied.
 
+## Micro-frontends and modular application architecture
+
+Rudolfs’s clearest direct micro-frontend experience was on an enterprise React Native fuel-purchasing app at Accenture. He worked with the team’s micro-frontend architecture and took responsibility for his own scope from architectural decisions through implementation and deployment.
+
+For React web, he recalls a Webpack Module Federation use case on Mobilly’s City Services platform, where multiple cities shared services such as transit and parking. The implementation details, date, and Webpack version are unverified. Keep that uncertainty explicit. The employment dates alone cannot establish when a technology was used.
+
+Related experience illustrates different ways to separate responsibilities:
+
+- EIS Ltd and Sapiens used modular architectures to share capabilities across white-label deployments. Around 2024 at Sapiens, he worked in a monorepo with independently built packages. These examples establish modularity and reuse, without establishing runtime frontend composition.
+- Around 2019, he worked with Apollo Federation on a property-management CMS. This was GraphQL API composition, distinct from frontend federation.
+- His personal projects Robotics Lab and QD Editor use deep modules with small, focused interfaces. They illustrate modular design without a dedicated micro-frontend runtime.
+
+When joining an existing team, he looks at who owns each area, what its interface exposes, which dependencies cross boundaries, and how the parts are built and deployed. He adapts to the team’s tooling and delivery conventions.
+
 ## Source control, hosting, and infrastructure
 
 Rudolfs started with Subversion (SVN) and used Google Code for early projects. He later switched to Git and has used GitLab, Bitbucket, and GitHub. Exact migration years and which projects used each host have not been specified.
