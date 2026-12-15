@@ -43,7 +43,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <header className="site-header section-shell" data-scrolled={scrolled}>
+      <header className="site-header section-shell">
         <motion.div
           className="navigation-surface"
           onHoverStart={() => setHovered(true)}

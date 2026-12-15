@@ -3362,13 +3362,11 @@ nav {
   --gold-accent: #ff9600;
   color-scheme: light;
 }
-.about-hero,
 .work-card-art,
 .service-card__visual,
 .conversation-section,
 .site-footer,
-.admin-access,
-.site-frame:has(.about-hero) .site-header[data-scrolled='false'] {
+.admin-access {
   --color-canvas: theme(colors.canvas);
   --color-surface: theme(colors.surface);
   --color-surface-raised: theme(colors.surface-raised);
@@ -3383,7 +3381,6 @@ nav {
   --gold-text: var(--color-portal-gold);
   color-scheme: dark;
 }
-.about-hero,
 .conversation-section,
 .admin-access {
   color: var(--color-white);
@@ -3391,12 +3388,6 @@ nav {
 .conversation-section,
 .site-footer {
   background-color: var(--color-canvas);
-}
-:root[data-theme='light']
-  .site-frame:has(.about-hero)
-  .site-header
-  .navigation-surface {
-  background: var(--color-canvas);
 }
 .theme-toggle {
   border-radius: 9px;
@@ -3467,8 +3458,7 @@ nav {
   padding-top: 20px;
   margin-top: 12px;
 }
-:root[data-theme='light']
-  :is(.hero-section, .work-hero:not(.about-hero), .chat-page--live) {
+:root[data-theme='light'] :is(.hero-section, .work-hero, .chat-page--live) {
   --hero-glow: radial-gradient(
     ellipse at 80% 42%,
     #cdeeff 0%,
@@ -3476,7 +3466,7 @@ nav {
     transparent 66%
   );
 }
-:root[data-theme='light'] .work-hero:not(.about-hero)::after,
+:root[data-theme='light'] .work-hero::after,
 :root[data-theme='light'] :is(.hero-section, .chat-background)::before {
   filter: brightness(0.35) saturate(3);
 }

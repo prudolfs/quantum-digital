@@ -26,6 +26,17 @@ test('dark by default, light on request, shared across pages and chat', async ({
     'background-color',
     'rgb(3, 8, 18)',
   )
+  const homeGlow = await page
+    .locator('.hero-section')
+    .evaluate((el) => getComputedStyle(el).backgroundImage)
+  await page.goto('/about')
+  await expect(page.locator('.about-hero')).toHaveCSS('color-scheme', 'light')
+  await expect(page.locator('.site-header')).toHaveCSS('color-scheme', 'light')
+  expect(
+    await page
+      .locator('.about-hero')
+      .evaluate((el) => getComputedStyle(el, '::before').backgroundImage),
+  ).toBe(homeGlow)
   await page.goto('/work/care-coordination')
   await expect(page.locator('.work-hero')).toHaveCSS('color-scheme', 'light')
   await expect(page.locator('.work-evidence')).toHaveCSS(
