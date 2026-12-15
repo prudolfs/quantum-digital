@@ -1,3 +1,4 @@
+import { openChatMenu } from './chat-menu'
 import { test, expect, type Page } from '@playwright/test'
 import { gunzipSync } from 'node:zlib'
 
@@ -392,6 +393,7 @@ test('tracks inline contact request, draft review and confirmed submission', asy
   await page
     .getByRole('button', { name: 'Accept analytics', exact: true })
     .click()
+  await openChatMenu(page)
   await page
     .getByRole('button', { name: 'Contact Rudolfs', exact: true })
     .click()

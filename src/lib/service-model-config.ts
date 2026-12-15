@@ -29,6 +29,10 @@ const serviceArtwork: Record<string, WorkModelArt> = Object.fromEntries(
       model: `/services/${theme}/${theme}-hero.glb`,
       poster: `/services/${theme}/${theme}-hero.webp`,
       mobilePoster: `/services/${theme}/${theme}-hero-mobile.webp`,
+      lightPosters: {
+        desktop: `/services/${theme}/${theme}-light.webp`,
+        mobile: `/services/${theme}/${theme}-light-mobile.webp`,
+      },
       mobileBreakpoint: 767,
       bakedLighting: true,
       backgroundPoster: `/services/${theme}/${theme}-background.webp`,

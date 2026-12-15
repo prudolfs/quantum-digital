@@ -124,6 +124,8 @@ export const cursorVertex = `
   }
 `
 export const cursorFragment = `
+  uniform bool uLightCursor;
+  uniform vec3 uElectricBlue;
   uniform vec3 uGold;
   uniform vec3 uCore;
   uniform float uGlow;
@@ -132,7 +134,12 @@ export const cursorFragment = `
   void main() {
     float r=length(gl_PointCoord-.5)*2.;
     if(r>1. || vLife<=0.) discard;
-    gl_FragColor=vec4(mix(uGold,uCore,vSeed)*(.8+uGlow*.3),(1.-r)*vLife*.85);
+    if (uLightCursor) {
+      float edge = 1. - smoothstep(.62, 1., r);
+      gl_FragColor = vec4(uElectricBlue, edge * vLife);
+    } else {
+      gl_FragColor=vec4(mix(uGold,uCore,vSeed)*(.8+uGlow*.3),(1.-r)*vLife*.85);
+    }
     #include <colorspace_fragment>
   }
 `

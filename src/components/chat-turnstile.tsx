@@ -59,7 +59,10 @@ export function ChatTurnstile({
           sitekey: siteKey,
           cData: `attempt-${attempt}-${retry}`,
           action: 'chat',
-          theme: 'dark',
+          theme:
+            document.documentElement.dataset.theme === 'light'
+              ? 'light'
+              : 'dark',
           size: container.current.clientWidth < 300 ? 'compact' : 'flexible',
           appearance: 'interaction-only',
           callback: (token: string) => {

@@ -1,3 +1,4 @@
+import { openChatMenu } from './chat-menu'
 import { expect, test } from '@playwright/test'
 
 test('work, service, and privacy pages reveal their own content', async ({
@@ -114,6 +115,7 @@ test('chat messages and tool results settle without replaying on form updates', 
   await expect(page.locator('.chat-header')).toHaveCSS('opacity', '1')
   await expect(page.locator('.chat-header')).toHaveCSS('transform', 'none')
   await expect(page.locator('.chat-page')).toHaveCSS('opacity', '1')
+  await openChatMenu(page)
   await page.getByRole('button', { name: 'Contact Rudolfs' }).click()
   await expect(
     page.getByRole('textbox', { name: 'Name', exact: true }),

@@ -1,3 +1,4 @@
+import { openChatMenu } from './chat-menu'
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
@@ -111,6 +112,7 @@ test('chat requires explicit confirmation, retains the draft on failure, and sho
   ).toBeVisible()
   expect(submissions).toBe(2)
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+  await openChatMenu(page)
   await page.getByRole('button', { name: 'Restart chat' }).click()
   await expect(
     page.getByRole('heading', { name: 'Review your inquiry' }),
@@ -146,7 +148,7 @@ test('admin never reveals inquiry data to an unauthenticated visitor', async ({
   await page.goto('/admin')
   await expect(
     page.getByRole('heading', {
-      name: /Inquiry inbox|Set up your owner account/,
+      name: /^(Welcome back|Create your owner account)$/,
     }),
   ).toBeVisible()
   await expect(
@@ -163,6 +165,8 @@ test('admin never reveals inquiry data to an unauthenticated visitor', async ({
 test('case studies and professional profile links match the supplied references', async ({
   page,
 }) => {
+  // Measure contrast at full opacity, independent of the scroll reveal.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/work/finance-document-assistant')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Ask the question.See the evidence.',

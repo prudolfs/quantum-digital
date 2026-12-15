@@ -46,7 +46,9 @@ test('fluid text survives repeated viewport resize without reloading', async ({
     })
     return page.evaluate(async (image) => {
       const bitmap = await createImageBitmap(
-        await (await fetch(`data:image/png;base64,${image}`)).blob(),
+        new Blob([Uint8Array.from(atob(image), (char) => char.charCodeAt(0))], {
+          type: 'image/png',
+        }),
       )
       const canvas = document.createElement('canvas')
       canvas.width = bitmap.width

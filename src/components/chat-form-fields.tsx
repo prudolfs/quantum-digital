@@ -69,7 +69,7 @@ function TextField({
         {required && showRequiredMark ? (
           <span>
             {label}
-            <span className="text-action-secondary" aria-hidden="true">
+            <span className="text-(--gold-text)" aria-hidden="true">
               {' *'}
             </span>
           </span>

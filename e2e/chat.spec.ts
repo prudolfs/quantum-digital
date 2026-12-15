@@ -1,3 +1,4 @@
+import { openChatMenu } from './chat-menu'
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { caseStudies, engagements } from '../src/content/site'
@@ -209,6 +210,7 @@ test('stopping preserves partial text and clearing an active response starts a c
   await expect(
     page.getByRole('button', { name: 'Stop', exact: true }),
   ).toBeVisible()
+  await openChatMenu(page)
   await page.getByRole('button', { name: 'Restart chat' }).click()
   await expect(page.locator('.chat-message')).toHaveCount(0)
   await expect(input).toHaveValue('')
@@ -279,6 +281,7 @@ test('failed responses can be retried and length-limit errors point to a new con
   await expect(
     page.getByRole('button', { name: 'Retry response' }),
   ).toHaveCount(0)
+  await openChatMenu(page)
   await page.getByRole('button', { name: 'Restart chat' }).click()
   await expect(page.getByRole('alert')).toHaveCount(0)
   await expect(page.locator('.starter-prompts button')).toHaveCount(4)
@@ -361,6 +364,7 @@ test('long conversations reach a readable limit and clear back to the starter pr
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true)
+  await openChatMenu(page)
   await page.getByRole('button', { name: 'Restart chat' }).click()
   await expect(input).toBeEnabled()
   await expect(page.locator('.chat-message')).toHaveCount(0)
@@ -447,10 +451,12 @@ test('conversation restores after navigation and reload, with a bottom composer 
     path: `test-results/chat-workspace-${testInfo.project.name}.png`,
   })
   rejectRestart = true
+  await openChatMenu(page)
   await page.getByRole('button', { name: 'Restart chat' }).click()
   await expect(page.getByRole('alert')).toContainText('couldn’t be restarted')
   await expect(page.locator('.chat-message')).toHaveCount(2)
   rejectRestart = false
+  await openChatMenu(page)
   await page.getByRole('button', { name: 'Restart chat' }).click()
   await expect(page.locator('.chat-message')).toHaveCount(0)
   await page.reload()
@@ -539,6 +545,7 @@ test('header contact action opens an editable tool form and requires review plus
     })
   })
   await page.goto('/chat')
+  await openChatMenu(page)
   await page
     .getByRole('button', { name: 'Contact Rudolfs', exact: true })
     .click()
@@ -708,6 +715,7 @@ test('introductory call preferences and explicit confirmation stay in chat', asy
   })
 
   await page.goto('/chat')
+  await openChatMenu(page)
   const book = page.getByRole('button', { name: 'Book a meeting', exact: true })
   await expect(book).toBeEnabled()
   const viewport = page.viewportSize()
@@ -717,29 +725,16 @@ test('introductory call preferences and explicit confirmation stay in chat', asy
         width: screenWidth,
         height: viewport.height,
       })
-      const logo = await page
-        .getByRole('link', { name: 'Quantum Digital home' })
-        .boundingBox()
-      const buttons = await page
-        .locator('.chat-topbar-actions button')
-        .evaluateAll((elements) =>
-          elements.map((button) => {
-            const { left, right, top, width, height } =
-              button.getBoundingClientRect()
-            return { left, right, width, height, center: top + height / 2 }
-          }),
-        )
-      expect(buttons).toHaveLength(3)
-      for (const button of buttons) {
-        expect(button.left).toBeGreaterThanOrEqual(logo!.x + logo!.width)
-        expect(button.right).toBeLessThanOrEqual(screenWidth)
-        expect(button.width).toBeGreaterThanOrEqual(44)
-        expect(button.height).toBeGreaterThanOrEqual(44)
-        expect(button.center).toBeCloseTo(logo!.y + logo!.height / 2, 0)
-      }
+      const panel = page.locator('.mobile-menu-panel')
+      await expect(panel.locator('nav button')).toHaveCount(4)
+      expect(await panel.evaluate((el) => el.scrollWidth)).toBeLessThanOrEqual(
+        screenWidth,
+      )
+      await expect(page.locator('.brand-logo')).toHaveCSS('width', '201px')
     }
   }
   await book.click()
+  await expect(page.locator('.mobile-menu-dialog')).not.toBeVisible()
   await expect(
     page.getByText('Would you prefer a 15-, 30-, or 60-minute call?'),
   ).toBeVisible()

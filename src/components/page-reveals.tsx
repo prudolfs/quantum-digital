@@ -61,17 +61,23 @@ export function PageReveals() {
     const start = () => {
       if (preference.matches) return
       for (const element of targets) {
+        // Keep server-rendered attributes intact while the route hydrates.
+        const hidden = element.animate([{ opacity: 0 }, { opacity: 0 }], {
+          fill: 'both',
+        })
         const opacity = element.style.opacity
         const transform = element.style.transform
         let control: ReturnType<typeof animate> | undefined
         let shown = false
         const restore = () => {
+          hidden.cancel()
           element.style.opacity = opacity
           element.style.transform = transform
         }
         const show = () => {
           if (shown) return
           shown = true
+          hidden.cancel()
           const siblings = Array.from(
             element.parentElement?.children ?? [],
           ).filter((child) => targets.includes(child as HTMLElement))
@@ -94,7 +100,6 @@ export function PageReveals() {
           // This leaves text without a persistent compositing transform.
           void control.then(restore)
         }
-        element.style.opacity = '0'
         // The observer measures the original layout, without a hidden offset.
         const stop = chat ? undefined : inView(element, show, { amount: 0.12 })
         if (chat) show()

@@ -1,0 +1,58 @@
+import { openChatMenu } from './chat-menu'
+import { expect, test } from '@playwright/test'
+
+test('dark by default, light on request, shared across pages and chat', async ({
+  page,
+  isMobile,
+}) => {
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
+  await page.route('**/api/chat-session', (route) =>
+    route.fulfill({ json: { available: true, bookingAvailable: true } }),
+  )
+  await page.goto('/')
+  const root = page.locator('html')
+  await expect(root).toHaveCSS('background-color', 'rgb(3, 8, 18)')
+  if (isMobile) await page.getByRole('button', { name: 'Open menu' }).click()
+  await page.getByRole('button', { name: 'Switch to light mode' }).click()
+  await expect(root).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+  if (isMobile) await page.getByRole('button', { name: 'Close menu' }).click()
+  await page.reload()
+  await expect(root).toHaveAttribute('data-theme', 'light')
+  await expect(page.locator('.work-card-art').first()).toHaveCSS(
+    'color-scheme',
+    'dark',
+  )
+  await expect(page.locator('.site-footer')).toHaveCSS(
+    'background-color',
+    'rgb(3, 8, 18)',
+  )
+  await page.goto('/work/care-coordination')
+  await expect(page.locator('.work-hero')).toHaveCSS('color-scheme', 'light')
+  await expect(page.locator('.work-evidence')).toHaveCSS(
+    'color-scheme',
+    'light',
+  )
+  await page.goto('/services/product-development')
+  await expect(page.locator('.work-hero')).toHaveCSS('color-scheme', 'light')
+  await expect(page.locator('.work-model-host')).toHaveCSS(
+    'background-image',
+    'none',
+  )
+  await expect
+    .poll(() =>
+      page
+        .locator('.work-model-poster')
+        .evaluate((img) => (img as HTMLImageElement).currentSrc),
+    )
+    .toContain(isMobile ? 'product-light-mobile.webp' : 'product-light.webp')
+  await page.goto('/chat')
+  await openChatMenu(page)
+  await page.getByRole('button', { name: 'Switch to dark mode' }).click()
+  if (isMobile) await expect(page.locator('.mobile-menu-dialog')).toBeVisible()
+  await expect(root).toHaveCSS('background-color', 'rgb(3, 8, 18)')
+  await page.reload()
+  await openChatMenu(page)
+  await expect(
+    page.getByRole('button', { name: 'Switch to light mode' }),
+  ).toBeVisible()
+})

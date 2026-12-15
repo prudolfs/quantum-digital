@@ -1,3 +1,4 @@
+import { openChatMenu } from './chat-menu'
 import { test, expect } from '@playwright/test'
 
 // Explicit opt-in: these calls use Gateway credits and create only an expiring draft.
@@ -78,8 +79,10 @@ test('live Gateway streams published work, engagement tools, and an unsubmitted 
     page.getByRole('heading', { name: 'Review your inquiry' }),
   ).toBeVisible()
   await expect(page.locator('.chat-message')).toHaveCount(6)
+  await openChatMenu(page)
   await page.getByRole('button', { name: 'Restart chat' }).click()
   await expect(page.locator('.chat-message')).toHaveCount(0)
+  await openChatMenu(page)
   await expect(
     page.getByRole('button', { name: 'Contact Rudolfs', exact: true }),
   ).toBeEnabled({ timeout: 30_000 })
@@ -117,6 +120,7 @@ test('live Gateway streams published work, engagement tools, and an unsubmitted 
     path: 'test-results/chat-live-review.png',
     fullPage: true,
   })
+  await openChatMenu(page)
   await page.getByRole('button', { name: 'Restart chat' }).click()
   await expect(page.locator('.chat-message')).toHaveCount(0)
   await testInfo.attach('live-chat-check', {

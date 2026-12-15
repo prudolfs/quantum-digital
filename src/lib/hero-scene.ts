@@ -7,6 +7,7 @@ import {
   Color,
   LinearFilter,
   Mesh,
+  NormalBlending,
   PlaneGeometry,
   Points,
   ShaderMaterial,
@@ -152,22 +153,8 @@ export function createHeroScene({
       uIdle: { value: reducedMotion ? 0 : p.motion.idleSpeed },
       uSize: { value: p.scene.particleSize * 245 },
       uSizeRange: { value: new Vector2(1, 2) },
-      uPrimary: {
-        value:
-          p.appearance.primaryColor.toLowerCase() ===
-          defaultHeroParameters.appearance.primaryColor
-            ? color(
-                '--color-brand',
-                defaultHeroParameters.appearance.primaryColor,
-              )
-            : new Color(p.appearance.primaryColor),
-      },
-      uSecondary: {
-        value:
-          p.appearance.secondaryColor.toLowerCase() === '#cce9fa'
-            ? color('--color-portal-ice', '#AFD7FF')
-            : new Color(p.appearance.secondaryColor),
-      },
+      uPrimary: { value: new Color(p.appearance.primaryColor) },
+      uSecondary: { value: new Color(p.appearance.secondaryColor) },
       uOpacity: { value: 0 },
     },
   })
@@ -201,8 +188,11 @@ export function createHeroScene({
     transparent: true,
     depthTest: false,
     depthWrite: false,
-    blending: AdditiveBlending,
-    uniforms: shared,
+    uniforms: {
+      ...shared,
+      uLightCursor: { value: false },
+      uElectricBlue: { value: color('--color-portal-blue', '#007BFF') },
+    },
   })
   const cursor = new Points(cursorGeometry, cursorMaterial)
   cursor.frustumCulled = false
@@ -316,7 +306,30 @@ export function createHeroScene({
   if (copy) observer.observe(copy)
   if (heading) observer.observe(heading)
   if (description) observer.observe(description)
-  const mutation = new MutationObserver(scheduleResize)
+  // Update the live scene without restarting the current morph.
+  const updatePalette = () => {
+    // The effects-only footer always uses the original gold trail.
+    const light =
+      !effectsOnly && document.documentElement.dataset.theme === 'light'
+    cursorMaterial.uniforms.uLightCursor!.value = light
+    cursorMaterial.blending = light ? NormalBlending : AdditiveBlending
+    const defaults = defaultHeroParameters.appearance
+    if (p.appearance.primaryColor.toLowerCase() === defaults.primaryColor)
+      shapeMaterial.uniforms.uPrimary!.value.set(
+        light ? '#00609f' : defaults.primaryColor,
+      )
+    if (p.appearance.secondaryColor.toLowerCase() === defaults.secondaryColor)
+      shapeMaterial.uniforms.uSecondary!.value.set(
+        light ? '#00aeef' : '#afd7ff',
+      )
+    scheduleResize()
+  }
+  updatePalette()
+  const mutation = new MutationObserver(updatePalette)
+  mutation.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  })
   if (copy)
     mutation.observe(copy, {
       attributes: true,

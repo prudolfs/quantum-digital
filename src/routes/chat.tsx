@@ -1,3 +1,5 @@
+import { MobileMenu } from '@/components/mobile-menu'
+import { ThemeToggle } from '@/components/theme-toggle'
 import {
   serviceChatContext,
   servicePageRoute,
@@ -405,6 +407,49 @@ function ChatPage() {
       setReconnecting(false)
     }
   }
+  const headerActions = (
+    <>
+      <button
+        className="chat-header-action chat-header-action--contact"
+        type="button"
+        aria-label="Contact Rudolfs"
+        title="Contact Rudolfs"
+        disabled={!canSend}
+        onClick={() =>
+          void send(
+            'I’d like to contact Rudolfs directly. Please open the contact details form.',
+          )
+        }
+      >
+        <span>Contact Rudolfs</span>
+        <ActionIcon icon={MessageSquare} />
+      </button>
+      {bookingAvailable && (
+        <button
+          className="chat-header-action chat-header-action--booking"
+          type="button"
+          aria-label="Book a meeting"
+          disabled={!canSend}
+          onClick={() => void send('I’d like to book a meeting with Rudolfs.')}
+        >
+          <span>Book a meeting</span>
+          <ActionIcon icon={CalendarDays} />
+        </button>
+      )}
+      <ThemeToggle />
+      <button
+        className="chat-restart"
+        title="Restart chat"
+        type="button"
+        aria-label="Restart chat"
+        disabled={reconnecting || availability === 'loading'}
+        onClick={() => void clearConversation()}
+      >
+        <span>{reconnecting ? 'Restarting…' : 'Restart chat'}</span>
+        <ActionIcon icon={RotateCcw} />
+      </button>
+    </>
+  )
   return (
     <main className="chat-page chat-page--live" id="main-content">
       {messages.length > 0 && (
@@ -417,48 +462,8 @@ function ChatPage() {
       <header className="chat-topbar section-shell">
         <div className="chat-topbar-surface navigation-surface">
           <BrandLink />
-          <div className="chat-topbar-actions">
-            <button
-              className="chat-header-action chat-header-action--contact"
-              type="button"
-              aria-label="Contact Rudolfs"
-              title="Contact Rudolfs"
-              disabled={!canSend}
-              onClick={() =>
-                void send(
-                  'I’d like to contact Rudolfs directly. Please open the contact details form.',
-                )
-              }
-            >
-              <span>Contact Rudolfs</span>
-              <ActionIcon icon={MessageSquare} />
-            </button>
-            {bookingAvailable && (
-              <button
-                className="chat-header-action chat-header-action--booking"
-                type="button"
-                aria-label="Book a meeting"
-                disabled={!canSend}
-                onClick={() =>
-                  void send('I’d like to book a meeting with Rudolfs.')
-                }
-              >
-                <span>Book a meeting</span>
-                <ActionIcon icon={CalendarDays} />
-              </button>
-            )}
-            <button
-              className="chat-restart"
-              title="Restart chat"
-              type="button"
-              aria-label="Restart chat"
-              disabled={reconnecting || availability === 'loading'}
-              onClick={() => void clearConversation()}
-            >
-              <span>{reconnecting ? 'Restarting…' : 'Restart chat'}</span>
-              <ActionIcon icon={RotateCcw} />
-            </button>
-          </div>
+          <div className="chat-topbar-actions">{headerActions}</div>
+          <MobileMenu label="Chat actions">{headerActions}</MobileMenu>
         </div>
       </header>
       <div

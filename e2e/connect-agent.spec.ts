@@ -1,3 +1,4 @@
+import { openChatMenu } from './chat-menu'
 import { expect, test } from '@playwright/test'
 
 test('the public agent setup page copies its endpoint and explains pilot access', async ({
@@ -82,12 +83,14 @@ test('the enabled pilot setup opens from chat while its actions are blocked', as
     route.abort(),
   )
   await page.goto('/chat')
+  await openChatMenu(page)
   await expect(
     page.getByRole('button', { name: 'Book a meeting' }),
   ).toBeDisabled()
   await expect(
     page.getByRole('button', { name: 'Contact Rudolfs' }),
   ).toBeDisabled()
+  await page.keyboard.press('Escape')
   await page.getByRole('link', { name: 'Connect your agent' }).click()
   await expect(page).toHaveURL(/\/connect-agent$/)
   await expect(page.getByRole('button', { name: 'Copy MCP URL' })).toBeVisible()

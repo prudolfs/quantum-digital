@@ -30,9 +30,9 @@
   --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   --color-background: var(--color-canvas);
   --color-foreground: var(--color-white);
-  --color-card: var(--color-surface-raised);
+  --color-card: #0a2038;
   --color-card-foreground: var(--color-white);
-  --color-popover: var(--color-surface-raised);
+  --color-popover: var(--color-card);
   --color-popover-foreground: var(--color-white);
   --color-primary: var(--color-brand);
   --color-primary-foreground: var(--color-canvas);
@@ -58,6 +58,7 @@
 }
 
 :root {
+  --gold-text: var(--color-portal-gold);
   --pattern-hexagon-size: 55.4256px 96px;
   --pattern-diamond-size: 64px 64px;
   --hero-glow: radial-gradient(
@@ -132,7 +133,7 @@ a {
   inset: -1px;
   border: 1px solid var(--color-border);
   border-radius: inherit;
-  background: rgb(7 24 43 / 94%);
+  background: light-dark(rgb(255 255 255 / 94%), rgb(7 24 43 / 94%));
   backdrop-filter: blur(12px);
   pointer-events: none;
 }
@@ -257,7 +258,8 @@ nav a[aria-current='page'] {
 }
 .page-content {
   flex: 1;
-  padding-block: 144px 80px;
+  --page-top: 144px;
+  padding-block: var(--page-top) 80px;
 }
 .page-content:focus {
   outline: none;
@@ -457,7 +459,7 @@ nav {
   height: 36px;
   padding: 8px;
   border-radius: 8px;
-  color: var(--color-canvas);
+  color: #030812;
   background: var(--color-action-secondary);
 }
 .action-icon > svg {
@@ -692,7 +694,11 @@ nav {
   margin-top: 48px;
   padding: 40px;
   border: 1px solid var(--color-border);
-  background: linear-gradient(120deg, rgb(7 24 43 / 75%), rgb(7 24 43 / 25%));
+  background: linear-gradient(
+    120deg,
+    light-dark(#f5f9fc, rgb(7 24 43 / 75%)),
+    light-dark(#fff, rgb(7 24 43 / 25%))
+  );
   border-radius: 16px;
 }
 .work-empty__mark {
@@ -804,7 +810,11 @@ nav {
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: 16px;
-  background: linear-gradient(180deg, var(--color-surface), rgb(7 24 43 / 30%));
+  background: linear-gradient(
+    180deg,
+    var(--color-surface),
+    light-dark(#fff, rgb(7 24 43 / 30%))
+  );
 }
 .service-card__visual {
   position: relative;
@@ -1073,7 +1083,7 @@ nav {
   width: 20px;
   height: 20px;
   flex-shrink: 0;
-  color: var(--color-portal-gold);
+  color: var(--gold-text);
   transition: rotate 0.2s ease;
 }
 .faq-list details[open] .faq-icon {
@@ -1310,6 +1320,7 @@ nav {
   --color-input: var(--color-action-secondary);
   --color-ring: var(--color-action-secondary);
   --color-primary: var(--color-action-secondary);
+  --color-primary-foreground: #030812;
 }
 .agent-setup__steps {
   display: grid;
@@ -1395,6 +1406,16 @@ nav {
     justify-content: center;
   }
 }
+@media (min-width: 851px) and (max-width: 900px) {
+  .desktop-navigation {
+    gap: 16px;
+  }
+}
+@media (max-width: 340px) {
+  :is(.site-header, .chat-topbar) .navigation-surface {
+    padding-inline: 10px;
+  }
+}
 @media (max-width: 850px) {
   .navigation-surface {
     gap: 16px;
@@ -1432,7 +1453,7 @@ nav {
     scroll-padding-top: 176px;
   }
   .page-content {
-    padding-top: 180px;
+    --page-top: 180px;
   }
   .navigation-surface {
     gap: 12px;
@@ -1567,7 +1588,7 @@ nav {
   text-underline-offset: 3px;
 }
 .chat-privacy .chat-agent-link {
-  color: var(--color-action-secondary);
+  color: var(--gold-text);
 }
 .chat-agent-intro {
   margin-top: 12px;
@@ -1670,14 +1691,14 @@ nav {
 }
 .feedback-error {
   margin-block: 16px;
-  color: #ffabb5;
+  color: light-dark(#ac203a, #ffabb5);
   line-height: 1.7;
   font-size: 0.9rem;
 }
 .feedback-success {
   margin-top: 24px;
   padding: 16px;
-  color: #b3e6d0;
+  color: light-dark(#135843, #b3e6d0);
   border: 1px solid #285648;
   border-radius: 8px;
   font-size: 0.9rem;
@@ -2205,7 +2226,7 @@ nav {
 }
 
 .chat-message__text a {
-  color: var(--color-action-secondary);
+  color: var(--gold-text);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -2409,21 +2430,13 @@ nav {
   font-size: 0.9rem;
 }
 .chat-verification button {
-  color: var(--color-portal-gold);
+  color: var(--gold-text);
   text-decoration: underline;
   cursor: pointer;
 }
 @media (max-width: 600px) {
   .chat-topbar {
     padding-block: 12px;
-  }
-  .chat-restart > span:first-child {
-    display: none;
-  }
-  .chat-restart {
-    width: 44px;
-    justify-content: center;
-    padding: 0;
   }
   .chat-content {
     padding-inline: 16px;
@@ -2480,6 +2493,7 @@ nav {
   resize: vertical;
 }
 .chat-inquiry-form :is(input, textarea) {
+  transition: none;
   padding: 14px 16px;
 }
 .chat-inquiry-form input {
@@ -2579,7 +2593,7 @@ nav {
   opacity: 0.5;
   cursor: default;
 }
-@media (max-width: 850px) {
+@media (min-width: 851px) and (max-width: 960px) {
   .chat-topbar-actions {
     gap: 12px;
   }
@@ -2599,39 +2613,8 @@ nav {
   padding-block: 0;
 }
 @media (max-width: 850px) {
-  .chat-restart,
-  .chat-header-action {
-    min-height: 44px;
-  }
-}
-@media (max-width: 480px) {
-  .chat-topbar-surface {
-    gap: 8px;
-  }
-  .chat-topbar-surface > .brand-link {
-    min-height: 44px;
-  }
-  .chat-topbar-surface .brand-logo {
-    width: 140px;
-  }
   .chat-topbar-actions {
-    flex-shrink: 0;
-    gap: 4px;
-  }
-  .chat-header-action--booking > span:first-child {
     display: none;
-  }
-  .chat-header-action,
-  .chat-restart {
-    width: 44px;
-    padding-inline: 0;
-    border: 0;
-    justify-content: center;
-  }
-  .chat-topbar-actions .action-icon {
-    width: 32px;
-    height: 32px;
-    padding: 7px;
   }
 }
 
@@ -2672,11 +2655,11 @@ nav {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: -144px 0 0;
+  inset: calc(-1 * var(--page-top)) 0 0;
   pointer-events: none;
 }
 .work-hero::before {
-  background: var(--hero-glow);
+  background: var(--hero-glow) var(--color-canvas);
 }
 .work-hero::after {
   background: url('/hero-hexagons.svg') 20px 0 / var(--pattern-hexagon-size);
@@ -2776,7 +2759,7 @@ nav {
   );
 }
 .service-scope {
-  background-color: #071323;
+  background-color: light-dark(#f5f9fc, #071323);
 }
 .service-scope-note {
   margin-top: 32px;
@@ -2853,7 +2836,7 @@ nav {
   aspect-ratio: 1;
   border: 1px solid var(--step-line);
   border-radius: 50%;
-  color: var(--color-action-secondary);
+  color: var(--gold-text);
   background: var(--color-surface);
   font: 0.875rem var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -2916,7 +2899,7 @@ nav {
 .work-number {
   display: block;
   font-size: 0.875rem;
-  color: var(--color-portal-gold);
+  color: var(--gold-text);
 }
 .work-step p,
 .work-evidence figcaption p,
@@ -3201,7 +3184,7 @@ nav {
   max-width: 850px;
 }
 .about-contribution {
-  color: var(--color-portal-gold);
+  color: var(--gold-text);
   font-size: 1rem;
   line-height: 1.6;
   margin: 20px 0 0;
@@ -3360,4 +3343,191 @@ nav {
   .analytics-consent-actions > .qd-button {
     flex: 1 1 auto;
   }
+}
+
+/* Light palette and the sections that retain their navy canvas. */
+:root[data-theme='light'] {
+  --color-canvas: #ffffff;
+  --color-surface: #f5f9fc;
+  --color-surface-raised: #e7f3fc;
+  --color-brand: #006ea8;
+  --color-signal: #0068c4;
+  --color-ice: #0a2540;
+  --color-white: #102c45;
+  --color-muted: #425466;
+  --color-border: #d5e3ee;
+  --color-card: #fff;
+  --color-destructive: #b32239;
+  --gold-text: #b75400;
+  --gold-accent: #ff9600;
+  color-scheme: light;
+}
+.about-hero,
+.work-card-art,
+.service-card__visual,
+.conversation-section,
+.site-footer,
+.admin-access,
+.site-frame:has(.about-hero) .site-header[data-scrolled='false'] {
+  --color-canvas: theme(colors.canvas);
+  --color-surface: theme(colors.surface);
+  --color-surface-raised: theme(colors.surface-raised);
+  --color-brand: theme(colors.brand);
+  --color-signal: theme(colors.signal);
+  --color-ice: theme(colors.ice);
+  --color-white: theme(colors.white);
+  --color-muted: theme(colors.muted);
+  --color-border: theme(colors.border);
+  --color-card: theme(colors.card);
+  --color-destructive: theme(colors.destructive);
+  --gold-text: var(--color-portal-gold);
+  color-scheme: dark;
+}
+.about-hero,
+.conversation-section,
+.admin-access {
+  color: var(--color-white);
+}
+.conversation-section,
+.site-footer {
+  background-color: var(--color-canvas);
+}
+:root[data-theme='light']
+  .site-frame:has(.about-hero)
+  .site-header
+  .navigation-surface {
+  background: var(--color-canvas);
+}
+.theme-toggle {
+  border-radius: 9px;
+  color: var(--color-ice);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+}
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+.theme-toggle:hover {
+  background-color: var(--color-surface-raised);
+  color: var(--color-brand);
+}
+@media (min-width: 851px) {
+  .desktop-navigation .nav-conversation,
+  .chat-topbar-actions .chat-restart {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .theme-toggle {
+    position: relative;
+    margin-inline: 10px;
+    color: var(--color-muted);
+    border: 0;
+    background: transparent;
+  }
+  .theme-toggle::before {
+    content: '';
+    position: absolute;
+    inset: 6px -10px;
+    border-inline: 1px solid var(--color-border);
+    pointer-events: none;
+  }
+  .theme-toggle svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+.theme-toggle > span {
+  display: none;
+}
+.mobile-menu-panel :is(.theme-toggle, .chat-header-action, .chat-restart) {
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 6px 0;
+  border: 0;
+  font: inherit;
+}
+.mobile-menu-panel .theme-toggle {
+  border-radius: 0;
+  width: 100%;
+  height: auto;
+  color: var(--color-muted);
+}
+.mobile-menu-panel .theme-toggle > span {
+  display: inline;
+}
+.mobile-menu-panel .theme-toggle svg {
+  width: 22px;
+  height: 22px;
+  margin-inline: 7px;
+}
+.mobile-menu-panel .theme-toggle,
+.mobile-menu-panel .chat-restart {
+  border-top: 1px solid var(--color-border);
+  padding-top: 20px;
+  margin-top: 12px;
+}
+:root[data-theme='light']
+  :is(.hero-section, .work-hero:not(.about-hero), .chat-page--live) {
+  --hero-glow: radial-gradient(
+    ellipse at 80% 42%,
+    #cdeeff 0%,
+    #eaf6ff 30%,
+    transparent 66%
+  );
+}
+:root[data-theme='light'] .work-hero:not(.about-hero)::after,
+:root[data-theme='light'] :is(.hero-section, .chat-background)::before {
+  filter: brightness(0.35) saturate(3);
+}
+:root[data-theme='light'] :is(#work, #approach, .work-evidence) {
+  background-color: var(--color-surface);
+}
+:root[data-theme='light']
+  :is(
+    .work-card [data-variant='work'],
+    .service-card,
+    .analytics-consent,
+    .chat-contact-card
+  ) {
+  background: white;
+  box-shadow: 0 4px 12px rgb(10 37 64 / 6%);
+}
+:root[data-theme='light']
+  .work-card:is(:hover, :focus-visible)
+  [data-variant='work'] {
+  background: #f0f9ff;
+}
+:root[data-theme='light'] .work-screen {
+  background: #edf5fb;
+  box-shadow: 0 8px 24px rgb(10 37 64 / 7%);
+}
+
+:root[data-theme='light'] .service-illustration .work-model-host {
+  background: transparent;
+  filter: drop-shadow(0 16px 14px rgb(10 54 94 / 12%));
+}
+:root[data-theme='light'] .service-illustration picture[data-light='false'] {
+  visibility: hidden;
+}
+:root[data-theme='light'] .faq-icon {
+  color: #da7000;
+}
+:root[data-theme='light']
+  :is(
+    .chat-privacy .chat-agent-link,
+    .chat-message__text a,
+    .chat-verification button
+  ) {
+  text-decoration-color: var(--gold-accent);
+  text-decoration-thickness: 2px;
+  font-weight: 600;
+}
+:root[data-theme='light'] .work-step-number {
+  background: #fff9ee;
+  border-color: var(--gold-accent);
+  font-weight: 600;
+}
+:root[data-theme='light'] :is(.about-contribution, .work-number) {
+  font-weight: 600;
 }

@@ -1,3 +1,4 @@
+import { themeScript } from '@/components/theme-toggle'
 import {
   HeadContent,
   Outlet,
@@ -22,7 +23,6 @@ export const Route = createRootRoute({
         content:
           'Product engineering and applied AI for founders and product teams.',
       },
-      { name: 'theme-color', content: '#030812' },
     ],
     links: [
       {
@@ -51,9 +51,11 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <meta name="theme-color" content="#030812" suppressHydrationWarning />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
         {children}

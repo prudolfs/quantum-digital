@@ -1,3 +1,4 @@
+import { useLightTheme } from '@/components/theme-toggle'
 import { useEffect, useRef, useState } from 'react'
 import type { ModelController } from '@/lib/work-model-runtime'
 import { motion, useReducedMotion } from 'motion/react'
@@ -12,6 +13,8 @@ export function WorkModel({
   art?: WorkModelArt
   className?: string
 }) {
+  const light = useLightTheme()
+  const lightPosters = light ? art.lightPosters : undefined
   const host = useRef<HTMLDivElement>(null)
   const [stage, setStage] = useState('poster')
   const reduced = useReducedMotion()
@@ -45,7 +48,10 @@ export function WorkModel({
       setStage('loading')
       timeout = window.setTimeout(fallback, 10_000)
       try {
-        if (art.backgroundPoster) {
+        if (
+          art.backgroundPoster &&
+          getComputedStyle(element).colorScheme !== 'light'
+        ) {
           const response = await fetch(art.backgroundPoster, {
             signal: abort.signal,
           })
@@ -145,24 +151,27 @@ export function WorkModel({
         style={{
           aspectRatio: `${art.width} / ${art.height}`,
           backgroundImage:
-            (stage === 'loading' || stage === 'live') && art.backgroundPoster
+            !lightPosters &&
+            (stage === 'loading' || stage === 'live') &&
+            art.backgroundPoster
               ? `url(${art.backgroundPoster})`
               : undefined,
           backgroundSize: '100% 100%',
         }}
       >
         <motion.picture
+          data-light={Boolean(lightPosters)}
           initial={false}
           animate={{ opacity: stage === 'live' ? 0 : 1 }}
           transition={{ duration: reduced ? 0 : 0.4 }}
         >
           <source
             media={`(max-width:${art.mobileBreakpoint ?? 700}px)`}
-            srcSet={art.mobilePoster}
+            srcSet={lightPosters?.mobile ?? art.mobilePoster}
           />
           <img
             className="work-model-poster"
-            src={art.poster}
+            src={lightPosters?.desktop ?? art.poster}
             width={art.width}
             height={art.height}
             fetchPriority="high"

@@ -9,6 +9,7 @@ export type WorkModelArt = {
   model: string
   poster: string
   mobilePoster: string
+  lightPosters?: { desktop: string; mobile: string }
   width: number
   height: number
   alt: string
