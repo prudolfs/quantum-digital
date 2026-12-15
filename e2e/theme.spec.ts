@@ -67,3 +67,29 @@ test('dark by default, light on request, shared across pages and chat', async ({
     page.getByRole('button', { name: 'Switch to light mode' }),
   ).toBeVisible()
 })
+
+test('wordmarks follow site theme changes and reloads independently of device appearance', async ({
+  page,
+  isMobile,
+}) => {
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
+  await page.goto('/')
+  const header = page.locator('.brand-link .brand-logo')
+  const menu = page.locator('.mobile-menu-heading .brand-logo')
+  for (const [mode, fill] of [
+    ['light', 'rgb(10, 37, 64)'],
+    ['dark', 'rgb(254, 254, 254)'],
+  ] as const) {
+    if (isMobile) await page.getByRole('button', { name: 'Open menu' }).click()
+    await page.getByRole('button', { name: `Switch to ${mode} mode` }).click()
+    if (isMobile)
+      await expect(menu.locator('path').last()).toHaveCSS('fill', fill)
+    await expect(header.locator('path').last()).toHaveCSS('fill', fill)
+    await page.reload()
+    await expect(header.locator('path').last()).toHaveCSS('fill', fill)
+    await expect(header.locator('path').first()).toHaveCSS(
+      'fill',
+      'rgb(0, 174, 239)',
+    )
+  }
+})

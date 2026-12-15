@@ -730,7 +730,11 @@ test('introductory call preferences and explicit confirmation stay in chat', asy
       expect(await panel.evaluate((el) => el.scrollWidth)).toBeLessThanOrEqual(
         screenWidth,
       )
-      await expect(page.locator('.brand-logo')).toHaveCSS('width', '201px')
+      await expect(page.locator('.brand-link .brand-logo')).toHaveCSS(
+        'width',
+        '201px',
+      )
+      await expect(panel.locator('.brand-logo')).toHaveCSS('width', '201px')
     }
   }
   await book.click()

@@ -8,6 +8,7 @@ import {
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Menu, X } from 'lucide-react'
+import { BrandLogo } from '@/components/brand-link'
 
 const subscribe = () => () => {}
 const clientSnapshot = () => true
@@ -131,7 +132,7 @@ export function MobileMenu({
                   }}
                 >
                   <div className="mobile-menu-heading">
-                    <p>Quantum Digital</p>
+                    <BrandLogo />
                     <button
                       type="button"
                       className="mobile-menu-close"

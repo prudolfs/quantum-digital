@@ -59,6 +59,9 @@
 
 :root {
   --gold-text: var(--color-portal-gold);
+  --header-bottom: 94px;
+  --page-gap: 34px;
+  --page-top: calc(var(--header-bottom) + var(--page-gap));
   --pattern-hexagon-size: 55.4256px 96px;
   --pattern-diamond-size: 64px 64px;
   --hero-glow: radial-gradient(
@@ -221,6 +224,10 @@ a {
   width: 201px;
   max-width: 100%;
   height: auto;
+  color: #fefefe;
+}
+:root[data-theme='light'] .brand-logo {
+  color: #0a2540;
 }
 .brand-dot {
   width: 6px;
@@ -258,7 +265,6 @@ nav a[aria-current='page'] {
 }
 .page-content {
   flex: 1;
-  --page-top: 144px;
   padding-block: var(--page-top) 80px;
 }
 .page-content:focus {
@@ -424,7 +430,7 @@ nav a[aria-current='page'] {
 /* Public site */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 128px;
+  scroll-padding-top: var(--page-top);
 }
 .brand-link {
   gap: 2px;
@@ -493,7 +499,7 @@ nav {
 }
 .hero-layout {
   width: 100%;
-  padding-top: 172px;
+  padding-top: var(--page-top);
   display: grid;
   grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr);
   align-items: center;
@@ -505,10 +511,9 @@ nav {
     padding-inline: max(32px, calc((100% - 80rem) / 2 + 32px));
   }
 }
-@media (min-width: 1024px) {
-  .hero-layout {
-    padding-top: 128px;
-  }
+.hero-copy,
+.about-hero .work-hero-grid > div:first-child {
+  align-self: start;
 }
 .hero-copy {
   position: relative;
@@ -1192,9 +1197,6 @@ nav {
   }
 }
 @media (max-width: 760px) {
-  .page-content:has(> .privacy-page) {
-    padding-top: 116px;
-  }
   .privacy-layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1231,7 +1233,7 @@ nav {
   margin-bottom: 24px;
 }
 .page-content:has(> .agent-setup) {
-  padding-block: clamp(112px, 11vw, 156px) clamp(56px, 7vw, 96px);
+  padding-bottom: clamp(56px, 7vw, 96px);
 }
 .agent-setup {
   width: min(100%, 68rem);
@@ -1417,8 +1419,15 @@ nav {
   }
 }
 @media (max-width: 850px) {
+  :root {
+    --header-bottom: 102px;
+    --page-gap: 20px;
+  }
   .navigation-surface {
     gap: 16px;
+  }
+  .navigation-surface .brand-link {
+    min-height: 44px;
   }
   .desktop-navigation {
     display: none;
@@ -1447,20 +1456,12 @@ nav {
 }
 @media (max-width: 639px) {
   :root {
+    --header-bottom: 98px;
     --pattern-hexagon-size: 41.5692px 72px;
-  }
-  html {
-    scroll-padding-top: 176px;
-  }
-  .page-content {
-    --page-top: 180px;
   }
   .navigation-surface {
     gap: 12px;
     padding: 16px;
-  }
-  .hero-layout {
-    padding-top: 180px;
   }
   .hero-copy .eyebrow {
     font-size: 0.875rem;
@@ -2334,7 +2335,7 @@ nav {
   padding: 16px 24px 32px;
 }
 .chat-page--live .chat-header {
-  margin-block: clamp(24px, 6vh, 64px) 24px;
+  margin-block: calc(var(--page-gap) - 16px) 24px;
 }
 .chat-page--live .chat-privacy {
   padding: 0;
@@ -3138,9 +3139,6 @@ nav {
   }
 }
 
-.about-hero {
-  padding-top: 38px;
-}
 .about-intro-note {
   display: flex;
   justify-content: space-between;
@@ -3246,9 +3244,6 @@ nav {
   }
 }
 @media (max-width: 700px) {
-  .about-hero {
-    padding-top: 32px;
-  }
   .about-journey li {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
