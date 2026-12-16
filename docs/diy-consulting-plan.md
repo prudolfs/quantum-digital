@@ -84,12 +84,13 @@ Give the workshop two dedicated social preview images with the same visual ident
 
 ### Phase 1 · Define the offer and prepare the pilot
 
-- [ ] Confirm the workshop name, calculate the time budget for the €149 pilot, and set a weekly limit and minimum regional price. Confirm the proposed two-person limit for the pilot.
-- [ ] Write the English and native Latvian copy, a sample one-page plan, the reusable session agenda, and a short intake.
-- [ ] Define how long a buyer has to book, minimum notice, rescheduling, cancellation, refunds, no-shows, and what happens if Rudolfs needs to cancel.
-- [ ] Confirm how company details, VAT, tax display, receipts, and invoices should work with the accountant before accepting payments.
-- [ ] Set up a dedicated Cal.com workshop event and a shared calendar schedule so paid and free calls respect the same busy times. Check buffer time and whether to carry over the existing next-day minimum notice.
-- [ ] Test the Workshop event through both the private link and the ordinary event URL in a signed-out browser. If the ordinary URL still accepts bookings, verify a Cal.com configuration that prevents unpaid confirmations before launching. Hiding an event removes it from the profile. Anyone holding a private link can use it. [Cal.com private links](https://cal.com/features/private-links)
+[Pilot materials and decisions](diy-consulting-pilot.md)
+
+- [x] Draft the offer name, €149 time budget, weekly capacity, minimum regional price, and two-person format for review.
+- [x] Write the English and Latvian copy, sample one-page plan, reusable session agenda, and short intake.
+- [x] Draft booking, notice, rescheduling, cancellation, refund, and no-show terms for review.
+- [x] Create and hide the dedicated Cal.com Workshop links. Rudolfs confirmed setup.
+- [x] Add the Stripe sandbox secret key for local Checkout development. Rudolfs confirmed setup.
 
 ### Phase 2 · Build the service pages and Stripe Checkout
 
@@ -101,14 +102,15 @@ Give the workshop two dedicated social preview images with the same visual ident
 - [ ] Add the workshop to the main chat’s service context. Offer times and book free consultations through the existing flow. Recommend the workshop for learning and DIY requests and always link to the English workshop landing page. Keep the workshop chat entry point on the workshop pages.
 - [ ] Reuse the chat UI and conversation logic for both workshop chat routes. Support direct visits and reloads at `/lv/chat?service=diy-consulting` with Latvian interface copy and assistant replies. Reuse Rudolfs’s approved background and work information. Write starter prompts for the four example goals and use the same published offer details across the page and both chat contexts. Refer visitors to the page for their applicable regional price.
 - [ ] Configure workshop chat’s two paths. Send workshop buyers to the localized purchase page and send visitors who want to hire Rudolfs to `/#services`. Give this chat only the workshop-specific actions, with payment and booking enforcement on the server. Keep workshop appointments behind paid scheduling. Cover the existing free chat and MCP paths in regression tests.
-- [ ] Launch the pilot with direct links. Review whether to add a quiet homepage link based on visitor feedback and the workshop’s fit with the existing service positioning.
 - [ ] Create hosted Checkout Sessions from the Cloudflare Worker using the server-selected Stripe Price, a Convex order ID, the chosen locale, and same-language success and cancellation destinations. Check that the price and the payment methods shown match the offer.
-- [ ] Register Stripe’s webhook directly against a Convex HTTP action in `convex/http.ts`. Verify the signature against the raw request body with the webhook signing secret stored in Convex. Validate the session’s order, price, currency, mode, and payment status and record the result through an idempotent internal mutation. Handle delayed success and failure if delayed payment methods are enabled. [Convex HTTP actions](https://docs.convex.dev/functions/http-actions) · [Stripe Checkout fulfillment](https://docs.stripe.com/checkout/fulfillment)
+- [ ] Deploy the Stripe webhook handler as a Convex HTTP action in `convex/http.ts`. Register a sandbox webhook destination for this project and set its signing secret in the Convex dev deployment. Verify the signature against the raw request body with the webhook signing secret stored in Convex. Validate the session’s order, price, currency, mode, and payment status and record the result through an idempotent internal mutation. Handle delayed success and failure if delayed payment methods are enabled. [Convex HTTP actions](https://docs.convex.dev/functions/http-actions) · [Stripe Checkout fulfillment](https://docs.stripe.com/checkout/fulfillment)
 
 - [ ] Configure ParityDeals on the workshop product. Verify its offer lookup and discount application with the app’s server-created Checkout Sessions. Record the selected offer and expected payable amount in the Convex order, then validate the resulting Stripe payment against that order before releasing the booking link. [ParityDeals on Stripe](https://marketplace.stripe.com/apps/paritydeals)
 
 ### Phase 3 · Show the paid booking link and hand off to Cal.com
 
+- [ ] Verify Cal.com conflict calendars, booking notice, and buffer.
+- [ ] Test the actual private and ordinary Workshop URLs in a signed-out browser. If the ordinary URL accepts bookings, verify a Cal.com configuration that prevents unpaid confirmations before launching. [Cal.com private links](https://cal.com/features/private-links)
 - [ ] Create a private link via `POST /v2/event-types/{eventTypeId}/private-links` with the Workshop event ID, `cal-api-version: 2024-09-04`, a server-only Cal.com Bearer API key, and `maxUsageCount: 1`. Store the returned `data.linkId` and `data.bookingUrl` in Convex. Show Cal.com’s returned URL directly. [Cal.com create-private-link API](https://cal.com/docs/api-reference/v2/event-types-private-links/create-a-private-link-for-an-event-type)
 - [ ] Schedule link creation from the mutation that records verified payment. Claim work atomically by paid order so Stripe retries reuse the stored result. If Cal.com may have created a link but its response was lost, reconcile the attempt before issuing another link.
 - [ ] On the localized success page, subscribe to an authorized Convex query using the browser’s order-scoped credential. Exchange the browser’s order session for a scoped credential server-side if needed. Show a short waiting state while the order is pending and reveal the link when Convex pushes the updated result. Keep success pages and booking URLs out of search indexes, caches, and analytics. [Convex React subscriptions](https://docs.convex.dev/client/react/overview)
@@ -120,4 +122,6 @@ Give the workshop two dedicated social preview images with the same visual ident
 
 - [ ] Test both languages on desktop and mobile, including full-price and regional-price purchases, the success page loading before the webhook, checkout abandonment, the buyer closing the tab after payment, same-browser recovery, duplicate and out-of-order webhooks, Cal.com link creation timing out, reuse after one booking, the Cal.com invitation, refunds before and after booking, and free chat and MCP booking regressions.
 - [ ] Check that new visitors understand they can participate at any coding level, can pick one goal, and know what they will leave with and how soon they can book. Verify that main chat offers free consultation times, can book them, and links DIY visitors to the English workshop page. Verify the header switch opens the equivalent Latvian page. Test the workshop chat in both languages, including opening and reloading the Latvian URL, relevant questions about Rudolfs’s background, a request to hire him, and the path to checkout.
+- [ ] Confirm how company details, VAT, tax display, receipts, and invoices should work with the accountant before accepting payments.
+- [ ] Launch the pilot with direct links. Review whether to add a quiet homepage link based on visitor feedback and the workshop’s fit with the existing service positioning.
 - [ ] Run a small pilot. Track checkout-to-booking conversion, the time required per session, and whether teams try the first task within a week. Use the results to adjust the scope, price, and copy before adding packages.
