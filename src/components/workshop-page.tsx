@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { Tabs } from '@base-ui/react/tabs'
+import { FaqItem } from '@/components/faq-item'
 import { Link } from '@tanstack/react-router'
 import {
   ArrowRight,
@@ -54,8 +55,6 @@ export function WorkshopPage({
   const { root, enhance, reveal, copyReady } = useHeroMotion(
     copy.highlight.length,
   )
-  const [selectedPlan, setSelectedPlan] = useState(0)
-  const plan = copy.plans[selectedPlan] ?? copy.plans[0]
   const discount = Math.round((1 - checkout.amount / workshopPrice) * 100)
   const formatPrice = (amount: number) =>
     new Intl.NumberFormat(locale, {
@@ -141,11 +140,8 @@ export function WorkshopPage({
           </a>
         </div>
       </header>
-      <section
-        id="workshop-topics"
-        className="work-section section-pattern section-pattern--triangles"
-      >
-        <div className="section-shell workshop-split">
+      <section id="workshop-topics" className="work-section">
+        <div className="section-shell workshop-split" data-page-reveal>
           <div>
             <h2>{copy.examples}</h2>
             <p className="body-copy">{copy.experience}</p>
@@ -167,9 +163,9 @@ export function WorkshopPage({
           </div>
         </div>
       </section>
-      <section className="work-section workshop-process">
+      <section className="work-section workshop-process section-pattern section-pattern--triangles">
         <div className="section-shell">
-          <h2>{copy.process}</h2>
+          <h2 data-page-reveal>{copy.process}</h2>
           <div className="workshop-stages">
             {copy.stages.map(([title, detail], index) => (
               <section key={title} className="work-card">
@@ -198,59 +194,94 @@ export function WorkshopPage({
           </div>
         </div>
       </section>
-      <section className="section-shell work-section workshop-plans">
-        <p className="eyebrow">{copy.examplePlan}</p>
-        <h2>{copy.takeaway}</h2>
-        <p className="body-copy">{copy.sampleIntro}</p>
-        <div
-          className="workshop-plan-picker"
-          role="group"
-          aria-label={copy.examplePlan}
-        >
-          {copy.plans.map((item, index) => (
-            <button
-              type="button"
-              key={item.label}
-              aria-pressed={selectedPlan === index}
-              onClick={() => setSelectedPlan(index)}
+      <section className="work-section workshop-plans">
+        <div className="section-shell" data-page-reveal>
+          <p className="eyebrow">{copy.examplePlan}</p>
+          <h2>{copy.takeaway}</h2>
+          <p className="body-copy">{copy.sampleIntro}</p>
+          <Tabs.Root defaultValue={0}>
+            <Tabs.List
+              className="workshop-plan-picker"
+              aria-label={copy.examplePlan}
             >
-              {item.label}
-            </button>
-          ))}
-        </div>
-        <div className="workshop-split" aria-live="polite">
-          <div>
-            <h3>{copy.firstStep}</h3>
-            <p className="body-copy">{plan.goal}</p>
-            <h3>{copy.check}</h3>
-            <p className="body-copy">{plan.test}</p>
-          </div>
-          <div className="workshop-sample">
-            <h3>{plan.sample}</h3>
-            <blockquote>
-              <MessageCircle aria-hidden="true" />
-              {plan.request}
-            </blockquote>
-            <ArrowDown aria-hidden="true" />
-            <dl>
-              {plan.fields.map(([label, value]) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
+              {copy.plans.map((item, index) => (
+                <Tabs.Tab key={item.label} value={index}>
+                  {item.label}
+                </Tabs.Tab>
               ))}
-            </dl>
-          </div>
+            </Tabs.List>
+            <div className="workshop-plan-panels">
+              {copy.plans.map((plan, index) => (
+                <Tabs.Panel
+                  key={plan.label}
+                  value={index}
+                  keepMounted
+                  className="workshop-split"
+                >
+                  <div>
+                    <h3>{copy.firstStep}</h3>
+                    <p className="body-copy">{plan.goal}</p>
+                  </div>
+                  <div>
+                    <h3>{copy.check}</h3>
+                    <p className="body-copy">{plan.test}</p>
+                  </div>
+                  <div className="workshop-sample">
+                    <blockquote>
+                      <MessageCircle aria-hidden="true" />
+                      {plan.request}
+                    </blockquote>
+                    <ArrowDown aria-hidden="true" />
+                    <h3>{plan.sample}</h3>
+                    <dl>
+                      {plan.fields.map(([label, value]) => (
+                        <div key={label}>
+                          <dt>{label}</dt>
+                          <dd>{value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </Tabs.Panel>
+              ))}
+            </div>
+          </Tabs.Root>
+          <noscript>
+            {copy.plans.slice(1).map((plan) => (
+              <section key={plan.label}>
+                <h3>{plan.label}</h3>
+                <p>{plan.request}</p>
+                <p>{plan.goal}</p>
+                <p>{plan.test}</p>
+              </section>
+            ))}
+          </noscript>
         </div>
       </section>
       <section className="work-section workshop-services section-pattern section-pattern--diamonds">
-        <div className="section-shell workshop-split">
+        <div className="section-shell workshop-split" data-page-reveal>
           <h2>{copy.help}</h2>
           <div>
             <p className="body-copy">{copy.helpBody}</p>
-            <Link className="text-link work-action" to="/" hash="services">
-              {copy.services} <ActionIcon icon={ArrowRight} />
-            </Link>
+            <p className="body-copy">{copy.background}</p>
+            <div className="action-row">
+              <Link className="text-link work-action" to="/" hash="work">
+                {copy.work} <ActionIcon icon={ArrowRight} />
+              </Link>
+              <Link className="text-link work-action" to="/" hash="services">
+                {copy.services} <ActionIcon icon={ArrowRight} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="work-section workshop-faq">
+        <div className="section-shell">
+          <h2 data-page-reveal>{copy.faqTitle}</h2>
+          <div className="faq-list">
+            {copy.questions.map(([question, answer]) => (
+              <FaqItem key={question} question={question} answer={answer} />
+            ))}
           </div>
         </div>
       </section>

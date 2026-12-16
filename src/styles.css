@@ -3571,40 +3571,92 @@ nav {
   margin-bottom: 20px;
 }
 .workshop-plan-picker {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-block: 26px 36px;
+  display: inline-flex;
+  gap: 4px;
+  padding: 5px;
+  margin-block: 28px 40px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
 }
 .workshop-plan-picker button {
   cursor: pointer;
-  padding: 11px 18px;
-  border-radius: 8px;
-  border: 1px solid var(--color-border);
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: 9px;
   color: var(--color-ice);
-  transition:
-    background-color 0.18s,
-    border-color 0.18s;
+  font-weight: 500;
 }
 .workshop-plan-picker button:hover {
-  border-color: var(--color-brand);
+  background: var(--color-surface-raised);
 }
-.workshop-plan-picker button[aria-pressed='true'] {
-  border-color: var(--color-brand);
-  background: color-mix(in srgb, var(--color-brand) 12%, transparent);
-  color: var(--color-brand);
+.workshop-plan-picker button[aria-selected='true'] {
+  background: var(--color-brand);
+  color: var(--color-canvas);
 }
-.workshop-plans .workshop-split {
-  align-items: center;
+.workshop-plan-picker button:focus-visible {
+  outline: 2px solid var(--gold-text);
+  outline-offset: 2px;
 }
-.workshop-plans .workshop-split > div > h3:first-child {
+/* Size each description row to the longest translation across all three tabs. */
+.workshop-plan-panels {
+  display: grid;
+  grid-template-rows: auto auto;
+  row-gap: 28px;
+}
+.workshop-plan-panels .workshop-split {
+  grid-area: 1 / 1 / -1 / 2;
+  grid-template-rows: subgrid;
+  row-gap: inherit;
+}
+@layer base {
+  /* Override Tailwind’s hidden reset while keeping inactive panels inert. */
+  .workshop-plan-panels .workshop-split[hidden] {
+    display: grid !important;
+    visibility: hidden;
+  }
+}
+.workshop-plan-panels .workshop-split > div > h3:first-child {
   margin-top: 0;
 }
-@media (max-width: 639px) {
-  .workshop-plan-picker button {
-    flex: 1 1 100%;
-    padding: 10px 12px;
+@media (min-width: 841px) {
+  .workshop-plan-panels .workshop-sample {
+    grid-area: 1 / 2 / -1 / 3;
+    align-self: start;
   }
+}
+@media (max-width: 840px) {
+  .workshop-plan-panels {
+    grid-template-rows: auto auto auto;
+  }
+  .workshop-plan-panels .workshop-sample {
+    align-self: start;
+  }
+}
+.workshop-services .body-copy + .body-copy {
+  margin-top: 16px;
+}
+.workshop-services .action-row {
+  column-gap: 28px;
+}
+.workshop-faq {
+  border-top: 1px solid var(--color-border);
+}
+.workshop-faq::before {
+  opacity: 0.65;
+}
+@media (max-width: 700px) {
+  .workshop-plan-picker {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .workshop-plan-picker button {
+    padding: 8px 3px;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 639px) {
   .workshop-page .hero-art__index {
     padding-inline: 0;
     font-size: 0.78rem;
@@ -3641,9 +3693,6 @@ nav {
 }
 #workshop-topics {
   scroll-margin-top: var(--header-bottom);
-}
-:root:not([data-theme='light']) .workshop-services::before {
-  content: none;
 }
 .workshop-process,
 .workshop-services {
@@ -3752,6 +3801,7 @@ nav {
   color: var(--color-muted);
 }
 .workshop-sample dd {
+  max-width: 65%;
   text-align: right;
 }
 .workshop-sample dl > div:last-child dd {

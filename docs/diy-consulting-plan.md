@@ -31,17 +31,11 @@ Publish a sample takeaway and show the difference between a useful first version
 
 Both language versions use the homepage’s full-height cursor effects and start with the animated Q. It morphs through Explore, Plan and Build using particle targets generated from the card models by `scripts/workshop-particles.py`. Reduced motion shows the static Q. The hero footnote links to workshop ideas. Cal.com enforces the 24-hour minimum notice. The opening explains what the buyer will do in 60 minutes and what they can take back to work the next day. The price and payment action sit beside an option to ask about the workshop.
 
-Use the homepage’s animated second headline line and QD / 01 artwork captions. The regional offer shows the discounted amount, percentage saved and original price. Use a geometric pattern behind the workshop ideas. Keep the services section plain in dark mode. In light mode use the Selected work background behind the stages and services, with diamonds behind services.
+Use the homepage’s animated second headline line and QD / 01 artwork captions. The regional offer shows the discounted amount, percentage saved and original price. Use triangles behind the workshop stages and diamonds behind the experience section. These two sections also use the Selected work surface in light mode. Keep ideas, examples and the FAQ plain.
 
-Help visitors choose one goal they can practise during the hour. The three illustrated cards show how the session works. Start with an anonymized or invented example, review existing tools and potential costs, then let the buyer try the first step and check the result with Rudolfs.
+Buyers bring a real business problem or an idea they want to build. The illustrated stages cover research, planning and a hands-on trial. The actual work depends on the person’s goal and technical experience. The three sample plans show business decisions about demand for a new offer, customer enquiries and spreadsheet handovers.
 
-Let visitors switch between three sample plans. Each one pairs a starting request with a sample result, a first step and a practical check.
-
-- **Launch a product** starts with a weekend phone photography course. Ask potential students what they expect to learn from the landing page and how they would sign up.
-- **Handle quotes** extracts the product, quantity and deadline from a request for 50 custom notebooks. Check whether the assistant distinguished the quote deadline from the delivery date.
-- **Learn a skill** uses a simulated customer conversation to practise a pitch. Ask a friend to describe the idea after hearing the revised pitch.
-
-Follow the link to professional services with a localized **A good place to start** footer. Its action opens the workshop assistant in the current language and helps visitors narrow their idea to a one-hour goal.
+**Who you’ll work with** introduces Rudolfs’s engineering background and links to Selected work and services. The FAQ explains preparation, experience, outcomes, guests and scheduling. The localized **A good place to start** footer opens workshop chat.
 
 The English and Latvian page copy lives in `shared/workshop.ts`.
 
@@ -154,8 +148,23 @@ Set `CAL_WORKSHOP_EVENT_TYPE_ID` and the server-only `CAL_WORKSHOP_API_KEY` in t
 
 ### Phase 4 · Validate and refine
 
-- [ ] Test both languages on desktop and mobile, including full-price and regional-price purchases, the success page loading before the webhook, checkout abandonment, the buyer closing the tab after payment, same-browser recovery, duplicate and out-of-order webhooks, Cal.com link creation timing out, reuse after one booking, the Cal.com invitation, refunds before and after booking, and free chat and MCP booking regressions.
-- [ ] Check that new visitors understand they can participate at any coding level, can pick one goal, and know what they will leave with and how soon they can book. Verify that main chat offers free consultation times, can book them, and links DIY visitors to the English workshop page. Verify the header switch opens the equivalent Latvian page. Test the workshop chat in both languages, including opening and reloading the Latvian URL, relevant questions about Rudolfs’s background, a request to hire him, and the path to checkout.
+#### Refine the workshop landing pages
+
+- [x] Update both heroes around one real business problem or idea, a private 60-minute working session and a concrete example to try together.
+- [x] Explain research, planning and trying an approach, including tool choice, trade-offs and options for different levels of coding experience.
+- [x] Replace tutorial-style samples with three business stories and keyboard-accessible tabs. Verify the active state, focus and touch layout in both languages and themes.
+- [x] Introduce Rudolfs’s 15 years of engineering experience and early adoption of coding agents. Link to Selected work and services.
+- [x] Add five localized questions with the homepage FAQ component.
+- [x] Use PageReveals for grouped entrance fades and alternate patterned and plain sections. Check both themes, reduced motion and readability with JavaScript disabled.
+
+#### Brief, validation and pilot
+
+- [x] Require a bilingual brief on the Workshop event. Ask **“What would you like to build, improve, or figure out during the workshop?”** and invite optional details about tools already tried. A private booking after a €119.20 Stripe Sandbox checkout showed the complete goal and current tool in the host’s pending request. Rudolfs confirmed email receipt. We declined the test request, refunded the payment and verified revocation in Convex.
+- [x] Verify €149 Stripe Sandbox checkout on English desktop and Latvian mobile. Check same-browser recovery, cross-browser denial, live refund updates and abandoned checkout in both languages. Phase 2 and 3 cover discounted purchases, single-use links, invitation delivery and refunds around a booking.
+- [x] Verify duplicate payments, out-of-order refunds and lost Cal.com responses in automated tests. Check the language switch, Latvian chat reload and free consultation confirmation flow on desktop and mobile.
+- [ ] Exercise the return page before webhook delivery and closing the tab immediately after payment. Repeat the purchase matrix across remaining language, price and device combinations.
+- [ ] Verify live chat answers about Rudolfs, hiring and checkout in both languages. Check the main chat’s free availability and English workshop link, and run a controlled free chat and MCP booking regression.
+- [ ] Check with new visitors that they can pick one goal, understand the expected outcome and know when they can book. Review whether the brief provides enough context to prepare for real sessions.
 - [ ] Confirm how company details, VAT, tax display, receipts, and invoices should work with the accountant before accepting payments.
 - [ ] Launch the pilot with direct links. Review whether to add a quiet homepage link based on visitor feedback and the workshop’s fit with the existing service positioning.
 - [ ] Run a small pilot. Track checkout-to-booking conversion, the time required per session, and whether teams try the first task within a week. Use the results to adjust the scope, price, and copy before adding packages.
