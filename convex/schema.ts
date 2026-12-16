@@ -12,6 +12,17 @@ const fields = {
 }
 
 export default defineSchema({
+  workshopOrders: defineTable({
+    receiptHash: v.string(),
+    locale: v.union(v.literal('en'), v.literal('lv')),
+    priceId: v.string(),
+    coupon: v.optional(v.string()),
+    amount: v.number(),
+    status: v.union(v.literal('pending'), v.literal('paid')),
+    sessionId: v.optional(v.string()),
+    eventId: v.optional(v.string()),
+    paidAt: v.optional(v.number()),
+  }).index('by_session', ['sessionId']),
   mcpGrants: defineTable({
     tokenHash: v.string(),
     scopes: v.array(mcpScope),

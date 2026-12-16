@@ -1,10 +1,42 @@
 import { ThemeToggle } from '@/components/theme-toggle'
 import { MobileMenu } from '@/components/mobile-menu'
-import { Link } from '@tanstack/react-router'
+import { WorkshopChatLink } from '@/components/workshop-page'
+import { workshopLocale, workshopPaths } from '../../shared/workshop'
+import { Link, useLocation } from '@tanstack/react-router'
 import { MessageSquare } from 'lucide-react'
 import { ActionIcon } from '@/components/action-icon'
 
 function NavigationLinks({ fallback = false }: { fallback?: boolean }) {
+  const path = useLocation({ select: ({ pathname }) => pathname })
+  if ((Object.values(workshopPaths) as string[]).includes(path)) {
+    const locale = workshopLocale(path)
+    return (
+      <>
+        <div
+          className="workshop-languages"
+          aria-label={locale === 'lv' ? 'Valoda' : 'Language'}
+        >
+          <Link
+            to={workshopPaths.en}
+            lang="en"
+            aria-current={locale === 'en' ? 'page' : undefined}
+          >
+            EN
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link
+            to={workshopPaths.lv}
+            lang="lv"
+            aria-current={locale === 'lv' ? 'page' : undefined}
+          >
+            LV
+          </Link>
+        </div>
+        {!fallback && <ThemeToggle />}
+        <WorkshopChatLink className="nav-conversation" locale={locale} />
+      </>
+    )
+  }
   return (
     <>
       <Link
@@ -32,12 +64,15 @@ function NavigationLinks({ fallback = false }: { fallback?: boolean }) {
 }
 
 export function HeaderNavigation() {
+  const locale = useLocation({
+    select: ({ pathname }) => workshopLocale(pathname),
+  })
   return (
     <>
       <nav className="desktop-navigation" aria-label="Main navigation">
         <NavigationLinks />
       </nav>
-      <MobileMenu fallback={<NavigationLinks fallback />}>
+      <MobileMenu locale={locale} fallback={<NavigationLinks fallback />}>
         <NavigationLinks />
       </MobileMenu>
     </>

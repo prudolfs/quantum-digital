@@ -18,10 +18,12 @@ export function MobileMenu({
   children,
   fallback,
   label = 'Main navigation',
+  locale = 'en',
 }: {
   children: ReactNode
   fallback?: ReactNode
   label?: string
+  locale?: 'en' | 'lv'
 }) {
   const enhanced = useSyncExternalStore(
     subscribe,
@@ -65,7 +67,7 @@ export function MobileMenu({
         ref={toggle}
         type="button"
         className="mobile-menu-toggle"
-        aria-label="Open menu"
+        aria-label={locale === 'lv' ? 'Atvērt izvēlni' : 'Open menu'}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls="mobile-navigation"
@@ -136,7 +138,9 @@ export function MobileMenu({
                     <button
                       type="button"
                       className="mobile-menu-close"
-                      aria-label="Close menu"
+                      aria-label={
+                        locale === 'lv' ? 'Aizvērt izvēlni' : 'Close menu'
+                      }
                       onClick={() => setOpen(false)}
                     >
                       <X aria-hidden="true" size={26} />

@@ -1,3 +1,4 @@
+import { workshopPaths } from '../../shared/workshop'
 import { createFileRoute } from '@tanstack/react-router'
 import { publicEnv } from '@/env'
 import { fetchPublishedContent } from '@/server/content'
@@ -22,6 +23,7 @@ export const Route = createFileRoute('/sitemap.xml')({
           '/about',
           '/chat',
           '/privacy',
+          ...Object.values(workshopPaths),
           ...services.flatMap((service) => {
             const route = servicePageRoute(service)
             return route ? [`/services/${route.slug}`] : []

@@ -3,8 +3,15 @@ import { httpAction } from './_generated/server'
 import { internal } from './_generated/api'
 import { authComponent, createAuth } from './auth'
 
+import { stripeWorkshopWebhook } from './stripeWorkshop'
+
 const http = httpRouter()
 authComponent.registerRoutesLazy(http, createAuth)
+http.route({
+  path: '/stripe/workshop',
+  method: 'POST',
+  handler: stripeWorkshopWebhook,
+})
 
 http.route({
   path: '/intake',
@@ -22,6 +29,27 @@ http.route({
       const body = await request.json()
       let result
       switch (body.operation) {
+        case 'workshop-order-create':
+          result = await ctx.runMutation(internal.workshopOrders.create, {
+            receiptHash: body.receiptHash,
+            locale: body.locale,
+            priceId: body.priceId,
+            amount: body.amount,
+          })
+          break
+        case 'workshop-order-bind':
+          result = await ctx.runMutation(internal.workshopOrders.bind, {
+            orderId: body.orderId,
+            sessionId: body.sessionId,
+          })
+          break
+        case 'workshop-order-status':
+          result = await ctx.runQuery(internal.workshopOrders.status, {
+            receiptHash: body.receiptHash,
+            sessionId: body.sessionId,
+            locale: body.locale,
+          })
+          break
         case 'request-rate':
           result = await ctx.runMutation(internal.inquiries.checkRequestRate, {
             kind: body.kind,

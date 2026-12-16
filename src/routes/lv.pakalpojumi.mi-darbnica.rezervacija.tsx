@@ -1,0 +1,30 @@
+import { createFileRoute } from '@tanstack/react-router'
+import { WorkshopStatus } from '@/components/workshop-page'
+import { loadWorkshopStatus } from '@/lib/workshop-loader'
+import { workshopCopy } from '../../shared/workshop'
+export const Route = createFileRoute('/lv/pakalpojumi/mi-darbnica/rezervacija')(
+  {
+    validateSearch: (q: Record<string, unknown>) => ({
+      session_id:
+        typeof q.session_id === 'string'
+          ? q.session_id.slice(0, 250)
+          : undefined,
+    }),
+    loaderDeps: ({ search }) => ({ sessionId: search.session_id }),
+    loader: ({ deps }) =>
+      loadWorkshopStatus({ data: { locale: 'lv', ...deps } }),
+    headers: () => ({
+      'Cache-Control': 'no-store',
+      'Referrer-Policy': 'no-referrer',
+    }),
+    head: () => ({
+      meta: [
+        { title: workshopCopy.lv.paid },
+        { name: 'robots', content: 'noindex, nofollow' },
+      ],
+    }),
+    component: function Status() {
+      return <WorkshopStatus locale="lv" status={Route.useLoaderData()} />
+    },
+  },
+)

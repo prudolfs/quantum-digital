@@ -1,3 +1,9 @@
+import {
+  conversationKey,
+  workshopChatMode,
+  workshopCopy,
+  workshopPaths,
+} from '../../shared/workshop'
 import { env, waitUntil } from 'cloudflare:workers'
 import {
   convertToModelMessages,
@@ -7,6 +13,7 @@ import {
   stepCountIs,
   validateUIMessages,
   type UIMessage,
+  type ToolSet,
   consumeStream,
 } from 'ai'
 import { fetchPublishedContent } from './content'
@@ -58,8 +65,9 @@ export async function handleChat(request: Request) {
     return failure('ASSISTANT_UNAVAILABLE', 503)
   const session = getSession(request)
   if (!session) return failure('SESSION_EXPIRED', 401)
-  const sessionHash = await hash(session)
-  const bookingConfig = calBookingConfig()
+  const workshop = workshopChatMode(request)
+  const sessionHash = await hash(conversationKey(session, workshop))
+  const bookingConfig = workshop ? null : calBookingConfig()
   const durations =
     bookingConfig?.events.map((event) => event.durationMinutes) ?? []
   let timeZone = 'Europe/Riga'
@@ -89,6 +97,11 @@ export async function handleChat(request: Request) {
         }
       : undefined,
   })
+  const workshopTools = {
+    getCaseStudy: tools.getCaseStudy,
+    flagOffTopicRequest: tools.flagOffTopicRequest,
+  }
+  const enabledTools: ToolSet = workshop ? workshopTools : tools
   let messages
   let requestedService: unknown
   let revision = 0
@@ -110,7 +123,10 @@ export async function handleChat(request: Request) {
       const parsed = timeZoneSchema.safeParse(body.timeZone)
       if (parsed.success) timeZone = parsed.data
     }
-    messages = await validateUIMessages({ messages: body.messages, tools })
+    messages = await validateUIMessages({
+      messages: body.messages,
+      tools: enabledTools,
+    })
     const invalid = conversationError(messages)
     if (invalid)
       return failure(invalid, invalid === 'CONVERSATION_LIMIT' ? 413 : 400)
@@ -160,23 +176,26 @@ export async function handleChat(request: Request) {
       model: gateway(env.AI_MODEL!),
       system: [
         chatInstructions,
-        meetingInstructions(durations, timeZone),
+        workshop
+          ? `You are in the paid workshop chat. Reply in ${workshop === 'lv' ? 'Latvian' : 'English'}. Use this published workshop information: ${JSON.stringify(workshopCopy[workshop])}. The base price is €149 per business including one colleague. Refer the visitor to the page for their regional price. Answer questions about Rudolfs’s published background when relevant. Help choose one workshop goal. Send buyers to the workshop page [${workshopCopy[workshop].title}](${workshopPaths[workshop]}) to pay before scheduling. For build-for-me requests link to [services](/#services). Do not offer free consultation times, take payment, request contact details, or claim to book a workshop inside chat.`
+          : meetingInstructions(durations, timeZone),
         `Published context: ${JSON.stringify(chatContext(content, requestedService))}`,
         bookingReceiptInstructions(Object.values(bookingReceipts)),
       ].join('\n'),
       messages: await convertToModelMessages(
         bookingHistoryForModel(messages, bookingReceipts),
         {
-          tools,
+          tools: enabledTools,
           ignoreIncompleteToolCalls: true,
         },
       ),
-      tools,
-      activeTools: bookingConfig
-        ? undefined
-        : (Object.keys(tools) as (keyof typeof tools)[]).filter(
-            (name) => name !== 'checkMeetingAvailability',
-          ),
+      tools: enabledTools,
+      activeTools:
+        workshop || bookingConfig
+          ? undefined
+          : (Object.keys(tools) as (keyof typeof tools)[]).filter(
+              (name) => name !== 'checkMeetingAvailability',
+            ),
       stopWhen: [stepCountIs(4), hasToolCall('checkMeetingAvailability')],
       maxOutputTokens: 1000,
       maxRetries: 1,

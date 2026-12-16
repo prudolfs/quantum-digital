@@ -1,6 +1,7 @@
 import { themeScript } from '@/components/theme-toggle'
 import {
   HeadContent,
+  useLocation,
   Outlet,
   Scripts,
   createRootRoute,
@@ -50,8 +51,11 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: ReactNode }) {
+  const lang = useLocation({
+    select: ({ pathname }) => (pathname.startsWith('/lv/') ? 'lv' : 'en'),
+  })
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={lang} suppressHydrationWarning>
       <head>
         <HeadContent />
         <meta name="theme-color" content="#030812" suppressHydrationWarning />

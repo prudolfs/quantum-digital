@@ -45,7 +45,7 @@ export function PageReveals() {
     const root = document.getElementById('main-content')
     if (!root) return
     const preference = matchMedia('(prefers-reduced-motion: reduce)')
-    const chat = pathname === '/chat'
+    const chat = pathname === '/chat' || pathname === '/lv/chat'
     const candidates = Array.from(
       root.querySelectorAll<HTMLElement>(chat ? '.chat-header' : revealTargets),
     )

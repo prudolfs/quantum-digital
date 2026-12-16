@@ -19,6 +19,8 @@ import type * as mcpBookings from "../mcpBookings.js";
 import type * as mcpGrants from "../mcpGrants.js";
 import type * as mcpValidators from "../mcpValidators.js";
 import type * as owner from "../owner.js";
+import type * as stripeWorkshop from "../stripeWorkshop.js";
+import type * as workshopOrders from "../workshopOrders.js";
 
 import type {
   ApiFromModules,
@@ -38,6 +40,8 @@ declare const fullApi: ApiFromModules<{
   mcpGrants: typeof mcpGrants;
   mcpValidators: typeof mcpValidators;
   owner: typeof owner;
+  stripeWorkshop: typeof stripeWorkshop;
+  workshopOrders: typeof workshopOrders;
 }>;
 
 /**

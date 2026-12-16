@@ -1,6 +1,9 @@
 declare module 'cloudflare:workers' {
   export function waitUntil(promise: Promise<unknown>): void
   export const env: {
+    STRIPE_SECRET_KEY?: string
+    STRIPE_WORKSHOP_PRICE_ID?: string
+    STRIPE_WORKSHOP_REGIONAL_PRICE_ID?: string
     INTAKE_BRIDGE_SECRET?: string
     AI_GATEWAY_API_KEY?: string
     TURNSTILE_SECRET_KEY?: string

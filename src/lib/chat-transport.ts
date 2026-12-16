@@ -1,6 +1,10 @@
 import { DefaultChatTransport } from 'ai'
+import type { WorkshopLocale } from '../../shared/workshop'
 
-export function createConversationTransport(onTokenConsumed: () => void) {
+export function createConversationTransport(
+  onTokenConsumed: () => void,
+  workshop?: WorkshopLocale,
+) {
   let revision = 0
   let token = ''
   let serviceContext: string | undefined
@@ -9,7 +13,7 @@ export function createConversationTransport(onTokenConsumed: () => void) {
     onTokenConsumed()
   }
   const transport = new DefaultChatTransport({
-    api: '/api/chat',
+    api: workshop ? `/api/chat?workshop=${workshop}` : '/api/chat',
     body: () => ({
       revision,
       turnstileToken: token,

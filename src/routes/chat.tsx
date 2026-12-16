@@ -1,3 +1,9 @@
+import {
+  workshopCopy,
+  workshopPaths,
+  workshopSlug,
+  type WorkshopLocale,
+} from '../../shared/workshop'
 import { MobileMenu } from '@/components/mobile-menu'
 import { ThemeToggle } from '@/components/theme-toggle'
 import {
@@ -63,32 +69,57 @@ import {
   type BookingReceipt,
 } from '../../shared/booking'
 
+export function validateChatSearch(search: Record<string, unknown>): {
+  service?: string
+} {
+  return typeof search.service === 'string' && search.service.length <= 80
+    ? { service: search.service }
+    : {}
+}
+
+export async function loadChatPage() {
+  const [content, pilot] = await Promise.all([
+    loadPublishedContent(),
+    loadMcpPilot(),
+  ])
+  return {
+    ...content,
+    mcpEnabled: pilot.enabled,
+    webMcpEnabled: pilot.webEnabled,
+  }
+}
+
 export const Route = createFileRoute('/chat')({
-  validateSearch: (search: Record<string, unknown>): { service?: string } =>
-    typeof search.service === 'string' && search.service.length <= 80
-      ? { service: search.service }
-      : {},
-  loader: async () => {
-    const [content, pilot] = await Promise.all([
-      loadPublishedContent(),
-      loadMcpPilot(),
-    ])
-    return {
-      ...content,
-      mcpEnabled: pilot.enabled,
-      webMcpEnabled: pilot.webEnabled,
-    }
-  },
+  validateSearch: validateChatSearch,
+  loader: () => loadChatPage(),
   head: () =>
     pageHead(
       'Let’s talk | Quantum Digital',
       'Tell Quantum Digital about your project through chat. Review and confirm an inquiry for Rudolfs to follow up by email.',
       '/chat',
     ),
-  component: ChatPage,
+  component: function EnglishChat() {
+    const { service } = Route.useSearch()
+    return (
+      <ChatScreen
+        key={service === workshopSlug ? workshopSlug : 'general'}
+        content={Route.useLoaderData()}
+        requestedService={service}
+        locale="en"
+      />
+    )
+  },
 })
 
-function ChatPage() {
+export function ChatScreen({
+  content,
+  requestedService,
+  locale,
+}: {
+  content: Awaited<ReturnType<typeof loadChatPage>>
+  requestedService?: string
+  locale: WorkshopLocale
+}) {
   const reducedMotion = useReducedMotion()
   const {
     caseStudies,
@@ -96,11 +127,16 @@ function ChatPage() {
     mcpEnabled,
     webMcpEnabled,
     settings: { contactEmail },
-  } = Route.useLoaderData()
+  } = content
+  const workshop = requestedService === workshopSlug
+  const lv = workshop && locale === 'lv'
+  const copy = workshopCopy[locale]
+  const chatSessionUrl = workshop
+    ? `/api/chat-session?workshop=${locale}`
+    : '/api/chat-session'
   useEffect(() => {
-    if (webMcpEnabled) return registerChatTools()
-  }, [webMcpEnabled])
-  const { service: requestedService } = Route.useSearch()
+    if (webMcpEnabled && !workshop) return registerChatTools()
+  }, [webMcpEnabled, workshop])
   const serviceContext = serviceChatContext(services, requestedService)
   const [availability, setAvailability] = useState<
     'loading' | 'ready' | 'unavailable'
@@ -129,10 +165,13 @@ function ChatPage() {
   const textarea = useRef<HTMLTextAreaElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
   const [connection] = useState(() =>
-    createConversationTransport(() => {
-      setVerificationToken('')
-      setVerificationAttempt((value) => value + 1)
-    }),
+    createConversationTransport(
+      () => {
+        setVerificationToken('')
+        setVerificationAttempt((value) => value + 1)
+      },
+      workshop ? locale : undefined,
+    ),
   )
   const onVerificationToken = useCallback(
     (value: string) => {
@@ -245,6 +284,7 @@ function ChatPage() {
       '/#services',
       '/#engagements',
       '/privacy',
+      workshopPaths[workshop ? locale : 'en'],
       ...services.flatMap((service) => {
         const route = servicePageRoute(service)
         return route ? [`/services/${route.slug}`] : []
@@ -263,14 +303,14 @@ function ChatPage() {
         ),
       ),
     ])
-  }, [caseStudies, contactEmail, services])
+  }, [caseStudies, contactEmail, services, workshop, locale])
   useEffect(() => {
     if (sessionVersion > 0) followLatest.current = true
     const abort = new AbortController()
     let timer: ReturnType<typeof setTimeout> | undefined
     async function restore() {
       try {
-        const response = await fetch('/api/chat-session', {
+        const response = await fetch(chatSessionUrl, {
           signal: abort.signal,
         })
         const result = (await response.json()) as {
@@ -329,7 +369,7 @@ function ChatPage() {
       abort.abort()
       clearTimeout(timer)
     }
-  }, [setMessages, sessionVersion, connection])
+  }, [setMessages, sessionVersion, connection, chatSessionUrl])
   useEffect(() => {
     const element = textarea.current
     if (!element) return
@@ -376,7 +416,7 @@ function ChatPage() {
     setRestartError('')
     await stop()
     try {
-      const response = await fetch('/api/chat-session', { method: 'POST' })
+      const response = await fetch(chatSessionUrl, { method: 'POST' })
       if (!response.ok)
         throw new Error(
           'The conversation couldn’t be restarted. Please try again.',
@@ -409,22 +449,28 @@ function ChatPage() {
   }
   const headerActions = (
     <>
-      <button
-        className="chat-header-action chat-header-action--contact"
-        type="button"
-        aria-label="Contact Rudolfs"
-        title="Contact Rudolfs"
-        disabled={!canSend}
-        onClick={() =>
-          void send(
-            'I’d like to contact Rudolfs directly. Please open the contact details form.',
-          )
-        }
-      >
-        <span>Contact Rudolfs</span>
-        <ActionIcon icon={MessageSquare} />
-      </button>
-      {bookingAvailable && (
+      {workshop ? (
+        <Link className="text-link" to={workshopPaths[locale]}>
+          {copy.buy} <ActionIcon icon={CalendarDays} />
+        </Link>
+      ) : (
+        <button
+          className="chat-header-action chat-header-action--contact"
+          type="button"
+          aria-label="Contact Rudolfs"
+          title="Contact Rudolfs"
+          disabled={!canSend}
+          onClick={() =>
+            void send(
+              'I’d like to contact Rudolfs directly. Please open the contact details form.',
+            )
+          }
+        >
+          <span>Contact Rudolfs</span>
+          <ActionIcon icon={MessageSquare} />
+        </button>
+      )}
+      {!workshop && bookingAvailable && (
         <button
           className="chat-header-action chat-header-action--booking"
           type="button"
@@ -439,13 +485,21 @@ function ChatPage() {
       <ThemeToggle />
       <button
         className="chat-restart"
-        title="Restart chat"
+        title={lv ? 'Sākt sarunu no jauna' : 'Restart chat'}
         type="button"
-        aria-label="Restart chat"
+        aria-label={lv ? 'Sākt sarunu no jauna' : 'Restart chat'}
         disabled={reconnecting || availability === 'loading'}
         onClick={() => void clearConversation()}
       >
-        <span>{reconnecting ? 'Restarting…' : 'Restart chat'}</span>
+        <span>
+          {lv
+            ? reconnecting
+              ? 'Atjauno…'
+              : 'Sākt no jauna'
+            : reconnecting
+              ? 'Restarting…'
+              : 'Restart chat'}
+        </span>
         <ActionIcon icon={RotateCcw} />
       </button>
     </>
@@ -453,7 +507,9 @@ function ChatPage() {
   return (
     <main className="chat-page chat-page--live" id="main-content">
       {messages.length > 0 && (
-        <h1 className="sr-only">Chat with Quantum Digital</h1>
+        <h1 className="sr-only">
+          {workshop ? copy.ask : 'Chat with Quantum Digital'}
+        </h1>
       )}
       <div
         className="chat-background section-pattern section-pattern--hexagons"
@@ -463,7 +519,12 @@ function ChatPage() {
         <div className="chat-topbar-surface navigation-surface">
           <BrandLink />
           <div className="chat-topbar-actions">{headerActions}</div>
-          <MobileMenu label="Chat actions">{headerActions}</MobileMenu>
+          <MobileMenu
+            locale={locale}
+            label={lv ? 'Sarunas darbības' : 'Chat actions'}
+          >
+            {headerActions}
+          </MobileMenu>
         </div>
       </header>
       <div
@@ -480,22 +541,34 @@ function ChatPage() {
         <div className="chat-content">
           {messages.length === 0 && (
             <header className="chat-header">
-              <p className="eyebrow">Quantum Digital / AI project assistant</p>
-              <h1 className="marketing-title">
-                Let’s talk about <span>your project.</span>
-              </h1>
-              <p className="body-copy">
-                Start with what you want to build or improve. I’ll help you
-                explore the offer and prepare an inquiry for Rudolfs.
-              </p>
-              {mcpEnabled && (
-                <p className="chat-privacy chat-agent-intro">
-                  Using your own AI assistant?{' '}
-                  <Link to="/connect-agent" className="chat-agent-link">
-                    Connect your agent
-                  </Link>
-                  .
-                </p>
+              {workshop ? (
+                <>
+                  <p className="eyebrow">{copy.lead}</p>
+                  <h1 className="marketing-title">{copy.ask}</h1>
+                  <p className="body-copy">{copy.description}</p>
+                </>
+              ) : (
+                <>
+                  <p className="eyebrow">
+                    Quantum Digital / AI project assistant
+                  </p>
+                  <h1 className="marketing-title">
+                    Let’s talk about <span>your project.</span>
+                  </h1>
+                  <p className="body-copy">
+                    Start with what you want to build or improve. I’ll help you
+                    explore the offer and prepare an inquiry for Rudolfs.
+                  </p>
+                  {mcpEnabled && (
+                    <p className="chat-privacy chat-agent-intro">
+                      Using your own AI assistant?{' '}
+                      <Link to="/connect-agent" className="chat-agent-link">
+                        Connect your agent
+                      </Link>
+                      .
+                    </p>
+                  )}
+                </>
               )}
             </header>
           )}
@@ -513,19 +586,34 @@ function ChatPage() {
             </p>
           )}
           <p className="chat-privacy">
-            You’re chatting with an AI assistant. A request is submitted only
-            after you review the details and click confirm.{' '}
-            <Link to="/privacy">How your information is used</Link>
+            {workshop
+              ? lv
+                ? 'Jūs sarunājaties ar MI asistentu.'
+                : 'You’re chatting with an AI assistant.'
+              : 'You’re chatting with an AI assistant. A request is submitted only after you review the details and click confirm.'}{' '}
+            <Link to="/privacy">
+              {lv
+                ? 'Kā tiek izmantota jūsu informācija (angliski)'
+                : 'How your information is used'}
+            </Link>
           </p>
           {availability === 'unavailable' && (
             <div className="chat-unavailable" role="status">
               <h2 className="section-title">
-                The assistant is currently unavailable.
+                {lv
+                  ? 'Asistents pašlaik nav pieejams.'
+                  : 'The assistant is currently unavailable.'}
               </h2>
               <p className="body-copy">
-                You can still browse the work and services, or email{' '}
-                <a href={`mailto:${contactEmail}`}>{contactEmail}</a>. No
-                inquiry has been submitted.
+                {workshop ? (
+                  <Link to={workshopPaths[locale]}>{copy.title}</Link>
+                ) : (
+                  <>
+                    You can still browse the work and services, or email{' '}
+                    <a href={`mailto:${contactEmail}`}>{contactEmail}</a>. No
+                    inquiry has been submitted.
+                  </>
+                )}
               </p>
             </div>
           )}
@@ -740,7 +828,10 @@ function ChatPage() {
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.24, ease: 'easeOut' }}
               >
-                {starterPrompts.map((prompt) => (
+                {(workshop
+                  ? copy.topics.map(([title]) => title)
+                  : starterPrompts
+                ).map((prompt) => (
                   <button
                     key={prompt}
                     disabled={busy || reconnecting || !verified}
@@ -816,7 +907,7 @@ function ChatPage() {
         )}
         <form className="chat-composer" onSubmit={submit}>
           <label className="sr-only" htmlFor="chat-message">
-            Message the assistant
+            {lv ? 'Ziņa asistentam' : 'Message the assistant'}
           </label>
           <textarea
             id="chat-message"
@@ -825,8 +916,12 @@ function ChatPage() {
             onChange={(event) => setInput(event.target.value)}
             placeholder={
               availability === 'loading'
-                ? 'Connecting…'
-                : 'Tell me what you’re working on…'
+                ? lv
+                  ? 'Savienojas…'
+                  : 'Connecting…'
+                : lv
+                  ? 'Pastāstiet, ko vēlaties izveidot…'
+                  : 'Tell me what you’re working on…'
             }
             maxLength={chatLimits.inputCharacters}
             rows={1}
@@ -853,7 +948,7 @@ function ChatPage() {
                 className="chat-send"
                 variant="outline"
                 type="button"
-                aria-label="Stop"
+                aria-label={lv ? 'Apturēt' : 'Stop'}
                 onClick={() => void stop()}
               >
                 <Square size={16} aria-hidden="true" />
@@ -862,7 +957,7 @@ function ChatPage() {
               <Button
                 type="submit"
                 className="chat-send"
-                aria-label="Send"
+                aria-label={lv ? 'Sūtīt' : 'Send'}
                 disabled={
                   !input.trim() ||
                   availability !== 'ready' ||
@@ -878,7 +973,11 @@ function ChatPage() {
           </div>
         </form>
         <p className="chat-dock-note">
-          AI assistant · Your inquiry is sent only after you confirm.
+          {workshop
+            ? lv
+              ? 'MI asistents · Darbnīcas konsultācijas'
+              : 'AI assistant · Workshop questions'
+            : 'AI assistant · Your inquiry is sent only after you confirm.'}
         </p>
       </div>
       <noscript>

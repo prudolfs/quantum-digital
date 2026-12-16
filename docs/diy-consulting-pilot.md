@@ -6,7 +6,7 @@
 - **Latvian name:** Veidojiet ar MI · Praktiska darbnīca jūsu uzņēmumam
 - **Offer:** €149 base price per business, 60 minutes online in English or Latvian. The session covers one goal and includes a written plan. The primary attendee may bring one colleague from the same business.
 - **Time budget:** 15 minutes to review intake, 60 minutes live, and 15 minutes for the follow-up. At €149, that is about €99 per working hour before taxes and fees.
-- **Capacity and regional pricing:** Start with up to two sessions per week and a proposed minimum regional price of €119. That is about €79 per working hour before taxes and fees. Configure ParityDeals to respect the floor once the final tax display is agreed.
+- **Capacity and regional pricing:** Start with up to two sessions per week and a proposed minimum regional price of €119. That is about €79 per working hour before taxes and fees. Use a €119.20 regional Stripe Price in Latvia and where the World Bank’s 2025 GDP price-level index is at least 20% below Latvia’s. The list is checked into the repository. Confirm the final tax display before accepting live payments. [World Bank price-level index](https://data.worldbank.org/indicator/PA.NUS.GDP.PLI)
 - **Follow-up:** Send the one-page plan within two business days after the session.
 
 ## English page copy

@@ -1,3 +1,4 @@
+import { workshopPaths } from '../../shared/workshop'
 import { BrandLink } from '@/components/brand-link'
 import { AnalyticsPreferencesButton } from '@/components/site-analytics'
 import { HeaderNavigation } from '@/components/header-navigation'
@@ -14,7 +15,9 @@ import { profileLinks } from '@/content/site'
 export function SiteLayout({ children }: { children: ReactNode }) {
   const isAdmin = useLocation({
     select: (location) =>
-      location.pathname === '/admin' || location.pathname === '/chat',
+      location.pathname === '/admin' ||
+      location.pathname === '/chat' ||
+      location.pathname === '/lv/chat',
   })
   const isHome = useLocation({
     select: (location) => location.pathname === '/',
@@ -23,7 +26,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     select: (location) =>
       location.pathname.startsWith('/work/') ||
       location.pathname.startsWith('/services/') ||
-      location.pathname === '/about',
+      location.pathname === '/about' ||
+      location.pathname === workshopPaths.lv,
   })
   const { scrollY } = useScroll()
   const reducedMotion = useReducedMotion()

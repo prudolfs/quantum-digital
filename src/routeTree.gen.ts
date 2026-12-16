@@ -24,9 +24,15 @@ import { Route as ApiChatSessionRouteImport } from './routes/api.chat-session'
 import { Route as ApiInquiriesRouteImport } from './routes/api.inquiries'
 import { Route as ApiInquiryDraftsRouteImport } from './routes/api.inquiry-drafts'
 import { Route as ApiMcpConnectionRouteImport } from './routes/api.mcp-connection'
+import { Route as ApiWorkshopCheckoutRouteImport } from './routes/api.workshop-checkout'
+import { Route as LvChatRouteImport } from './routes/lv.chat'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
 import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
+import { Route as ServicesDiyConsultingIndexRouteImport } from './routes/services.diy-consulting.index'
+import { Route as ServicesDiyConsultingBookingRouteImport } from './routes/services.diy-consulting.booking'
+import { Route as LvPakalpojumiMiDarbnicaIndexRouteImport } from './routes/lv.pakalpojumi.mi-darbnica.index'
+import { Route as LvPakalpojumiMiDarbnicaRezervacijaRouteImport } from './routes/lv.pakalpojumi.mi-darbnica.rezervacija'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -103,6 +109,16 @@ const ApiMcpConnectionRoute = ApiMcpConnectionRouteImport.update({
   path: '/api/mcp-connection',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiWorkshopCheckoutRoute = ApiWorkshopCheckoutRouteImport.update({
+  id: '/api/workshop-checkout',
+  path: '/api/workshop-checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LvChatRoute = LvChatRouteImport.update({
+  id: '/lv/chat',
+  path: '/lv/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesSlugRoute = ServicesSlugRouteImport.update({
   id: '/services/$slug',
   path: '/services/$slug',
@@ -118,6 +134,30 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesDiyConsultingIndexRoute =
+  ServicesDiyConsultingIndexRouteImport.update({
+    id: '/services/diy-consulting/',
+    path: '/services/diy-consulting/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesDiyConsultingBookingRoute =
+  ServicesDiyConsultingBookingRouteImport.update({
+    id: '/services/diy-consulting/booking',
+    path: '/services/diy-consulting/booking',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LvPakalpojumiMiDarbnicaIndexRoute =
+  LvPakalpojumiMiDarbnicaIndexRouteImport.update({
+    id: '/lv/pakalpojumi/mi-darbnica/',
+    path: '/lv/pakalpojumi/mi-darbnica/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LvPakalpojumiMiDarbnicaRezervacijaRoute =
+  LvPakalpojumiMiDarbnicaRezervacijaRouteImport.update({
+    id: '/lv/pakalpojumi/mi-darbnica/rezervacija',
+    path: '/lv/pakalpojumi/mi-darbnica/rezervacija',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -135,9 +175,15 @@ export interface FileRoutesByFullPath {
   '/api/inquiries': typeof ApiInquiriesRoute
   '/api/inquiry-drafts': typeof ApiInquiryDraftsRoute
   '/api/mcp-connection': typeof ApiMcpConnectionRoute
+  '/api/workshop-checkout': typeof ApiWorkshopCheckoutRoute
+  '/lv/chat': typeof LvChatRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/services/diy-consulting/booking': typeof ServicesDiyConsultingBookingRoute
+  '/services/diy-consulting/': typeof ServicesDiyConsultingIndexRoute
+  '/lv/pakalpojumi/mi-darbnica/rezervacija': typeof LvPakalpojumiMiDarbnicaRezervacijaRoute
+  '/lv/pakalpojumi/mi-darbnica/': typeof LvPakalpojumiMiDarbnicaIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -155,9 +201,15 @@ export interface FileRoutesByTo {
   '/api/inquiries': typeof ApiInquiriesRoute
   '/api/inquiry-drafts': typeof ApiInquiryDraftsRoute
   '/api/mcp-connection': typeof ApiMcpConnectionRoute
+  '/api/workshop-checkout': typeof ApiWorkshopCheckoutRoute
+  '/lv/chat': typeof LvChatRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/services/diy-consulting/booking': typeof ServicesDiyConsultingBookingRoute
+  '/services/diy-consulting': typeof ServicesDiyConsultingIndexRoute
+  '/lv/pakalpojumi/mi-darbnica/rezervacija': typeof LvPakalpojumiMiDarbnicaRezervacijaRoute
+  '/lv/pakalpojumi/mi-darbnica': typeof LvPakalpojumiMiDarbnicaIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -176,9 +228,15 @@ export interface FileRoutesById {
   '/api/inquiries': typeof ApiInquiriesRoute
   '/api/inquiry-drafts': typeof ApiInquiryDraftsRoute
   '/api/mcp-connection': typeof ApiMcpConnectionRoute
+  '/api/workshop-checkout': typeof ApiWorkshopCheckoutRoute
+  '/lv/chat': typeof LvChatRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/services/diy-consulting/booking': typeof ServicesDiyConsultingBookingRoute
+  '/services/diy-consulting/': typeof ServicesDiyConsultingIndexRoute
+  '/lv/pakalpojumi/mi-darbnica/rezervacija': typeof LvPakalpojumiMiDarbnicaRezervacijaRoute
+  '/lv/pakalpojumi/mi-darbnica/': typeof LvPakalpojumiMiDarbnicaIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -198,9 +256,15 @@ export interface FileRouteTypes {
     | '/api/inquiries'
     | '/api/inquiry-drafts'
     | '/api/mcp-connection'
+    | '/api/workshop-checkout'
+    | '/lv/chat'
     | '/services/$slug'
     | '/work/$slug'
     | '/api/auth/$'
+    | '/services/diy-consulting/booking'
+    | '/services/diy-consulting/'
+    | '/lv/pakalpojumi/mi-darbnica/rezervacija'
+    | '/lv/pakalpojumi/mi-darbnica/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -218,9 +282,15 @@ export interface FileRouteTypes {
     | '/api/inquiries'
     | '/api/inquiry-drafts'
     | '/api/mcp-connection'
+    | '/api/workshop-checkout'
+    | '/lv/chat'
     | '/services/$slug'
     | '/work/$slug'
     | '/api/auth/$'
+    | '/services/diy-consulting/booking'
+    | '/services/diy-consulting'
+    | '/lv/pakalpojumi/mi-darbnica/rezervacija'
+    | '/lv/pakalpojumi/mi-darbnica'
   id:
     | '__root__'
     | '/'
@@ -238,9 +308,15 @@ export interface FileRouteTypes {
     | '/api/inquiries'
     | '/api/inquiry-drafts'
     | '/api/mcp-connection'
+    | '/api/workshop-checkout'
+    | '/lv/chat'
     | '/services/$slug'
     | '/work/$slug'
     | '/api/auth/$'
+    | '/services/diy-consulting/booking'
+    | '/services/diy-consulting/'
+    | '/lv/pakalpojumi/mi-darbnica/rezervacija'
+    | '/lv/pakalpojumi/mi-darbnica/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -259,9 +335,15 @@ export interface RootRouteChildren {
   ApiInquiriesRoute: typeof ApiInquiriesRoute
   ApiInquiryDraftsRoute: typeof ApiInquiryDraftsRoute
   ApiMcpConnectionRoute: typeof ApiMcpConnectionRoute
+  ApiWorkshopCheckoutRoute: typeof ApiWorkshopCheckoutRoute
+  LvChatRoute: typeof LvChatRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   WorkSlugRoute: typeof WorkSlugRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ServicesDiyConsultingBookingRoute: typeof ServicesDiyConsultingBookingRoute
+  ServicesDiyConsultingIndexRoute: typeof ServicesDiyConsultingIndexRoute
+  LvPakalpojumiMiDarbnicaRezervacijaRoute: typeof LvPakalpojumiMiDarbnicaRezervacijaRoute
+  LvPakalpojumiMiDarbnicaIndexRoute: typeof LvPakalpojumiMiDarbnicaIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -371,6 +453,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiMcpConnectionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/workshop-checkout': {
+      id: '/api/workshop-checkout'
+      path: '/api/workshop-checkout'
+      fullPath: '/api/workshop-checkout'
+      preLoaderRoute: typeof ApiWorkshopCheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lv/chat': {
+      id: '/lv/chat'
+      path: '/lv/chat'
+      fullPath: '/lv/chat'
+      preLoaderRoute: typeof LvChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/$slug': {
       id: '/services/$slug'
       path: '/services/$slug'
@@ -392,6 +488,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/diy-consulting/': {
+      id: '/services/diy-consulting/'
+      path: '/services/diy-consulting'
+      fullPath: '/services/diy-consulting/'
+      preLoaderRoute: typeof ServicesDiyConsultingIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/diy-consulting/booking': {
+      id: '/services/diy-consulting/booking'
+      path: '/services/diy-consulting/booking'
+      fullPath: '/services/diy-consulting/booking'
+      preLoaderRoute: typeof ServicesDiyConsultingBookingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lv/pakalpojumi/mi-darbnica/': {
+      id: '/lv/pakalpojumi/mi-darbnica/'
+      path: '/lv/pakalpojumi/mi-darbnica'
+      fullPath: '/lv/pakalpojumi/mi-darbnica/'
+      preLoaderRoute: typeof LvPakalpojumiMiDarbnicaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lv/pakalpojumi/mi-darbnica/rezervacija': {
+      id: '/lv/pakalpojumi/mi-darbnica/rezervacija'
+      path: '/lv/pakalpojumi/mi-darbnica/rezervacija'
+      fullPath: '/lv/pakalpojumi/mi-darbnica/rezervacija'
+      preLoaderRoute: typeof LvPakalpojumiMiDarbnicaRezervacijaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -411,9 +535,16 @@ const rootRouteChildren: RootRouteChildren = {
   ApiInquiriesRoute: ApiInquiriesRoute,
   ApiInquiryDraftsRoute: ApiInquiryDraftsRoute,
   ApiMcpConnectionRoute: ApiMcpConnectionRoute,
+  ApiWorkshopCheckoutRoute: ApiWorkshopCheckoutRoute,
+  LvChatRoute: LvChatRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   WorkSlugRoute: WorkSlugRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ServicesDiyConsultingBookingRoute: ServicesDiyConsultingBookingRoute,
+  ServicesDiyConsultingIndexRoute: ServicesDiyConsultingIndexRoute,
+  LvPakalpojumiMiDarbnicaRezervacijaRoute:
+    LvPakalpojumiMiDarbnicaRezervacijaRoute,
+  LvPakalpojumiMiDarbnicaIndexRoute: LvPakalpojumiMiDarbnicaIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

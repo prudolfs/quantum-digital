@@ -1,0 +1,148 @@
+import { resolveWorkshopOffer } from './workshop-pricing'
+import { env } from 'cloudflare:workers'
+import { assertSameOrigin, hash, intakeRequest } from './intake'
+import {
+  workshopBookingPaths,
+  workshopPaths,
+  type WorkshopLocale,
+} from '../../shared/workshop'
+
+export function workshopCheckoutEnabled() {
+  return Boolean(
+    /^sk_test_/.test(env.STRIPE_SECRET_KEY ?? '') &&
+    /^price_[\w]+$/.test(env.STRIPE_WORKSHOP_PRICE_ID ?? '') &&
+    env.INTAKE_BRIDGE_SECRET,
+  )
+}
+
+export async function beginWorkshopCheckout(request: Request) {
+  try {
+    assertSameOrigin(request)
+  } catch {
+    return new Response('Forbidden', { status: 403 })
+  }
+  const form = await request.formData().catch(() => null)
+  const locale = form?.get('locale')
+  if (locale !== 'en' && locale !== 'lv')
+    return new Response('Invalid language', { status: 400 })
+  const failed = () =>
+    Response.redirect(
+      new URL(
+        `${workshopBookingPaths[locale]}?checkout=unavailable`,
+        request.url,
+      ),
+      303,
+    )
+  if (!workshopCheckoutEnabled()) return failed()
+
+  try {
+    const origin = new URL(request.url).origin
+    const receipt = crypto.randomUUID()
+    const { amount, priceId } = resolveWorkshopOffer(request)
+    if (!priceId || form?.get('shownPrice') !== String(amount)) return failed()
+    const { orderId } = await intakeRequest<{ orderId: string }>({
+      operation: 'workshop-order-create',
+      receiptHash: await hash(receipt),
+      locale,
+      priceId,
+      amount,
+    })
+    const payload = new URLSearchParams({
+      mode: 'payment',
+      locale,
+      'payment_method_types[0]': 'card',
+      'line_items[0][price]': priceId,
+      'expand[0]': 'line_items',
+      'line_items[0][quantity]': '1',
+      'adaptive_pricing[enabled]': 'false',
+      'wallet_options[link][display]': 'never',
+      'metadata[workshopOrderId]': orderId,
+      success_url: `${origin}${workshopBookingPaths[locale]}?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}${workshopPaths[locale]}`,
+    })
+    const response = await fetch(
+      'https://api.stripe.com/v1/checkout/sessions',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
+          'Idempotency-Key': `workshop-${orderId}`,
+        },
+        body: payload,
+        signal: AbortSignal.timeout(12_000),
+      },
+    )
+    if (!response.ok) return failed()
+    const session = (await response.json()) as {
+      id: string
+      url: string
+      mode: string
+      livemode: boolean
+      amount_total: number
+      amount_subtotal: number
+      currency: string
+      line_items?: { data: { price?: { id: string }; quantity: number }[] }
+    }
+    const destination = new URL(session.url)
+    if (
+      destination.origin !== 'https://checkout.stripe.com' ||
+      session.livemode ||
+      session.mode !== 'payment' ||
+      session.currency !== 'eur' ||
+      session.amount_subtotal !== amount ||
+      session.amount_total !== amount ||
+      !session.id.startsWith('cs_test_') ||
+      session.line_items?.data.length !== 1 ||
+      session.line_items.data[0]?.price?.id !== priceId ||
+      session.line_items.data[0]?.quantity !== 1
+    )
+      return failed()
+
+    await intakeRequest({
+      operation: 'workshop-order-bind',
+      orderId,
+      sessionId: session.id,
+    })
+    return new Response(null, {
+      status: 303,
+      headers: {
+        Location: destination.href,
+        'Cache-Control': 'no-store',
+        'Set-Cookie': `qd-workshop-${session.id}=${receipt}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000${origin.startsWith('https:') ? '; Secure' : ''}`,
+      },
+    })
+  } catch {
+    console.error('Workshop Checkout could not be created.')
+    return failed()
+  }
+}
+
+export async function readWorkshopStatus(
+  request: Request,
+  locale: WorkshopLocale,
+) {
+  const sessionId = new URL(request.url).searchParams.get('session_id')
+  if (!sessionId || !/^cs_test_[a-zA-Z0-9]+$/.test(sessionId))
+    return 'unavailable' as const
+  const prefix = `qd-workshop-${sessionId}=`
+  const receipt = request.headers
+    .get('Cookie')
+    ?.split(';')
+    .map((cookie) => cookie.trim())
+    .find((cookie) => cookie.startsWith(prefix))
+    ?.slice(prefix.length)
+  if (!receipt || !/^[\da-f-]{36}$/.test(receipt)) return 'unavailable' as const
+  try {
+    const result = await intakeRequest<{
+      status: 'pending' | 'paid' | 'unavailable'
+    }>({
+      operation: 'workshop-order-status',
+      receiptHash: await hash(receipt),
+      sessionId,
+      locale,
+    })
+    return result.status
+  } catch {
+    return 'unavailable' as const
+  }
+}

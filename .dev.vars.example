@@ -17,3 +17,9 @@ MCP_PILOT_ENABLED=false
 MCP_PUBLIC_ENABLED=false
 MCP_WEB_ENABLED=false
 MCP_BOOKING_ENABLED=false
+
+# Workshop Checkout sandbox only. The webhook signing secret belongs in Convex.
+STRIPE_SECRET_KEY=
+STRIPE_WORKSHOP_PRICE_ID=
+# Optional regional price for the World Bank country list.
+STRIPE_WORKSHOP_REGIONAL_PRICE_ID=

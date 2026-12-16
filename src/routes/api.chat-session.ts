@@ -1,3 +1,4 @@
+import { conversationKey, workshopChatMode } from '../../shared/workshop'
 import { createFileRoute } from '@tanstack/react-router'
 import {
   assertSameOrigin,
@@ -28,7 +29,9 @@ export const Route = createFileRoute('/api/chat-session')({
         try {
           const conversation = await intakeRequest<Record<string, unknown>>({
             operation: 'conversation-load',
-            sessionHash: await hash(session),
+            sessionHash: await hash(
+              conversationKey(session, workshopChatMode(request)),
+            ),
           })
           return Response.json(
             {
@@ -38,7 +41,8 @@ export const Route = createFileRoute('/api/chat-session')({
                   publicEnv.VITE_TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET_KEY,
                 ),
               verificationRequired: true,
-              bookingAvailable: Boolean(calBookingConfig()),
+              bookingAvailable:
+                !workshopChatMode(request) && Boolean(calBookingConfig()),
               ...conversation,
             },
             { headers },
@@ -59,7 +63,9 @@ export const Route = createFileRoute('/api/chat-session')({
         try {
           const result = await intakeRequest({
             operation: 'conversation-restart',
-            sessionHash: await hash(session),
+            sessionHash: await hash(
+              conversationKey(session, workshopChatMode(request)),
+            ),
           })
           return Response.json(result, {
             headers: { 'Cache-Control': 'no-store' },
