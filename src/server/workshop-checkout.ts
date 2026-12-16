@@ -1,3 +1,7 @@
+import type {
+  WorkshopBookingReturn,
+  WorkshopOrderStatus,
+} from '../../shared/workshop-order'
 import { resolveWorkshopOffer } from './workshop-pricing'
 import { env } from 'cloudflare:workers'
 import { assertSameOrigin, hash, intakeRequest } from './intake'
@@ -9,7 +13,7 @@ import {
 
 export function workshopCheckoutEnabled() {
   return Boolean(
-    /^sk_test_/.test(env.STRIPE_SECRET_KEY ?? '') &&
+    env.STRIPE_SECRET_KEY?.startsWith('sk_test_') &&
     /^price_[\w]+$/.test(env.STRIPE_WORKSHOP_PRICE_ID ?? '') &&
     env.INTAKE_BRIDGE_SECRET,
   )
@@ -120,29 +124,38 @@ export async function beginWorkshopCheckout(request: Request) {
 export async function readWorkshopStatus(
   request: Request,
   locale: WorkshopLocale,
-) {
+): Promise<WorkshopBookingReturn> {
   const sessionId = new URL(request.url).searchParams.get('session_id')
-  if (!sessionId || !/^cs_test_[a-zA-Z0-9]+$/.test(sessionId))
-    return 'unavailable' as const
-  const prefix = `qd-workshop-${sessionId}=`
+  const reference =
+    sessionId && /^cs_test_[a-zA-Z0-9]+$/.test(sessionId) ? sessionId : null
+  const unavailable: WorkshopBookingReturn = {
+    order: { status: 'unavailable' },
+    proof: null,
+    reference,
+  }
+  if (!reference) return unavailable
+  const prefix = `qd-workshop-${reference}=`
   const receipt = request.headers
     .get('Cookie')
     ?.split(';')
     .map((cookie) => cookie.trim())
     .find((cookie) => cookie.startsWith(prefix))
     ?.slice(prefix.length)
-  if (!receipt || !/^[\da-f-]{36}$/.test(receipt)) return 'unavailable' as const
+  if (!receipt || !/^[\da-f-]{36}$/.test(receipt)) return unavailable
   try {
-    const result = await intakeRequest<{
-      status: 'pending' | 'paid' | 'unavailable'
-    }>({
-      operation: 'workshop-order-status',
+    const proof = {
       receiptHash: await hash(receipt),
-      sessionId,
+      sessionId: reference,
       locale,
+    }
+    const order = await intakeRequest<WorkshopOrderStatus>({
+      operation: 'workshop-order-status',
+      ...proof,
     })
-    return result.status
+    return order.status === 'unavailable'
+      ? unavailable
+      : { order, proof, reference }
   } catch {
-    return 'unavailable' as const
+    return unavailable
   }
 }

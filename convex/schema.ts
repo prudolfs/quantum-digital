@@ -22,7 +22,31 @@ export default defineSchema({
     sessionId: v.optional(v.string()),
     eventId: v.optional(v.string()),
     paidAt: v.optional(v.number()),
-  }).index('by_session', ['sessionId']),
+    paymentIntentId: v.optional(v.string()),
+    refundedAt: v.optional(v.number()),
+    refundReviewedAt: v.optional(v.number()),
+    bookingState: v.optional(
+      v.union(
+        v.literal('queued'),
+        v.literal('creating'),
+        v.literal('ready'),
+        v.literal('review'),
+        v.literal('revoking'),
+        v.literal('revoked'),
+        v.literal('revoke_review'),
+      ),
+    ),
+    bookingEventTypeId: v.optional(v.number()),
+    bookingAttemptedAt: v.optional(v.number()),
+    bookingLinkId: v.optional(v.string()),
+    bookingUrl: v.optional(v.string()),
+  })
+    .index('by_session', ['sessionId'])
+    .index('by_payment_intent', ['paymentIntentId']),
+  workshopRefunds: defineTable({
+    paymentIntentId: v.string(),
+    refundedAt: v.number(),
+  }).index('by_payment_intent', ['paymentIntentId']),
   mcpGrants: defineTable({
     tokenHash: v.string(),
     scopes: v.array(mcpScope),

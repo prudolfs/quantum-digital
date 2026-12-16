@@ -1,7 +1,9 @@
 import { createServerFn } from '@tanstack/react-start'
 import { getRequest, setResponseHeader } from '@tanstack/react-start/server'
+import { fetchPublishedContent } from '@/server/content'
 import { resolveWorkshopOffer } from '@/server/workshop-pricing'
 import { z } from 'zod'
+import { defaultContent } from '../../shared/content-defaults'
 import {
   readWorkshopStatus,
   workshopCheckoutEnabled,
@@ -23,13 +25,18 @@ export const loadWorkshopStatus = createServerFn({ method: 'GET' })
       sessionId: z.string().max(250).optional(),
     }),
   )
-  .handler(({ data }) => {
+  .handler(async ({ data }) => {
     const request = getRequest()
     const url = new URL(request.url)
     if (data.sessionId) url.searchParams.set('session_id', data.sessionId)
     setResponseHeader('Cache-Control', 'no-store')
-    return readWorkshopStatus(
-      new Request(url, { headers: request.headers }),
-      data.locale,
-    )
+    setResponseHeader('Referrer-Policy', 'no-referrer')
+    const [booking, content] = await Promise.all([
+      readWorkshopStatus(
+        new Request(url, { headers: request.headers }),
+        data.locale,
+      ),
+      fetchPublishedContent().catch(() => defaultContent),
+    ])
+    return { booking, contactEmail: content.settings.contactEmail }
   })

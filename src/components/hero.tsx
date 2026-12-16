@@ -30,11 +30,71 @@ class GraphicsBoundary extends Component<
   }
 }
 
-export function Hero({
-  description = positioning.description,
+export function HeroEmphasis({
+  text,
+  reveal,
 }: {
-  description?: string
+  text: string
+  reveal: boolean
 }) {
+  return (
+    <span className="hero-emphasis">
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true" className={reveal ? 'letter-reveal' : undefined}>
+        {text.split(' ').map((word, wordIndex, words) => (
+          <span className="reveal-word" key={`${word}-${wordIndex}`}>
+            {Array.from(word).map((letter, index) => (
+              <span
+                key={index}
+                style={{
+                  animationDelay: `${(words.slice(0, wordIndex).join(' ').length + (wordIndex ? 1 : 0) + index) * 0.05}s`,
+                }}
+              >
+                {letter}
+              </span>
+            ))}
+            {wordIndex < words.length - 1 ? ' ' : ''}
+          </span>
+        ))}
+      </span>
+    </span>
+  )
+}
+
+export function HeroArt({
+  enhance,
+  indexLabel = 'Ideas → useful software',
+  caption = 'Built to move things forward.',
+}: {
+  enhance: boolean
+  indexLabel?: string
+  caption?: string
+}) {
+  return (
+    <div className="hero-art">
+      <div className="hero-art__index" aria-hidden="true">
+        <span>QD / 01</span>
+        <span>{indexLabel}</span>
+      </div>
+      <HeroGraphics enhance={enhance} />
+      <div className="hero-art__caption" aria-hidden="true">
+        <span className="status-dot" /> {caption}
+      </div>
+    </div>
+  )
+}
+
+function HeroGraphics({ enhance }: { enhance: boolean }) {
+  return (
+    <GraphicsBoundary>
+      <Suspense fallback={<HeroFallback />}>
+        {enhance ? <HeroExperience /> : <HeroFallback />}
+      </Suspense>
+    </GraphicsBoundary>
+  )
+}
+
+export function useHeroMotion(letters = 0) {
   const root = useRef<HTMLElement>(null)
   const [enhance, setEnhance] = useState(false)
   const [reveal, setReveal] = useState(false)
@@ -59,7 +119,7 @@ export function Hero({
           setReveal(true)
           timer = setTimeout(
             () => setCopyReady(true),
-            (phrase.length - 1) * 50 + 300,
+            letters ? (letters - 1) * 50 + 300 : 0,
           )
         }
         observer.disconnect()
@@ -73,8 +133,17 @@ export function Hero({
       motion.removeEventListener('change', update)
       if (timer) clearTimeout(timer)
     }
-  }, [])
+  }, [letters])
 
+  return { root, enhance, reveal, copyReady }
+}
+
+export function Hero({
+  description = positioning.description,
+}: {
+  description?: string
+}) {
+  const { root, enhance, reveal, copyReady } = useHeroMotion(phrase.length)
   return (
     <section ref={root} className="hero-section" aria-labelledby="hero-heading">
       <div className="hero-layout">
@@ -85,29 +154,7 @@ export function Hero({
           <h1 id="hero-heading" className="hero-title">
             Build better
             <br className="hero-break" /> products.
-            <span className="hero-emphasis">
-              <span className="sr-only">{phrase}</span>
-              <span
-                aria-hidden="true"
-                className={reveal ? 'letter-reveal' : undefined}
-              >
-                {phrase.split(' ').map((word, wordIndex, words) => (
-                  <span className="reveal-word" key={`${word}-${wordIndex}`}>
-                    {Array.from(word).map((letter, index) => (
-                      <span
-                        key={index}
-                        style={{
-                          animationDelay: `${(words.slice(0, wordIndex).join(' ').length + (wordIndex ? 1 : 0) + index) * 0.05}s`,
-                        }}
-                      >
-                        {letter}
-                      </span>
-                    ))}
-                    {wordIndex < words.length - 1 ? ' ' : ''}
-                  </span>
-                ))}
-              </span>
-            </span>
+            <HeroEmphasis text={phrase} reveal={reveal} />
           </h1>
           <p className="hero-fluid-copy__description body-copy">
             {description}
@@ -125,20 +172,7 @@ export function Hero({
             </Button>
           </div>
         </div>
-        <div className="hero-art">
-          <div className="hero-art__index" aria-hidden="true">
-            <span>QD / 01</span>
-            <span>Ideas → useful software</span>
-          </div>
-          <GraphicsBoundary>
-            <Suspense fallback={<HeroFallback />}>
-              {enhance ? <HeroExperience /> : <HeroFallback />}
-            </Suspense>
-          </GraphicsBoundary>
-          <div className="hero-art__caption" aria-hidden="true">
-            <span className="status-dot" /> Built to move things forward.
-          </div>
-        </div>
+        <HeroArt enhance={enhance} />
       </div>
       <div className="hero-footnote section-shell">
         <span>Independent practice. End-to-end ownership.</span>

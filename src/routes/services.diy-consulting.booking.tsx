@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { WorkshopStatus } from '@/components/workshop-page'
+import { WorkshopStatus } from '@/components/workshop-status'
 import { loadWorkshopStatus } from '@/lib/workshop-loader'
 import { workshopCopy } from '../../shared/workshop'
 export const Route = createFileRoute('/services/diy-consulting/booking')({
@@ -20,6 +20,13 @@ export const Route = createFileRoute('/services/diy-consulting/booking')({
     ],
   }),
   component: function Status() {
-    return <WorkshopStatus locale="en" status={Route.useLoaderData()} />
+    const { booking, contactEmail } = Route.useLoaderData()
+    return (
+      <WorkshopStatus
+        locale="en"
+        booking={booking}
+        contactEmail={contactEmail}
+      />
+    )
   },
 })

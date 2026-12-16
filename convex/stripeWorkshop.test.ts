@@ -1,7 +1,7 @@
 // @vitest-environment edge-runtime
 import { convexTest } from 'convex-test'
 import { expect, test, vi } from 'vitest'
-import { internal } from './_generated/api'
+import { api, internal } from './_generated/api'
 import schema from './schema'
 import { verifyStripeSignature } from './stripeWorkshop'
 
@@ -45,6 +45,7 @@ test('Stripe signatures bind the original body and a recent timestamp', async ()
 
 test('verified checkout records the expected payment once and exposes it only to the buyer', async () => {
   vi.stubEnv('STRIPE_WEBHOOK_SECRET', secret)
+  vi.useFakeTimers()
   try {
     const t = convexTest(schema, modules)
     const { orderId } = await t.mutation(internal.workshopOrders.create, {
@@ -65,6 +66,7 @@ test('verified checkout records the expected payment once and exposes it only to
             id: sessionId,
             livemode: false,
             mode: 'payment',
+            payment_intent: 'pi_workshop',
             payment_status: 'paid',
             payment_method_types: ['card'],
             metadata: { workshopOrderId: orderId },
@@ -92,7 +94,7 @@ test('verified checkout records the expected payment once and exposes it only to
       'evt_paid',
     )
     expect(await t.query(internal.workshopOrders.status, args)).toEqual({
-      status: 'paid',
+      status: 'preparing',
     })
     expect(
       await t.query(internal.workshopOrders.status, {
@@ -101,6 +103,139 @@ test('verified checkout records the expected payment once and exposes it only to
       }),
     ).toEqual({ status: 'unavailable' })
   } finally {
+    vi.useRealTimers()
     vi.unstubAllEnvs()
+  }
+})
+
+test('private link handoff is claim-once, buyer scoped, and revoked on full refund', async () => {
+  vi.useFakeTimers()
+  vi.stubEnv('CAL_WORKSHOP_EVENT_TYPE_ID', '123')
+  vi.stubEnv('CAL_WORKSHOP_API_KEY', 'cal_test')
+  const url = 'https://cal.com/d/workshop-test'
+  const fetchCal = vi.fn(
+    async (_input: RequestInfo | URL, init?: RequestInit) =>
+      init?.method === 'POST'
+        ? Response.json({ data: { linkId: 'private-test', bookingUrl: url } })
+        : Response.json({ status: 'success' }),
+  )
+  vi.stubGlobal('fetch', fetchCal)
+  try {
+    const t = convexTest(schema, modules)
+    const { orderId } = await t.mutation(internal.workshopOrders.create, {
+      receiptHash: 'buyer',
+      locale: 'en',
+      priceId: 'price_sandbox',
+      amount: 14900,
+    })
+    const sessionId = 'cs_test_workshop'
+    await t.mutation(internal.workshopOrders.bind, { orderId, sessionId })
+    const args = { receiptHash: 'buyer', sessionId, locale: 'en' as const }
+    expect(await t.query(api.workshopOrders.watch, args)).toEqual({
+      status: 'pending',
+    })
+    const payment = {
+      orderId,
+      sessionId,
+      amount: 14900,
+      currency: 'eur',
+      eventId: 'evt_paid',
+      paymentIntentId: 'pi_paid',
+    }
+    await t.mutation(internal.workshopOrders.recordPayment, payment)
+    await t.action(internal.workshopCal.createLink, { orderId })
+    await t.finishAllScheduledFunctions(vi.runAllTimers)
+    expect(await t.query(api.workshopOrders.watch, args)).toEqual({
+      status: 'ready',
+      bookingUrl: url,
+    })
+    expect(
+      await t.query(api.workshopOrders.watch, { ...args, locale: 'lv' }),
+    ).toEqual({ status: 'unavailable' })
+    expect(
+      await t.query(api.workshopOrders.watch, {
+        ...args,
+        receiptHash: 'someone-else',
+      }),
+    ).toEqual({ status: 'unavailable' })
+    expect(fetchCal).toHaveBeenCalledTimes(1)
+    expect(fetchCal.mock.calls[0]?.[1]?.body).toBe('{"maxUsageCount":1}')
+
+    await t.mutation(internal.workshopOrders.recordRefund, {
+      paymentIntentId: 'pi_paid',
+    })
+    expect(await t.query(api.workshopOrders.watch, args)).toEqual({
+      status: 'refunded',
+    })
+    await t.mutation(internal.workshopOrders.recordRefund, {
+      paymentIntentId: 'pi_paid',
+    })
+    await t.finishAllScheduledFunctions(vi.runAllTimers)
+    expect(fetchCal).toHaveBeenCalledTimes(2)
+    expect(fetchCal.mock.calls[1]?.[0]).toBe(
+      'https://api.cal.com/v2/event-types/123/private-links/private-test',
+    )
+    expect(fetchCal.mock.calls[1]?.[1]?.method).toBe('DELETE')
+    expect((await t.run((ctx) => ctx.db.get(orderId)))?.bookingState).toBe(
+      'revoked',
+    )
+  } finally {
+    vi.unstubAllGlobals()
+    vi.unstubAllEnvs()
+    vi.useRealTimers()
+  }
+})
+
+test('an ambiguous response requires reconciliation and an early refund stops issuance', async () => {
+  vi.useFakeTimers()
+  vi.stubEnv('CAL_WORKSHOP_EVENT_TYPE_ID', '123')
+  vi.stubEnv('CAL_WORKSHOP_API_KEY', 'cal_test')
+  const fetchCal = vi.fn(async () => {
+    throw new Error('Connection lost')
+  })
+  vi.stubGlobal('fetch', fetchCal)
+  try {
+    const t = convexTest(schema, modules)
+    for (const refundFirst of [true, false]) {
+      const sessionId = `cs_test_${refundFirst}`
+      const paymentIntentId = `pi_${refundFirst}`
+      const { orderId } = await t.mutation(internal.workshopOrders.create, {
+        receiptHash: 'buyer',
+        locale: 'lv',
+        priceId: 'price_sandbox',
+        amount: 11920,
+      })
+      await t.mutation(internal.workshopOrders.bind, { orderId, sessionId })
+      if (refundFirst)
+        await t.mutation(internal.workshopOrders.recordRefund, {
+          paymentIntentId,
+        })
+      const payment = {
+        orderId,
+        sessionId,
+        amount: 11920,
+        currency: 'eur',
+        eventId: 'evt_paid',
+        paymentIntentId,
+      }
+      await t.mutation(internal.workshopOrders.recordPayment, payment)
+      await t.finishAllScheduledFunctions(vi.runAllTimers)
+      await t.mutation(internal.workshopOrders.recordPayment, payment)
+      await t.finishAllScheduledFunctions(vi.runAllTimers)
+      expect(
+        await t.query(api.workshopOrders.watch, {
+          receiptHash: 'buyer',
+          locale: 'lv',
+          sessionId,
+        }),
+      ).toEqual({
+        status: refundFirst ? 'refunded' : 'review',
+      })
+      expect(fetchCal).toHaveBeenCalledTimes(refundFirst ? 0 : 1)
+    }
+  } finally {
+    vi.unstubAllGlobals()
+    vi.unstubAllEnvs()
+    vi.useRealTimers()
   }
 })

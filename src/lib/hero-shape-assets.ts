@@ -4,9 +4,17 @@ export const HERO_SHAPE_ORDER = [
   'rocket',
   'diamond',
 ] as const
+export const WORKSHOP_SHAPE_ORDER = [
+  'q-symbol',
+  'explore',
+  'plan',
+  'build',
+] as const
 export const HERO_SHAPE_POINT_COUNT = 6000
 
-export type HeroShape = (typeof HERO_SHAPE_ORDER)[number]
+export type HeroShape =
+  | (typeof HERO_SHAPE_ORDER)[number]
+  | (typeof WORKSHOP_SHAPE_ORDER)[number]
 export type HeroShapeTargets = {
   positions: Float32Array
   source: 'model' | 'fallback'
@@ -39,7 +47,12 @@ export async function loadHeroShapeTargets(
   for (const source of ['model', 'fallback'] as const) {
     try {
       const directory = source === 'model' ? 'targets' : 'fallbacks'
-      const response = await fetch(`/hero/${directory}/${shape}.i16`, {
+      const asset =
+        source === 'fallback' &&
+        WORKSHOP_SHAPE_ORDER.some((item) => item === shape)
+          ? 'q-symbol'
+          : shape
+      const response = await fetch(`/hero/${directory}/${asset}.i16`, {
         signal,
       })
       if (!response.ok)

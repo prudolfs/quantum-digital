@@ -2,11 +2,11 @@
 
 ## The offer
 
-**Build it with AI · A practical workshop for your business**
+**Build it with AI. Learn by doing.**
 
-**Izveidojiet paši ar MI · Praktiska darbnīca jūsu uzņēmumam**
+**Veidojiet ar MI. Īstenojiet ideju.**
 
-A hands-on workshop for small and midsize business owners who want to use AI to build something useful or improve how their business works. **No coding skills required.** In Latvian, use **Programmēšanas prasmes nav nepieciešamas.** Participants with coding experience are welcome. Rudolfs guides the client through one goal and adapts the tools and technical depth to their experience.
+A hands-on workshop for founders testing an offer, business owners improving a workflow and people learning AI through a personal project. **No coding skills required.** In Latvian, use **Programmēšanas prasmes nav nepieciešamas.** Participants with coding experience are welcome. Rudolfs guides the client through one goal and adapts the tools and technical depth to their experience.
 
 Start with one 60-minute session priced per business. A business owner or team lead can attend solo or bring one colleague who will help carry out the plan. Treat this two-person limit as a pilot proposal. Both participants work on the same goal and share one takeaway. Pilot the same offer in English and Latvian. Test a base price of **€149 per business** for the pilot, including preparation and follow-up. Use Cloudflare’s country signal to select the €149 base Price or a €119.20 regional Stripe Price for Latvia and the 96 other countries and territories whose 2025 World Bank GDP price-level index is at least 20% below Latvia’s. Cloudflare identifies the visitor’s country. Other markets and unknown locations use €149. [World Bank price-level index](https://data.worldbank.org/indicator/PA.NUS.GDP.PLI) Apply the same pricing rules on the English and Latvian pages. Display the applicable price, currency, duration, and deliverables before checkout.
 
@@ -27,11 +27,29 @@ Show several starting points and let each buyer bring one goal:
 
 Publish a sample takeaway and show the difference between a useful first version and a production rollout. Explain who will own the result, any tool costs, and when deeper engineering or support would be scoped separately.
 
+## Landing page copy and visuals
+
+Both language versions use the homepage’s full-height cursor effects and start with the animated Q. It morphs through Explore, Plan and Build using particle targets generated from the card models by `scripts/workshop-particles.py`. Reduced motion shows the static Q. The hero footnote links to workshop ideas. Cal.com enforces the 24-hour minimum notice. The opening explains what the buyer will do in 60 minutes and what they can take back to work the next day. The price and payment action sit beside an option to ask about the workshop.
+
+Use the homepage’s animated second headline line and QD / 01 artwork captions. The regional offer shows the discounted amount, percentage saved and original price. Use a geometric pattern behind the workshop ideas. Keep the services section plain in dark mode. In light mode use the Selected work background behind the stages and services, with diamonds behind services.
+
+Help visitors choose one goal they can practise during the hour. The three illustrated cards show how the session works. Start with an anonymized or invented example, review existing tools and potential costs, then let the buyer try the first step and check the result with Rudolfs.
+
+Let visitors switch between three sample plans. Each one pairs a starting request with a sample result, a first step and a practical check.
+
+- **Launch a product** starts with a weekend phone photography course. Ask potential students what they expect to learn from the landing page and how they would sign up.
+- **Handle quotes** extracts the product, quantity and deadline from a request for 50 custom notebooks. Check whether the assistant distinguished the quote deadline from the delivery date.
+- **Learn a skill** uses a simulated customer conversation to practise a pitch. Ask a friend to describe the idea after hearing the revised pitch.
+
+Follow the link to professional services with a localized **A good place to start** footer. Its action opens the workshop assistant in the current language and helps visitors narrow their idea to a one-hour goal.
+
+The English and Latvian page copy lives in `shared/workshop.ts`.
+
 ## Workshop chat and discovery
 
 The main **Let’s talk** chat offers available times and books free consultations. It also knows about the workshop alongside Rudolfs’s other services. Recommend it when visitors want to learn, build something themselves, or get guidance before trying AI in their business. Always link to the English workshop page at `/services/diy-consulting`. Its header uses an **EN / LV** switch between the two workshop pages. The workshop page introduces the offer and gives visitors the choice to book or ask the workshop assistant a question.
 
-The workshop page offers **Book the workshop** and **Ask about the workshop**. The second action opens workshop chat at `/chat?service=diy-consulting` in English or `/lv/chat?service=diy-consulting` in Latvian. Both URLs reuse the existing chat UI and logic. The route sets the language for the interface and assistant, and the service parameter sets the workshop context. It shares the main chat’s approved information about Rudolfs’s background, experience, and work. Use that information when relevant and keep the conversation centered on the workshop. Help visitors pick one achievable goal and answer questions about fit and format. When the paid workshop fits, link to the workshop page in their selected language so they can pay before scheduling. When hiring Rudolfs to build the project fits better, link to the homepage’s services section at `/#services`. Give buyers a way to carry a short project summary into their intake with explicit consent.
+The workshop page offers **Pay and book the workshop** and **Ask about the workshop**. The second action opens workshop chat at `/chat?service=diy-consulting` in English or `/lv/chat?service=diy-consulting` in Latvian. Both URLs reuse the existing chat UI and logic. The route sets the language for the interface and assistant, and the service parameter sets the workshop context. It shares the main chat’s approved information about Rudolfs’s background, experience, and work. Use that information when relevant and keep the conversation centered on the workshop. Help visitors pick one achievable goal and answer questions about fit and format. When the paid workshop fits, link to the workshop page in their selected language so they can pay before scheduling. When hiring Rudolfs to build the project fits better, link to the homepage’s services section at `/#services`. Give buyers a way to carry a short project summary into their intake with explicit consent.
 
 During the pilot, leave the existing free general intro call available through its usual entry points. The workshop flow starts with direct purchase or chat, without a dedicated free prep call. Collect preparation details after payment. Review actual chat questions before deciding whether any buyers need a separate conversation.
 
@@ -41,7 +59,7 @@ The workshop can start as a standalone page shared through direct outreach, soci
 
 1. Open the English or Latvian workshop page and see the price, outcomes, and next available date or scheduling window in the visitor’s time zone. Before charging, explain how to get help or a refund if none of the available times works.
 2. Optionally ask the workshop assistant about fit, then pay once through Stripe Checkout. Stripe returns the buyer to the localized Quantum Digital success page. The page subscribes to the order in Convex and shows **Choose a time on Cal.com** as soon as the Stripe webhook has been processed and the link is ready.
-3. Open the private link and book on the dedicated Workshop event. The buyer can share the single-use link with the person who will attend. The primary attendee books once and can add one colleague to the same appointment if the Cal.com guest flow supports it. Cal.com sends the calendar invite after booking. Quantum Digital shows the link on the success page without sending a separate booking-link email.
+3. Open the private link and book on the dedicated Workshop event. The buyer can share the single-use link with the person who will attend. The primary attendee books once and can add one colleague to the same appointment through Add guests. Cal.com sends calendar invitations after Rudolfs approves the request. Quantum Digital shows the link on the success page without sending a separate booking-link email.
 4. Attend the session and receive the one-page plan in the selected language.
 
 ## Routes and language
@@ -112,14 +130,27 @@ Give the workshop two dedicated social preview images with the same visual ident
 
 ### Phase 3 · Show the paid booking link and hand off to Cal.com
 
-- [ ] Verify Cal.com conflict calendars, booking notice, and buffer.
-- [ ] Test the actual private and ordinary Workshop URLs in a signed-out browser. If the ordinary URL accepts bookings, verify a Cal.com configuration that prevents unpaid confirmations before launching. [Cal.com private links](https://cal.com/features/private-links)
-- [ ] Create a private link via `POST /v2/event-types/{eventTypeId}/private-links` with the Workshop event ID, `cal-api-version: 2024-09-04`, a server-only Cal.com Bearer API key, and `maxUsageCount: 1`. Store the returned `data.linkId` and `data.bookingUrl` in Convex. Show Cal.com’s returned URL directly. [Cal.com create-private-link API](https://cal.com/docs/api-reference/v2/event-types-private-links/create-a-private-link-for-an-event-type)
-- [ ] Schedule link creation from the mutation that records verified payment. Claim work atomically by paid order so Stripe retries reuse the stored result. If Cal.com may have created a link but its response was lost, reconcile the attempt before issuing another link.
-- [ ] On the localized success page, subscribe to an authorized Convex query using the browser’s order-scoped credential. Exchange the browser’s order session for a scoped credential server-side if needed. Show a short waiting state while the order is pending and reveal the link when Convex pushes the updated result. Keep success pages and booking URLs out of search indexes, caches, and analytics. [Convex React subscriptions](https://docs.convex.dev/client/react/overview)
-- [ ] Let buyers reopen the success page in the same browser and recover the same link. Show a booking support reference if payment succeeded but the link is unavailable or they lose access to the page. Provide manual recovery through the existing support channel. Cal.com handles the attendee’s booking email and calendar invite.
-- [ ] Verify Cal.com can add one guest to a single-use workshop booking and delivers the invitation. If guest entry is unavailable, have the primary attendee coordinate with the colleague or ask Rudolfs to add them to the same appointment.
-- [ ] On refund, revoke any unused Cal.com link and reconcile any already booked appointment. Keep a way for Rudolfs to review paid orders and resolve booking issues. Use Cal.com’s booking and rescheduling flow for buyers. [Cal.com delete-private-link API](https://cal.com/docs/api-reference/v2/event-types-private-links/delete-a-private-link-for-an-event-type)
+- [x] Verify Cal.com conflict calendars, booking notice, and buffer. The Workshop uses the default Europe/Riga schedule and checks the selected primary calendar for conflicts. It requires 24 hours’ notice and has no buffer before or after a booking.
+- [x] Test the private and ordinary Workshop URLs in a signed-out browser. The paid private URL opens the Workshop, and the ordinary URL still reaches the booking form and its Confirm button while the event is hidden. [Cal.com private links](https://cal.com/features/private-links)
+- [x] Enable **Requires confirmation** for every Workshop request. Verified the notice on the ordinary signed-out URL and the pending state on a paid private booking. The test booking became accepted only after host approval, and the used private URL then returned HTTP 404. [Cal.com host approval](https://cal.com/features/requires-confirmation)
+- [x] Create a private link via `POST /v2/event-types/{eventTypeId}/private-links` with the Workshop event ID, `cal-api-version: 2024-09-04`, a server-only Cal.com Bearer API key, and `maxUsageCount: 1`. Store the returned `data.linkId` and `data.bookingUrl` in Convex. Show Cal.com’s returned URL directly. A Sandbox payment produced a single-use link that opened signed out. [Cal.com create-private-link API](https://cal.com/docs/api-reference/v2/event-types-private-links/create-a-private-link-for-an-event-type)
+- [x] Schedule link creation from the mutation that records verified payment. Claim work atomically by paid order so Stripe retries reuse the stored result. If Cal.com may have created a link but its response was lost, reconcile the attempt before issuing another link.
+- [x] On the localized success page, subscribe to an authorized Convex query using the browser’s order-scoped credential. Exchange the browser’s order session for a scoped credential server-side if needed. Show a short waiting state while the order is pending and reveal the link when Convex pushes the updated result. Verified the localized checkout return and live refund update in English and Latvian. Keep success pages and booking URLs out of search indexes, caches, and analytics. [Convex React subscriptions](https://docs.convex.dev/client/react/overview)
+- [x] Let buyers reopen the success page in the same browser and recover the same link. Show a booking support reference if payment succeeded but the link is unavailable or they lose access to the page. Provide manual recovery through the existing support channel. Cal.com handles the attendee’s booking email and calendar invite.
+- [x] Verify that the private Workshop booking form offers **Add guests** so the buyer can include a colleague. If guest entry is unavailable, ask Rudolfs to add the colleague to the same appointment.
+- [x] Submit a controlled Cal.com booking with a guest. Cal.com lists both addresses on the accepted appointment.
+- [x] Verify delivery to both the primary attendee and the guest. Rudolfs confirmed both invitations arrived in Gmail.
+- [x] On refund, revoke any unused Cal.com link and reconcile any already booked appointment. Keep a way for Rudolfs to review paid orders and resolve booking issues. Use Cal.com’s booking and rescheduling flow for buyers. A Sandbox refund removed the link in the open browser and Convex recorded successful revocation. For the booked test, we canceled the appointment in Cal.com, refunded the full €119.20 in Stripe Sandbox and verified link revocation and refund review in Convex. [Cal.com delete-private-link API](https://cal.com/docs/api-reference/v2/event-types-private-links/delete-a-private-link-for-an-event-type)
+
+#### Phase 3 · Sandbox setup and order recovery
+
+Set `CAL_WORKSHOP_EVENT_TYPE_ID` and the server-only `CAL_WORKSHOP_API_KEY` in the Convex development deployment. The dedicated Workshop event is `8306792`. The Stripe Sandbox destination at `/stripe/workshop` listens for `checkout.session.completed` and `charge.refunded`. Checkout remains sandbox-only.
+
+- Before approving a Workshop request, match the attendee to an unused, paid Stripe order and check for refunds. If the buyer delegated attendance, confirm the attendee with the purchaser. Record the Cal.com booking UID in the Stripe payment metadata so the same payment cannot be approved twice by mistake. Decline unmatched requests. Cal.com applies this approval step to ordinary and private links.
+- To recover a paid order, use the buyer’s booking support reference to run `workshopCal:findOrder` in the Convex dashboard. Verify the buyer through the payment and purchaser email in Stripe before sharing a link. A normal same-browser reopening uses the checkout cookie, which lasts 30 days.
+- If an order needs review, check the Workshop private-link list in Cal.com before issuing anything. Use the event ID and time recorded on the order to reconcile the attempt. If you can identify the original link, run `workshopCal:finishLink` with its exact Cal.com link ID and URL. If you can confirm no usable link was created, run `workshopCal:reconcileMissingLink` with the order ID and `noLinkConfirmed: true`. Leave ambiguous matches in review. [Cal.com list-private-links API](https://cal.com/docs/api-reference/v2/event-types-private-links/get-all-private-links-for-an-event-type)
+- A full refund removes access on the return page immediately and queues revocation of any issued private link. Partial refunds preserve the booking. If revocation needs review, check whether the link still exists in Cal.com and retry `workshopCal:revokeLink` if needed. If you verify the link was already removed, record that via `workshopCal:finishRevocation` with `removed: true`.
+- Check the Workshop bookings in Cal.com when reviewing any full refund. If a buyer already booked, verify the appointment against the purchaser before canceling it in Cal.com. Record completion with `workshopCal:reviewRefund`. For normal booked appointments, let buyers use the rescheduling link from Cal.com.
 
 ### Phase 4 · Validate and refine
 

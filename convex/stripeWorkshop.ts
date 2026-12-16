@@ -52,6 +52,23 @@ export const stripeWorkshopWebhook = httpAction(async (ctx, request) => {
     return new Response('Invalid event', { status: 400 })
   }
   const session = event?.data?.object
+  if (event?.type === 'charge.refunded') {
+    if (
+      event.livemode === false &&
+      session?.livemode === false &&
+      session.refunded === true &&
+      Number.isSafeInteger(session.amount) &&
+      session.amount > 0 &&
+      session.amount_refunded === session.amount &&
+      session.currency === 'eur' &&
+      typeof session.payment_intent === 'string' &&
+      /^pi_[a-zA-Z0-9_]+$/.test(session.payment_intent)
+    )
+      await ctx.runMutation(internal.workshopOrders.recordRefund, {
+        paymentIntentId: session.payment_intent,
+      })
+    return new Response(null, { status: 204 })
+  }
   if (
     event?.type !== 'checkout.session.completed' ||
     !session?.metadata?.workshopOrderId
@@ -66,6 +83,8 @@ export const stripeWorkshopWebhook = httpAction(async (ctx, request) => {
     session.payment_method_types.length !== 1 ||
     session.payment_method_types[0] !== 'card' ||
     typeof session.id !== 'string' ||
+    typeof session.payment_intent !== 'string' ||
+    !/^pi_[a-zA-Z0-9_]+$/.test(session.payment_intent) ||
     typeof event.id !== 'string' ||
     typeof session.metadata.workshopOrderId !== 'string' ||
     !Number.isSafeInteger(session.amount_total) ||
@@ -79,6 +98,7 @@ export const stripeWorkshopWebhook = httpAction(async (ctx, request) => {
     amount: session.amount_total,
     currency: session.currency,
     eventId: event.id,
+    paymentIntentId: session.payment_intent,
   })
   if (result === 'pending')
     return new Response('Order session is being saved', { status: 503 })

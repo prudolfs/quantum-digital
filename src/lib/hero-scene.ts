@@ -24,7 +24,11 @@ import {
   type HeroQualityProfile,
 } from '@/lib/hero-config'
 import { paintHeroText } from '@/lib/hero-fluid-text'
-import { HERO_SHAPE_ORDER, loadHeroShapeTargets } from '@/lib/hero-shape-assets'
+import {
+  HERO_SHAPE_ORDER,
+  WORKSHOP_SHAPE_ORDER,
+  loadHeroShapeTargets,
+} from '@/lib/hero-shape-assets'
 import * as shaders from '@/lib/hero-scene-shaders'
 
 type HeroSceneOptions = {
@@ -55,6 +59,10 @@ export function createHeroScene({
   onReady,
   effectsOnly = false,
 }: HeroSceneOptions) {
+  const shapeOrder =
+    host.dataset.heroSequence === 'workshop'
+      ? WORKSHOP_SHAPE_ORDER
+      : HERO_SHAPE_ORDER
   const abort = new AbortController()
   const fluid = new FluidSimulation(
     renderer as unknown as ConstructorParameters<typeof FluidSimulation>[0],
@@ -462,7 +470,7 @@ export function createHeroScene({
   if (effectsOnly) onReady(true)
   else
     Promise.all(
-      HERO_SHAPE_ORDER.map((shape) =>
+      shapeOrder.map((shape) =>
         loadHeroShapeTargets(shape, count, abort.signal),
       ),
     )
@@ -486,7 +494,7 @@ export function createHeroScene({
           })
           if (!active) revealControl.pause()
         }
-        figure.dataset.heroShape = HERO_SHAPE_ORDER[0]
+        figure.dataset.heroShape = shapeOrder[0]
         figure.dataset.heroAssetSource = targets.some(
           (t) => t.source === 'fallback',
         )
@@ -503,12 +511,12 @@ export function createHeroScene({
             },
             onComplete: () => {
               if (disposed) return
-              index = (index + 1) % HERO_SHAPE_ORDER.length
+              index = (index + 1) % shapeOrder.length
               positions.copyArray(targets[index]!.positions)
               next.copyArray(targets[(index + 1) % targets.length]!.positions)
               positions.needsUpdate = next.needsUpdate = true
               shapeMaterial.uniforms.uMorph!.value = 0
-              figure.dataset.heroShape = HERO_SHAPE_ORDER[index]
+              figure.dataset.heroShape = shapeOrder[index]
               cycle()
             },
           })

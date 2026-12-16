@@ -1,5 +1,15 @@
 import { v } from 'convex/values'
-import { internalMutation, internalQuery } from './_generated/server'
+import { internal } from './_generated/api'
+import {
+  internalMutation,
+  internalQuery,
+  query,
+  type QueryCtx,
+} from './_generated/server'
+import type {
+  WorkshopOrderProof,
+  WorkshopOrderStatus,
+} from '../shared/workshop-order'
 
 export const localeValidator = v.union(v.literal('en'), v.literal('lv'))
 
@@ -28,25 +38,36 @@ export const bind = internalMutation({
   },
 })
 
+const proofValidator = {
+  receiptHash: v.string(),
+  sessionId: v.string(),
+  locale: localeValidator,
+}
+
+async function bookingStatus(
+  ctx: QueryCtx,
+  args: WorkshopOrderProof,
+): Promise<WorkshopOrderStatus> {
+  const order = await ctx.db
+    .query('workshopOrders')
+    .withIndex('by_session', (q) => q.eq('sessionId', args.sessionId))
+    .unique()
+  if (order?.receiptHash !== args.receiptHash || order.locale !== args.locale)
+    return { status: 'unavailable' }
+  if (order.refundedAt !== undefined) return { status: 'refunded' }
+  if (order.status === 'pending') return { status: 'pending' }
+  if (order.bookingState === 'ready' && order.bookingUrl)
+    return { status: 'ready', bookingUrl: order.bookingUrl }
+  if (order.bookingState === 'queued' || order.bookingState === 'creating')
+    return { status: 'preparing' }
+  return { status: 'review' }
+}
+
 export const status = internalQuery({
-  args: {
-    receiptHash: v.string(),
-    sessionId: v.string(),
-    locale: localeValidator,
-  },
-  handler: async (ctx, args) => {
-    const order = await ctx.db
-      .query('workshopOrders')
-      .withIndex('by_session', (q) => q.eq('sessionId', args.sessionId))
-      .unique()
-    return {
-      status:
-        order?.receiptHash === args.receiptHash && order.locale === args.locale
-          ? order.status
-          : ('unavailable' as const),
-    }
-  },
+  args: proofValidator,
+  handler: bookingStatus,
 })
+export const watch = query({ args: proofValidator, handler: bookingStatus })
 
 export const recordPayment = internalMutation({
   args: {
@@ -55,6 +76,7 @@ export const recordPayment = internalMutation({
     amount: v.number(),
     currency: v.string(),
     eventId: v.string(),
+    paymentIntentId: v.string(),
   },
   handler: async (ctx, args) => {
     const id = ctx.db.normalizeId('workshopOrders', args.orderId)
@@ -68,12 +90,69 @@ export const recordPayment = internalMutation({
       return 'invalid'
     if (!order.sessionId) return 'pending'
     if (order.sessionId !== args.sessionId) return 'invalid'
-    if (order.status === 'paid') return 'duplicate'
+    if (order.status === 'paid' && order.paymentIntentId)
+      return order.paymentIntentId === args.paymentIntentId
+        ? 'duplicate'
+        : 'invalid'
+    const refund = await ctx.db
+      .query('workshopRefunds')
+      .withIndex('by_payment_intent', (q) =>
+        q.eq('paymentIntentId', args.paymentIntentId),
+      )
+      .unique()
     await ctx.db.patch(id, {
       status: 'paid',
-      eventId: args.eventId,
-      paidAt: Date.now(),
+      eventId: order.eventId ?? args.eventId,
+      paidAt: order.paidAt ?? Date.now(),
+      paymentIntentId: args.paymentIntentId,
+      ...(refund
+        ? { refundedAt: refund.refundedAt }
+        : { bookingState: 'queued' as const }),
     })
+    if (!refund)
+      await ctx.scheduler.runAfter(0, internal.workshopCal.createLink, {
+        orderId: id,
+      })
     return 'paid'
+  },
+})
+
+export const recordRefund = internalMutation({
+  args: { paymentIntentId: v.string() },
+  handler: async (ctx, { paymentIntentId }) => {
+    const order = await ctx.db
+      .query('workshopOrders')
+      .withIndex('by_payment_intent', (q) =>
+        q.eq('paymentIntentId', paymentIntentId),
+      )
+      .unique()
+    if (!order) {
+      const existing = await ctx.db
+        .query('workshopRefunds')
+        .withIndex('by_payment_intent', (q) =>
+          q.eq('paymentIntentId', paymentIntentId),
+        )
+        .unique()
+      if (!existing)
+        await ctx.db.insert('workshopRefunds', {
+          paymentIntentId,
+          refundedAt: Date.now(),
+        })
+      return
+    }
+    if (order.refundedAt !== undefined) return
+    await ctx.db.patch(order._id, { refundedAt: Date.now() })
+    if (
+      order.bookingState === 'ready' &&
+      order.bookingLinkId &&
+      order.bookingEventTypeId
+    ) {
+      await ctx.db.patch(order._id, { bookingState: 'revoking' })
+      await ctx.scheduler.runAfter(0, internal.workshopCal.revokeLink, {
+        orderId: order._id,
+        eventTypeId: order.bookingEventTypeId,
+        linkId: order.bookingLinkId,
+      })
+    }
   },
 })
