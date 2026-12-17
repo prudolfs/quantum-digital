@@ -509,11 +509,115 @@ test('loads older internal messages below the composer and keeps the scroll posi
   await history.evaluate((element) => {
     element.scrollTop = element.scrollHeight
   })
-  await expect(messages.last()).toContainText('History check 1')
+  await expect(
+    history.getByText('History check 1', { exact: true }),
+  ).toBeVisible()
+  await expect(
+    history.getByRole('button', { name: 'Load older messages' }),
+  ).toHaveCount(0)
   await composer.fill('Latest test note')
   await dialog.getByRole('button', { name: 'Save note' }).click()
   await expect(messages.first()).toContainText('Latest test note')
   await expect
     .poll(() => history.evaluate((element) => element.scrollTop))
     .toBe(0)
+  await page.setViewportSize({ width: page.viewportSize()!.width, height: 560 })
+  const lastUpdated = dialog
+    .getByRole('region', { name: 'Inquiry details' })
+    .getByText('Last updated', { exact: true })
+  await lastUpdated.scrollIntoViewIfNeeded()
+  await expect(lastUpdated).toBeInViewport()
+})
+
+test('shows a message before saving and displays a placeholder while AI responds', async ({
+  page,
+}) => {
+  await page
+    .getByTestId('inquiry-card')
+    .first()
+    .getByRole('button', { name: 'View inquiry' })
+    .click()
+  const dialog = page.getByRole('dialog')
+  const history = dialog.getByRole('region', { name: 'Message history' })
+  await expect(history.getByText('Loading messages…')).toHaveCount(0)
+  const composer = dialog.getByRole('textbox', { name: 'Internal message' })
+
+  let release!: () => void
+  const saving = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  const delaySave = async (route: import('@playwright/test').Route) => {
+    if (route.request().method() === 'POST') await saving
+    await route.continue()
+  }
+  await page.route('**/*', delaySave)
+  try {
+    await composer.fill('Optimistic test note')
+    await composer.press('Shift+Enter')
+    await composer.press('x')
+    await expect(composer).toHaveValue('Optimistic test note\nx')
+    await composer.fill('Optimistic test note')
+    await composer.press('Enter')
+    await expect(
+      history.getByText('Optimistic test note', { exact: true }),
+    ).toBeVisible()
+    await expect(history.getByText('Saving…', { exact: true })).toBeVisible()
+  } finally {
+    release()
+  }
+  await expect(history.getByText('Saving…', { exact: true })).toHaveCount(0)
+  await expect(
+    history.getByText('Optimistic test note', { exact: true }),
+  ).toHaveCount(1)
+  await page.unroute('**/*', delaySave)
+
+  const waiting = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  await page.route('**/*', async (route) => {
+    if (route.request().method() !== 'POST') return route.continue()
+    await waiting
+    await route.abort()
+  })
+  try {
+    await composer.fill('Help me follow up')
+    const toggle = dialog.getByRole('button', {
+      name: 'AI assistance',
+      exact: true,
+    })
+    await composer.press('Control+Shift+Enter')
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+    await expect(composer).toHaveValue('Help me follow up')
+    await expect(history.getByRole('status')).toHaveCount(0)
+    await dialog
+      .getByRole('button', { name: 'Post with AI assistance' })
+      .click()
+    await expect(
+      history.getByText('Help me follow up', { exact: true }),
+    ).toBeVisible()
+    await expect(history.getByRole('status')).toContainText('Thinking…')
+  } finally {
+    release()
+  }
+  await expect(dialog.getByRole('alert')).toContainText(
+    'AI assistance is unavailable',
+  )
+  await expect(composer).toHaveValue('Help me follow up')
+  await expect(
+    history.getByText('Help me follow up', { exact: true }),
+  ).toHaveCount(0)
+  await expect(history.getByRole('status')).toHaveCount(0)
+  await composer.press('Meta+Shift+Enter')
+  await expect(
+    dialog.getByRole('button', { name: 'AI assistance', exact: true }),
+  ).toHaveAttribute('aria-pressed', 'false')
+  const shortcutRequest = page.waitForRequest(
+    (request) => request.method() === 'POST',
+  )
+  await composer.press('Control+Enter')
+  await shortcutRequest
+  await expect(dialog.getByRole('alert')).toContainText(
+    'AI assistance is unavailable',
+  )
+  await expect(composer).toHaveValue('Help me follow up')
 })

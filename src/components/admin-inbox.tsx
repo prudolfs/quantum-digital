@@ -11,6 +11,9 @@ import type { DateRange } from 'react-day-picker'
 import { format } from 'date-fns'
 import {
   ArrowRight,
+  Play,
+  Bot,
+  UserRound,
   CalendarDays,
   ChevronLeft,
   ChevronRight,
@@ -60,7 +63,6 @@ import {
 } from '@/components/ui/popover'
 import { Calendar } from '@/components/ui/calendar'
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field'
-import { ScrollArea } from '@/components/ui/scroll-area'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Separator } from '@/components/ui/separator'
 import { Alert, AlertDescription } from '@/components/ui/alert'
@@ -866,7 +868,7 @@ function InquiryDialog({
         data-inquiry-status={selected.status}
         data-inquiry-source={selected.source}
       >
-        <DialogHeader className="gap-2 px-6 pb-5 pt-6 pr-12">
+        <DialogHeader className="shrink-0 gap-2 px-6 pb-5 pt-6 pr-12">
           <DialogTitle>{selected.name}</DialogTitle>
           <Button
             variant="ghost"
@@ -886,7 +888,12 @@ function InquiryDialog({
         </DialogHeader>
         <Separator />
         <div className="inquiry-dialog-grid">
-          <ScrollArea className="inquiry-dialog-main">
+          <div
+            className="inquiry-dialog-main"
+            role="region"
+            aria-label="Inquiry details"
+            tabIndex={0}
+          >
             <div className="p-6">
               {loading && (
                 <div
@@ -1106,7 +1113,7 @@ function InquiryDialog({
                 </>
               )}
             </div>
-          </ScrollArea>
+          </div>
           {detail && <InquiryNotes inquiryId={id} />}
         </div>
       </DialogContent>
@@ -1130,6 +1137,7 @@ function InquiryMessageThread({ inquiryId }: { inquiryId: string }) {
     isPending,
     isError,
     isFetching,
+    isFetchingNextPage,
     isFetchNextPageError,
     fetchNextPage,
     hasNextPage,
@@ -1157,24 +1165,54 @@ function InquiryMessageThread({ inquiryId }: { inquiryId: string }) {
   }
 
   const [text, setText] = useState('')
-  const [pending, setPending] = useState<'note' | 'ai' | null>(null)
+  const [aiEnabled, setAiEnabled] = useState(false)
+  const postLabel = aiEnabled ? 'Post with AI assistance' : 'Save note'
+  const [pending, setPending] = useState<{
+    kind: 'note' | 'ai'
+    text: string
+    startedAt: number
+  } | null>(null)
   const [error, setError] = useState('')
+  const optimisticNote = pending?.text
+    ? [
+        {
+          id: 'pending-note',
+          time: pending.startedAt,
+          role: 'owner' as const,
+          text: pending.text,
+          saving: true,
+        },
+      ]
+    : []
+  const displayedNotes = [
+    ...optimisticNote,
+    ...notes.map((note) => ({
+      id: note._id,
+      time: note._creationTime,
+      role: note.role,
+      text: note.text,
+      saving: false,
+    })),
+  ]
+
   async function send(kind: 'note' | 'ai') {
-    if (pending) return
-    setPending(kind)
+    const message = text.trim()
+    if (pending || (kind === 'note' && !message)) return
+    setPending({ kind, text: message, startedAt: Date.now() })
+    setText('')
     setError('')
+    viewport.current?.scrollTo({ top: 0 })
     try {
       const updated =
         kind === 'note'
-          ? [await sendInquiryMessage({ data: { inquiryId, text } })]
-          : await assistWithInquiry({ data: { inquiryId, prompt: text } })
-      viewport.current?.scrollTo({ top: 0 })
+          ? [await sendInquiryMessage({ data: { inquiryId, text: message } })]
+          : await assistWithInquiry({ data: { inquiryId, prompt: message } })
       // The mutation returns a fresh batch in chronological order.
       // eslint-disable-next-line unicorn/no-array-reverse
       const newest = updated.reverse()
       setSent((current) => [...newest, ...current])
-      setText('')
     } catch {
+      setText(text)
       setError(
         kind === 'ai'
           ? 'AI assistance is unavailable. Try again.'
@@ -1190,12 +1228,14 @@ function InquiryMessageThread({ inquiryId }: { inquiryId: string }) {
         id="inquiry-notes-heading"
         className="inquiry-label inquiry-label--notes"
       >
+        <MessageSquare size={16} aria-hidden="true" />
         Internal messages
       </h3>
       <form
+        className="inquiry-note-composer"
         onSubmit={(event) => {
           event.preventDefault()
-          if (text.trim()) void send('note')
+          void send(aiEnabled ? 'ai' : 'note')
         }}
       >
         <label className="sr-only" htmlFor="inquiry-note">
@@ -1207,27 +1247,55 @@ function InquiryMessageThread({ inquiryId }: { inquiryId: string }) {
           maxLength={4000}
           value={text}
           disabled={Boolean(pending)}
-          placeholder="Write a note or ask a question…"
+          placeholder={
+            aiEnabled ? 'Ask AI for help…' : 'Write an internal note…'
+          }
+          aria-keyshortcuts="Control+Enter Meta+Enter Control+Shift+Enter Meta+Shift+Enter"
           onChange={(event) => setText(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
+            const modifier = event.ctrlKey || event.metaKey
+            if (event.shiftKey) {
+              if (modifier) {
+                event.preventDefault()
+                if (!event.repeat) setAiEnabled((enabled) => !enabled)
+              }
+              return
+            }
+            event.preventDefault()
+            void send(modifier || aiEnabled ? 'ai' : 'note')
+          }}
         />
         {error && <p role="alert">{error}</p>}
-        <div className="action-row">
+        <div className="inquiry-note-actions">
           <Button
-            size="sm"
-            type="submit"
-            disabled={!text.trim() || Boolean(pending)}
+            size="icon"
+            type="button"
+            variant="ghost"
+            className="inquiry-assist-button"
+            aria-label="AI assistance"
+            aria-pressed={aiEnabled}
+            title="Toggle AI assistance (Ctrl+Shift+Enter or ⌘+Shift+Enter)"
+            disabled={Boolean(pending)}
+            onClick={() => setAiEnabled((enabled) => !enabled)}
           >
-            Save note
+            <Sparkles aria-hidden="true" />
           </Button>
           <Button
-            size="sm"
-            type="button"
-            variant="outline"
-            disabled={Boolean(pending)}
-            onClick={() => void send('ai')}
+            size="icon"
+            type="submit"
+            aria-label={postLabel}
+            title={postLabel}
+            disabled={Boolean(pending) || (!aiEnabled && !text.trim())}
           >
-            <Sparkles data-icon="inline-start" />
-            {pending === 'ai' ? 'Thinking…' : 'AI assistance'}
+            {pending ? (
+              <LoaderCircle
+                className="animate-spin motion-reduce:animate-none"
+                aria-hidden="true"
+              />
+            ) : (
+              <Play aria-hidden="true" />
+            )}
           </Button>
         </div>
       </form>
@@ -1250,26 +1318,71 @@ function InquiryMessageThread({ inquiryId }: { inquiryId: string }) {
         }}
       >
         <div aria-live="polite">
+          {pending?.kind === 'ai' && (
+            <article data-note-role="assistant">
+              <span className="inquiry-note-avatar" aria-hidden="true">
+                <Bot size={16} />
+              </span>
+              <div className="inquiry-note-message" role="status">
+                <strong className="inquiry-label">AI assistant</strong>
+                <p className="inquiry-note-loading">
+                  <LoaderCircle
+                    size={14}
+                    className="animate-spin motion-reduce:animate-none"
+                    aria-hidden="true"
+                  />{' '}
+                  Thinking…
+                </p>
+              </div>
+            </article>
+          )}
+          {displayedNotes.map((note) => (
+            <article key={note.id} data-note-role={note.role}>
+              <span className="inquiry-note-avatar" aria-hidden="true">
+                {note.role === 'assistant' ? (
+                  <Bot size={16} />
+                ) : (
+                  <UserRound size={16} />
+                )}
+              </span>
+              <div className="inquiry-note-message">
+                <div className="inquiry-note-meta">
+                  <strong className="inquiry-label">
+                    {note.role === 'assistant' ? 'AI assistant' : 'You'}
+                  </strong>
+                  {note.saving ? (
+                    <span>Saving…</span>
+                  ) : (
+                    <time dateTime={new Date(note.time).toISOString()}>
+                      {dateTime(note.time)}
+                    </time>
+                  )}
+                </div>
+                <p>{note.text}</p>
+              </div>
+            </article>
+          ))}
           {isPending ? (
-            <p className="inbox-column-empty">Loading messages…</p>
+            <p
+              className="inbox-column-empty inquiry-note-loading"
+              role="status"
+            >
+              <LoaderCircle
+                size={16}
+                className="animate-spin motion-reduce:animate-none"
+                aria-hidden="true"
+              />
+              Loading messages…
+            </p>
           ) : isError && !data ? (
             <Button size="sm" variant="outline" onClick={() => void refetch()}>
               Retry messages
             </Button>
-          ) : notes.length ? (
-            notes.map((note) => (
-              <article key={note._id} data-note-role={note.role}>
-                <strong className="inquiry-label">
-                  {note.role === 'assistant' ? 'AI assistant' : 'You'}
-                </strong>
-                <p>{note.text}</p>
-              </article>
-            ))
-          ) : (
+          ) : !displayedNotes.length && !pending ? (
             <p className="inbox-column-empty">
               Add a private note or ask AI for help with this inquiry.
             </p>
-          )}
+          ) : null}
         </div>
         {hasNextPage && (
           <Button
@@ -1278,9 +1391,15 @@ function InquiryMessageThread({ inquiryId }: { inquiryId: string }) {
             disabled={isFetching}
             onClick={() => void loadOlder()}
           >
+            {isFetchingNextPage && (
+              <LoaderCircle
+                className="animate-spin motion-reduce:animate-none"
+                aria-hidden="true"
+              />
+            )}
             {isFetchNextPageError
               ? 'Retry older messages'
-              : isFetching
+              : isFetchingNextPage
                 ? 'Loading older messages…'
                 : 'Load older messages'}
           </Button>
