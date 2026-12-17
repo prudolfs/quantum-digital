@@ -5,8 +5,7 @@ import {
   ArrowRight,
   CalendarDays,
   MessageSquare,
-  PanelsTopLeft,
-  AppWindow,
+  Bot,
   Search,
   Workflow,
   MessageCircle,
@@ -62,7 +61,7 @@ export function WorkshopPage({
       currency: 'EUR',
       minimumFractionDigits: amount % 100 === 0 ? 0 : 2,
     }).format(amount / 100)
-  const topicIcons = [PanelsTopLeft, AppWindow, Search, Workflow]
+  const topicIcons = [Search, Workflow, Bot]
   return (
     <article className="work-story workshop-page">
       <header
@@ -77,7 +76,7 @@ export function WorkshopPage({
               <span className="status-dot" /> {copy.lead}
             </p>
             <h1 id="hero-heading" className="hero-title">
-              {copy.title}.
+              {copy.headline}{' '}
               <HeroEmphasis text={copy.highlight} reveal={reveal} />
             </h1>
             <p className="body-copy work-hero-description hero-fluid-copy__description">
@@ -141,8 +140,8 @@ export function WorkshopPage({
         </div>
       </header>
       <section id="workshop-topics" className="work-section">
-        <div className="section-shell workshop-split" data-page-reveal>
-          <div>
+        <div className="section-shell workshop-split">
+          <div data-page-reveal>
             <h2>{copy.examples}</h2>
             <p className="body-copy">{copy.experience}</p>
             <p className="body-copy workshop-skills">{copy.skills}</p>
@@ -151,7 +150,7 @@ export function WorkshopPage({
             {copy.topics.map(([title, detail], index) => {
               const Icon = topicIcons[index]!
               return (
-                <section key={title}>
+                <section key={title} data-page-reveal>
                   <Icon aria-hidden="true" size={26} strokeWidth={1.6} />
                   <div>
                     <h3>{title}</h3>
@@ -195,13 +194,16 @@ export function WorkshopPage({
         </div>
       </section>
       <section className="work-section workshop-plans">
-        <div className="section-shell" data-page-reveal>
-          <p className="eyebrow">{copy.examplePlan}</p>
-          <h2>{copy.takeaway}</h2>
-          <p className="body-copy">{copy.sampleIntro}</p>
+        <div className="section-shell">
+          <div data-page-reveal>
+            <p className="eyebrow">{copy.examplePlan}</p>
+            <h2>{copy.takeaway}</h2>
+            <p className="body-copy">{copy.sampleIntro}</p>
+          </div>
           <Tabs.Root defaultValue={0}>
             <Tabs.List
               className="workshop-plan-picker"
+              data-page-reveal
               aria-label={copy.examplePlan}
             >
               {copy.plans.map((item, index) => (
@@ -210,7 +212,7 @@ export function WorkshopPage({
                 </Tabs.Tab>
               ))}
             </Tabs.List>
-            <div className="workshop-plan-panels">
+            <div className="workshop-plan-panels" data-page-reveal>
               {copy.plans.map((plan, index) => (
                 <Tabs.Panel
                   key={plan.label}
@@ -226,7 +228,20 @@ export function WorkshopPage({
                     <h3>{copy.check}</h3>
                     <p className="body-copy">{plan.test}</p>
                   </div>
+                  <div>
+                    <h3>{copy.outcome}</h3>
+                    <p className="body-copy">{plan.result}</p>
+                  </div>
                   <div className="workshop-sample">
+                    <div className="work-card-art">
+                      <img
+                        src={`/workshop/${plan.image}.webp`}
+                        alt=""
+                        loading="lazy"
+                        width="960"
+                        height="440"
+                      />
+                    </div>
                     <blockquote>
                       <MessageCircle aria-hidden="true" />
                       {plan.request}
@@ -253,15 +268,17 @@ export function WorkshopPage({
                 <p>{plan.request}</p>
                 <p>{plan.goal}</p>
                 <p>{plan.test}</p>
+                <h4>{copy.outcome}</h4>
+                <p>{plan.result}</p>
               </section>
             ))}
           </noscript>
         </div>
       </section>
       <section className="work-section workshop-services section-pattern section-pattern--diamonds">
-        <div className="section-shell workshop-split" data-page-reveal>
-          <h2>{copy.help}</h2>
-          <div>
+        <div className="section-shell workshop-split">
+          <h2 data-page-reveal>{copy.help}</h2>
+          <div data-page-reveal>
             <p className="body-copy">{copy.helpBody}</p>
             <p className="body-copy">{copy.background}</p>
             <div className="action-row">

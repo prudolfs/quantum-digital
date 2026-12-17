@@ -62,7 +62,7 @@ function WorkshopStatusPanel({
     unavailable: booking.reference ? copy.bookingLost : copy.unavailable,
   }[order.status]
   return (
-    <section className="detail-panel workshop-booking-status">
+    <section className="detail-panel workshop-booking-status" data-page-reveal>
       <h1 className="display-title">{copy.paid}</h1>
       <p className="body-copy" role="status">
         {message}

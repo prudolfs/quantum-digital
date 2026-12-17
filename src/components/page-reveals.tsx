@@ -41,7 +41,7 @@ export function PageReveals() {
   })
   useEffect(() => {
     if (!pathname) return
-    if (pathname.startsWith('/admin') || pathname === '/connect-agent') return
+    if (pathname.startsWith('/admin')) return
     const root = document.getElementById('main-content')
     if (!root) return
     const preference = matchMedia('(prefers-reduced-motion: reduce)')

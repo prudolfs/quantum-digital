@@ -29,6 +29,8 @@ import { Route as LvChatRouteImport } from './routes/lv.chat'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
 import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
+import { Route as ServicesAiGuidanceIndexRouteImport } from './routes/services.ai-guidance.index'
+import { Route as ServicesAiGuidanceBookingRouteImport } from './routes/services.ai-guidance.booking'
 import { Route as ServicesDiyConsultingIndexRouteImport } from './routes/services.diy-consulting.index'
 import { Route as ServicesDiyConsultingBookingRouteImport } from './routes/services.diy-consulting.booking'
 import { Route as LvPakalpojumiMiDarbnicaIndexRouteImport } from './routes/lv.pakalpojumi.mi-darbnica.index'
@@ -134,6 +136,17 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesAiGuidanceIndexRoute = ServicesAiGuidanceIndexRouteImport.update({
+  id: '/services/ai-guidance/',
+  path: '/services/ai-guidance/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesAiGuidanceBookingRoute =
+  ServicesAiGuidanceBookingRouteImport.update({
+    id: '/services/ai-guidance/booking',
+    path: '/services/ai-guidance/booking',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesDiyConsultingIndexRoute =
   ServicesDiyConsultingIndexRouteImport.update({
     id: '/services/diy-consulting/',
@@ -180,7 +193,9 @@ export interface FileRoutesByFullPath {
   '/services/$slug': typeof ServicesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/services/ai-guidance/booking': typeof ServicesAiGuidanceBookingRoute
   '/services/diy-consulting/booking': typeof ServicesDiyConsultingBookingRoute
+  '/services/ai-guidance/': typeof ServicesAiGuidanceIndexRoute
   '/services/diy-consulting/': typeof ServicesDiyConsultingIndexRoute
   '/lv/pakalpojumi/mi-darbnica/rezervacija': typeof LvPakalpojumiMiDarbnicaRezervacijaRoute
   '/lv/pakalpojumi/mi-darbnica/': typeof LvPakalpojumiMiDarbnicaIndexRoute
@@ -206,7 +221,9 @@ export interface FileRoutesByTo {
   '/services/$slug': typeof ServicesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/services/ai-guidance/booking': typeof ServicesAiGuidanceBookingRoute
   '/services/diy-consulting/booking': typeof ServicesDiyConsultingBookingRoute
+  '/services/ai-guidance': typeof ServicesAiGuidanceIndexRoute
   '/services/diy-consulting': typeof ServicesDiyConsultingIndexRoute
   '/lv/pakalpojumi/mi-darbnica/rezervacija': typeof LvPakalpojumiMiDarbnicaRezervacijaRoute
   '/lv/pakalpojumi/mi-darbnica': typeof LvPakalpojumiMiDarbnicaIndexRoute
@@ -233,7 +250,9 @@ export interface FileRoutesById {
   '/services/$slug': typeof ServicesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/services/ai-guidance/booking': typeof ServicesAiGuidanceBookingRoute
   '/services/diy-consulting/booking': typeof ServicesDiyConsultingBookingRoute
+  '/services/ai-guidance/': typeof ServicesAiGuidanceIndexRoute
   '/services/diy-consulting/': typeof ServicesDiyConsultingIndexRoute
   '/lv/pakalpojumi/mi-darbnica/rezervacija': typeof LvPakalpojumiMiDarbnicaRezervacijaRoute
   '/lv/pakalpojumi/mi-darbnica/': typeof LvPakalpojumiMiDarbnicaIndexRoute
@@ -261,7 +280,9 @@ export interface FileRouteTypes {
     | '/services/$slug'
     | '/work/$slug'
     | '/api/auth/$'
+    | '/services/ai-guidance/booking'
     | '/services/diy-consulting/booking'
+    | '/services/ai-guidance/'
     | '/services/diy-consulting/'
     | '/lv/pakalpojumi/mi-darbnica/rezervacija'
     | '/lv/pakalpojumi/mi-darbnica/'
@@ -287,7 +308,9 @@ export interface FileRouteTypes {
     | '/services/$slug'
     | '/work/$slug'
     | '/api/auth/$'
+    | '/services/ai-guidance/booking'
     | '/services/diy-consulting/booking'
+    | '/services/ai-guidance'
     | '/services/diy-consulting'
     | '/lv/pakalpojumi/mi-darbnica/rezervacija'
     | '/lv/pakalpojumi/mi-darbnica'
@@ -313,7 +336,9 @@ export interface FileRouteTypes {
     | '/services/$slug'
     | '/work/$slug'
     | '/api/auth/$'
+    | '/services/ai-guidance/booking'
     | '/services/diy-consulting/booking'
+    | '/services/ai-guidance/'
     | '/services/diy-consulting/'
     | '/lv/pakalpojumi/mi-darbnica/rezervacija'
     | '/lv/pakalpojumi/mi-darbnica/'
@@ -340,7 +365,9 @@ export interface RootRouteChildren {
   ServicesSlugRoute: typeof ServicesSlugRoute
   WorkSlugRoute: typeof WorkSlugRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ServicesAiGuidanceBookingRoute: typeof ServicesAiGuidanceBookingRoute
   ServicesDiyConsultingBookingRoute: typeof ServicesDiyConsultingBookingRoute
+  ServicesAiGuidanceIndexRoute: typeof ServicesAiGuidanceIndexRoute
   ServicesDiyConsultingIndexRoute: typeof ServicesDiyConsultingIndexRoute
   LvPakalpojumiMiDarbnicaRezervacijaRoute: typeof LvPakalpojumiMiDarbnicaRezervacijaRoute
   LvPakalpojumiMiDarbnicaIndexRoute: typeof LvPakalpojumiMiDarbnicaIndexRoute
@@ -488,6 +515,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/ai-guidance/': {
+      id: '/services/ai-guidance/'
+      path: '/services/ai-guidance'
+      fullPath: '/services/ai-guidance/'
+      preLoaderRoute: typeof ServicesAiGuidanceIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/ai-guidance/booking': {
+      id: '/services/ai-guidance/booking'
+      path: '/services/ai-guidance/booking'
+      fullPath: '/services/ai-guidance/booking'
+      preLoaderRoute: typeof ServicesAiGuidanceBookingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/diy-consulting/': {
       id: '/services/diy-consulting/'
       path: '/services/diy-consulting'
@@ -540,7 +581,9 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesSlugRoute: ServicesSlugRoute,
   WorkSlugRoute: WorkSlugRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ServicesAiGuidanceBookingRoute: ServicesAiGuidanceBookingRoute,
   ServicesDiyConsultingBookingRoute: ServicesDiyConsultingBookingRoute,
+  ServicesAiGuidanceIndexRoute: ServicesAiGuidanceIndexRoute,
   ServicesDiyConsultingIndexRoute: ServicesDiyConsultingIndexRoute,
   LvPakalpojumiMiDarbnicaRezervacijaRoute:
     LvPakalpojumiMiDarbnicaRezervacijaRoute,

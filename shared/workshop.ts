@@ -4,94 +4,117 @@ export const workshopRegionalPrice = 11920
 export type WorkshopLocale = 'en' | 'lv'
 
 export const workshopPaths = {
-  en: '/services/diy-consulting',
+  en: '/services/ai-guidance',
   lv: '/lv/pakalpojumi/mi-darbnica',
 } as const
 
 export const workshopChatPaths = { en: '/chat', lv: '/lv/chat' } as const
 export const workshopBookingPaths = {
-  en: '/services/diy-consulting/booking',
+  en: '/services/ai-guidance/booking',
   lv: '/lv/pakalpojumi/mi-darbnica/rezervacija',
 } as const
 
 export const workshopCopy = {
   en: {
-    title: 'Build it with AI',
-    lead: 'Private AI workshop · 60 minutes online',
-    highlight: 'Learn by doing.',
-    artIndex: 'Ideas → working prototypes',
-    artCaption: 'Built to move your idea forward.',
+    title: 'AI Guidance',
+    headline: 'Make AI useful',
+    lead: 'AI Guidance · Private consultation · 60 minutes online',
+    highlight: 'in your work.',
+    artIndex: 'One task → one experiment',
+    artCaption: 'Leave with a one-page action plan.',
     description:
-      'Bring one business problem or an idea you want to build. In an hour together, we’ll research what today’s AI tools can do, choose an approach and try it on a real example.',
+      'Bring a problem, an idea or a task you’d like to improve. Explore what modern AI tools can do, try practical solutions together, and leave with a clear next step.',
     experience:
-      'Maybe you’re testing a new service, or your team spends every Monday piecing together updates from a spreadsheet. You know the work. I’ll help you see where AI could make it easier and where your judgment matters.',
+      'Start with a task you know well. We’ll see how much help you need, what information an AI tool can access and where you want to approve its work.',
     skills: 'No coding skills required. If you already code, we can go deeper.',
     discount: 'Regional discount',
     sampleIntro:
-      'See how a question from your business can turn into a decision you’re ready to act on.',
+      'See how an everyday problem or an idea can turn into a practical AI experiment and a decision you can act on.',
+    outcome: 'What you take away',
     plans: [
       {
-        label: 'New offer',
-        sample: 'A pilot offer',
+        label: 'AI assistant',
+        image: 'assistant',
+        sample: 'An answer with a source',
         request:
-          '“Customers keep asking for training. Will anyone pay for a full course?”',
+          '“The answers are in our documents, but people keep asking the same questions.”',
         fields: [
-          ['Audience', 'Existing customers'],
-          ['Offer', 'One live group session'],
-          ['Signal to watch', 'Paid reservations'],
+          ['Question', 'Can I return a sale item?'],
+          ['Source', 'Returns policy, section 2'],
+          ['Answer', 'Yes, within 14 days.'],
         ],
-        goal: 'We could draft a short invitation for a single paid session and decide what would count as enough interest.',
-        test: 'Would a small pilot tell you enough to invest in the full course?',
+        goal: 'Give an assistant a policy and a few common questions. Check each answer against the passage it found.',
+        test: 'Which answers can you trust, and when should the assistant ask a person for help?',
+        result:
+          'A tested example and a plan for which documents to include and how to keep them current.',
+      },
+      {
+        label: 'Business tool',
+        image: 'tool',
+        sample: 'A quote calculator',
+        request:
+          '“Every quote starts with a copy of the same spreadsheet. The formulas keep breaking.”',
+        fields: [
+          ['Quantity', '50 notebooks'],
+          ['Unit price', '€8'],
+          ['Draft quote', '€400 before tax'],
+        ],
+        goal: 'Pick one pricing rule and use AI to turn it into a small calculator. Compare the result with a past quote.',
+        test: 'Would a custom tool save time, or would a protected spreadsheet do the job?',
+        result:
+          'A prototype or sketch of the calculator, with the rules to test before your team uses it.',
       },
       {
         label: 'Customer requests',
+        image: 'requests',
         sample: 'A request ready for review',
         request:
-          '“We lose time reading long email threads before we can even quote a job.”',
+          '“We spend hours reading enquiries and writing back for the details we need.”',
         fields: [
           ['Request', '50 custom notebooks'],
           ['Quote due', 'Friday'],
-          ['Still missing', 'Cover artwork'],
+          ['Ask the customer', 'Can you send the artwork?'],
         ],
-        goal: 'We could test how well AI turns a real enquiry into a short summary, with missing details flagged for your team.',
-        test: 'Which details can AI collect reliably, and what should a person check before replying?',
+        goal: 'Try an anonymized email. Have AI extract the order details, flag gaps and draft a reply for your approval.',
+        test: 'Which details can AI collect reliably, and what should a person check before sending?',
+        result:
+          'A tested workflow and a checklist for reviewing drafts in your inbox.',
       },
       {
-        label: 'Team workflow',
-        sample: 'A morning handover',
+        label: 'Website & apps',
+        image: 'website',
+        sample: 'A website change to review',
         request:
-          '“Everyone updates the spreadsheet, but I still have to ask which orders are late.”',
+          '“I have to call a developer every time our opening hours change.”',
         fields: [
-          ['Order', 'Sample batch 24'],
-          ['Waiting for', 'Supplier confirmation'],
-          ['Next action', 'Purchasing to follow up today'],
+          ['Instruction', 'Close at 4 pm on Fridays'],
+          ['Affected pages', 'Contact and booking'],
+          ['Before publishing', 'Check both previews'],
         ],
-        goal: 'We could sketch a daily view that brings delayed orders, owners and next actions together, then test it with a few rows.',
-        test: 'Can your existing spreadsheet do the job, or is it time for a small internal tool?',
+        goal: 'Ask a coding agent to find the hours in your project and prepare an edit in plain language. Review the changes together.',
+        test: 'What access does the agent need, and which updates can you safely manage yourself?',
+        result:
+          'A repeatable review plan and, where possible, a sample change you can preview before publishing.',
       },
     ],
     format: '60 minutes online · Come solo or bring one colleague',
     paymentNote: 'One payment · Private session',
-    buy: 'Pay and book the workshop',
-    ask: 'Ask about the workshop',
+    buy: 'Pay and book a session',
+    ask: 'Ask about AI Guidance',
     talk: 'Let’s talk',
-    examples: 'What could we work on?',
+    examples: 'What can we work on?',
     topics: [
       [
-        'Build a marketing page',
-        'Draft a landing page for a product or service and review what it needs before publishing.',
+        'AI as an assistant',
+        'Compare supplier quotes, summarize a report or draft a customer email using information you provide.',
       ],
       [
-        'Build software for your business',
-        'Prototype a quote calculator, an intake form, or a small internal tool.',
+        'AI connected to your tools',
+        'Give a tool permission to search selected files or pull order details from your inbox into a report.',
       ],
       [
-        'Do deeper research',
-        'Compare suppliers or explore a market, then check key claims against original sources.',
-      ],
-      [
-        'Introduce AI into your business',
-        'Try AI on a recurring task and decide where someone should review the result.',
+        'AI as an agent',
+        'Ask an agent to plan and carry out several steps, like updating a website and preparing a preview for you to check.',
       ],
     ],
     stages: [
@@ -113,20 +136,20 @@ export const workshopCopy = {
     examplePlan: 'Sample workshop plans',
     firstStep: 'What we could try',
     check: 'The decision',
-    exploreTopics: 'Explore workshop ideas',
+    exploreTopics: 'Explore AI Guidance',
     footerLead: 'A good place to start',
     footerHeading: 'What would you',
-    footerHighlight: 'like to try?',
+    footerHighlight: 'like to make possible?',
     footerBody:
-      'Describe a task you’d like to make easier. The workshop assistant can help you choose a goal that fits into one hour.',
+      'Bring an idea, a business challenge or something you’d like to improve. Let’s explore what AI can do and figure out the best next step.',
     footerAction: 'Chat about your idea',
     help: 'Who you’ll work with',
     services: 'What I can help you build',
     work: 'Selected work',
     helpBody:
-      'I’m Rudolfs Pukitis. I’ve spent 15 years building software, from mobile payment apps to the tools teams use to manage orders and accounts.',
+      'I’m Rudolfs Pukitis. I’ve spent over 15 years building software, from mobile payment apps to the tools teams use to manage orders and accounts.',
     background:
-      'I started working with AI coding agents in 2024. That experience helps me spot what you can try in an afternoon, what needs careful engineering and when a tool you already own will do.',
+      'I build AI into business software and use coding agents in my own work. We can start with your first AI workflow or dig into agent permissions, MCP integrations and deployment.',
     faqTitle: 'Before you book',
     questions: [
       [
@@ -139,7 +162,7 @@ export const workshopCopy = {
       ],
       [
         'What will I leave with?',
-        'You’ll have a one-page plan for your next step and a way to check the result. Depending on your goal, we might also sketch a workflow, compare tools or try a prototype together.',
+        'You’ll get a one-page action plan with our findings, your next step and a way to test it. We may try a prototype during the hour. Building a finished system would be a separate, optional project.',
       ],
       [
         'Can a colleague join?',
@@ -167,62 +190,83 @@ export const workshopCopy = {
     unavailable: 'Checkout is currently unavailable. Please try again later.',
   },
   lv: {
-    title: 'Veidojiet ar MI',
-    lead: 'Privāta MI darbnīca · 60 minūtes tiešsaistē',
-    highlight: 'Īstenojiet ideju.',
-    artIndex: 'Ideja → prototips',
-    artCaption: 'Mācieties, īstenojot savu ieceri.',
+    title: 'MI konsultācija',
+    headline: 'Izmantojiet MI',
+    highlight: 'savā darbā.',
+    lead: 'Privāta MI konsultācija · 60 minūtes tiešsaistē',
+    artIndex: 'Uzdevums → izmēģinājums',
+    artCaption: 'Rīcības plāns vienā lappusē.',
     description:
-      'Izvēlieties vienu uzņēmuma problēmu vai ideju, ko vēlaties īstenot. Stundas laikā kopā izpētīsim mūsdienu MI rīku iespējas, izvēlēsimies pieeju un izmēģināsim to ar konkrētu piemēru.',
+      'Nāciet ar ideju vai uzdevumu, ko vēlaties atvieglot. Kopā izpētīsim MI iespējas, izmēģināsim risinājumu un vienosimies par nākamo soli.',
     experience:
-      'Varbūt vēlaties noskaidrot, vai klientus interesē jauns pakalpojums. Varbūt katru pirmdienu apkopojat komandas atskaites. Kopā izvērtēsim, kur MI var atvieglot darbu un kur vajadzīgs jūsu vērtējums.',
+      'Izvēlieties sev pazīstamu uzdevumu. Noskaidrosim, kādiem datiem MI rīks var piekļūt un kad vajadzīgs jūsu apstiprinājums.',
     skills:
       'Programmēšanas prasmes nav nepieciešamas. Ja jau programmējat, varam iedziļināties arī tehniskajās detaļās.',
     discount: 'Reģionālā atlaide',
     sampleIntro:
-      'Trīs piemēri, kā darbnīcā no ikdienas jautājuma nonākt līdz konkrētam lēmumam.',
+      'Apskatiet, kā no ikdienas jautājuma nonākt līdz praktiskam izmēģinājumam un konkrētam lēmumam.',
+    outcome: 'Ko iegūsiet',
     plans: [
       {
-        label: 'Jauns piedāvājums',
-        sample: 'Pirmā izmēģinājuma nodarbība',
+        label: 'MI asistents',
+        image: 'assistant',
+        sample: 'Atbilde ar atsauci',
         request:
-          '“Klienti bieži jautā par apmācībām. Vai viņi būtu gatavi maksāt par veselu kursu?”',
+          '“Atbildes ir dokumentos, bet kolēģi uzdod vienus un tos pašus jautājumus.”',
         fields: [
-          ['Auditorija', 'Esošie klienti'],
-          ['Piedāvājums', 'Viena grupas nodarbība tiešsaistē'],
-          ['Intereses rādītājs', 'Apmaksāti pieteikumi'],
+          ['Jautājums', 'Vai var atdot preci ar atlaidi?'],
+          ['Avots', 'Noteikumu 2. punkts'],
+          ['Atbilde', 'Jā, 14 dienu laikā.'],
         ],
-        goal: 'Varam sagatavot uzaicinājumu uz vienu maksas nodarbību un vienoties, cik pieteikumu liecinātu par pietiekamu interesi.',
-        test: 'Vai ar vienu izmēģinājuma nodarbību pietiks, lai izlemtu, vai vērts veidot visu kursu?',
+        goal: 'Uzdosim asistentam biežākos jautājumus un salīdzināsim atbildes ar atrasto dokumenta fragmentu.',
+        test: 'Kad atbildei var uzticēties un kad jājautā kolēģim?',
+        result:
+          'Pārbaudītu piemēru un dokumentu atlases un atjaunošanas plānu.',
+      },
+      {
+        label: 'Biznesa rīks',
+        image: 'tool',
+        sample: 'Cenu kalkulators',
+        request:
+          '“Kopējot cenu tabulu katram piedāvājumam, regulāri sabojājam formulas.”',
+        fields: [
+          ['Daudzums', '50 klades'],
+          ['Vienības cena', '8 €'],
+          ['Kopā', '400 € bez PVN'],
+        ],
+        goal: 'Ar MI palīdzību izmēģināsim vienu cenu aprēķina formulu kalkulatorā un salīdzināsim rezultātu ar iepriekšēju piedāvājumu.',
+        test: 'Vai vajadzīgs īpašs rīks vai pietiks ar aizsargātu tabulu?',
+        result:
+          'Kalkulatora skici vai prototipu un pārbaudāmo nosacījumu sarakstu.',
       },
       {
         label: 'Klientu ziņas',
+        image: 'requests',
         sample: 'Pieprasījuma kopsavilkums',
         request:
-          '“Pirms varam nosaukt cenu, mums jāpārlasa gara e-pastu sarakste.”',
+          '“Daudz laika veltām e-pastiem un trūkstošo detaļu precizēšanai.”',
         fields: [
-          ['Pieprasījums', '50 piezīmju grāmatiņas'],
-          ['Piedāvājuma termiņš', 'Piektdiena'],
-          ['Vēl vajag', 'Vāka maketu'],
+          ['Pasūtījums', '50 klades ar apdruku'],
+          ['Piedāvājums', 'Līdz piektdienai'],
+          ['Jāpajautā', 'Vai varat atsūtīt maketu?'],
         ],
-        goal: 'Varam pārbaudīt, cik precīzi MI apkopo klienta pieprasījumu un norāda, kāda informācija vēl jānoskaidro.',
-        test: 'Kuras ziņas var uzticēt MI un kas pirms atbildes jāapstiprina cilvēkam?',
+        goal: 'Lūgsim MI apkopot anonimizēta e-pasta saturu, atrast trūkstošo informāciju un sagatavot atbildes melnrakstu.',
+        test: 'Ko var uzticēt MI un kas jāpārbauda pirms nosūtīšanas?',
+        result: 'Izmēģinātu darba gaitu un melnrakstu pārbaudes sarakstu.',
       },
       {
-        label: 'Komandas darbs',
-        sample: 'Rīta darba pārskats',
-        request:
-          '“Visi aizpilda tabulu, bet man tik un tā jājautā, kuri pasūtījumi kavējas.”',
+        label: 'Vietnes un lietotnes',
+        image: 'website',
+        sample: 'Izmaiņas vietnē',
+        request: '“Ikreiz, kad mainās darba laiks, jāzvana programmētājam.”',
         fields: [
-          ['Pasūtījums', 'Paraugu partija Nr. 24'],
-          ['Gaidām', 'Piegādātāja apstiprinājumu'],
-          [
-            'Nākamais solis',
-            'Iepirkumu nodaļa šodien sazināsies ar piegādātāju',
-          ],
+          ['Uzdevums', 'Piektdienās slēgt plkst. 16'],
+          ['Lapas', 'Kontakti un rezervācijas'],
+          ['Pārbaude', 'Abu lapu priekšskatījums'],
         ],
-        goal: 'Varam izveidot pārskata skici ar kavētajiem pasūtījumiem, atbildīgajiem un nākamajiem soļiem un pārbaudīt to ar dažām tabulas rindām.',
-        test: 'Vai pietiek ar esošo tabulu, vai laiks izveidot nelielu iekšējo rīku?',
+        goal: 'Lūgsim MI aģentam atrast darba laiku vietnes kodā un sagatavot labojumu. Kopā pārbaudīsim izmaiņas.',
+        test: 'Kādas piekļuves tiesības vajag aģentam un ko varat droši mainīt patstāvīgi?',
+        result: 'Izmaiņu pārbaudes plānu un, ja iespējams, labojuma piemēru.',
       },
     ],
     format: '60 minūtes tiešsaistē · Piedalieties viens vai kopā ar kolēģi',
@@ -230,23 +274,19 @@ export const workshopCopy = {
     buy: 'Apmaksāt un rezervēt darbnīcu',
     ask: 'Uzdot jautājumu par darbnīcu',
     talk: 'Parunāsim',
-    examples: 'Ko varam darīt darbnīcā?',
+    examples: 'Ko varam paveikt?',
     topics: [
       [
-        'Izveidot reklāmas lapu',
-        'Sagatavojiet produkta vai pakalpojuma lapas pirmo versiju un izvērtējiet, kas vēl vajadzīgs pirms publicēšanas.',
+        'MI kā asistents',
+        'Salīdziniet piegādātāju piedāvājumus, apkopojiet pārskatu vai sagatavojiet atbildi klientam.',
       ],
       [
-        'Izveidot rīku savam uzņēmumam',
-        'Izmēģiniet cenu kalkulatora, pieteikuma formas vai cita iekšēja rīka prototipu.',
+        'MI un jūsu rīki',
+        'Atļaujiet MI meklēt informāciju atlasītos failos vai apkopot pasūtījumus no e-pastiem.',
       ],
       [
-        'Veikt padziļinātu izpēti',
-        'Salīdziniet piegādātājus vai izpētiet tirgu, pārbaudot svarīgākos apgalvojumus avotos.',
-      ],
-      [
-        'Ieviest MI uzņēmumā',
-        'Izmēģiniet MI kādā regulārā darbā un izlemiet, kas jāpārbauda cilvēkam.',
+        'MI kā aģents',
+        'Uzticiet aģentam vairākus soļus, piemēram, vietnes labošanu un priekšskatījuma sagatavošanu.',
       ],
     ],
     stages: [

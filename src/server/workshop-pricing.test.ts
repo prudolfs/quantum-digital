@@ -10,10 +10,7 @@ const config = {
 }
 
 test('selects the Stripe price using Cloudflare country independently of URL language', () => {
-  for (const path of [
-    '/services/diy-consulting',
-    '/lv/pakalpojumi/mi-darbnica',
-  ]) {
+  for (const path of ['/services/ai-guidance', '/lv/pakalpojumi/mi-darbnica']) {
     for (const country of ['IN', 'LV']) {
       const request = Object.assign(new Request(`https://example.com${path}`), {
         cf: { country },

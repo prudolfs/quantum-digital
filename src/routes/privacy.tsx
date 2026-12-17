@@ -32,7 +32,9 @@ function PrivacyPage() {
     <article className="privacy-page">
       <header className="privacy-header section-pattern section-pattern--hexagons">
         <p className="eyebrow">Your information</p>
-        <h1 className="display-title">Chat & inquiry privacy</h1>
+        <h1 className="display-title" data-page-reveal>
+          Chat & inquiry privacy
+        </h1>
       </header>
       <div className="privacy-layout">
         <nav

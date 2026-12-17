@@ -22,7 +22,8 @@ try {
       main { height: 100%; padding: 66px 72px; display: grid; align-items: center; grid-template-columns: 58% 42%; }
       .brand { display: flex; align-items: center; gap: 14px; color: #d7ecfa; font-size: 24px; font-weight: 600 }
       .brand img { width: 36px; height: 36px }
-      h1 { font-size: 100px; font-weight: 540; line-height: .96; letter-spacing: -.075em; margin: 28px 0 22px; max-width: 580px; }
+      h1 { font-size: 84px; font-weight: 540; line-height: .96; letter-spacing: -.075em; margin: 28px 0 22px; max-width: 580px; }
+      html:lang(lv) h1 { white-space: nowrap; }
       p { font-size: 29px; line-height: 1.28; color: #cce9fa; margin-block: 0 16px; }
       .experience { color: #f5b85b; font-size: 23px; }
       .art { width: 520px; max-width: none; margin-left: -28px; filter: drop-shadow(0 26px 26px #03081280); }

@@ -1,11 +1,13 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { WorkshopPage } from '@/components/workshop-page'
-import { loadWorkshopCheckout } from '@/lib/workshop-loader'
-import { workshopHead } from '@/lib/workshop-seo'
+import { createFileRoute, redirect } from '@tanstack/react-router'
+import { workshopPaths } from '../../shared/workshop'
+
 export const Route = createFileRoute('/services/diy-consulting/')({
-  head: () => workshopHead('en'),
-  loader: () => loadWorkshopCheckout(),
-  component: function Landing() {
-    return <WorkshopPage locale="en" checkout={Route.useLoaderData()} />
+  beforeLoad: () => {
+    throw redirect({
+      to: workshopPaths.en,
+      statusCode: 301,
+      search: true,
+      hash: true,
+    })
   },
 })

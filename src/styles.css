@@ -3382,7 +3382,7 @@ nav {
 :root[data-theme='light'] :is(.hero-section, .chat-background)::before {
   filter: brightness(0.35) saturate(3);
 }
-:root[data-theme='light'] :is(#work, #approach, .work-evidence) {
+:root[data-theme='light'] :is(#work, #approach, #ai-guidance, .work-evidence) {
   background-color: var(--color-surface);
 }
 :root[data-theme='light']
@@ -3488,7 +3488,10 @@ nav {
   margin-bottom: 20px;
 }
 .workshop-plan-picker {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
   gap: 4px;
   padding: 5px;
   margin-block: 28px 40px;
@@ -3497,6 +3500,8 @@ nav {
   border-radius: 14px;
 }
 .workshop-plan-picker button {
+  flex: none;
+  white-space: nowrap;
   cursor: pointer;
   min-height: 46px;
   padding: 10px 20px;
@@ -3515,10 +3520,10 @@ nav {
   outline: 2px solid var(--gold-text);
   outline-offset: 2px;
 }
-/* Size each description row to the longest translation across all three tabs. */
+/* Size each description row to the longest translation across all tabs. */
 .workshop-plan-panels {
   display: grid;
-  grid-template-rows: auto auto;
+  grid-template-rows: repeat(3, auto);
   row-gap: 28px;
 }
 .workshop-plan-panels .workshop-split {
@@ -3537,6 +3542,9 @@ nav {
   margin-top: 0;
 }
 @media (min-width: 841px) {
+  .workshop-plan-picker {
+    margin-inline-start: auto;
+  }
   .workshop-plan-panels .workshop-sample {
     grid-area: 1 / 2 / -1 / 3;
     align-self: start;
@@ -3544,7 +3552,7 @@ nav {
 }
 @media (max-width: 840px) {
   .workshop-plan-panels {
-    grid-template-rows: auto auto auto;
+    grid-template-rows: repeat(4, auto);
   }
   .workshop-plan-panels .workshop-sample {
     align-self: start;
@@ -3563,14 +3571,9 @@ nav {
   opacity: 0.65;
 }
 @media (max-width: 700px) {
-  .workshop-plan-picker {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
   .workshop-plan-picker button {
-    padding: 8px 3px;
+    padding: 8px 14px;
     font-size: 0.875rem;
-    overflow-wrap: anywhere;
   }
 }
 @media (max-width: 639px) {
@@ -3618,6 +3621,7 @@ nav {
 .workshop-process {
   border-bottom: 1px solid var(--color-border);
 }
+.guidance-section,
 .workshop-split,
 .workshop-stages {
   display: grid;
@@ -3689,7 +3693,13 @@ nav {
 .workshop-sample {
   align-self: center;
   background: var(--color-surface);
-  padding: clamp(20px, 3vw, 44px);
+  --sample-padding: clamp(20px, 3vw, 44px);
+  padding: 0 var(--sample-padding) var(--sample-padding);
+}
+.workshop-sample .work-card-art {
+  margin-inline: calc(-1 * var(--sample-padding));
+  margin-bottom: 20px;
+  height: clamp(144px, 16vw, 208px);
 }
 .workshop-split .workshop-sample h3 {
   margin: 0 0 24px;
@@ -3740,6 +3750,7 @@ nav {
   text-underline-offset: 0.3em;
 }
 @media (max-width: 840px) {
+  .guidance-section,
   .workshop-split,
   .workshop-stages {
     grid-template-columns: minmax(0, 1fr);

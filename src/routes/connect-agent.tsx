@@ -99,7 +99,7 @@ function ConnectAgentPage() {
 
   return (
     <article className="agent-setup">
-      <header className="agent-setup__intro">
+      <header className="agent-setup__intro" data-page-reveal>
         <div>
           <h1 className="display-title">Connect your agent</h1>
           <p className="body-copy">
@@ -128,7 +128,7 @@ function ConnectAgentPage() {
         </section>
       </header>
       <section className="agent-setup__guide" aria-labelledby="agent-guide">
-        <div className="agent-setup__guide-copy">
+        <div className="agent-setup__guide-copy" data-page-reveal>
           <h2 id="agent-guide" className="section-title">
             Set up your client
           </h2>
@@ -157,7 +157,10 @@ function ConnectAgentPage() {
             )}
           </ol>
         </div>
-        <div className="agent-setup__client flex flex-col gap-6">
+        <div
+          className="agent-setup__client flex flex-col gap-6"
+          data-page-reveal
+        >
           {publicEnabled && (
             <McpConnectionForm
               bookingEnabled={bookingEnabled}

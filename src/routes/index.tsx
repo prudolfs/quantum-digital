@@ -191,6 +191,47 @@ function HomePage() {
         </div>
       </section>
       <section
+        id="ai-guidance"
+        className="marketing-section"
+        aria-labelledby="guidance-heading"
+      >
+        <div className="section-shell guidance-section">
+          <div className="grid justify-items-start gap-5" data-page-reveal>
+            <p className="eyebrow">05 / AI Guidance</p>
+            <h2 id="guidance-heading" className="marketing-title">
+              Make AI useful
+              <br />
+              <span>in your work.</span>
+            </h2>
+            <p className="body-copy">
+              Bring a spreadsheet you’ve outgrown, a question your team keeps
+              answering or a website you’d like to update yourself.
+            </p>
+            <p className="body-copy">
+              In a private hour online, we’ll try one example together. You’ll
+              leave with a one-page action plan.
+            </p>
+          </div>
+          <div
+            className="grid self-center justify-items-start gap-5"
+            data-page-reveal
+          >
+            <img
+              className="w-full"
+              src="/workshop/assistant.webp"
+              alt=""
+              width="960"
+              height="440"
+              loading="lazy"
+            />
+            {/* The illustration starts 206px into the 960px canvas. */}
+            <Link className="text-link ms-[21.46%]" to="/services/ai-guidance">
+              Explore AI Guidance <ActionIcon icon={ArrowRight} />
+            </Link>
+          </div>
+        </div>
+      </section>
+      <section
         className="marketing-section"
         aria-labelledby="questions-heading"
       >
