@@ -43,7 +43,12 @@ const dateString = (date: Date) =>
 
 test.beforeAll(async ({ request }) => {
   ids.length = 0
-  const config = parseEnv(readFileSync('.env.inbox-e2e.local', 'utf8'))
+  const config = parseEnv(
+    readFileSync(
+      process.env.ADMIN_E2E_ENV_FILE ?? '.env.inbox-e2e.local',
+      'utf8',
+    ),
+  )
   if (
     config.CONVEX_SELF_HOSTED_URL !== 'http://127.0.0.1:3310' ||
     !config.CONVEX_SELF_HOSTED_ADMIN_KEY
@@ -161,37 +166,48 @@ test.beforeEach(async ({ page }) => {
   await page.context().addCookies(storageState.cookies)
   await page.goto('/admin')
   await expect(
-    page.getByRole('heading', { name: 'Inquiry inbox', exact: true }),
+    page.getByRole('region', { name: 'Inquiry board', exact: true }),
   ).toBeVisible()
 })
 
-test('paginates compact cards, shows full details and saved summaries, and updates status', async ({
+test('shows full details and saved summaries, and updates status', async ({
   page,
 }, info) => {
-  await expect(page.getByTestId('inquiry-card')).toHaveCount(12)
-  await expect(
-    page.getByRole('button', { name: 'Previous', exact: true }),
-  ).toBeDisabled()
+  await expect(page.getByTestId('inquiry-card')).toHaveCount(16)
   await expect(page.getByTestId('inquiry-card').first()).not.toContainText(
     'Keep the existing reporting process intact',
   )
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+  expect(
+    (
+      await new AxeBuilder({ page })
+        .exclude('[data-base-ui-focus-guard]')
+        .analyze()
+    ).violations,
+  ).toEqual([])
   await page.screenshot({ path: info.outputPath('inbox.png'), fullPage: true })
-  await page.getByRole('button', { name: 'Next', exact: true }).click()
-  await expect(page.getByTestId('inquiry-card')).toHaveCount(4)
-  await page.getByRole('button', { name: 'Previous', exact: true }).click()
-  await expect(page.getByTestId('inquiry-card')).toHaveCount(12)
   await page
     .getByTestId('inquiry-card')
     .first()
     .getByRole('button', { name: 'View inquiry' })
     .click()
   const dialog = page.getByRole('dialog')
+  await expect(
+    dialog.getByRole('combobox', { name: 'Inquiry status' }),
+  ).toBeVisible()
+  expect(
+    (await dialog.getByRole('tablist').boundingBox())?.height,
+  ).toBeLessThan(48)
   await expect(dialog.getByText(fullBrief, { exact: true })).toBeVisible()
   await expect(
     dialog.getByText(summary.overview, { exact: true }),
   ).toBeVisible()
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+  expect(
+    (
+      await new AxeBuilder({ page })
+        .exclude('[data-base-ui-focus-guard]')
+        .analyze()
+    ).violations,
+  ).toEqual([])
   await page.screenshot({
     path: info.outputPath('inquiry-details.png'),
     fullPage: false,
@@ -205,11 +221,9 @@ test('paginates compact cards, shows full details and saved summaries, and updat
   await page.getByRole('option', { name: 'Contacted', exact: true }).click()
   await expect(page.getByText('Status updated.', { exact: true })).toBeVisible()
   await dialog.getByRole('button', { name: 'Close', exact: true }).click()
-  await page
-    .getByRole('combobox', { name: 'Filter inquiries by status' })
-    .click()
-  await page.getByRole('option', { name: 'Contacted', exact: true }).click()
-  await expect(page.getByTestId('inquiry-card')).toHaveCount(6)
+  await expect(
+    page.getByRole('region', { name: 'Contacted' }).getByTestId('inquiry-card'),
+  ).toHaveCount(6)
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
@@ -221,7 +235,13 @@ test('filters by calendar dates and supports cancelling and confirming deletion'
   page,
 }) => {
   await page.getByRole('button', { name: 'Filter by date: Any date' }).click()
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+  expect(
+    (
+      await new AxeBuilder({ page })
+        .exclude('[data-base-ui-focus-guard]')
+        .analyze()
+    ).violations,
+  ).toEqual([])
   const now = new Date()
   const from = new Date(now.getFullYear(), now.getMonth() - 1, 1)
   const to = new Date(now.getFullYear(), now.getMonth() - 1, 2)
@@ -233,12 +253,14 @@ test('filters by calendar dates and supports cancelling and confirming deletion'
     .locator(`button[data-day="${to.toLocaleDateString('en-US')}"]`)
     .click()
   await page.getByRole('button', { name: 'Apply dates' }).click()
-  await expect(page.getByText('No inquiries match these filters')).toBeVisible()
+  await expect(page.getByTestId('inquiry-card')).toHaveCount(0)
   expect(new URL(page.url()).searchParams.get('from')).toBe(dateString(from))
   expect(new URL(page.url()).searchParams.get('to')).toBe(dateString(to))
-  await page.getByRole('button', { name: 'Clear filters' }).click()
+  await page.getByRole('button', { name: 'Clear dates' }).click()
   const card = page.getByTestId('inquiry-card').first()
-  const title = await card.locator('h2').innerText()
+  const title = await card.locator('h3').innerText()
+  const records = await owner.query(api.inquiries.list, {})
+  const deletedId = records.find((inquiry) => inquiry.name === title)!._id
   await card
     .getByRole('button', { name: `Delete inquiry from ${title}` })
     .click()
@@ -247,7 +269,7 @@ test('filters by calendar dates and supports cancelling and confirming deletion'
     .getByRole('button', { name: 'Cancel', exact: true })
     .click()
   await expect(
-    page.getByTestId('inquiry-card').first().locator('h2'),
+    page.getByTestId('inquiry-card').first().locator('h3'),
   ).toHaveText(title)
   await card
     .getByRole('button', { name: `Delete inquiry from ${title}` })
@@ -264,8 +286,45 @@ test('filters by calendar dates and supports cancelling and confirming deletion'
     page.getByRole('heading', { name: title, exact: true }),
   ).toHaveCount(0)
   await expect(
-    owner.query(api.inquiries.detail, { inquiryId: ids.at(-1)! }),
+    owner.query(api.inquiries.detail, { inquiryId: deletedId }),
   ).rejects.toThrow('not found')
+})
+
+test('retains the internal thread and status when archiving and restoring a card', async ({
+  page,
+}) => {
+  const card = page.getByTestId('inquiry-card').first()
+  const name = await card.locator('h3').innerText()
+  await card.getByRole('button', { name: 'View inquiry' }).click()
+  const dialog = page.getByRole('dialog')
+  await dialog
+    .getByRole('textbox', { name: 'Internal message' })
+    .fill('Review scope before replying.')
+  await dialog.getByRole('button', { name: 'Save note' }).click()
+  await expect(
+    dialog.getByText('Review scope before replying.', { exact: true }),
+  ).toBeVisible()
+  await dialog.getByRole('button', { name: 'Close', exact: true }).click()
+  await page
+    .getByTestId('inquiry-card')
+    .filter({ hasText: name })
+    .getByRole('button', { name: 'Archive', exact: true })
+    .click()
+  await expect(page.getByRole('heading', { name, exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: 'View archive' }).click()
+  await expect(page.getByRole('table')).toBeVisible()
+  await expect(
+    page.getByRole('region', { name: 'New', exact: true }),
+  ).toHaveCount(0)
+  const archived = page.getByTestId('inquiry-card').filter({ hasText: name })
+  await archived.getByRole('button', { name: 'View inquiry' }).click()
+  await expect(
+    dialog.getByText('Review scope before replying.', { exact: true }),
+  ).toBeVisible()
+  await dialog.getByRole('button', { name: 'Close', exact: true }).click()
+  await archived.getByRole('button', { name: 'Restore', exact: true }).click()
+  await page.getByRole('button', { name: 'Back to inbox' }).click()
+  await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
 })
 
 test('offers summary generation and preserves inquiry details when the provider is unavailable', async ({
@@ -311,4 +370,150 @@ test('keyboard users can dismiss a nested select before closing the inquiry and 
   await page.keyboard.press('Escape')
   await expect(dialog).toHaveCount(0)
   await expect(open).toBeFocused()
+})
+
+test('moves a dropped card immediately and rolls back a failed save', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'Native drag and drop is exercised on desktop.')
+  const source = page.getByRole('region', { name: 'New', exact: true })
+  const destination = page.getByRole('region', { name: 'Closed', exact: true })
+  const card = source.getByTestId('inquiry-card').first()
+  const name = await card.locator('h3').innerText()
+  let release!: () => void
+  const pending = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  let started = false
+  await page.route('**/*', async (route) => {
+    if (route.request().method() !== 'POST') return route.continue()
+    started = true
+    await pending
+    await route.abort()
+  })
+  try {
+    await card.dragTo(destination.locator('h2'))
+    await expect.poll(() => started).toBe(true)
+    await expect(
+      destination.getByRole('heading', { name, exact: true }),
+    ).toBeVisible()
+    await expect(
+      source.getByRole('heading', { name, exact: true }),
+    ).toHaveCount(0)
+  } finally {
+    release()
+  }
+  await expect(source.getByRole('heading', { name, exact: true })).toBeVisible()
+})
+
+test('previews the insertion point and persists in-column order', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'Native drag and drop is exercised on desktop.')
+  const column = page.getByRole('region', { name: 'New', exact: true })
+  const cards = column.getByTestId('inquiry-card')
+  const first = await cards.first().getByRole('heading').innerText()
+  const last = await cards.last().getByRole('heading').innerText()
+  const source = column.getByTestId('inquiry-card').filter({ hasText: last })
+  const anchor = column.getByTestId('inquiry-card').filter({ hasText: first })
+  const dataTransfer = await page.evaluateHandle(() => new DataTransfer())
+  await source.dispatchEvent('dragstart', { dataTransfer })
+  const box = (await anchor.boundingBox())!
+  await anchor.dispatchEvent('dragover', { dataTransfer, clientY: box.y + 2 })
+  await expect(
+    column.locator('.inbox-drop-preview + article').getByRole('heading'),
+  ).toHaveText(first)
+  const saved = page.waitForResponse(
+    (response) => response.request().method() === 'POST' && response.ok(),
+  )
+  await column
+    .locator('.inbox-drop-preview')
+    .dispatchEvent('drop', { dataTransfer })
+  await saved
+  await page.reload()
+  await expect(cards.first().getByRole('heading')).toHaveText(last)
+})
+
+test('pages through archived inquiries and changes the number of rows', async ({
+  page,
+}) => {
+  const active = await owner.query(api.inquiries.list, {})
+  try {
+    await Promise.all(
+      active.map((inquiry) =>
+        owner.mutation(api.inquiries.setArchived, {
+          inquiryId: inquiry._id,
+          archived: true,
+        }),
+      ),
+    )
+    await page.getByRole('button', { name: 'View archive' }).click()
+    const rows = page.getByTestId('inquiry-card')
+    await expect(rows).toHaveCount(10)
+    const first = await rows.first().getByRole('heading').innerText()
+    await page.getByRole('button', { name: 'Next archive page' }).click()
+    await expect(rows).toHaveCount(active.length - 10)
+    await expect(rows.first().getByRole('heading')).not.toHaveText(first)
+    await expect(
+      page.getByRole('button', { name: 'Next archive page' }),
+    ).toBeDisabled()
+    await page.getByRole('button', { name: 'Previous archive page' }).click()
+    await expect(rows.first().getByRole('heading')).toHaveText(first)
+    await page.getByLabel('Rows per page').selectOption('20')
+    await expect(rows).toHaveCount(active.length)
+  } finally {
+    await Promise.all(
+      active.map((inquiry) =>
+        owner.mutation(api.inquiries.setArchived, {
+          inquiryId: inquiry._id,
+          archived: false,
+        }),
+      ),
+    )
+  }
+})
+
+test('loads older internal messages below the composer and keeps the scroll position', async ({
+  page,
+}) => {
+  const card = page.getByTestId('inquiry-card').first()
+  const name = await card.locator('h3').innerText()
+  const inquiry = (await owner.query(api.inquiries.list, {})).find(
+    (item) => item.name === name,
+  )!
+  const prefix = 'History check'
+  for (let index = 1; index <= 52; index++)
+    await owner.mutation(api.inquiries.addNote, {
+      inquiryId: inquiry._id,
+      text: `${prefix} ${index}`,
+    })
+  await card.getByRole('button', { name: 'View inquiry' }).click()
+  const dialog = page.getByRole('dialog')
+  const history = dialog.getByRole('region', { name: 'Message history' })
+  const messages = history.locator('article')
+  await expect(messages).toHaveCount(25)
+  await expect(messages.first()).toContainText('History check 52')
+  const composer = dialog.getByRole('textbox', { name: 'Internal message' })
+  expect((await composer.boundingBox())!.y).toBeLessThan(
+    (await history.boundingBox())!.y,
+  )
+
+  const position = await history.evaluate((element) => {
+    element.scrollTop = element.scrollHeight
+    return element.scrollTop
+  })
+  await expect(messages).toHaveCount(50)
+  expect(await history.evaluate((element) => element.scrollTop)).toBe(position)
+  await history.evaluate((element) => {
+    element.scrollTop = element.scrollHeight
+  })
+  await expect(messages.last()).toContainText('History check 1')
+  await composer.fill('Latest test note')
+  await dialog.getByRole('button', { name: 'Save note' }).click()
+  await expect(messages.first()).toContainText('Latest test note')
+  await expect
+    .poll(() => history.evaluate((element) => element.scrollTop))
+    .toBe(0)
 })

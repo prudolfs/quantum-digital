@@ -1,3 +1,4 @@
+import { inquiryPosition, positionBetween } from '../shared/inquiry-order'
 import { ConvexError, v } from 'convex/values'
 import {
   internalMutation,
@@ -277,12 +278,66 @@ export const updateStatus = mutation({
       v.literal('contacted'),
       v.literal('closed'),
     ),
+    anchor: v.optional(
+      v.object({
+        id: v.id('inquiries'),
+        side: v.union(v.literal('before'), v.literal('after')),
+      }),
+    ),
   },
-  handler: async (ctx, { inquiryId, status }) => {
+  handler: async (ctx, { inquiryId, status, anchor }) => {
     await requireOwner(ctx)
-    if (!(await ctx.db.get(inquiryId)))
-      throw new ConvexError('Inquiry not found.')
-    await ctx.db.patch(inquiryId, { status, updatedAt: Date.now() })
+    const inquiry = await ctx.db.get(inquiryId)
+    if (!inquiry) throw new ConvexError('Inquiry not found.')
+    if (inquiry.status === status && !anchor)
+      return { boardPosition: inquiry.boardPosition, adjusted: [] }
+
+    const column = await ctx.db
+      .query('inquiries')
+      .withIndex('by_status', (q) => q.eq('status', status))
+      .filter((q) =>
+        q.and(
+          q.eq(q.field('archivedAt'), undefined),
+          q.neq(q.field('_id'), inquiryId),
+        ),
+      )
+      .collect()
+    // The query returns a fresh array.
+    // eslint-disable-next-line unicorn/no-array-sort
+    column.sort((a, b) => inquiryPosition(a) - inquiryPosition(b))
+    const neighbor = anchor
+      ? column.findIndex((item) => item._id === anchor.id)
+      : -1
+    if (anchor && neighbor < 0)
+      throw new ConvexError('The drop target moved. Try again.')
+    const index = neighbor < 0 ? 0 : neighbor + Number(anchor?.side === 'after')
+    const left = column[index - 1]
+    const right = column[index]
+    let boardPosition = positionBetween(left, right)
+    let adjusted: Array<{ id: typeof inquiryId; boardPosition: number }> = []
+    if (
+      (left && boardPosition <= inquiryPosition(left)) ||
+      (right && boardPosition >= inquiryPosition(right))
+    ) {
+      // Re-space just this column when repeated insertions exhaust the available precision.
+      const start = column[0] ? inquiryPosition(column[0]) : -Date.now()
+      adjusted = column.map((card, i) => ({
+        id: card._id,
+        boardPosition: start + (i + Number(i >= index)) * 1024,
+      }))
+      await Promise.all(
+        adjusted.map((card) =>
+          ctx.db.patch(card.id, { boardPosition: card.boardPosition }),
+        ),
+      )
+      boardPosition = start + index * 1024
+    }
+    await ctx.db.patch(inquiryId, {
+      status,
+      boardPosition,
+      updatedAt: Date.now(),
+    })
+    return { boardPosition, adjusted }
   },
 })
 
@@ -321,18 +376,87 @@ async function conversationFor(
   }
 }
 
+export const ownerEmail = query({
+  args: {},
+  handler: async (ctx) => (await requireOwner(ctx)).email,
+})
+
+export const setArchived = mutation({
+  args: { inquiryId: v.id('inquiries'), archived: v.boolean() },
+  handler: async (ctx, { inquiryId, archived }) => {
+    await requireOwner(ctx)
+    await ctx.db.patch(inquiryId, {
+      archivedAt: archived ? Date.now() : undefined,
+      updatedAt: Date.now(),
+    })
+  },
+})
+
+export const addNote = mutation({
+  args: { inquiryId: v.id('inquiries'), text: v.string() },
+  handler: async (ctx, { inquiryId, text }) => {
+    await requireOwner(ctx)
+    if (!(await ctx.db.get(inquiryId)) || !text.trim() || text.length > 4000)
+      throw new ConvexError('Invalid inquiry note.')
+    const id = await ctx.db.insert('inquiryNotes', {
+      inquiryId,
+      role: 'owner',
+      text: text.trim(),
+    })
+    return (await ctx.db.get(id))!
+  },
+})
+
+export const addAssistance = mutation({
+  args: { inquiryId: v.id('inquiries'), prompt: v.string(), text: v.string() },
+  handler: async (ctx, { inquiryId, prompt, text }) => {
+    await requireOwner(ctx)
+    if (
+      !(await ctx.db.get(inquiryId)) ||
+      !text.trim() ||
+      text.length > 4000 ||
+      prompt.length > 4000
+    )
+      throw new ConvexError('Invalid inquiry assistance.')
+    const ids = []
+    if (prompt.trim())
+      ids.push(
+        await ctx.db.insert('inquiryNotes', {
+          inquiryId,
+          role: 'owner',
+          text: prompt.trim(),
+        }),
+      )
+    ids.push(
+      await ctx.db.insert('inquiryNotes', {
+        inquiryId,
+        role: 'assistant',
+        text: text.trim(),
+      }),
+    )
+    return await Promise.all(ids.map(async (id) => (await ctx.db.get(id))!))
+  },
+})
+
 export const inbox = query({
   args: {
     status: v.optional(
       v.union(v.literal('new'), v.literal('contacted'), v.literal('closed')),
     ),
+    archived: v.optional(v.boolean()),
     from: v.optional(v.number()),
     to: v.optional(v.number()),
     paginationOpts: paginationOptsValidator,
   },
   handler: async (
     ctx,
-    { status, from = 0, to = Number.MAX_SAFE_INTEGER, paginationOpts },
+    {
+      status,
+      archived = false,
+      from = 0,
+      to = Number.MAX_SAFE_INTEGER,
+      paginationOpts,
+    },
   ) => {
     await requireOwner(ctx)
     if (
@@ -355,7 +479,14 @@ export const inbox = query({
           .withIndex('by_creation_time', (q) =>
             q.gte('_creationTime', from).lt('_creationTime', to),
           )
-    const result = await source.order('desc').paginate(paginationOpts)
+    const result = await source
+      .filter((q) =>
+        archived
+          ? q.neq(q.field('archivedAt'), undefined)
+          : q.eq(q.field('archivedAt'), undefined),
+      )
+      .order('desc')
+      .paginate(paginationOpts)
     const page = await Promise.all(
       result.page.map(async (inquiry) => {
         const conversation = await ctx.db
@@ -373,6 +504,23 @@ export const inbox = query({
   },
 })
 
+export const notesPage = query({
+  args: {
+    inquiryId: v.id('inquiries'),
+    paginationOpts: paginationOptsValidator,
+  },
+  handler: async (ctx, { inquiryId, paginationOpts }) => {
+    await requireOwner(ctx)
+    if (paginationOpts.numItems < 1 || paginationOpts.numItems > 50)
+      throw new ConvexError('Invalid message page size.')
+    return ctx.db
+      .query('inquiryNotes')
+      .withIndex('by_inquiry', (q) => q.eq('inquiryId', inquiryId))
+      .order('desc')
+      .paginate(paginationOpts)
+  },
+})
+
 export const detail = query({
   args: { inquiryId: v.id('inquiries') },
   handler: async (ctx, { inquiryId }) => {
@@ -380,8 +528,17 @@ export const detail = query({
     const inquiry = await ctx.db.get(inquiryId)
     if (!inquiry) throw new ConvexError('Inquiry not found.')
     const conversation = await conversationFor(ctx, inquiry)
+    const notes = await ctx.db
+      .query('inquiryNotes')
+      .withIndex('by_inquiry', (q) => q.eq('inquiryId', inquiryId))
+      .order('desc')
+      .take(12)
+    // The query returns a fresh array. Keep model context chronological.
+    // eslint-disable-next-line unicorn/no-array-reverse
+    notes.reverse()
     return {
       inquiry,
+      notes,
       messages: conversation.messages,
       capturedAt: conversation.capturedAt,
       summary: 'summary' in conversation ? conversation.summary : undefined,
@@ -407,7 +564,12 @@ export const remove = mutation({
       .query('inquiryDrafts')
       .withIndex('by_inquiry', (q) => q.eq('inquiryId', inquiryId))
       .collect()
-    for (const row of [...copies, ...drafts]) await ctx.db.delete(row._id)
+    const notes = await ctx.db
+      .query('inquiryNotes')
+      .withIndex('by_inquiry', (q) => q.eq('inquiryId', inquiryId))
+      .collect()
+    for (const row of [...copies, ...drafts, ...notes])
+      await ctx.db.delete(row._id)
     await ctx.db.delete(inquiryId)
   },
 })

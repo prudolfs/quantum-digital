@@ -1,6 +1,5 @@
 import { defineSchema, defineTable } from 'convex/server'
 import { v } from 'convex/values'
-import { caseFields, serviceFields, settingsFields } from './contentFields'
 import { mcpBookingState, mcpScope, mcpSlot } from './mcpValidators'
 
 const fields = {
@@ -118,38 +117,6 @@ export default defineSchema({
     email: v.string(),
     createdAt: v.number(),
   }).index('by_key', ['key']),
-  contentState: defineTable({
-    key: v.literal('site'),
-    initializedAt: v.number(),
-  }).index('by_key', ['key']),
-  caseStudies: defineTable({
-    draft: v.object(caseFields),
-    sortOrder: v.number(),
-    version: v.number(),
-    updatedAt: v.number(),
-    publishedVersion: v.optional(v.number()),
-    published: v.optional(
-      v.object({ content: v.object(caseFields), sortOrder: v.number() }),
-    ),
-  }).index('by_slug', ['draft.slug']),
-  services: defineTable({
-    draft: v.object(serviceFields),
-    sortOrder: v.number(),
-    version: v.number(),
-    updatedAt: v.number(),
-    publishedVersion: v.optional(v.number()),
-    published: v.optional(
-      v.object({ content: v.object(serviceFields), sortOrder: v.number() }),
-    ),
-  }).index('by_slug', ['draft.id']),
-  siteSettings: defineTable({
-    key: v.literal('site'),
-    draft: v.object(settingsFields),
-    published: v.object(settingsFields),
-    version: v.number(),
-    publishedVersion: v.number(),
-    updatedAt: v.number(),
-  }).index('by_key', ['key']),
   inquiryDrafts: defineTable({
     ...fields,
     sessionHash: v.string(),
@@ -162,7 +129,10 @@ export default defineSchema({
     .index('by_session_form', ['sessionHash', 'contactFormId']),
   inquiries: defineTable({
     ...fields,
-    source: v.literal('chat'),
+    source: v.union(v.literal('chat'), v.literal('workshop')),
+    boardPosition: v.optional(v.number()),
+    archivedAt: v.optional(v.number()),
+    workshopStart: v.optional(v.string()),
     status: v.union(
       v.literal('new'),
       v.literal('contacted'),
@@ -170,6 +140,15 @@ export default defineSchema({
     ),
     updatedAt: v.number(),
   }).index('by_status', ['status']),
+  workshopInquiryReceipts: defineTable({
+    bookingUid: v.string(),
+    inquiryId: v.id('inquiries'),
+  }).index('by_booking', ['bookingUid']),
+  inquiryNotes: defineTable({
+    inquiryId: v.id('inquiries'),
+    role: v.union(v.literal('owner'), v.literal('assistant')),
+    text: v.string(),
+  }).index('by_inquiry', ['inquiryId']),
   inquiryConversations: defineTable({
     inquiryId: v.id('inquiries'),
     capturedAt: v.number(),

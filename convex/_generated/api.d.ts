@@ -10,7 +10,6 @@
 
 import type * as auth from "../auth.js";
 import type * as content from "../content.js";
-import type * as contentFields from "../contentFields.js";
 import type * as conversations from "../conversations.js";
 import type * as crons from "../crons.js";
 import type * as http from "../http.js";
@@ -21,6 +20,7 @@ import type * as mcpValidators from "../mcpValidators.js";
 import type * as owner from "../owner.js";
 import type * as stripeWorkshop from "../stripeWorkshop.js";
 import type * as workshopCal from "../workshopCal.js";
+import type * as workshopInbox from "../workshopInbox.js";
 import type * as workshopOrders from "../workshopOrders.js";
 
 import type {
@@ -32,7 +32,6 @@ import type {
 declare const fullApi: ApiFromModules<{
   auth: typeof auth;
   content: typeof content;
-  contentFields: typeof contentFields;
   conversations: typeof conversations;
   crons: typeof crons;
   http: typeof http;
@@ -43,6 +42,7 @@ declare const fullApi: ApiFromModules<{
   owner: typeof owner;
   stripeWorkshop: typeof stripeWorkshop;
   workshopCal: typeof workshopCal;
+  workshopInbox: typeof workshopInbox;
   workshopOrders: typeof workshopOrders;
 }>;
 

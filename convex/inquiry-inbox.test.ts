@@ -311,3 +311,78 @@ test('guards inbox, details, deletion, and summary mutations with owner authoriz
     ).rejects.toThrow('Unauthorized')
   }
 })
+
+test('imports a Workshop brief once and preserves its archive and internal messages on reschedule', async () => {
+  const { t, owner } = await setup()
+  const booking = {
+    uid: 'original-workshop',
+    start: '2027-01-19T10:00:00Z',
+    name: 'Workshop visitor',
+    email: 'workshop@example.com',
+    brief: 'Explore a tool for following up on late orders.',
+  }
+  const filters = { paginationOpts: { cursor: null, numItems: 12 } }
+  await t.mutation(internal.workshopInbox.record, booking)
+  await t.mutation(internal.workshopInbox.record, booking)
+  const {
+    page: [inquiry],
+    page,
+  } = await owner.query(api.inquiries.inbox, filters)
+  expect(page).toHaveLength(1)
+  expect(inquiry).toMatchObject({
+    source: 'workshop',
+    status: 'new',
+    summary: booking.brief,
+  })
+  const inquiryId = inquiry!._id
+  await expect(
+    t.mutation(api.inquiries.addNote, { inquiryId, text: 'Private' }),
+  ).rejects.toThrow('Unauthorized')
+  await owner.mutation(api.inquiries.addNote, {
+    inquiryId,
+    text: 'Review their spreadsheet.',
+  })
+  await owner.mutation(api.inquiries.addAssistance, {
+    inquiryId,
+    prompt: 'What next?',
+    text: 'Ask how they flag delayed orders.',
+  })
+  await owner.mutation(api.inquiries.updateStatus, {
+    inquiryId,
+    status: 'contacted',
+  })
+  await owner.mutation(api.inquiries.setArchived, { inquiryId, archived: true })
+  expect((await owner.query(api.inquiries.inbox, filters)).page).toEqual([])
+  expect(
+    (await owner.query(api.inquiries.inbox, { ...filters, archived: true }))
+      .page,
+  ).toHaveLength(1)
+  await t.mutation(internal.workshopInbox.record, {
+    ...booking,
+    uid: 'rescheduled-workshop',
+    previousUid: booking.uid,
+    start: '2027-01-20T10:00:00Z',
+  })
+  await owner.mutation(api.inquiries.setArchived, {
+    inquiryId,
+    archived: false,
+  })
+  expect((await owner.query(api.inquiries.inbox, filters)).page).toMatchObject([
+    {
+      _id: inquiryId,
+      status: 'contacted',
+      workshopStart: '2027-01-20T10:00:00Z',
+    },
+  ])
+  expect(
+    (await owner.query(api.inquiries.detail, { inquiryId })).notes.map(
+      (note) => note.role,
+    ),
+  ).toEqual(['owner', 'owner', 'assistant'])
+  await owner.mutation(api.inquiries.remove, { inquiryId })
+  await t.mutation(internal.workshopInbox.record, booking)
+  expect((await owner.query(api.inquiries.inbox, filters)).page).toEqual([])
+  expect(await t.run((ctx) => ctx.db.query('inquiryNotes').collect())).toEqual(
+    [],
+  )
+})

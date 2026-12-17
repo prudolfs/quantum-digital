@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
 export const inboxFiltersSchema = z.object({
-  status: z.enum(['all', 'new', 'contacted', 'closed']).catch('all'),
+  archived: z.boolean().optional(),
   from: z.iso.date().optional().catch(undefined),
   to: z.iso.date().optional().catch(undefined),
   cursor: z.string().max(4096).optional().catch(undefined),

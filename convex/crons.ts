@@ -22,4 +22,9 @@ crons.interval(
   { hours: 1 },
   internal.inquiries.prune,
 )
+crons.interval(
+  'Import Workshop requests',
+  { minutes: 5 },
+  internal.workshopInbox.sync,
+)
 export default crons

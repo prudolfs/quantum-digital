@@ -69,7 +69,7 @@ export function AdminAccess({
         setMessage('Password updated. Sign in with your new password.')
         await router.navigate({
           to: '/admin',
-          search: { section: 'inbox', status: 'all', edit: '' },
+          search: {},
           replace: true,
         })
         await router.invalidate()
@@ -92,7 +92,7 @@ export function AdminAccess({
     if (token || invalidToken)
       void router.navigate({
         to: '/admin',
-        search: { section: 'inbox', status: 'all', edit: '' },
+        search: {},
         replace: true,
       })
   }
@@ -114,12 +114,12 @@ export function AdminAccess({
         </h1>
         <p className="body-copy">
           {setup
-            ? 'Set up your private workspace to manage inquiries and website content.'
+            ? 'Set up your private workspace to manage inquiries.'
             : mode === 'forgot'
               ? 'Enter your owner email and we’ll send you a link to reset your password.'
               : mode === 'reset'
                 ? 'Use at least 12 characters. Updating your password will sign out your other sessions.'
-                : 'Sign in to manage your inquiries and website content.'}
+                : 'Sign in to manage your inquiries.'}
         </p>
       </div>
       <div className="admin-signin">
