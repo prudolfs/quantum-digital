@@ -9,6 +9,7 @@ import {
 import { loadPublishedContent } from '@/server/content'
 import { ActionIcon } from '@/components/action-icon'
 import { ConversationSection } from '@/components/conversation-section'
+import { DetailHeroHeading } from '@/components/hero'
 import { WorkModel } from '@/components/work-model'
 import { aboutModelArt } from '@/lib/about-model-config'
 import { pageHead } from '@/lib/seo'
@@ -36,11 +37,10 @@ function AboutPage() {
               <p className="eyebrow">
                 Rudolfs Pukitis / Independent product engineer
               </p>
-              <h1>
-                {aboutIntroduction.headline}
-                <br />
-                <span>{aboutIntroduction.highlight}</span>
-              </h1>
+              <DetailHeroHeading
+                lead={aboutIntroduction.headline}
+                highlight={aboutIntroduction.highlight}
+              />
               <p className="body-copy work-hero-description">
                 {aboutIntroduction.description}
               </p>
