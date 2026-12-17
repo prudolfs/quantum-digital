@@ -9,6 +9,7 @@ const theme = process.argv[2]
 if (
   ![
     'builder',
+    'inquiry-workspace',
     'care',
     'accounting',
     'research',
@@ -18,7 +19,7 @@ if (
   ].includes(theme)
 )
   throw new Error(
-    'Choose builder, care, accounting, research, services, robotics or about',
+    'Choose inquiry-workspace, builder, care, accounting, research, services, robotics or about',
   )
 const root = resolve(import.meta.dirname, '../..')
 const source = resolve(root, 'assets/work', theme)

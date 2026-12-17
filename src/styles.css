@@ -2864,6 +2864,11 @@ nav {
   height: auto;
   border-radius: 8px;
 }
+[data-work-slug='inquiry-workspace'] .work-screen img {
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: theme(colors.canvas);
+}
 .work-evidence figcaption {
   padding-top: 24px;
 }
@@ -2949,6 +2954,9 @@ nav {
   }
 }
 @media (max-width: 700px) {
+  .service-page .work-hero h1 {
+    font-size: clamp(2rem, 10.1vw, 3rem);
+  }
   .work-hero h1 {
     font-size: clamp(2.25rem, 11.2vw, 3rem);
   }
@@ -3021,7 +3029,7 @@ nav {
   .work-hero h1 {
     font-size: 2.25rem;
   }
-  .work-hero h1 span {
+  .work-hero h1 > span:not(.hero-emphasis) {
     display: inline-block;
     max-width: 9ch;
   }

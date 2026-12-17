@@ -1,4 +1,5 @@
 import { publicWorkRecord } from '../../shared/work-disclosure'
+import { inquiryStory } from './work-inquiry-story'
 import { builderStory } from './work-builder-story'
 import {
   researchStory,
@@ -244,6 +245,15 @@ type Presentation = {
   related: string[]
 }
 const presentations: Record<string, Presentation> = {
+  'inquiry-workspace': {
+    story: inquiryStory,
+    related: [
+      'research-workflow',
+      'guided-business-builder',
+      'service-operations-copilot',
+      'finance-document-assistant',
+    ],
+  },
   'guided-business-builder': {
     story: builderStory,
     related: [

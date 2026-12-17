@@ -1,6 +1,7 @@
 import { ActionIcon } from '@/components/action-icon'
 import {
   Component,
+  Fragment,
   lazy,
   Suspense,
   useEffect,
@@ -42,22 +43,39 @@ export function HeroEmphasis({
       <span className="sr-only">{text}</span>
       <span aria-hidden="true" className={reveal ? 'letter-reveal' : undefined}>
         {text.split(' ').map((word, wordIndex, words) => (
-          <span className="reveal-word" key={`${word}-${wordIndex}`}>
-            {Array.from(word).map((letter, index) => (
-              <span
-                key={index}
-                style={{
-                  animationDelay: `${(words.slice(0, wordIndex).join(' ').length + (wordIndex ? 1 : 0) + index) * 0.05}s`,
-                }}
-              >
-                {letter}
-              </span>
-            ))}
+          <Fragment key={`${word}-${wordIndex}`}>
+            <span className="reveal-word">
+              {Array.from(word).map((letter, index) => (
+                <span
+                  key={index}
+                  style={{
+                    animationDelay: `${(words.slice(0, wordIndex).join(' ').length + (wordIndex ? 1 : 0) + index) * 0.05}s`,
+                  }}
+                >
+                  {letter}
+                </span>
+              ))}
+            </span>
             {wordIndex < words.length - 1 ? ' ' : ''}
-          </span>
+          </Fragment>
         ))}
       </span>
     </span>
+  )
+}
+
+export function DetailHeroHeading({
+  lead,
+  highlight,
+}: {
+  lead: ReactNode
+  highlight: string
+}) {
+  const { root, reveal } = useHeroMotion<HTMLHeadingElement>()
+  return (
+    <h1 ref={root}>
+      {lead} <HeroEmphasis text={highlight} reveal={reveal} />
+    </h1>
   )
 }
 
@@ -94,8 +112,10 @@ function HeroGraphics({ enhance }: { enhance: boolean }) {
   )
 }
 
-export function useHeroMotion(letters = 0) {
-  const root = useRef<HTMLElement>(null)
+export function useHeroMotion<T extends HTMLElement = HTMLElement>(
+  letters = 0,
+) {
+  const root = useRef<T>(null)
   const [enhance, setEnhance] = useState(false)
   const [reveal, setReveal] = useState(false)
   const [copyReady, setCopyReady] = useState(false)

@@ -24,6 +24,24 @@ export const positioning = {
 // Add only owner-approved, NDA-safe completed work. No example clients or results.
 export const caseStudies: CaseStudy[] = [
   {
+    slug: 'inquiry-workspace',
+    title: 'Inquiry Workspace',
+    category: 'Internal tools & applied AI',
+    summary:
+      'A Kanban inbox for following up on inquiries, with the original conversation, an AI summary and a private thread for notes and AI assistance.',
+    role: 'Product design and full-stack development for Quantum Digital.',
+    context:
+      'Website conversations and workshop requests arrive with different amounts of context. I built this workspace to review them and track the next action.',
+    challenge:
+      'Keep the visitor’s own words easy to find while giving the operator room to summarize, ask questions and prepare a response.',
+    approach:
+      'Connect each inquiry card to its saved brief, transcript and internal message history. Group the board by follow-up status.',
+    delivery:
+      'An owner-facing inquiry board with drag-and-drop ordering, conversation summaries, internal notes, AI-assisted follow-up and archiving.',
+    evidence:
+      'Four application screenshots illustrate a fictional warehouse inquiry from triage through follow-up.',
+  },
+  {
     slug: 'guided-business-builder',
     title: 'Guided Business Builder',
     category: 'Product engineering & applied AI',

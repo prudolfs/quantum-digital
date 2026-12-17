@@ -1,3 +1,4 @@
+import inquiryView from '../../assets/work/inquiry-workspace/view.json'
 import roboticsView from '../../assets/work/robotics/view.json'
 import servicesView from '../../assets/work/services/view.json'
 import researchView from '../../assets/work/research/view.json'
@@ -108,6 +109,17 @@ export const roboticsModelArt: WorkModelArt = {
 }
 
 export const workArtBySlug: Partial<Record<string, WorkModelArt>> = {
+  'inquiry-workspace': {
+    ...inquiryView,
+    camera: inquiryView.camera as [number, number, number],
+    target: inquiryView.target as [number, number, number],
+    cropShift: inquiryView.cropShift as [number, number],
+    model: '/work/inquiry-workspace/inquiry-workspace-hero.glb',
+    poster: '/work/inquiry-workspace/inquiry-workspace-hero.webp',
+    mobilePoster: '/work/inquiry-workspace/inquiry-workspace-hero-mobile.webp',
+    alt: 'A three-column Kanban board with a pulled-forward inquiry card and two conversation bubbles.',
+    caption: 'Conceptual illustration · inquiry review and follow-up',
+  },
   'guided-business-builder': builderModelArt,
   'robotics-lab': roboticsModelArt,
   'service-operations-copilot': servicesModelArt,

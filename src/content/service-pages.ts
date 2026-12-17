@@ -5,6 +5,8 @@ import {
 } from '../../shared/service-pages'
 
 export type ServiceNarrative = {
+  titleBreakAfter: number
+  firstLineWords?: number
   startingHeading: string
   processIntro: string
   relatedIntro: string
@@ -22,6 +24,7 @@ export type ServiceNarrative = {
 }
 
 const product: ServiceNarrative = {
+  titleBreakAfter: 3,
   startingHeading: 'Connect the idea to the product.',
   processIntro:
     'Product decisions, architecture, and delivery stay connected. Each step gives us something concrete to review.',
@@ -129,6 +132,7 @@ const product: ServiceNarrative = {
 }
 
 const ai: ServiceNarrative = {
+  titleBreakAfter: 5,
   startingHeading: 'Give AI a specific job.',
   processIntro:
     'Start with representative inputs and a useful outcome. Review the results before making AI part of the everyday workflow.',
@@ -235,6 +239,7 @@ const ai: ServiceNarrative = {
 }
 
 const workflow: ServiceNarrative = {
+  titleBreakAfter: 2,
   startingHeading: 'Make the next step visible.',
   processIntro:
     'Map the current process, improve a bounded step, and review what changes in practice. Keep ownership and recovery clear as the workflow grows.',
@@ -341,6 +346,8 @@ const workflow: ServiceNarrative = {
 }
 
 const integration: ServiceNarrative = {
+  firstLineWords: 2,
+  titleBreakAfter: 4,
   startingHeading: 'Connect systems around their constraints.',
   processIntro:
     'Inspect access and data ownership first. Implement a narrow exchange, verify its edge cases, and document how it should operate.',

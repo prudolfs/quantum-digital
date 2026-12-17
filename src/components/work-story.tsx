@@ -1,3 +1,4 @@
+import { DetailHeroHeading } from './hero'
 import { FaqItem } from './faq-item'
 import { Link } from '@tanstack/react-router'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
@@ -197,7 +198,7 @@ export function WorkStoryPage({
   art: WorkModelArt
 }) {
   return (
-    <article className="work-story">
+    <article className="work-story" data-work-slug={study.slug}>
       <header className="work-hero">
         <div className="section-shell">
           <Link to="/" hash="work" className="work-back">
@@ -209,11 +210,11 @@ export function WorkStoryPage({
               <p className="eyebrow">
                 {study.title} / {study.category}
               </p>
-              <h1>
-                {story.headline}
-                <br />
-                <span>{story.highlight}</span>
-              </h1>
+              <DetailHeroHeading
+                key={study.slug}
+                lead={story.headline}
+                highlight={story.highlight}
+              />
               <p className="body-copy work-hero-description">{study.summary}</p>
               <div className="work-actions">
                 <a className="text-link work-action" href="#workflow">
