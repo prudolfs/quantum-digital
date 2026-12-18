@@ -4,7 +4,8 @@ import { BrandLink } from '@/components/brand-link'
 import { AnalyticsPreferencesButton } from '@/components/site-analytics'
 import { HeaderNavigation } from '@/components/header-navigation'
 import { Link, useLocation } from '@tanstack/react-router'
-import { useEffect, useState, type ReactNode } from 'react'
+import { syncBrowserTheme } from '@/components/theme-toggle'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   motion,
   useMotionValueEvent,
@@ -32,6 +33,24 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       location.pathname === workshopPaths.lv ||
       location.pathname === workshopBookingPaths.lv,
   })
+  const footer = useRef<HTMLElement>(null)
+  useEffect(() => {
+    // Changing the server-rendered meta tag before hydration makes React insert a duplicate.
+    syncBrowserTheme()
+    if (isAdmin || !footer.current) return
+    const update = (visible: boolean) => {
+      document.documentElement.toggleAttribute('data-footer-visible', visible)
+      syncBrowserTheme()
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry) update(entry.isIntersecting)
+    })
+    observer.observe(footer.current)
+    return () => {
+      observer.disconnect()
+      update(false)
+    }
+  }, [isAdmin])
   if (isAdmin) return children
   return (
     <div className={`site-frame${isHome ? ' site-frame--home' : ''}`}>
@@ -52,7 +71,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       >
         {children}
       </main>
-      <footer className="site-footer">
+      <footer ref={footer} className="site-footer">
         <div className="footer-content section-shell">
           <p>© {new Date().getFullYear()} Quantum Digital.</p>
           <p className="footer-description">

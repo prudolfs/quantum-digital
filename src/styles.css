@@ -59,7 +59,12 @@
 
 :root {
   --gold-text: var(--color-portal-gold);
-  --header-bottom: 94px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-side: max(
+    env(safe-area-inset-left, 0px),
+    env(safe-area-inset-right, 0px)
+  );
+  --header-bottom: calc(94px + var(--safe-top));
   --page-gap: 34px;
   --page-top: calc(var(--header-bottom) + var(--page-gap));
   --pattern-hexagon-size: 55.4256px 96px;
@@ -95,8 +100,13 @@ a {
   background: var(--color-brand);
   color: var(--color-canvas);
 }
+/* WebKit can expose the document canvas behind the bottom toolbar and on overscroll. */
+:root[data-footer-visible] {
+  background-color: theme(colors.canvas);
+}
 .site-frame {
-  min-height: 100svh;
+  background-color: var(--color-canvas);
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -104,7 +114,7 @@ a {
   width: 100%;
   max-width: 80rem;
   margin-inline: auto;
-  padding-inline: 20px;
+  padding-inline: max(20px, var(--safe-side));
 }
 .site-header {
   position: fixed;
@@ -112,7 +122,7 @@ a {
   top: 0;
   left: 50%;
   translate: -50% 0;
-  padding-top: 20px;
+  padding-top: calc(20px + var(--safe-top));
 }
 .site-frame--home .page-content--home {
   padding-top: 0;
@@ -168,7 +178,7 @@ a {
   width: 100%;
   max-height: calc(100dvh - 64px);
   overflow-y: auto;
-  padding: max(24px, env(safe-area-inset-top)) 24px 32px;
+  padding: max(24px, var(--safe-top)) max(24px, var(--safe-side)) 32px;
   border-bottom: 1px solid var(--color-border);
   border-radius: 0 0 24px 24px;
   background: var(--color-surface);
@@ -323,6 +333,7 @@ nav a[aria-current='page'] {
   margin-top: 16px;
 }
 .site-footer {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   color: var(--color-muted);
   font-size: 1rem;
 }
@@ -406,7 +417,7 @@ nav a[aria-current='page'] {
 
 @media (min-width: 640px) {
   .section-shell {
-    padding-inline: 32px;
+    padding-inline: max(32px, var(--safe-side));
   }
   nav {
     gap: 32px;
@@ -1429,7 +1440,7 @@ nav {
 }
 @media (max-width: 850px) {
   :root {
-    --header-bottom: 102px;
+    --header-bottom: calc(102px + var(--safe-top));
     --page-gap: 20px;
   }
   .navigation-surface {
@@ -1465,7 +1476,7 @@ nav {
 }
 @media (max-width: 639px) {
   :root {
-    --header-bottom: 98px;
+    --header-bottom: calc(98px + var(--safe-top));
     --pattern-hexagon-size: 41.5692px 72px;
   }
   .navigation-surface {
@@ -2249,7 +2260,7 @@ nav {
 .chat-content {
   width: min(100%, 52rem);
   margin-inline: auto;
-  padding: 16px 24px 32px;
+  padding: 16px max(24px, var(--safe-side)) 32px;
 }
 .chat-page--live :is(.chat-header, .chat-skeleton-intro) {
   margin-block: calc(var(--page-gap) - 16px) 24px;
@@ -2288,7 +2299,8 @@ nav {
   flex-shrink: 0;
   width: min(100%, 52rem);
   align-self: center;
-  padding: 12px 24px max(12px, env(safe-area-inset-bottom));
+  padding: 12px max(24px, var(--safe-side))
+    max(12px, env(safe-area-inset-bottom));
   background: linear-gradient(transparent, var(--color-background) 30%);
 }
 .chat-page--live .chat-composer {
@@ -2473,9 +2485,9 @@ nav {
 
 .chat-topbar {
   display: block;
-  padding-top: 20px;
+  padding-top: calc(20px + var(--safe-top));
   padding-bottom: 0;
-  padding-inline: 20px;
+  padding-inline: max(20px, var(--safe-side));
 }
 .chat-topbar-surface {
   min-height: 68px;
@@ -2487,7 +2499,7 @@ nav {
 }
 @media (min-width: 640px) {
   .chat-topbar {
-    padding-inline: 32px;
+    padding-inline: max(32px, var(--safe-side));
   }
 }
 .chat-topbar-surface {

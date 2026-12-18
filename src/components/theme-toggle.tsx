@@ -9,9 +9,18 @@ const storageKey = 'qd-theme'
 export const themeScript = `try {
   if (localStorage.getItem('${storageKey}') === 'light') {
     document.documentElement.dataset.theme = 'light'
-    document.querySelector('meta[name="theme-color"]').content = '#ffffff'
   }
 } catch {}`
+
+// Match the browser tint to the surface underneath the bottom edge.
+export function syncBrowserTheme() {
+  const root = document.documentElement
+  const light =
+    root.dataset.theme === 'light' && !root.hasAttribute('data-footer-visible')
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute('content', light ? '#ffffff' : '#030812')
+}
 
 function subscribe(update: () => void) {
   const observer = new MutationObserver(update)
@@ -42,9 +51,7 @@ export function ThemeToggle() {
 
   function toggle() {
     document.documentElement.dataset.theme = next
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', light ? '#030812' : '#ffffff')
+    syncBrowserTheme()
     try {
       localStorage.setItem(storageKey, next)
     } catch {

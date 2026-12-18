@@ -102,3 +102,32 @@ test('wordmarks follow site theme changes and reloads independently of device ap
     )
   }
 })
+
+test('light pages keep the footer edge dark and restore the light browser tint on scroll up', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.addInitScript(() => localStorage.setItem('qd-theme', 'light'))
+  await page.goto('/about')
+  const root = page.locator('html')
+  const tint = page.locator('meta[name="theme-color"]')
+  await expect(page.locator('meta[name="viewport"]')).toHaveAttribute(
+    'content',
+    /viewport-fit=cover/,
+  )
+  await expect(tint).toHaveAttribute('content', '#ffffff')
+  // Wait for app hydration and initial scroll restoration.
+  await expect(page.locator('.mobile-menu-toggle')).toBeAttached()
+  await page.evaluate(() =>
+    window.scrollTo(0, document.documentElement.scrollHeight),
+  )
+  await expect(root).toHaveCSS('background-color', 'rgb(3, 8, 18)')
+  await expect(tint).toHaveAttribute('content', '#030812')
+  await expect(page.locator('.site-frame')).toHaveCSS(
+    'background-color',
+    'rgb(255, 255, 255)',
+  )
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await expect(root).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+  await expect(tint).toHaveAttribute('content', '#ffffff')
+})
