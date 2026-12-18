@@ -3763,8 +3763,14 @@ nav {
 }
 @media (max-width: 639px) {
   .workshop-sample dl > div {
-    flex-wrap: wrap;
-    gap: 4px 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .workshop-sample dd {
+    max-width: none;
+    overflow-wrap: anywhere;
+    text-align: start;
   }
 }
 
