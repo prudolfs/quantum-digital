@@ -117,6 +117,7 @@ export const createLink = internalAction({
     const eventTypeId = Number(process.env.CAL_WORKSHOP_EVENT_TYPE_ID)
     const apiKey = process.env.CAL_WORKSHOP_API_KEY?.trim()
     if (!apiKey || !Number.isSafeInteger(eventTypeId) || eventTypeId < 1) {
+      console.error('Workshop link configuration missing', { orderId })
       await ctx.runMutation(internal.workshopCal.finishLink, { orderId })
       return
     }
@@ -136,9 +137,15 @@ export const createLink = internalAction({
         method: 'POST',
         headers: calHeaders(apiKey),
         body: JSON.stringify({ maxUsageCount: 1 }),
-        signal: AbortSignal.timeout(10_000),
+        // Allow slow responses while staying below the 30s stalled-link check.
+        signal: AbortSignal.timeout(20_000),
       })
-      if (response.ok) {
+      if (!response.ok) {
+        console.error('Workshop link request failed', {
+          orderId,
+          status: response.status,
+        })
+      } else {
         const { data } = await response.json()
         if (
           typeof data?.linkId === 'string' &&
@@ -150,8 +157,13 @@ export const createLink = internalAction({
             linkId: data.linkId,
             bookingUrl: data.bookingUrl,
           }
+        else console.error('Invalid workshop link response', { orderId })
       }
-    } catch {
+    } catch (error) {
+      console.error('Workshop link request interrupted', {
+        orderId,
+        reason: error instanceof Error ? error.name : 'unknown',
+      })
       // Cal.com may have accepted the request. An operator must reconcile it before reissuing.
     }
     await ctx.runMutation(internal.workshopCal.finishLink, { orderId, link })

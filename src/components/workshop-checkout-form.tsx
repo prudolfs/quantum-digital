@@ -1,17 +1,11 @@
-import { CalendarDays } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { CalendarDays, LoaderCircle } from 'lucide-react'
 import { ActionIcon } from '@/components/action-icon'
 import { Button } from '@/components/ui/button'
 import { workshopCopy, type WorkshopLocale } from '../../shared/workshop'
 
 export type WorkshopCheckout = { enabled: boolean; amount: number }
-
-export function formatWorkshopPrice(amount: number, locale: WorkshopLocale) {
-  return new Intl.NumberFormat(locale, {
-    style: 'currency',
-    currency: 'EUR',
-    minimumFractionDigits: amount % 100 === 0 ? 0 : 2,
-  }).format(amount / 100)
-}
 
 export function WorkshopCheckoutForm({
   checkout,
@@ -23,28 +17,56 @@ export function WorkshopCheckoutForm({
   compact?: boolean
 }) {
   const copy = workshopCopy[locale]
+  const submitting = useRef(false)
+  const [pending, setPending] = useState(false)
+  useEffect(() => {
+    // Stripe navigation can leave this page in the browser's back/forward cache.
+    const reset = () => {
+      submitting.current = false
+      setPending(false)
+    }
+    window.addEventListener('pageshow', reset)
+    return () => window.removeEventListener('pageshow', reset)
+  }, [])
+  const icon = pending ? LoaderCircle : CalendarDays
+  const label = pending ? copy.openingCheckout : copy.buy
   return (
-    <form action="/api/workshop-checkout" method="post">
+    <form
+      data-checkout-pending={pending || undefined}
+      action="/api/workshop-checkout"
+      method="post"
+      onSubmit={(event) => {
+        if (submitting.current || !checkout.enabled) {
+          event.preventDefault()
+          return
+        }
+        submitting.current = true
+        // Commit the feedback before the native form starts navigation.
+        flushSync(() => setPending(true))
+      }}
+    >
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="shownPrice" value={checkout.amount} />
       {compact ? (
         <button
           className="chat-header-action"
           type="submit"
-          disabled={!checkout.enabled}
+          disabled={!checkout.enabled || pending}
+          aria-busy={pending}
           title={checkout.enabled ? undefined : copy.unavailable}
         >
-          <span>{copy.buy}</span>
-          <ActionIcon icon={CalendarDays} />
+          <span>{label}</span>
+          <ActionIcon icon={icon} />
         </button>
       ) : (
         <Button
           type="submit"
           variant="text"
           size="lg"
-          disabled={!checkout.enabled}
+          disabled={!checkout.enabled || pending}
+          aria-busy={pending}
         >
-          {copy.buy} <ActionIcon icon={CalendarDays} />
+          {label} <ActionIcon icon={icon} />
         </Button>
       )}
     </form>

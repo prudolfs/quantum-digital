@@ -1,7 +1,12 @@
 import { afterEach, expect, it, vi } from 'vitest'
 
 vi.mock('cloudflare:workers', () => ({ env: {} }))
-import { checkMeetingAvailability, createCalBooking } from './cal-booking'
+import { env } from 'cloudflare:workers'
+import {
+  checkMeetingAvailability,
+  checkWorkshopAvailability,
+  createCalBooking,
+} from './cal-booking'
 
 afterEach(() => vi.unstubAllGlobals())
 
@@ -301,4 +306,43 @@ it('creates a booking with the selected UTC start and preserves required host ap
   fetchCal.mockRejectedValue(new Error('network timeout'))
   expect(await createCalBooking(config, start, attendee)).toBe('unknown')
   expect(fetchCal).toHaveBeenCalledTimes(2)
+})
+
+it('previews the dedicated workshop event without returning a bookable offer', async () => {
+  const original = { ...env }
+  Object.assign(env, {
+    CAL_WORKSHOP_EVENT_TYPE_ID: '8306792',
+    CAL_API_KEY: 'test-key',
+  })
+  const fetchCal = vi.fn(async (_url: string, _init?: RequestInit) =>
+    Response.json({
+      status: 'success',
+      data: { '2026-12-17': [{ start: '2026-12-17T10:00:00Z' }] },
+    }),
+  )
+  vi.stubGlobal('fetch', fetchCal)
+  try {
+    expect(
+      await checkWorkshopAvailability(
+        'Europe/Riga',
+        { weekday: 'thursday', nextWeek: true },
+        'en',
+        new Date('2026-12-11T09:30:00Z'),
+      ),
+    ).toEqual({
+      status: 'available',
+      date: '2026-12-17',
+      timeZone: 'Europe/Riga',
+      times: ['12:00'],
+    })
+    expect(fetchCal).toHaveBeenCalledTimes(1)
+    const [url, options] = fetchCal.mock.calls[0]!
+    expect(new URL(url).pathname).toBe('/v2/slots')
+    expect(new URL(url).searchParams.get('eventTypeId')).toBe('8306792')
+    expect(options?.method).toBeUndefined()
+  } finally {
+    delete env.CAL_WORKSHOP_EVENT_TYPE_ID
+    delete env.CAL_API_KEY
+    Object.assign(env, original)
+  }
 })

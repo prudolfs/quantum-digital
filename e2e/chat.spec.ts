@@ -863,3 +863,61 @@ test('restored tool results cannot reactivate unpublished or abstract project li
   ).toHaveAttribute('href', '/work/care-coordination')
   await expect(page.getByText('Saved context:', { exact: false })).toBeVisible()
 })
+
+test('shows yellow skeletons until each chat restores its own conversation', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const [path, savedMessage, loadingLabel] of [
+    ['/chat', 'Saved project conversation', 'Loading conversation…'],
+    [
+      '/chat?service=ai-guidance',
+      'Saved English guidance conversation',
+      'Loading conversation…',
+    ],
+    [
+      '/lv/chat?service=ai-guidance',
+      'Saglabāta MI konsultācijas saruna',
+      'Ielādē sarunu…',
+    ],
+  ] as const) {
+    let finishRestore!: () => void
+    const responseGate = new Promise<void>((resolve) => {
+      finishRestore = resolve
+    })
+    await page.route('**/api/chat-session*', async (route) => {
+      await responseGate
+      await route.fulfill({
+        json: {
+          available: true,
+          messages: [
+            {
+              id: 'restored',
+              role: 'user',
+              parts: [{ type: 'text', text: savedMessage }],
+            },
+          ],
+        },
+      })
+    })
+    try {
+      await page.goto(path)
+      await expect(
+        page.getByRole('status').filter({ hasText: loadingLabel }),
+      ).toBeVisible()
+      await expect(
+        page.locator('.chat-skeleton [data-slot="skeleton"]').first(),
+      ).toBeVisible()
+      await expect(page.locator('.chat-header h1')).toBeHidden()
+      await expect(page.locator('.chat-privacy').first()).toBeHidden()
+      await expect(page.locator('#chat-message')).toBeHidden()
+      await expect(page.locator('.chat-message')).toHaveCount(0)
+    } finally {
+      finishRestore()
+    }
+    await expect(page.getByText(savedMessage, { exact: true })).toBeVisible()
+    await expect(page.locator('.chat-skeleton')).toHaveCount(0)
+    await expect(page.locator('#chat-message')).toBeVisible()
+    await page.unroute('**/api/chat-session*')
+  }
+})

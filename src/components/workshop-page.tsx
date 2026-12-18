@@ -17,11 +17,11 @@ import { ConversationSection } from '@/components/conversation-section'
 import { Card, CardHeader, CardContent } from '@/components/ui/card'
 import {
   WorkshopCheckoutForm,
-  formatWorkshopPrice,
   type WorkshopCheckout,
 } from '@/components/workshop-checkout-form'
 import { buttonVariants } from '@/components/ui/button'
 import {
+  formatWorkshopPrice,
   workshopChatPaths,
   workshopCopy,
   workshopPrice,

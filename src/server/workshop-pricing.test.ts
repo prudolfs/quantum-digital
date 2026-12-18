@@ -2,7 +2,7 @@ import { expect, test, vi } from 'vitest'
 
 vi.mock('cloudflare:workers', () => ({ env: {} }))
 
-import { resolveWorkshopOffer } from './workshop-pricing'
+import { resolveWorkshopOffer, workshopPriceForChat } from './workshop-pricing'
 
 const config = {
   STRIPE_WORKSHOP_PRICE_ID: 'price_standard',
@@ -42,4 +42,25 @@ test('falls back to the base price for unknown or ineligible countries and ignor
       resolveWorkshopOffer(Object.assign(request, { cf: { country } }), config),
     ).toEqual({ amount: 14900, priceId: 'price_standard' })
   }
+})
+
+test('chat quotes the applicable price without exposing country or Stripe details', () => {
+  const english = Object.assign(
+    new Request('https://example.com/api/chat?workshop=en'),
+    { cf: { country: 'LV' } },
+  )
+  const latvian = Object.assign(
+    new Request('https://example.com/api/chat?workshop=lv'),
+    { cf: { country: 'GB' } },
+  )
+  const discounted = workshopPriceForChat(english, 'en', config)
+  expect(discounted).toContain('quote €119.20 per business')
+  expect(discounted).toContain('20% regional discount')
+  expect(discounted).toContain('standard price of €149 only for comparison')
+  expect(discounted).not.toContain('price_regional')
+  expect(discounted).not.toContain('LV')
+
+  const fullPrice = workshopPriceForChat(latvian, 'lv', config)
+  expect(fullPrice).toMatch(/quote 149\s€ per business/)
+  expect(fullPrice).not.toContain('regional discount')
 })

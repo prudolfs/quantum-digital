@@ -1,4 +1,4 @@
-import { workshopPaths } from '../../shared/workshop'
+import { workshopBookingPaths, workshopPaths } from '../../shared/workshop'
 import { BrandLink } from '@/components/brand-link'
 import { AnalyticsPreferencesButton } from '@/components/site-analytics'
 import { HeaderNavigation } from '@/components/header-navigation'
@@ -27,7 +27,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       location.pathname.startsWith('/work/') ||
       location.pathname.startsWith('/services/') ||
       location.pathname === '/about' ||
-      location.pathname === workshopPaths.lv,
+      location.pathname === workshopPaths.lv ||
+      location.pathname === workshopBookingPaths.lv,
   })
   if (isAdmin) return children
   return (

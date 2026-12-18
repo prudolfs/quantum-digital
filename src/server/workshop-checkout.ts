@@ -24,7 +24,16 @@ export async function beginWorkshopCheckout(request: Request) {
   try {
     assertSameOrigin(request)
   } catch {
-    return new Response('Forbidden', { status: 403 })
+    // A no-referrer policy can hide Origin on a native form POST.
+    // Only trust browser-confirmed same-origin navigation in that case.
+    const origin = request.headers.get('Origin')
+    if (
+      (origin !== null && origin !== 'null') ||
+      request.headers.get('Sec-Fetch-Site') !== 'same-origin' ||
+      request.headers.get('Sec-Fetch-Mode') !== 'navigate' ||
+      request.headers.get('Sec-Fetch-Dest') !== 'document'
+    )
+      return new Response('Forbidden', { status: 403 })
   }
   const form = await request.formData().catch(() => null)
   const locale = form?.get('locale')

@@ -12,13 +12,18 @@ import {
   servicePageRoute,
 } from '../../shared/service-pages'
 import { BrandLink } from '@/components/brand-link'
+import {
+  ChatComposerSkeleton,
+  ChatContentSkeleton,
+  ChatResponseSkeleton,
+  ChatRouteSkeleton,
+} from '@/components/chat-skeleton'
 import { ChatReveal } from '@/components/chat-reveal'
 import { publicWorkRecord } from '../../shared/work-disclosure'
 import { createFileRoute, Link, redirect } from '@tanstack/react-router'
 import {
   ArrowUp,
   CalendarDays,
-  LoaderCircle,
   MessageSquare,
   RotateCcw,
   Square,
@@ -107,6 +112,9 @@ export const Route = createFileRoute('/chat')({
   beforeLoad: ({ search }) =>
     redirectLegacyWorkshopChat('/chat', search.service),
   validateSearch: validateChatSearch,
+  pendingComponent: ChatRouteSkeleton,
+  pendingMs: 0,
+  pendingMinMs: 0,
   loaderDeps: ({ search }) => ({ workshop: search.service === workshopSlug }),
   loader: ({ deps }) => loadChatPage(deps.workshop),
   head: () =>
@@ -322,6 +330,8 @@ export function ChatScreen({
       ),
     ])
   }, [caseStudies, contactEmail, services, workshop, locale])
+  const loadingConversation =
+    availability === 'loading' || (restoringResponse && messages.length === 0)
   useEffect(() => {
     if (sessionVersion > 0) followLatest.current = true
     const abort = new AbortController()
@@ -379,7 +389,10 @@ export function ChatScreen({
         )
         if (result.generating) timer = setTimeout(() => void restore(), 1500)
       } catch {
-        if (!abort.signal.aborted) setAvailability('unavailable')
+        if (!abort.signal.aborted) {
+          setRestoringResponse(false)
+          setAvailability('unavailable')
+        }
       }
     }
     void restore()
@@ -393,7 +406,7 @@ export function ChatScreen({
     if (!element) return
     element.style.height = input ? 'auto' : '44px'
     element.style.height = `${Math.min(element.scrollHeight, 160)}px`
-  }, [input])
+  }, [input, loadingConversation])
   useEffect(() => {
     if (followLatest.current && (conversationSize > 2 || busy))
       latest.current?.scrollIntoView({ block: 'nearest' })
@@ -443,6 +456,7 @@ export function ChatScreen({
       connection.setRevision(result.revision ?? 0)
       seenInquiryTools.current.clear()
       inquiryRequested.current = false
+      setAvailability('loading')
       setMessages([])
       setReceipts({})
       setContactDrafts({})
@@ -523,7 +537,7 @@ export function ChatScreen({
   )
   return (
     <main className="chat-page chat-page--live" id="main-content">
-      {messages.length > 0 && (
+      {!loadingConversation && messages.length > 0 && (
         <h1 className="sr-only">
           {workshop ? copy.ask : 'Chat with Quantum Digital'}
         </h1>
@@ -555,7 +569,14 @@ export function ChatScreen({
               160
         }}
       >
-        <div className="chat-content">
+        {loadingConversation && (
+          <div className="chat-content">
+            <ChatContentSkeleton
+              label={lv ? 'Ielādē sarunu…' : 'Loading conversation…'}
+            />
+          </div>
+        )}
+        <div className="chat-content" hidden={loadingConversation}>
           {messages.length === 0 && (
             <header className="chat-header">
               {workshop ? (
@@ -563,13 +584,6 @@ export function ChatScreen({
                   <p className="eyebrow">{copy.lead}</p>
                   <h1 className="marketing-title">{copy.ask}</h1>
                   <p className="body-copy">{copy.description}</p>
-                  <p className="chat-privacy">
-                    <Link to={workshopPaths[locale]}>
-                      {lv
-                        ? 'Konsultācijas informācija un cena'
-                        : 'Session details and pricing'}
-                    </Link>
-                  </p>
                 </>
               ) : (
                 <>
@@ -620,6 +634,16 @@ export function ChatScreen({
                 ? 'Kā tiek izmantota jūsu informācija (angliski)'
                 : 'How your information is used'}
             </Link>
+            {workshop && (
+              <>
+                {' · '}
+                <Link to={workshopPaths[locale]}>
+                  {lv
+                    ? 'Konsultācijas informācija un cena'
+                    : 'Session details and pricing'}
+                </Link>
+              </>
+            )}
           </p>
           {availability === 'unavailable' && (
             <div className="chat-unavailable" role="status">
@@ -798,7 +822,11 @@ export function ChatScreen({
                             ? 'Opening the contact form…'
                             : part.type === 'tool-checkMeetingAvailability'
                               ? 'Checking meeting availability…'
-                              : 'Looking up the published details…'}
+                              : part.type === 'tool-checkWorkshopAvailability'
+                                ? lv
+                                  ? 'Pārbauda konsultācijas laikus…'
+                                  : 'Checking workshop availability…'
+                                : 'Looking up the published details…'}
                       </p>,
                     )
                   if (isToolUIPart(part) && part.state === 'output-error')
@@ -813,36 +841,21 @@ export function ChatScreen({
                 })}
               </ChatReveal>
             ))}
-            {status === 'submitted' && (
-              <p className="chat-note" role="status">
-                The assistant is thinking…
-              </p>
+            {(restoringResponse || status === 'submitted') && (
+              <ChatResponseSkeleton
+                label={
+                  restoringResponse
+                    ? lv
+                      ? 'Atjauno asistenta atbildi…'
+                      : 'Restoring the assistant’s response…'
+                    : lv
+                      ? 'Asistents gatavo atbildi…'
+                      : 'The assistant is thinking…'
+                }
+              />
             )}
             <div ref={latest} />
           </div>
-          {restoringResponse && messages.length > 0 && (
-            <p className="chat-note" role="status">
-              Restoring the assistant’s response…
-            </p>
-          )}
-          {messages.length === 0 &&
-            (availability === 'loading' ||
-              (availability === 'ready' && restoringResponse)) && (
-              <div
-                className="my-6 flex h-14 items-center justify-center"
-                role="status"
-              >
-                <LoaderCircle
-                  className="size-6 text-action-secondary motion-safe:animate-spin"
-                  aria-hidden="true"
-                />
-                <span className="sr-only">
-                  {restoringResponse
-                    ? 'Restoring the assistant’s response…'
-                    : 'Loading chat options…'}
-                </span>
-              </div>
-            )}
           {messages.length === 0 &&
             availability === 'ready' &&
             !restoringResponse && (
@@ -921,7 +934,8 @@ export function ChatScreen({
           )}
         </div>
       </div>
-      <div className="chat-dock">
+      {loadingConversation && <ChatComposerSkeleton />}
+      <div className="chat-dock" hidden={loadingConversation}>
         {verificationRequired && publicEnv.VITE_TURNSTILE_SITE_KEY && (
           <ChatTurnstile
             siteKey={publicEnv.VITE_TURNSTILE_SITE_KEY}
@@ -939,15 +953,11 @@ export function ChatScreen({
             value={input}
             onChange={(event) => setInput(event.target.value)}
             placeholder={
-              availability === 'loading'
+              workshop
                 ? lv
-                  ? 'Savienojas…'
-                  : 'Connecting…'
-                : workshop
-                  ? lv
-                    ? 'Kādā darbā jums noderētu MI palīdzība?'
-                    : 'What would you like AI to help with?'
-                  : 'What would you like to build or improve?'
+                  ? 'Kādā darbā jums noderētu MI palīdzība?'
+                  : 'What would you like AI to help with?'
+                : 'What would you like to build or improve?'
             }
             maxLength={chatLimits.inputCharacters}
             rows={1}

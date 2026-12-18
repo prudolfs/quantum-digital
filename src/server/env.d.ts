@@ -14,6 +14,8 @@ declare module 'cloudflare:workers' {
     MCP_WEB_ENABLED?: string
     MCP_BOOKING_ENABLED?: string
     CAL_API_KEY?: string
+    CAL_WORKSHOP_API_KEY?: string
+    CAL_WORKSHOP_EVENT_TYPE_ID?: string
     CAL_EVENT_TYPE_ID?: string
     CAL_EVENT_TYPE_ID_15?: string
     CAL_EVENT_TYPE_ID_60?: string

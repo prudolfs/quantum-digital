@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { ChatRouteSkeleton } from '@/components/chat-skeleton'
 import { workshopSlug } from '../../shared/workshop'
 import {
   ChatScreen,
@@ -11,6 +12,9 @@ export const Route = createFileRoute('/lv/chat')({
   beforeLoad: ({ search }) =>
     redirectLegacyWorkshopChat('/lv/chat', search.service),
   validateSearch: validateChatSearch,
+  pendingComponent: () => <ChatRouteSkeleton locale="lv" />,
+  pendingMs: 0,
+  pendingMinMs: 0,
   loader: () => loadChatPage(true),
   head: () => ({
     meta: [

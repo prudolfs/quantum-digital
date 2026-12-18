@@ -13,6 +13,9 @@ CAL_API_KEY=
 CAL_EVENT_TYPE_ID=
 CAL_EVENT_TYPE_ID_15=
 CAL_EVENT_TYPE_ID_60=
+# Workshop availability uses the dedicated event ID from Wrangler.
+# Set a separate server-only key here if CAL_API_KEY cannot read that event.
+CAL_WORKSHOP_API_KEY=
 MCP_PILOT_ENABLED=false
 MCP_PUBLIC_ENABLED=false
 MCP_WEB_ENABLED=false

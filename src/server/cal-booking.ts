@@ -168,6 +168,43 @@ export async function checkMeetingAvailability(
   }
 }
 
+export async function checkWorkshopAvailability(
+  timeZone: string,
+  preference: Omit<BookingPreference, 'durationMinutes'>,
+  locale: 'en' | 'lv',
+  now = new Date(),
+) {
+  const apiKey = env.CAL_WORKSHOP_API_KEY?.trim() || env.CAL_API_KEY?.trim()
+  const eventTypeId = Number(env.CAL_WORKSHOP_EVENT_TYPE_ID)
+  if (!apiKey || !Number.isSafeInteger(eventTypeId) || eventTypeId < 1)
+    return { status: 'unavailable' as const }
+
+  const offer = await checkMeetingAvailability(
+    { apiKey, eventTypeId, durationMinutes: 60 },
+    timeZone,
+    preference,
+    now,
+  )
+  if (offer.status !== 'available') return offer
+  const formatTime = new Intl.DateTimeFormat(
+    locale === 'lv' ? 'lv-LV' : 'en-GB',
+    {
+      timeZone,
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    },
+  )
+  return {
+    status: offer.status,
+    date: offer.date,
+    timeZone: offer.timeZone,
+    times: offer.starts
+      .slice(0, 5)
+      .map((start) => formatTime.format(new Date(start))),
+  }
+}
+
 export async function createCalBooking(
   config: CalBookingConfig,
   start: string,

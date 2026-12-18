@@ -1,8 +1,14 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { WorkshopStatus } from '@/components/workshop-status'
+import {
+  WorkshopStatus,
+  WorkshopStatusSkeleton,
+} from '@/components/workshop-status'
 import { loadWorkshopStatus } from '@/lib/workshop-loader'
 import { workshopCopy } from '../../shared/workshop'
 export const Route = createFileRoute('/services/ai-guidance/booking')({
+  pendingComponent: () => <WorkshopStatusSkeleton locale="en" />,
+  pendingMs: 0,
+  pendingMinMs: 0,
   validateSearch: (q: Record<string, unknown>) => ({
     session_id:
       typeof q.session_id === 'string' ? q.session_id.slice(0, 250) : undefined,

@@ -5,6 +5,14 @@ export const workshopPrice = 14900
 export const workshopRegionalPrice = 11920
 export type WorkshopLocale = 'en' | 'lv'
 
+export function formatWorkshopPrice(amount: number, locale: WorkshopLocale) {
+  return new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency: 'EUR',
+    minimumFractionDigits: amount % 100 === 0 ? 0 : 2,
+  }).format(amount / 100)
+}
+
 export const workshopPaths = {
   en: '/services/ai-guidance',
   lv: '/lv/pakalpojumi/mi-darbnica',
@@ -108,6 +116,7 @@ export const workshopCopy = {
     format: '60 minutes online · Come solo or bring one colleague',
     paymentNote: 'One payment · Private session',
     buy: 'Pay and book a session',
+    openingCheckout: 'Opening checkout…',
     ask: 'Ask about AI Guidance',
     talk: 'Let’s talk',
     examples: 'What can we work on?',
@@ -182,15 +191,20 @@ export const workshopCopy = {
       ],
     ],
     paid: 'Payment status',
+    payment: 'Payment',
+    confirmed: 'confirmed',
+    paymentError: 'Payment error',
+    bookingError: 'Booking error',
+    helpBooking: 'Need help with your booking?',
     pending: 'We’re waiting for Stripe to confirm your payment.',
-    received: 'Payment confirmed. Your booking link is being prepared.',
+    received: 'Your booking link is being prepared.',
     bookingReady:
-      'Payment confirmed. Request a time on Cal.com and add one colleague if you like. Once I approve the request, Cal.com will email the calendar invitations.',
+      'Request a time on Cal.com. You can invite one colleague. Once I approve your request, Cal.com will email the invitation.',
     bookWorkshop: 'Choose a workshop time',
     bookingReview:
-      'Payment confirmed. Your booking link needs attention. Email me with the reference below so I can help.',
+      'Your payment went through, but we couldn’t prepare your booking link. Email me to arrange a time.',
     bookingLost:
-      'This browser could not open your order. If you paid, email me with the reference below so I can help.',
+      'We couldn’t verify your payment in this browser. If you’ve already paid, email me before trying again.',
     bookingRefunded:
       'Your payment was refunded. If you already booked a time, contact me about your appointment.',
     bookingReference: 'Booking support reference',
@@ -288,6 +302,7 @@ export const workshopCopy = {
     format: '60 minūtes tiešsaistē · Piedalieties viens vai kopā ar kolēģi',
     paymentNote: 'Vienreizējs maksājums · Privāta darbnīca',
     buy: 'Apmaksāt un rezervēt darbnīcu',
+    openingCheckout: 'Atver maksājumu lapu…',
     ask: 'Uzdot jautājumu par darbnīcu',
     talk: 'Parunāsim',
     examples: 'Ko varam paveikt?',
@@ -362,15 +377,20 @@ export const workshopCopy = {
       ],
     ],
     paid: 'Maksājuma statuss',
+    payment: 'Maksājums',
+    confirmed: 'apstiprināts',
+    paymentError: 'Maksājuma kļūda',
+    bookingError: 'Rezervācijas kļūda',
+    helpBooking: 'Vajadzīga palīdzība ar rezervāciju?',
     pending: 'Gaidām maksājuma apstiprinājumu no Stripe.',
-    received: 'Maksājums apstiprināts. Tiek sagatavota rezervācijas saite.',
+    received: 'Tiek sagatavota rezervācijas saite.',
     bookingReady:
-      'Maksājums apstiprināts. Izvēlieties vēlamo laiku vietnē Cal.com. Varat uzaicināt arī vienu kolēģi. Kad apstiprināšu rezervāciju, Cal.com nosūtīs kalendāra ielūgumus e-pastā.',
-    bookWorkshop: 'Izvēlēties darbnīcas laiku',
+      'Izvēlieties laiku vietnē Cal.com. Varat uzaicināt vienu kolēģi. Kad apstiprināšu rezervāciju, Cal.com nosūtīs ielūgumu e-pastā.',
+    bookWorkshop: 'Izvēlēties laiku',
     bookingReview:
-      'Maksājums apstiprināts. Palīdzēšu atgūt rezervācijas saiti. Nosūtiet man zemāk redzamo atsauces numuru.',
+      'Maksājums ir saņemts, bet neizdevās sagatavot rezervācijas saiti. Rakstiet man e-pastā, lai vienotos par laiku.',
     bookingLost:
-      'Šajā pārlūkā neizdevās atvērt pasūtījumu. Ja samaksājāt, nosūtiet man zemāk redzamo atsauces numuru.',
+      'Šajā pārlūkā neizdevās pārbaudīt maksājumu. Ja jau samaksājāt, rakstiet man, pirms mēģināt vēlreiz.',
     bookingRefunded:
       'Maksājums ir atmaksāts. Ja jau rezervējāt darbnīcas laiku, sazinieties ar mani par rezervāciju.',
     bookingReference: 'Rezervācijas atsauces numurs',

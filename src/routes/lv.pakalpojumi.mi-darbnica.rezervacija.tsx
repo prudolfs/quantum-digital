@@ -1,9 +1,15 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { WorkshopStatus } from '@/components/workshop-status'
+import {
+  WorkshopStatus,
+  WorkshopStatusSkeleton,
+} from '@/components/workshop-status'
 import { loadWorkshopStatus } from '@/lib/workshop-loader'
 import { workshopCopy } from '../../shared/workshop'
 export const Route = createFileRoute('/lv/pakalpojumi/mi-darbnica/rezervacija')(
   {
+    pendingComponent: () => <WorkshopStatusSkeleton locale="lv" />,
+    pendingMs: 0,
+    pendingMinMs: 0,
     validateSearch: (q: Record<string, unknown>) => ({
       session_id:
         typeof q.session_id === 'string'

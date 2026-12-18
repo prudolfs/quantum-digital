@@ -126,6 +126,23 @@ test('legacy guidance chat links open four workshop prompts and a direct checkou
     await page.route(stripeUrl, (route) =>
       route.fulfill({ body: 'Test checkout' }),
     )
+    // Pause native navigation to inspect the pending UI in the original document.
+    await page.evaluate(() => {
+      window.addEventListener('submit', (event) => event.preventDefault(), {
+        once: true,
+      })
+    })
+    await checkout.click()
+    const pending = page.getByRole('button', { name: 'Opening checkout…' })
+    await expect(pending).toBeDisabled()
+    await expect(pending.locator('.lucide-loader-circle')).toBeVisible()
+
+    await page.evaluate(() => {
+      window.dispatchEvent(
+        new PageTransitionEvent('pageshow', { persisted: true }),
+      )
+    })
+    await expect(checkout).toBeEnabled()
     await page.route('**/api/workshop-checkout', (route) =>
       route.fulfill({ status: 303, headers: { location: stripeUrl } }),
     )

@@ -14,6 +14,7 @@ import {
   validateUIMessages,
   type UIMessage,
   type ToolSet,
+  tool,
   consumeStream,
 } from 'ai'
 import { fetchPublishedContent } from './content'
@@ -26,10 +27,20 @@ import {
   createChatTools,
   meetingInstructions,
 } from './chat-policy'
-import { timeZoneSchema, type BookingReceipt } from '../../shared/booking'
-import { calBookingConfig, checkMeetingAvailability } from './cal-booking'
+import {
+  bookingPreferenceSchema,
+  timeZoneSchema,
+  type BookingReceipt,
+} from '../../shared/booking'
+import {
+  calBookingConfig,
+  checkMeetingAvailability,
+  checkWorkshopAvailability,
+} from './cal-booking'
 import { chatLimits, type preparedInquirySchema } from '../../shared/chat'
 import type { z } from 'zod'
+import { workshopPriceForChat } from './workshop-pricing'
+import { workshopCheckoutEnabled } from './workshop-checkout'
 import { verifyTurnstile } from './turnstile'
 import { runSecurityOperation } from './security'
 import {
@@ -101,7 +112,18 @@ export async function handleChat(request: Request) {
     getCaseStudy: tools.getCaseStudy,
     flagOffTopicRequest: tools.flagOffTopicRequest,
   }
-  const enabledTools: ToolSet = workshop ? workshopTools : tools
+  const enabledTools: ToolSet = workshop
+    ? {
+        ...workshopTools,
+        checkWorkshopAvailability: tool({
+          description:
+            'Preview live times for the paid 60-minute AI Guidance workshop. Use weekday for a named day, date for an exact date, and nextWeek for the next Monday–Sunday, optionally with a weekday. Use local HH:mm for a specific time or period for morning or afternoon. The result is a snapshot in the visitor’s time zone. This tool cannot reserve or book.',
+          inputSchema: bookingPreferenceSchema.omit({ durationMinutes: true }),
+          execute: (preference) =>
+            checkWorkshopAvailability(timeZone, preference, workshop),
+        }),
+      }
+    : tools
   let messages
   let requestedService: unknown
   let revision = 0
@@ -176,8 +198,11 @@ export async function handleChat(request: Request) {
       model: gateway(env.AI_MODEL!),
       system: [
         chatInstructions,
+        workshopPriceForChat(request, workshop ?? 'en'),
         workshop
-          ? `You are in the paid workshop chat. Reply in ${workshop === 'lv' ? 'Latvian' : 'English'}. Use this published workshop information: ${JSON.stringify(workshopCopy[workshop])}. The base price is €149 per business including one colleague. Refer the visitor to the page for their regional price. Answer questions about Rudolfs’s published background when relevant. Help choose one workshop goal. Send buyers to the workshop page [${workshopCopy[workshop].title}](${workshopPaths[workshop]}) to pay before scheduling. For build-for-me requests link to [services](/#services). Do not offer free consultation times, take payment, request contact details, or claim to book a workshop inside chat.`
+          ? `You are in the paid AI Guidance workshop chat. Reply in ${workshop === 'lv' ? 'Latvian' : 'English'}. Use this published workshop information: ${JSON.stringify(workshopCopy[workshop])}. Help choose one workshop goal. Link to [${workshopCopy[workshop].title}](${workshopPaths[workshop]}) for session details and regional pricing.
+${workshopCheckoutEnabled() ? `When the visitor wants to pay or book, point them to the “${workshopCopy[workshop].buy}” button in the chat header or mobile chat menu. It opens Stripe Checkout directly. After payment they receive a private Cal.com link to request a time for Rudolfs to approve.` : 'Checkout is currently unavailable. Do not direct the visitor to a disabled checkout button.'}
+When asked whether a time, day or week is available, call checkWorkshopAvailability before answering. For “next Thursday,” use weekday thursday and nextWeek true. For “next week,” use nextWeek true. Use the date and times returned by the tool, include the visitor’s time zone, and say these times are currently open and could still be available after payment, but can change and are not held. A broad search returns the first matching day. If the result is empty, mention that no slots matched the requested period. If the check is unavailable or outside the search window, explain that without inventing availability. For build-for-me requests link to [services](/#services). Do not offer free consultation times, collect payment or contact details in chat, reserve a slot, or claim to book a workshop inside chat.`
           : meetingInstructions(durations, timeZone),
         `Published context: ${JSON.stringify(chatContext(content, requestedService))}`,
         bookingReceiptInstructions(Object.values(bookingReceipts)),
