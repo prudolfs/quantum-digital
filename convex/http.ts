@@ -34,6 +34,7 @@ http.route({
             receiptHash: body.receiptHash,
             locale: body.locale,
             priceId: body.priceId,
+            livemode: body.livemode ?? false,
             amount: body.amount,
           })
           break

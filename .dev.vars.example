@@ -21,7 +21,8 @@ MCP_PUBLIC_ENABLED=false
 MCP_WEB_ENABLED=false
 MCP_BOOKING_ENABLED=false
 
-# Workshop Checkout sandbox only. The webhook signing secret belongs in Convex.
+# Local Workshop Checkout uses sk_test_ and both sandbox price IDs.
+# Configure the live key in Cloudflare Secrets and webhook secrets in Convex.
 STRIPE_SECRET_KEY=
 STRIPE_WORKSHOP_PRICE_ID=
 # Optional regional price for the World Bank country list.

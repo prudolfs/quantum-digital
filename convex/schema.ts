@@ -12,6 +12,7 @@ const fields = {
 
 export default defineSchema({
   workshopOrders: defineTable({
+    livemode: v.optional(v.boolean()), // Legacy rows are sandbox only.
     receiptHash: v.string(),
     locale: v.union(v.literal('en'), v.literal('lv')),
     priceId: v.string(),
@@ -43,6 +44,7 @@ export default defineSchema({
     .index('by_session', ['sessionId'])
     .index('by_payment_intent', ['paymentIntentId']),
   workshopRefunds: defineTable({
+    livemode: v.optional(v.boolean()), // Legacy rows are sandbox only.
     paymentIntentId: v.string(),
     refundedAt: v.number(),
   }).index('by_payment_intent', ['paymentIntentId']),

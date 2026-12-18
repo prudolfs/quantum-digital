@@ -1,3 +1,4 @@
+import { matchesWorkshopSession } from '../shared/workshop-order'
 import { v } from 'convex/values'
 import { internal } from './_generated/api'
 import {
@@ -18,6 +19,7 @@ export const create = internalMutation({
     receiptHash: v.string(),
     locale: localeValidator,
     priceId: v.string(),
+    livemode: v.boolean(),
     amount: v.number(),
   },
   handler: async (ctx, args) => ({
@@ -32,7 +34,11 @@ export const bind = internalMutation({
   args: { orderId: v.id('workshopOrders'), sessionId: v.string() },
   handler: async (ctx, { orderId, sessionId }) => {
     const order = await ctx.db.get(orderId)
-    if (!order || (order.sessionId && order.sessionId !== sessionId))
+    if (
+      !order ||
+      !matchesWorkshopSession(sessionId, order.livemode ?? false) ||
+      (order.sessionId && order.sessionId !== sessionId)
+    )
       throw new Error('Invalid workshop order')
     await ctx.db.patch(orderId, { sessionId })
   },
@@ -76,6 +82,7 @@ export const recordPayment = internalMutation({
     amount: v.number(),
     currency: v.string(),
     eventId: v.string(),
+    livemode: v.boolean(),
     paymentIntentId: v.string(),
   },
   handler: async (ctx, args) => {
@@ -84,6 +91,8 @@ export const recordPayment = internalMutation({
     if (
       !id ||
       !order ||
+      (order.livemode ?? false) !== args.livemode ||
+      !matchesWorkshopSession(args.sessionId, args.livemode) ||
       order.amount !== args.amount ||
       args.currency !== 'eur'
     )
@@ -98,6 +107,11 @@ export const recordPayment = internalMutation({
       .query('workshopRefunds')
       .withIndex('by_payment_intent', (q) =>
         q.eq('paymentIntentId', args.paymentIntentId),
+      )
+      .filter((q) =>
+        args.livemode
+          ? q.eq(q.field('livemode'), true)
+          : q.neq(q.field('livemode'), true),
       )
       .unique()
     await ctx.db.patch(id, {
@@ -118,12 +132,17 @@ export const recordPayment = internalMutation({
 })
 
 export const recordRefund = internalMutation({
-  args: { paymentIntentId: v.string() },
-  handler: async (ctx, { paymentIntentId }) => {
+  args: { paymentIntentId: v.string(), livemode: v.boolean() },
+  handler: async (ctx, { paymentIntentId, livemode }) => {
     const order = await ctx.db
       .query('workshopOrders')
       .withIndex('by_payment_intent', (q) =>
         q.eq('paymentIntentId', paymentIntentId),
+      )
+      .filter((q) =>
+        livemode
+          ? q.eq(q.field('livemode'), true)
+          : q.neq(q.field('livemode'), true),
       )
       .unique()
     if (!order) {
@@ -132,9 +151,15 @@ export const recordRefund = internalMutation({
         .withIndex('by_payment_intent', (q) =>
           q.eq('paymentIntentId', paymentIntentId),
         )
+        .filter((q) =>
+          livemode
+            ? q.eq(q.field('livemode'), true)
+            : q.neq(q.field('livemode'), true),
+        )
         .unique()
       if (!existing)
         await ctx.db.insert('workshopRefunds', {
+          livemode,
           paymentIntentId,
           refundedAt: Date.now(),
         })

@@ -1,3 +1,4 @@
+import { matchesWorkshopSession } from '../../shared/workshop-order'
 import type {
   WorkshopBookingReturn,
   WorkshopOrderStatus,
@@ -12,9 +13,16 @@ import {
   type WorkshopLocale,
 } from '../../shared/workshop'
 
+function stripeLiveMode() {
+  const key = env.STRIPE_SECRET_KEY
+  if (key?.startsWith('sk_test_')) return false
+  if (key?.startsWith('sk_live_')) return true
+  return undefined
+}
+
 export function workshopCheckoutEnabled() {
   return Boolean(
-    env.STRIPE_SECRET_KEY?.startsWith('sk_test_') &&
+    stripeLiveMode() !== undefined &&
     /^price_[\w]+$/.test(env.STRIPE_WORKSHOP_PRICE_ID ?? '') &&
     env.INTAKE_BRIDGE_SECRET,
   )
@@ -47,15 +55,24 @@ export async function beginWorkshopCheckout(request: Request) {
       ),
       303,
     )
-  if (!workshopCheckoutEnabled()) return failed()
+  const livemode = stripeLiveMode()
+  if (livemode === undefined || !workshopCheckoutEnabled()) return failed()
+  const url = new URL(request.url)
+  if (
+    livemode &&
+    (url.protocol !== 'https:' ||
+      ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname))
+  )
+    return failed()
 
   try {
-    const origin = new URL(request.url).origin
+    const origin = url.origin
     const receipt = crypto.randomUUID()
     const { amount, priceId } = resolveWorkshopOffer(request)
     if (!priceId || form?.get('shownPrice') !== String(amount)) return failed()
     const { orderId } = await intakeRequest<{ orderId: string }>({
       operation: 'workshop-order-create',
+      livemode,
       receiptHash: await hash(receipt),
       locale,
       priceId,
@@ -100,12 +117,12 @@ export async function beginWorkshopCheckout(request: Request) {
     const destination = new URL(session.url)
     if (
       destination.origin !== workshopCheckoutOrigin ||
-      session.livemode ||
+      session.livemode !== livemode ||
       session.mode !== 'payment' ||
       session.currency !== 'eur' ||
       session.amount_subtotal !== amount ||
       session.amount_total !== amount ||
-      !session.id.startsWith('cs_test_') ||
+      !matchesWorkshopSession(session.id, livemode) ||
       session.line_items?.data.length !== 1 ||
       session.line_items.data[0]?.price?.id !== priceId ||
       session.line_items.data[0]?.quantity !== 1
@@ -136,8 +153,11 @@ export async function readWorkshopStatus(
   locale: WorkshopLocale,
 ): Promise<WorkshopBookingReturn> {
   const sessionId = new URL(request.url).searchParams.get('session_id')
+  const livemode = stripeLiveMode()
   const reference =
-    sessionId && /^cs_test_[a-zA-Z0-9]+$/.test(sessionId) ? sessionId : null
+    livemode !== undefined && matchesWorkshopSession(sessionId, livemode)
+      ? sessionId
+      : null
   const unavailable: WorkshopBookingReturn = {
     order: { status: 'unavailable' },
     proof: null,

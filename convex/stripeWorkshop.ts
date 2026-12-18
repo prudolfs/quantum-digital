@@ -1,3 +1,4 @@
+import { matchesWorkshopSession } from '../shared/workshop-order'
 import { internal } from './_generated/api'
 import { httpAction } from './_generated/server'
 
@@ -35,27 +36,31 @@ export async function verifyStripeSignature(
 }
 
 export const stripeWorkshopWebhook = httpAction(async (ctx, request) => {
-  const secret = process.env.STRIPE_WEBHOOK_SECRET
   const signature = request.headers.get('Stripe-Signature')
-  if (!secret) return new Response('Webhook unavailable', { status: 503 })
+  if (!signature) return new Response('Invalid signature', { status: 400 })
   const body = await request.text()
-  if (
-    !signature ||
-    !(await verifyStripeSignature(body, signature, secret, Date.now()))
-  )
-    return new Response('Invalid signature', { status: 400 })
-
   let event
   try {
     event = JSON.parse(body)
   } catch {
     return new Response('Invalid event', { status: 400 })
   }
+  // Only use the unverified flag to select a key. Never fall back to the other mode.
+  const livemode = event?.livemode
+  if (typeof livemode !== 'boolean')
+    return new Response('Invalid event mode', { status: 400 })
+  const testSecret = process.env.STRIPE_WEBHOOK_SECRET_TEST
+  const liveSecret = process.env.STRIPE_WEBHOOK_SECRET_LIVE
+  const secret = livemode ? liveSecret : testSecret
+  if (!secret || testSecret === liveSecret)
+    return new Response('Webhook unavailable', { status: 503 })
+  if (!(await verifyStripeSignature(body, signature, secret, Date.now())))
+    return new Response('Invalid signature', { status: 400 })
   const session = event?.data?.object
+  if (session?.livemode !== livemode)
+    return new Response('Invalid object mode', { status: 400 })
   if (event?.type === 'charge.refunded') {
     if (
-      event.livemode === false &&
-      session?.livemode === false &&
       session.refunded === true &&
       Number.isSafeInteger(session.amount) &&
       session.amount > 0 &&
@@ -65,6 +70,7 @@ export const stripeWorkshopWebhook = httpAction(async (ctx, request) => {
       /^pi_[a-zA-Z0-9_]+$/.test(session.payment_intent)
     )
       await ctx.runMutation(internal.workshopOrders.recordRefund, {
+        livemode,
         paymentIntentId: session.payment_intent,
       })
     return new Response(null, { status: 204 })
@@ -75,14 +81,12 @@ export const stripeWorkshopWebhook = httpAction(async (ctx, request) => {
   )
     return new Response(null, { status: 204 })
   if (
-    event.livemode !== false ||
-    session.livemode !== false ||
     session.mode !== 'payment' ||
     session.payment_status !== 'paid' ||
     !Array.isArray(session.payment_method_types) ||
     session.payment_method_types.length !== 1 ||
     session.payment_method_types[0] !== 'card' ||
-    typeof session.id !== 'string' ||
+    !matchesWorkshopSession(session.id, livemode) ||
     typeof session.payment_intent !== 'string' ||
     !/^pi_[a-zA-Z0-9_]+$/.test(session.payment_intent) ||
     typeof event.id !== 'string' ||
@@ -93,6 +97,7 @@ export const stripeWorkshopWebhook = httpAction(async (ctx, request) => {
     return new Response('Invalid workshop payment', { status: 400 })
 
   const result = await ctx.runMutation(internal.workshopOrders.recordPayment, {
+    livemode,
     orderId: session.metadata.workshopOrderId,
     sessionId: session.id,
     amount: session.amount_total,

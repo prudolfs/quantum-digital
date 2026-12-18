@@ -8,11 +8,11 @@ import { verifyStripeSignature } from './stripeWorkshop'
 const secret = 'whsec_test'
 const modules = import.meta.glob('./**/*.ts')
 
-async function sign(body: string, timestamp: number) {
+async function sign(body: string, timestamp: number, signingSecret = secret) {
   const encoder = new TextEncoder()
   const key = await crypto.subtle.importKey(
     'raw',
-    encoder.encode(secret),
+    encoder.encode(signingSecret),
     { name: 'HMAC', hash: 'SHA-256' },
     false,
     ['sign'],
@@ -44,11 +44,12 @@ test('Stripe signatures bind the original body and a recent timestamp', async ()
 })
 
 test('verified checkout records the expected payment once and exposes it only to the buyer', async () => {
-  vi.stubEnv('STRIPE_WEBHOOK_SECRET', secret)
+  vi.stubEnv('STRIPE_WEBHOOK_SECRET_TEST', secret)
   vi.useFakeTimers()
   try {
     const t = convexTest(schema, modules)
     const { orderId } = await t.mutation(internal.workshopOrders.create, {
+      livemode: false,
       receiptHash: 'buyer',
       locale: 'lv',
       priceId: 'price_sandbox',
@@ -123,6 +124,7 @@ test('private link handoff is claim-once, buyer scoped, and revoked on full refu
   try {
     const t = convexTest(schema, modules)
     const { orderId } = await t.mutation(internal.workshopOrders.create, {
+      livemode: false,
       receiptHash: 'buyer',
       locale: 'en',
       priceId: 'price_sandbox',
@@ -135,6 +137,7 @@ test('private link handoff is claim-once, buyer scoped, and revoked on full refu
       status: 'pending',
     })
     const payment = {
+      livemode: false,
       orderId,
       sessionId,
       amount: 14900,
@@ -162,12 +165,14 @@ test('private link handoff is claim-once, buyer scoped, and revoked on full refu
     expect(fetchCal.mock.calls[0]?.[1]?.body).toBe('{"maxUsageCount":1}')
 
     await t.mutation(internal.workshopOrders.recordRefund, {
+      livemode: false,
       paymentIntentId: 'pi_paid',
     })
     expect(await t.query(api.workshopOrders.watch, args)).toEqual({
       status: 'refunded',
     })
     await t.mutation(internal.workshopOrders.recordRefund, {
+      livemode: false,
       paymentIntentId: 'pi_paid',
     })
     await t.finishAllScheduledFunctions(vi.runAllTimers)
@@ -200,6 +205,7 @@ test('an ambiguous response requires reconciliation and an early refund stops is
       const sessionId = `cs_test_${refundFirst}`
       const paymentIntentId = `pi_${refundFirst}`
       const { orderId } = await t.mutation(internal.workshopOrders.create, {
+        livemode: false,
         receiptHash: 'buyer',
         locale: 'lv',
         priceId: 'price_sandbox',
@@ -208,9 +214,11 @@ test('an ambiguous response requires reconciliation and an early refund stops is
       await t.mutation(internal.workshopOrders.bind, { orderId, sessionId })
       if (refundFirst)
         await t.mutation(internal.workshopOrders.recordRefund, {
+          livemode: false,
           paymentIntentId,
         })
       const payment = {
+        livemode: false,
         orderId,
         sessionId,
         amount: 11920,
@@ -237,5 +245,97 @@ test('an ambiguous response requires reconciliation and an early refund stops is
     vi.unstubAllGlobals()
     vi.unstubAllEnvs()
     vi.useRealTimers()
+  }
+})
+
+test('shared webhook isolates signed live and sandbox payments and refunds, even for the same intent ID', async () => {
+  const liveSecret = 'whsec_live'
+  vi.stubEnv('STRIPE_WEBHOOK_SECRET_TEST', secret)
+  vi.stubEnv('STRIPE_WEBHOOK_SECRET_LIVE', liveSecret)
+  vi.useFakeTimers()
+  try {
+    const t = convexTest(schema, modules)
+    const create = async (livemode: boolean) => {
+      const { orderId } = await t.mutation(internal.workshopOrders.create, {
+        receiptHash: 'buyer',
+        locale: 'en',
+        priceId: 'price_example',
+        amount: 14900,
+        livemode,
+      })
+      const id = livemode ? 'cs_live_example' : 'cs_test_example'
+      await t.mutation(internal.workshopOrders.bind, { orderId, sessionId: id })
+      return {
+        id,
+        livemode,
+        mode: 'payment',
+        metadata: { workshopOrderId: orderId },
+        amount_total: 14900,
+        currency: 'eur',
+        payment_status: 'paid',
+        payment_intent: 'pi_shared',
+        payment_method_types: ['card'],
+      }
+    }
+    const send = async (
+      type: string,
+      object: { livemode: boolean } & Record<string, unknown>,
+      key: string,
+      livemode = object.livemode,
+    ) => {
+      const body = JSON.stringify({
+        type,
+        id: 'evt_example',
+        livemode,
+        data: { object },
+      })
+      const signature = await sign(body, Math.floor(Date.now() / 1000), key)
+      return (
+        await t.fetch('/stripe/workshop', {
+          method: 'POST',
+          body,
+          headers: { 'Stripe-Signature': signature },
+        })
+      ).status
+    }
+    const live = await create(true)
+    const sandbox = await create(false)
+    const paid = 'checkout.session.completed'
+    const refunded = 'charge.refunded'
+    const refund = {
+      livemode: false,
+      refunded: true,
+      amount: 14900,
+      amount_refunded: 14900,
+      currency: 'eur',
+      payment_intent: 'pi_shared',
+    }
+    expect(await send(paid, live, secret)).toBe(400)
+    expect(await send(paid, sandbox, liveSecret)).toBe(400)
+    expect(await send(paid, live, secret, false)).toBe(400)
+    expect(await send(paid, { ...live, livemode: false }, secret)).toBe(400)
+    expect(
+      await send(paid, { ...sandbox, metadata: live.metadata }, secret),
+    ).toBe(400)
+    expect(await send(refunded, refund, secret)).toBe(204)
+    expect(await send(paid, live, liveSecret)).toBe(204)
+    expect(await send(paid, sandbox, secret)).toBe(204)
+    const status = (sessionId: string) =>
+      t.query(api.workshopOrders.watch, {
+        sessionId,
+        receiptHash: 'buyer',
+        locale: 'en',
+      })
+    expect(await status(sandbox.id)).toEqual({ status: 'refunded' })
+    expect(await status(live.id)).toEqual({ status: 'preparing' })
+    expect(await send(refunded, refund, secret)).toBe(204)
+    expect(await status(live.id)).toEqual({ status: 'preparing' })
+    expect(
+      await send(refunded, { ...refund, livemode: true }, liveSecret),
+    ).toBe(204)
+    expect(await status(live.id)).toEqual({ status: 'refunded' })
+  } finally {
+    vi.useRealTimers()
+    vi.unstubAllEnvs()
   }
 })
