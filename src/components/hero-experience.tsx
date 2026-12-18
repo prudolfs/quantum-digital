@@ -1,3 +1,4 @@
+import { useLatvian } from '@/lib/use-latvian'
 import {
   AdaptiveDpr,
   PerformanceMonitor,
@@ -84,6 +85,7 @@ function CapabilityAwareHero({
   benchmark: Benchmark | null
   showBenchmark: boolean
 }) {
+  const lv = useLatvian()
   const gpu = useDetectGPU()
   const reducedMotion = Boolean(useReducedMotion())
   const [degraded, setDegraded] = useState(false)
@@ -130,7 +132,11 @@ function CapabilityAwareHero({
     <figure
       ref={bindFigure}
       className="hero-visual hero-visual--webgl"
-      aria-label="Interactive Q symbol, robot, rocket and diamond particle sequence"
+      aria-label={
+        lv
+          ? 'Interaktīva animācija ar Q simbolu, robotu, raķeti un dimantu'
+          : 'Interactive Q symbol, robot, rocket and diamond particle sequence'
+      }
       data-hero-fps={benchmark?.fps}
       data-hero-particles={quality.particleCount}
       data-hero-profile={quality.profile}

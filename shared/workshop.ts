@@ -216,17 +216,17 @@ export const workshopCopy = {
     headline: 'Izmantojiet MI',
     highlight: 'savā darbā.',
     lead: 'Privāta MI konsultācija · 60 minūtes tiešsaistē',
-    artIndex: 'Uzdevums → izmēģinājums',
-    artCaption: 'Rīcības plāns vienā lappusē.',
+    artIndex: 'Viens uzdevums → viens izmēģinājums',
+    artCaption: 'Saņemsiet rīcības plānu vienā lappusē.',
     description:
-      'Nāciet ar ideju vai uzdevumu, ko vēlaties atvieglot. Kopā izpētīsim MI iespējas, izmēģināsim risinājumu un vienosimies par nākamo soli.',
+      'Pastāstiet par problēmu, ideju vai darbu, ko vēlaties uzlabot. Kopā izpētīsim mūsdienu MI rīku iespējas, izmēģināsim praktiskus risinājumus un vienosimies par nākamo soli.',
     experience:
-      'Izvēlieties sev pazīstamu uzdevumu. Noskaidrosim, kādiem datiem MI rīks var piekļūt un kad vajadzīgs jūsu apstiprinājums.',
+      'Izvēlieties sev pazīstamu uzdevumu. Noskaidrosim, cik daudz palīdzības jums vajag, kādai informācijai MI rīks var piekļūt un kuros posmos vēlaties apstiprināt tā paveikto.',
     skills:
       'Programmēšanas prasmes nav nepieciešamas. Ja jau programmējat, varam iedziļināties arī tehniskajās detaļās.',
     discount: 'Reģionālā atlaide',
     sampleIntro:
-      'Apskatiet, kā no ikdienas jautājuma nonākt līdz praktiskam izmēģinājumam un konkrētam lēmumam.',
+      'Šie piemēri parāda, kā ar MI pārbaudīt ideju vai meklēt risinājumu ikdienas problēmai un izlemt, ko darīt tālāk.',
     outcome: 'Ko iegūsiet',
     plans: [
       {
@@ -238,86 +238,88 @@ export const workshopCopy = {
         request:
           '“Atbildes ir dokumentos, bet kolēģi uzdod vienus un tos pašus jautājumus.”',
         fields: [
-          ['Jautājums', 'Vai var atdot preci ar atlaidi?'],
-          ['Avots', 'Noteikumu 2. punkts'],
+          ['Jautājums', 'Vai varu atgriezt preci, ko iegādājos ar atlaidi?'],
+          ['Avots', 'Preču atgriešanas noteikumu 2. punkts'],
           ['Atbilde', 'Jā, 14 dienu laikā.'],
         ],
-        goal: 'Uzdosim asistentam biežākos jautājumus un salīdzināsim atbildes ar atrasto dokumenta fragmentu.',
-        test: 'Kad atbildei var uzticēties un kad jājautā kolēģim?',
+        goal: 'Iedosim MI asistentam preču atgriešanas noteikumus un uzdosim dažus klientu biežākos jautājumus. Katru atbildi salīdzināsim ar asistenta atrasto noteikumu fragmentu.',
+        test: 'Kurām atbildēm var uzticēties? Kad asistentam jālūdz cilvēka palīdzība?',
         result:
-          'Pārbaudītu piemēru un dokumentu atlases un atjaunošanas plānu.',
+          'Pārbaudītu piemēru un plānu, kā atlasīt dokumentus un uzturēt tos aktuālus.',
       },
       {
         label: 'Biznesa rīks',
         starter:
-          'Vai darbu ar izklājlapām varētu aizstāt ar nelielu biznesa rīku?',
+          'Vai darbam, ko šobrīd veicam izklājlapā, varētu izveidot nelielu rīku?',
         image: 'tool',
-        sample: 'Cenu kalkulators',
+        sample: 'Piedāvājuma kalkulators',
         request:
-          '“Kopējot cenu tabulu katram piedāvājumam, regulāri sabojājam formulas.”',
+          '“Katram piedāvājumam kopējam vienu un to pašu izklājlapu. Formulas bieži pārstāj darboties.”',
         fields: [
           ['Daudzums', '50 klades'],
           ['Vienības cena', '8 €'],
-          ['Kopā', '400 € bez PVN'],
+          ['Piedāvājuma projekts', '400 € pirms nodokļiem'],
         ],
-        goal: 'Ar MI palīdzību izmēģināsim vienu cenu aprēķina formulu kalkulatorā un salīdzināsim rezultātu ar iepriekšēju piedāvājumu.',
-        test: 'Vai vajadzīgs īpašs rīks vai pietiks ar aizsargātu tabulu?',
+        goal: 'Izvēlēsimies vienu cenas aprēķina principu un ar MI palīdzību izveidosim nelielu kalkulatoru. Rezultātu salīdzināsim ar agrāku piedāvājumu.',
+        test: 'Vai īpaši izstrādāts rīks ietaupītu laiku, vai pietiktu ar aizsargātu izklājlapu?',
         result:
-          'Kalkulatora skici vai prototipu un pārbaudāmo nosacījumu sarakstu.',
+          'Kalkulatora prototipu vai skici un sarakstu ar aprēķina nosacījumiem, kas jāpārbauda, pirms komanda sāk to lietot.',
       },
       {
-        label: 'Klientu ziņas',
+        label: 'Klientu pieprasījumi',
         starter:
-          'Vai MI var palīdzēt sašķirot klientu pieprasījumus un sagatavot atbilžu melnrakstus?',
+          'Vai MI var palīdzēt sašķirot klientu pieprasījumus un sagatavot atbilžu melnrakstus pārskatīšanai?',
         image: 'requests',
-        sample: 'Pieprasījuma kopsavilkums',
+        sample: 'Pieprasījums pārskatīšanai',
         request:
-          '“Daudz laika veltām e-pastiem un trūkstošo detaļu precizēšanai.”',
+          '“Stundām lasām klientu pieprasījumus un rakstām atbildes, lai noskaidrotu trūkstošo informāciju.”',
         fields: [
-          ['Pasūtījums', '50 klades ar apdruku'],
-          ['Piedāvājums', 'Līdz piektdienai'],
-          ['Jāpajautā', 'Vai varat atsūtīt maketu?'],
+          ['Pieprasījums', '50 klades ar apdruku'],
+          ['Piedāvājuma termiņš', 'Piektdiena'],
+          ['Jautājums klientam', 'Vai varat atsūtīt maketu?'],
         ],
-        goal: 'Lūgsim MI apkopot anonimizēta e-pasta saturu, atrast trūkstošo informāciju un sagatavot atbildes melnrakstu.',
-        test: 'Ko var uzticēt MI un kas jāpārbauda pirms nosūtīšanas?',
-        result: 'Izmēģinātu darba gaitu un melnrakstu pārbaudes sarakstu.',
+        goal: 'Lūgsim MI no anonimizēta e-pasta atlasīt pasūtījuma datus, norādīt, kādas informācijas trūkst, un sagatavot atbildes melnrakstu jūsu apstiprināšanai.',
+        test: 'Kādus datus MI spēj uzticami apkopot? Kas cilvēkam jāpārbauda pirms atbildes nosūtīšanas?',
+        result:
+          'Pārbaudītu darba gaitu un kontrolsarakstu e-pasta melnrakstu pārskatīšanai.',
       },
       {
         label: 'Vietnes un lietotnes',
         starter:
           'Vai MI var palīdzēt atjaunināt manu vietni vai izveidot nelielu lietotni?',
         image: 'website',
-        sample: 'Izmaiņas vietnē',
+        sample: 'Vietnes labojums pārbaudei',
         request: '“Ikreiz, kad mainās darba laiks, jāzvana programmētājam.”',
         fields: [
           ['Uzdevums', 'Piektdienās slēgt plkst. 16'],
-          ['Lapas', 'Kontakti un rezervācijas'],
-          ['Pārbaude', 'Abu lapu priekšskatījums'],
+          ['Skartās lapas', 'Kontakti un rezervācijas'],
+          ['Pirms publicēšanas', 'Pārbaudīt abu lapu priekšskatījumus'],
         ],
-        goal: 'Lūgsim MI aģentam atrast darba laiku vietnes kodā un sagatavot labojumu. Kopā pārbaudīsim izmaiņas.',
+        goal: 'Saviem vārdiem aprakstīsim vajadzīgās izmaiņas un lūgsim programmēšanas aģentam atrast darba laiku vietnes kodā un sagatavot labojumu. Kopā pārbaudīsim izmaiņas.',
         test: 'Kādas piekļuves tiesības vajag aģentam un ko varat droši mainīt patstāvīgi?',
-        result: 'Izmaiņu pārbaudes plānu un, ja iespējams, labojuma piemēru.',
+        result:
+          'Atkārtoti izmantojamu pārbaudes plānu un, ja iespējams, labojuma piemēru, ko varēsiet apskatīt pirms publicēšanas.',
       },
     ],
     format: '60 minūtes tiešsaistē · Piedalieties viens vai kopā ar kolēģi',
-    paymentNote: 'Vienreizējs maksājums · Privāta darbnīca',
-    buy: 'Apmaksāt un rezervēt darbnīcu',
-    openingCheckout: 'Atver maksājumu lapu…',
-    ask: 'Uzdot jautājumu par darbnīcu',
+    paymentNote: 'Vienreizējs maksājums · Privāta konsultācija',
+    buy: 'Apmaksāt un rezervēt konsultāciju',
+    openingCheckout: 'Tiek atvērta maksājumu lapa…',
+    ask: 'Jautāt par MI konsultāciju',
     talk: 'Parunāsim',
-    examples: 'Ko varam paveikt?',
+    examples: 'Pie kā varam strādāt?',
     topics: [
       [
         'MI kā asistents',
-        'Salīdziniet piegādātāju piedāvājumus, apkopojiet pārskatu vai sagatavojiet atbildi klientam.',
+        'Balstoties uz jūsu sniegto informāciju, MI var salīdzināt piegādātāju cenu piedāvājumus, sagatavot pārskata kopsavilkumu vai uzrakstīt e-pasta melnrakstu klientam.',
       ],
       [
-        'MI un jūsu rīki',
-        'Atļaujiet MI meklēt informāciju atlasītos failos vai apkopot pasūtījumus no e-pastiem.',
+        'MI un jūsu darba rīki',
+        'Atļaujiet MI meklēt informāciju atlasītos failos vai sagatavot pārskatu par pasūtījumiem, izmantojot datus no jūsu e-pastiem.',
       ],
       [
         'MI kā aģents',
-        'Uzticiet aģentam vairākus soļus, piemēram, vietnes labošanu un priekšskatījuma sagatavošanu.',
+        'Lūdziet aģentam izplānot un veikt vairākas darbības, piemēram, atjaunināt vietni un sagatavot priekšskatījumu, lai jūs varētu pārbaudīt izmaiņas.',
       ],
     ],
     stages: [
@@ -327,45 +329,45 @@ export const workshopCopy = {
       ],
       [
         'Plāns',
-        'Iezīmēsim darba gaitu, salīdzināsim izmaksas un ierobežojumus un izvēlēsimies, ko vērts izmēģināt vispirms.',
+        'Izplānosim darbu, izvērtēsim izmaksas, ieguvumus un trūkumus. Izvēlēsimies vienkāršāko izmēģinājumu, kas palīdzēs atbildēt uz jūsu jautājumu.',
       ],
       [
         'Izmēģinājums',
-        'Kopā strādāsim ar vienu piemēru. Redzēsiet, kas izdodas, ko vajag pārbaudīt un kā turpināt patstāvīgi.',
+        'Kopā izmēģināsim vienu piemēru. Redzēsiet, kas darbojas, kas vēl jāpārbauda un ko darīt tālāk.',
       ],
     ],
     process: 'Ko paveiksim stundas laikā',
     takeaway: 'Kas varētu mainīties jūsu darbā?',
-    examplePlan: 'Darbnīcas plānu piemēri',
+    examplePlan: 'Konsultācijas plānu piemēri',
     firstStep: 'Ko varam izmēģināt',
     check: 'Par ko jāizlemj',
-    exploreTopics: 'Idejas darbnīcai',
+    exploreTopics: 'Iepazīstiet MI konsultāciju',
     footerLead: 'Ar ko sākt',
-    footerHeading: 'Ko vēlaties',
-    footerHighlight: 'izmēģināt?',
+    footerHeading: 'Ko jūs vēlētos',
+    footerHighlight: 'paveikt?',
     footerBody:
-      'Pastāstiet, kuru ikdienas darbu vēlaties atvieglot. Darbnīcas asistents palīdzēs izvēlēties mērķi, ko var sasniegt vienā stundā.',
+      'Pastāstiet par ideju, uzņēmuma izaicinājumu vai kaut ko, ko vēlaties uzlabot. Kopā izpētīsim MI iespējas un izvēlēsimies piemērotāko nākamo soli.',
     footerAction: 'Pārrunāt savu ideju',
-    help: 'Ar ko kopā strādāsiet',
-    services: 'Pakalpojumi (angliski)',
+    help: 'Ar ko jūs strādāsiet',
+    services: 'Ko varu palīdzēt izveidot (angliski)',
     work: 'Darbu izlase (angliski)',
     helpBody:
-      'Esmu Rūdolfs. Jau 15 gadus izstrādāju programmatūru, sākot ar mobilo maksājumu lietotnēm un beidzot ar pasūtījumu pārvaldības un grāmatvedības rīkiem.',
+      'Esmu Rūdolfs Puķītis. Vairāk nekā 15 gadus izstrādāju programmatūru, sākot ar mobilo maksājumu lietotnēm un beidzot ar rīkiem, ko komandas izmanto pasūtījumu pārvaldībai un grāmatvedībai.',
     background:
-      'Kopš 2024. gada programmēšanā izmantoju MI aģentus. Šī pieredze palīdz izvērtēt, ko var izmēģināt vienā pēcpusdienā, kam vajadzīga rūpīga izstrāde un kad pietiek ar jau esošu rīku.',
+      'Uzņēmumu programmatūrā integrēju MI, bet savā ikdienas darbā izmantoju programmēšanas aģentus. Varam kopā izveidot jūsu pirmo darba plūsmu ar MI vai padziļināti izpētīt aģentu piekļuves tiesības, MCP integrācijas un programmatūras izvietošanu.',
     faqTitle: 'Pirms rezervācijas',
     questions: [
       [
-        'Ko sagatavot darbnīcai?',
+        'Ko sagatavot konsultācijai?',
         'Izvēlieties vienu reālu problēmu vai ideju, ko vēlaties izpētīt. Pietiks ar īsu aprakstu. Var noderēt arī anonimizēts e-pasts, tabula vai skice.',
       ],
       [
         'Vai jāprot programmēt?',
-        'Nē. Varam kopā izpētīt darba gaitu un salīdzināt rīkus. Ja jau programmējat, varam apspriest sistēmas arhitektūru vai izmēģināt MI aģentu kādā projekta daļā.',
+        'Nē. Varam kopā izpētīt darba gaitu un salīdzināt rīkus. Ja jau programmējat, varam apspriest sistēmas arhitektūru vai izmēģināt programmēšanas aģentu kādā jūsu projekta daļā.',
       ],
       [
-        'Ko iegūšu darbnīcā?',
-        'Saņemsiet plānu vienas lapas apjomā ar nākamo soli un veidu, kā pārbaudīt rezultātu. Atkarībā no mērķa varam arī ieskicēt darba gaitu, salīdzināt rīkus vai izmēģināt prototipu.',
+        'Ko iegūšu konsultācijā?',
+        'Saņemsiet rīcības plānu vienā lappusē ar mūsu secinājumiem, nākamo soli un ieteikumu, kā pārbaudīt rezultātu. Stundas laikā varam arī izmēģināt prototipu. Ja vēlēsieties izstrādāt gatavu sistēmu, tas būs atsevišķs projekts.',
       ],
       [
         'Vai varu piedalīties kopā ar kolēģi?',
@@ -373,7 +375,7 @@ export const workshopCopy = {
       ],
       [
         'Kad varam tikties?',
-        'Pēc vienreizēja maksājuma ar karti apstiprinājuma lapā atveriet privāto Cal.com saiti. Izvēlieties laiku vismaz 24 stundas iepriekš un aprakstiet savu mērķi. Kad apstiprināšu rezervāciju, Cal.com nosūtīs ielūgumu e-pastā. Darbnīca var notikt latviešu vai angļu valodā.',
+        'Samaksājiet ar karti vienā maksājumā. Maksājuma apstiprinājuma lapā atveriet privāto Cal.com saiti. Izvēlieties laiku vismaz 24 stundas iepriekš un aprakstiet savu mērķi. Kad apstiprināšu rezervāciju, Cal.com nosūtīs ielūgumu e-pastā. Konsultācija var notikt latviešu vai angļu valodā.',
       ],
     ],
     paid: 'Maksājuma statuss',
@@ -385,17 +387,17 @@ export const workshopCopy = {
     pending: 'Gaidām maksājuma apstiprinājumu no Stripe.',
     received: 'Tiek sagatavota rezervācijas saite.',
     bookingReady:
-      'Izvēlieties laiku vietnē Cal.com. Varat uzaicināt vienu kolēģi. Kad apstiprināšu rezervāciju, Cal.com nosūtīs ielūgumu e-pastā.',
-    bookWorkshop: 'Izvēlēties laiku',
+      'Piesakiet vēlamo konsultācijas laiku vietnē Cal.com. Varat uzaicināt vienu kolēģi. Kad apstiprināšu jūsu pieteikumu, Cal.com nosūtīs ielūgumu e-pastā.',
+    bookWorkshop: 'Izvēlēties konsultācijas laiku',
     bookingReview:
       'Maksājums ir saņemts, bet neizdevās sagatavot rezervācijas saiti. Rakstiet man e-pastā, lai vienotos par laiku.',
     bookingLost:
-      'Šajā pārlūkā neizdevās pārbaudīt maksājumu. Ja jau samaksājāt, rakstiet man, pirms mēģināt vēlreiz.',
+      'Šajā pārlūkā neizdevās pārbaudīt maksājumu. Ja jau samaksājāt, pirms atkārtota mēģinājuma rakstiet man e-pastā.',
     bookingRefunded:
-      'Maksājums ir atmaksāts. Ja jau rezervējāt darbnīcas laiku, sazinieties ar mani par rezervāciju.',
-    bookingReference: 'Rezervācijas atsauces numurs',
-    bookingSupport: 'Rakstīt Rudolfam',
-    unavailable: 'Maksājumi pašlaik nav pieejami. Lūdzu, mēģiniet vēlāk.',
+      'Maksājums ir atmaksāts. Ja jau rezervējāt konsultācijas laiku, sazinieties ar mani par rezervāciju.',
+    bookingReference: 'Rezervācijas atsauces kods',
+    bookingSupport: 'Rakstīt Rūdolfam',
+    unavailable: 'Apmaksa pašlaik nav pieejama. Lūdzu, mēģiniet vēlāk.',
   },
 } as const
 

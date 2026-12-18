@@ -1,3 +1,4 @@
+import { useLatvian } from '@/lib/use-latvian'
 import { Link } from '@tanstack/react-router'
 
 // Use the original paths inline so a theme change repaints the wordmark
@@ -27,8 +28,13 @@ export function BrandLogo() {
 }
 
 export function BrandLink() {
+  const lv = useLatvian()
   return (
-    <Link to="/" className="brand-link" aria-label="Quantum Digital home">
+    <Link
+      to="/"
+      className="brand-link"
+      aria-label={lv ? 'Quantum Digital sākumlapa' : 'Quantum Digital home'}
+    >
       <BrandLogo />
     </Link>
   )

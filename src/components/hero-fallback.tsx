@@ -1,10 +1,12 @@
+import { useLatvian } from '@/lib/use-latvian'
 export function HeroFallback() {
+  const lv = useLatvian()
   return (
     <div
       className="hero-visual hero-visual--static"
       data-hero-fallback="true"
       role="img"
-      aria-label="Quantum Digital Q symbol"
+      aria-label={lv ? 'Quantum Digital Q simbols' : 'Quantum Digital Q symbol'}
     >
       <svg
         className="hero-visual__svg"

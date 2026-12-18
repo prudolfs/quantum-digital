@@ -57,7 +57,7 @@ export function MobileMenu({
   if (!enhanced)
     return fallback ? (
       <details className="mobile-navigation-fallback">
-        <summary>Menu</summary>
+        <summary>{locale === 'lv' ? 'Izvēlne' : 'Menu'}</summary>
         <nav aria-label={label}>{fallback}</nav>
       </details>
     ) : null
@@ -80,7 +80,7 @@ export function MobileMenu({
           ref={dialog}
           id="mobile-navigation"
           className="mobile-menu-dialog"
-          aria-label="Mobile navigation"
+          aria-label={locale === 'lv' ? 'Mobilā izvēlne' : 'Mobile navigation'}
           onKeyDown={(event) => {
             if (event.key !== 'Tab') return
             const controls = event.currentTarget.querySelectorAll<HTMLElement>(

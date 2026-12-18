@@ -1,3 +1,4 @@
+import { useLatvian } from '@/lib/use-latvian'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link, useRouterState } from '@tanstack/react-router'
 import { X } from 'lucide-react'
@@ -16,6 +17,7 @@ import {
 } from '@/lib/analytics-consent'
 
 export function AnalyticsPreferencesButton() {
+  const lv = useLatvian()
   if (!analyticsConfigured) return null
   return (
     <button
@@ -29,7 +31,7 @@ export function AnalyticsPreferencesButton() {
         )
       }
     >
-      Cookie preferences
+      {lv ? 'Sīkdatņu iestatījumi' : 'Cookie preferences'}
     </button>
   )
 }
@@ -39,6 +41,7 @@ export function SiteAnalytics() {
   const pathname = useRouterState({
     select: (state) => state.location.pathname,
   })
+  const lv = pathname.startsWith('/lv/')
   const consent = useSyncExternalStore(
     subscribeAnalyticsConsent,
     getAnalyticsConsent,
@@ -83,7 +86,11 @@ export function SiteAnalytics() {
     setAnalyticsConsent(choice)
     close()
   }
-  if (!analyticsConfigured || consent === null || !analyticsPath(pathname))
+  if (
+    !analyticsConfigured ||
+    consent === null ||
+    (!preferencesOpen && !analyticsPath(pathname))
+  )
     return null
   const available = analyticsAllowed()
   if (!preferencesOpen && (dismissed || consent !== 'unknown' || !available))
@@ -100,28 +107,39 @@ export function SiteAnalytics() {
       }}
     >
       <div className="analytics-consent-header">
-        <h2 id="analytics-consent-title">Analytics cookies</h2>
+        <h2 id="analytics-consent-title">
+          {lv ? 'Analītikas sīkdatnes' : 'Analytics cookies'}
+        </h2>
         <Button
           type="button"
           size="icon"
           variant="ghost"
-          aria-label="Close cookie preferences"
+          aria-label={
+            lv ? 'Aizvērt sīkdatņu iestatījumus' : 'Close cookie preferences'
+          }
           onClick={close}
         >
           <X aria-hidden="true" />
         </Button>
       </div>
       <p>
-        Allow cookies for website analytics and error reporting, including
-        visitor locations, referral sources, and inquiry steps.{' '}
-        <Link to="/privacy">Privacy details</Link>
+        {lv
+          ? 'Atļaut sīkdatnes vietnes lietojuma analīzei un kļūdu ziņošanai. Tas ietver datus par apmeklētāju atrašanās vietu, apmeklējuma avotu un pieprasījuma iesniegšanas soļiem.'
+          : 'Allow cookies for website analytics and error reporting, including visitor locations, referral sources, and inquiry steps.'}{' '}
+        <Link to="/privacy">
+          {lv ? 'Privātuma politika (angliski)' : 'Privacy details'}
+        </Link>
       </p>
       {!available ? (
-        <p>Your browser privacy settings currently disable analytics.</p>
+        <p>
+          {lv
+            ? 'Jūsu pārlūka privātuma iestatījumi neļauj vākt analītikas datus.'
+            : 'Your browser privacy settings currently disable analytics.'}
+        </p>
       ) : null}
       <div className="analytics-consent-actions">
         <Button size="sm" variant="outline" onClick={() => choose('rejected')}>
-          Reject analytics
+          {lv ? 'Noraidīt analītiku' : 'Reject analytics'}
         </Button>
         <Button
           size="sm"
@@ -129,7 +147,7 @@ export function SiteAnalytics() {
           disabled={!available}
           onClick={() => choose('accepted')}
         >
-          Accept analytics
+          {lv ? 'Atļaut analītiku' : 'Accept analytics'}
         </Button>
       </div>
     </section>

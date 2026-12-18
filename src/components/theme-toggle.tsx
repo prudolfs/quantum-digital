@@ -1,3 +1,4 @@
+import { useLatvian } from '@/lib/use-latvian'
 import { Moon, Sun } from 'lucide-react'
 import { useSyncExternalStore } from 'react'
 import { Button } from '@/components/ui/button'
@@ -29,10 +30,15 @@ export function useLightTheme() {
 }
 
 export function ThemeToggle() {
+  const lv = useLatvian()
   const light = useLightTheme()
   const next = light ? 'dark' : 'light'
   const Icon = light ? Moon : Sun
-  const label = `Switch to ${next} mode`
+  const label = lv
+    ? light
+      ? 'Ieslēgt tumšo režīmu'
+      : 'Ieslēgt gaišo režīmu'
+    : `Switch to ${next} mode`
 
   function toggle() {
     document.documentElement.dataset.theme = next
@@ -56,7 +62,15 @@ export function ThemeToggle() {
       title={label}
       onClick={toggle}
     >
-      <span>{light ? 'Dark mode' : 'Light mode'}</span>
+      <span>
+        {lv
+          ? light
+            ? 'Tumšais režīms'
+            : 'Gaišais režīms'
+          : light
+            ? 'Dark mode'
+            : 'Light mode'}
+      </span>
       <Icon aria-hidden="true" />
     </Button>
   )

@@ -25,7 +25,12 @@ test('workshop pages link their localized equivalents and chats', async ({
     'content',
     /social-lv\.png$/,
   )
-  await page.getByRole('link', { name: 'Uzdot jautājumu par darbnīcu' }).click()
+  const bio = page.locator('.workshop-services')
+  await expect(bio).toContainText('Rūdolfs Puķītis')
+  await expect(bio).toContainText('MCP integrācijas')
+  await page.getByText('Ko iegūšu konsultācijā?').click()
+  await expect(page.getByText(/tas būs atsevišķs projekts/)).toBeVisible()
+  await page.getByRole('link', { name: 'Jautāt par MI konsultāciju' }).click()
   await expect(page).toHaveURL(/\/lv\/chat\?service=ai-guidance$/)
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('lang', 'lv')

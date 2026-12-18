@@ -1,3 +1,4 @@
+import { useLatvian } from '@/lib/use-latvian'
 import { workshopBookingPaths, workshopPaths } from '../../shared/workshop'
 import { BrandLink } from '@/components/brand-link'
 import { AnalyticsPreferencesButton } from '@/components/site-analytics'
@@ -13,6 +14,7 @@ import {
 import { profileLinks } from '@/content/site'
 
 export function SiteLayout({ children }: { children: ReactNode }) {
+  const lv = useLatvian()
   const isAdmin = useLocation({
     select: (location) =>
       location.pathname === '/admin' ||
@@ -34,7 +36,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <div className={`site-frame${isHome ? ' site-frame--home' : ''}`}>
       <a className="skip-link" href="#main-content">
-        Skip to content
+        {lv ? 'Pāriet uz saturu' : 'Skip to content'}
       </a>
       <SiteHeader />
       <main
@@ -53,7 +55,11 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <footer className="site-footer">
         <div className="footer-content section-shell">
           <p>© {new Date().getFullYear()} Quantum Digital.</p>
-          <p className="footer-description">Product Engineering & Applied AI</p>
+          <p className="footer-description">
+            {lv
+              ? 'Produktu izstrāde un MI lietojums'
+              : 'Product Engineering & Applied AI'}
+          </p>
           <div className="footer-links">
             <div className="footer-profiles">
               {profileLinks.map(({ label, url }) => (
@@ -67,7 +73,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               ))}
             </div>
             <div className="footer-policies">
-              <Link to="/privacy">Privacy</Link>
+              <Link to="/privacy">
+                {lv ? 'Privātums (angliski)' : 'Privacy'}
+              </Link>
               <AnalyticsPreferencesButton />
             </div>
           </div>

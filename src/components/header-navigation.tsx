@@ -8,8 +8,9 @@ import { ActionIcon } from '@/components/action-icon'
 
 function NavigationLinks({ fallback = false }: { fallback?: boolean }) {
   const path = useLocation({ select: ({ pathname }) => pathname })
+  const locale = workshopLocale(path)
+  const lv = locale === 'lv'
   if ((Object.values(workshopPaths) as string[]).includes(path)) {
-    const locale = workshopLocale(path)
     return (
       <>
         <div
@@ -44,21 +45,25 @@ function NavigationLinks({ fallback = false }: { fallback?: boolean }) {
         activeOptions={{ exact: true }}
         activeProps={{ 'aria-current': 'page' }}
       >
-        Home
+        {lv ? 'Sākums' : 'Home'}
       </Link>
       <Link to="/about" activeProps={{ 'aria-current': 'page' }}>
-        About
+        {lv ? 'Par mani' : 'About'}
       </Link>
       <Link to="/" hash="work">
-        Work
+        {lv ? 'Darbi' : 'Work'}
       </Link>
       <Link to="/" hash="services">
-        Services
+        {lv ? 'Pakalpojumi' : 'Services'}
       </Link>
       {!fallback && <ThemeToggle />}
-      <Link className="nav-conversation" to="/chat">
-        Let’s talk <ActionIcon icon={MessageSquare} />
-      </Link>
+      {lv ? (
+        <WorkshopChatLink className="nav-conversation" locale={locale} />
+      ) : (
+        <Link className="nav-conversation" to="/chat">
+          Let’s talk <ActionIcon icon={MessageSquare} />
+        </Link>
+      )}
     </>
   )
 }
@@ -67,12 +72,17 @@ export function HeaderNavigation() {
   const locale = useLocation({
     select: ({ pathname }) => workshopLocale(pathname),
   })
+  const label = locale === 'lv' ? 'Galvenā izvēlne' : 'Main navigation'
   return (
     <>
-      <nav className="desktop-navigation" aria-label="Main navigation">
+      <nav className="desktop-navigation" aria-label={label}>
         <NavigationLinks />
       </nav>
-      <MobileMenu locale={locale} fallback={<NavigationLinks fallback />}>
+      <MobileMenu
+        label={label}
+        locale={locale}
+        fallback={<NavigationLinks fallback />}
+      >
         <NavigationLinks />
       </MobileMenu>
     </>
