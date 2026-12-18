@@ -225,7 +225,10 @@ function HomePage() {
               loading="lazy"
             />
             {/* The illustration starts 206px into the 960px canvas. */}
-            <Link className="text-link ms-[21.46%]" to="/services/ai-guidance">
+            <Link
+              className="text-link min-[701px]:ms-[21.46%]"
+              to="/services/ai-guidance"
+            >
               Explore AI Guidance <ActionIcon icon={ArrowRight} />
             </Link>
           </div>

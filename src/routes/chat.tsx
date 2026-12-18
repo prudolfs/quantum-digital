@@ -1,4 +1,5 @@
 import {
+  legacyWorkshopSlug,
   workshopCopy,
   workshopPaths,
   workshopSlug,
@@ -13,7 +14,7 @@ import {
 import { BrandLink } from '@/components/brand-link'
 import { ChatReveal } from '@/components/chat-reveal'
 import { publicWorkRecord } from '../../shared/work-disclosure'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute, Link, redirect } from '@tanstack/react-router'
 import {
   ArrowUp,
   CalendarDays,
@@ -40,6 +41,8 @@ import {
   preparedInquirySchema,
 } from '@/components/inquiry-review'
 import { pageHead } from '@/lib/seo'
+import { WorkshopCheckoutForm } from '@/components/workshop-checkout-form'
+import { loadWorkshopCheckout } from '@/lib/workshop-loader'
 import { loadPublishedContent } from '@/server/content'
 import { ChatText, ChatReference } from '@/components/chat-references'
 import {
@@ -77,21 +80,35 @@ export function validateChatSearch(search: Record<string, unknown>): {
     : {}
 }
 
-export async function loadChatPage() {
-  const [content, pilot] = await Promise.all([
+export async function loadChatPage(workshop = false) {
+  const [content, pilot, checkout] = await Promise.all([
     loadPublishedContent(),
     loadMcpPilot(),
+    workshop ? loadWorkshopCheckout() : null,
   ])
   return {
     ...content,
+    checkout,
     mcpEnabled: pilot.enabled,
     webMcpEnabled: pilot.webEnabled,
   }
 }
 
+export function redirectLegacyWorkshopChat(
+  to: '/chat' | '/lv/chat',
+  service?: string,
+) {
+  if (service === legacyWorkshopSlug) {
+    throw redirect({ to, search: { service: workshopSlug }, replace: true })
+  }
+}
+
 export const Route = createFileRoute('/chat')({
+  beforeLoad: ({ search }) =>
+    redirectLegacyWorkshopChat('/chat', search.service),
   validateSearch: validateChatSearch,
-  loader: () => loadChatPage(),
+  loaderDeps: ({ search }) => ({ workshop: search.service === workshopSlug }),
+  loader: ({ deps }) => loadChatPage(deps.workshop),
   head: () =>
     pageHead(
       'Let’s talk | Quantum Digital',
@@ -123,6 +140,7 @@ export function ChatScreen({
   const reducedMotion = useReducedMotion()
   const {
     caseStudies,
+    checkout,
     services,
     mcpEnabled,
     webMcpEnabled,
@@ -449,11 +467,10 @@ export function ChatScreen({
   }
   const headerActions = (
     <>
-      {workshop ? (
-        <Link className="text-link" to={workshopPaths[locale]}>
-          {copy.buy} <ActionIcon icon={CalendarDays} />
-        </Link>
-      ) : (
+      {workshop && checkout && (
+        <WorkshopCheckoutForm checkout={checkout} locale={locale} compact />
+      )}
+      {!workshop && (
         <button
           className="chat-header-action chat-header-action--contact"
           type="button"
@@ -546,6 +563,13 @@ export function ChatScreen({
                   <p className="eyebrow">{copy.lead}</p>
                   <h1 className="marketing-title">{copy.ask}</h1>
                   <p className="body-copy">{copy.description}</p>
+                  <p className="chat-privacy">
+                    <Link to={workshopPaths[locale]}>
+                      {lv
+                        ? 'Konsultācijas informācija un cena'
+                        : 'Session details and pricing'}
+                    </Link>
+                  </p>
                 </>
               ) : (
                 <>
@@ -829,7 +853,7 @@ export function ChatScreen({
                 transition={{ duration: 0.24, ease: 'easeOut' }}
               >
                 {(workshop
-                  ? copy.topics.map(([title]) => title)
+                  ? copy.plans.map(({ starter }) => starter)
                   : starterPrompts
                 ).map((prompt) => (
                   <button
@@ -919,9 +943,11 @@ export function ChatScreen({
                 ? lv
                   ? 'Savienojas…'
                   : 'Connecting…'
-                : lv
-                  ? 'Pastāstiet, ko vēlaties izveidot…'
-                  : 'Tell me what you’re working on…'
+                : workshop
+                  ? lv
+                    ? 'Kādā darbā jums noderētu MI palīdzība?'
+                    : 'What would you like AI to help with?'
+                  : 'What would you like to build or improve?'
             }
             maxLength={chatLimits.inputCharacters}
             rows={1}

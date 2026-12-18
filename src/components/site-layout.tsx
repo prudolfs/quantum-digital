@@ -29,41 +29,13 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       location.pathname === '/about' ||
       location.pathname === workshopPaths.lv,
   })
-  const { scrollY } = useScroll()
-  const reducedMotion = useReducedMotion()
-  const [scrolled, setScrolled] = useState(false)
-  const [hovered, setHovered] = useState(false)
-  useMotionValueEvent(scrollY, 'change', (position) =>
-    setScrolled(position > 0),
-  )
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setScrolled(window.scrollY > 0))
-    return () => cancelAnimationFrame(frame)
-  }, [])
   if (isAdmin) return children
-  const showHeaderBackground = scrolled || hovered
   return (
     <div className={`site-frame${isHome ? ' site-frame--home' : ''}`}>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <header className="site-header section-shell">
-        <motion.div
-          className="navigation-surface"
-          onHoverStart={() => setHovered(true)}
-          onHoverEnd={() => setHovered(false)}
-        >
-          <motion.div
-            className="navigation-background"
-            aria-hidden="true"
-            initial={false}
-            animate={{ opacity: showHeaderBackground ? 1 : 0 }}
-            transition={{ duration: reducedMotion ? 0 : 0.25, ease: 'easeOut' }}
-          />
-          <BrandLink />
-          <HeaderNavigation />
-        </motion.div>
-      </header>
+      <SiteHeader />
       <main
         id="main-content"
         tabIndex={-1}
@@ -101,5 +73,39 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         </div>
       </footer>
     </div>
+  )
+}
+
+function SiteHeader() {
+  const { scrollY } = useScroll()
+  const reducedMotion = useReducedMotion()
+  const [scrolled, setScrolled] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  useMotionValueEvent(scrollY, 'change', (position) =>
+    setScrolled(position > 0),
+  )
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setScrolled(window.scrollY > 0))
+    return () => cancelAnimationFrame(frame)
+  }, [])
+  const showHeaderBackground = scrolled || hovered
+  return (
+    <header className="site-header section-shell">
+      <motion.div
+        className="navigation-surface"
+        onHoverStart={() => setHovered(true)}
+        onHoverEnd={() => setHovered(false)}
+      >
+        <motion.div
+          className="navigation-background"
+          aria-hidden="true"
+          initial={false}
+          animate={{ opacity: showHeaderBackground ? 1 : 0 }}
+          transition={{ duration: reducedMotion ? 0 : 0.25, ease: 'easeOut' }}
+        />
+        <BrandLink />
+        <HeaderNavigation />
+      </motion.div>
+    </header>
   )
 }

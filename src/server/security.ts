@@ -1,3 +1,4 @@
+import { workshopCheckoutOrigin } from '../../shared/workshop'
 import { env } from 'cloudflare:workers'
 import { publicEnv } from '@/env'
 import {
@@ -137,7 +138,8 @@ export function securityHeaders(response: Response, production: boolean) {
         "base-uri 'self'",
         "object-src 'none'",
         "frame-ancestors 'none'",
-        "form-action 'self'",
+        // The same-origin checkout form redirects to Stripe’s hosted page.
+        `form-action 'self' ${workshopCheckoutOrigin}`,
         "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data: blob:",

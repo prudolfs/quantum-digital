@@ -15,7 +15,10 @@ test('dark by default, light on request, shared across pages and chat', async ({
   if (isMobile) await page.getByRole('button', { name: 'Open menu' }).click()
   await page.getByRole('button', { name: 'Switch to light mode' }).click()
   await expect(root).toHaveCSS('background-color', 'rgb(255, 255, 255)')
-  if (isMobile) await page.getByRole('button', { name: 'Close menu' }).click()
+  if (isMobile) {
+    await expect(page.locator('.mobile-menu-dialog')).toBeHidden()
+    await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused()
+  }
   await page.reload()
   await expect(root).toHaveAttribute('data-theme', 'light')
   await expect(page.locator('.work-card-art').first()).toHaveCSS(
@@ -59,7 +62,10 @@ test('dark by default, light on request, shared across pages and chat', async ({
   await page.goto('/chat')
   await openChatMenu(page)
   await page.getByRole('button', { name: 'Switch to dark mode' }).click()
-  if (isMobile) await expect(page.locator('.mobile-menu-dialog')).toBeVisible()
+  if (isMobile) {
+    await expect(page.locator('.mobile-menu-dialog')).toBeHidden()
+    await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused()
+  }
   await expect(root).toHaveCSS('background-color', 'rgb(3, 8, 18)')
   await page.reload()
   await openChatMenu(page)
@@ -82,8 +88,11 @@ test('wordmarks follow site theme changes and reloads independently of device ap
   ] as const) {
     if (isMobile) await page.getByRole('button', { name: 'Open menu' }).click()
     await page.getByRole('button', { name: `Switch to ${mode} mode` }).click()
-    if (isMobile)
+    if (isMobile) {
+      await expect(page.locator('.mobile-menu-dialog')).toBeHidden()
+      await page.getByRole('button', { name: 'Open menu' }).click()
       await expect(menu.locator('path').last()).toHaveCSS('fill', fill)
+    }
     await expect(header.locator('path').last()).toHaveCSS('fill', fill)
     await page.reload()
     await expect(header.locator('path').last()).toHaveCSS('fill', fill)

@@ -1,4 +1,6 @@
-export const workshopSlug = 'diy-consulting'
+export const workshopCheckoutOrigin = 'https://checkout.stripe.com'
+export const workshopSlug = 'ai-guidance'
+export const legacyWorkshopSlug = 'diy-consulting'
 export const workshopPrice = 14900
 export const workshopRegionalPrice = 11920
 export type WorkshopLocale = 'en' | 'lv'
@@ -34,6 +36,7 @@ export const workshopCopy = {
     plans: [
       {
         label: 'AI assistant',
+        starter: 'Could an AI assistant answer questions from our documents?',
         image: 'assistant',
         sample: 'An answer with a source',
         request:
@@ -50,6 +53,8 @@ export const workshopCopy = {
       },
       {
         label: 'Business tool',
+        starter:
+          'Could we turn a spreadsheet workflow into a small business tool?',
         image: 'tool',
         sample: 'A quote calculator',
         request:
@@ -66,6 +71,8 @@ export const workshopCopy = {
       },
       {
         label: 'Customer requests',
+        starter:
+          'Could AI help sort customer requests and draft replies for review?',
         image: 'requests',
         sample: 'A request ready for review',
         request:
@@ -82,6 +89,7 @@ export const workshopCopy = {
       },
       {
         label: 'Website & apps',
+        starter: 'Could AI help me update my website or build a small app?',
         image: 'website',
         sample: 'A website change to review',
         request:
@@ -209,6 +217,8 @@ export const workshopCopy = {
     plans: [
       {
         label: 'MI asistents',
+        starter:
+          'Vai MI asistents var atbildēt uz jautājumiem, izmantojot mūsu dokumentus?',
         image: 'assistant',
         sample: 'Atbilde ar atsauci',
         request:
@@ -225,6 +235,8 @@ export const workshopCopy = {
       },
       {
         label: 'Biznesa rīks',
+        starter:
+          'Vai darbu ar izklājlapām varētu aizstāt ar nelielu biznesa rīku?',
         image: 'tool',
         sample: 'Cenu kalkulators',
         request:
@@ -241,6 +253,8 @@ export const workshopCopy = {
       },
       {
         label: 'Klientu ziņas',
+        starter:
+          'Vai MI var palīdzēt sašķirot klientu pieprasījumus un sagatavot atbilžu melnrakstus?',
         image: 'requests',
         sample: 'Pieprasījuma kopsavilkums',
         request:
@@ -256,6 +270,8 @@ export const workshopCopy = {
       },
       {
         label: 'Vietnes un lietotnes',
+        starter:
+          'Vai MI var palīdzēt atjaunināt manu vietni vai izveidot nelielu lietotni?',
         image: 'website',
         sample: 'Izmaiņas vietnē',
         request: '“Ikreiz, kad mainās darba laiks, jāzvana programmētājam.”',

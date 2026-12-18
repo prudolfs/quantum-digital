@@ -1477,15 +1477,6 @@ nav {
     flex-direction: column;
     align-items: stretch;
   }
-  .qd-button:has(> .action-icon) {
-    display: inline-grid;
-    grid-template-columns: 36px minmax(0, 1fr) 36px;
-    justify-content: stretch;
-    text-align: center;
-  }
-  .qd-button:has(> .action-icon)::before {
-    content: '';
-  }
   .hero-art {
     padding-top: 20px;
   }
@@ -2954,6 +2945,22 @@ nav {
   }
 }
 @media (max-width: 700px) {
+  /* Standalone page actions share the same alignment as the hero buttons. */
+  :is(.qd-button, a.text-link:not(.service-detail-link)):has(> .action-icon) {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
+    justify-content: stretch;
+    text-align: center;
+  }
+  :is(.qd-button, a.text-link:not(.service-detail-link)):has(
+      > .action-icon
+    )::before {
+    content: '';
+  }
+  a.text-link.work-action:has(> .action-icon) {
+    padding-block: 4px;
+  }
   .service-page .work-hero h1 {
     font-size: clamp(2rem, 10.1vw, 3rem);
   }
@@ -2971,17 +2978,6 @@ nav {
   }
   .work-actions {
     gap: 12px;
-  }
-  .work-actions .work-action {
-    width: 100%;
-    justify-content: center;
-    position: relative;
-    padding: 8px 44px;
-    text-align: center;
-  }
-  .work-actions .action-icon {
-    position: absolute;
-    right: 0;
   }
   .work-facts {
     grid-template-columns: 1fr;
@@ -3178,17 +3174,6 @@ nav {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
-  .about-practice-grid .work-action {
-    width: 100%;
-    position: relative;
-    justify-content: center;
-    padding: 8px 44px;
-    text-align: center;
-  }
-  .about-practice-grid .action-icon {
-    position: absolute;
-    right: 0;
-  }
 }
 
 .analytics-preferences-link {
@@ -3357,6 +3342,15 @@ nav {
   padding: 6px 0;
   border: 0;
   font: inherit;
+}
+.mobile-menu-panel .chat-header-action {
+  width: 100%;
+  white-space: normal;
+  text-align: start;
+}
+.mobile-menu-panel :is(.chat-header-action, .chat-restart) > .action-icon {
+  margin-inline-start: auto;
+  transform-origin: right center;
 }
 .mobile-menu-panel .theme-toggle {
   border-radius: 0;
@@ -3753,7 +3747,7 @@ nav {
   color: var(--color-muted);
 }
 .workshop-languages a[aria-current='page'] {
-  color: var(--color-ice);
+  color: var(--color-brand);
   text-decoration: underline;
   text-underline-offset: 0.3em;
 }
@@ -3768,9 +3762,6 @@ nav {
   }
 }
 @media (max-width: 639px) {
-  .workshop-page .hero-actions button {
-    width: 100%;
-  }
   .workshop-sample dl > div {
     flex-wrap: wrap;
     gap: 4px 12px;

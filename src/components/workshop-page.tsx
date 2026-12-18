@@ -3,7 +3,6 @@ import { FaqItem } from '@/components/faq-item'
 import { Link } from '@tanstack/react-router'
 import {
   ArrowRight,
-  CalendarDays,
   MessageSquare,
   Bot,
   Search,
@@ -16,7 +15,12 @@ import { HeroArt, HeroEmphasis, useHeroMotion } from '@/components/hero'
 import { ActionIcon } from '@/components/action-icon'
 import { ConversationSection } from '@/components/conversation-section'
 import { Card, CardHeader, CardContent } from '@/components/ui/card'
-import { Button, buttonVariants } from '@/components/ui/button'
+import {
+  WorkshopCheckoutForm,
+  formatWorkshopPrice,
+  type WorkshopCheckout,
+} from '@/components/workshop-checkout-form'
+import { buttonVariants } from '@/components/ui/button'
 import {
   workshopChatPaths,
   workshopCopy,
@@ -48,19 +52,13 @@ export function WorkshopPage({
   checkout,
 }: {
   locale: WorkshopLocale
-  checkout: { enabled: boolean; amount: number }
+  checkout: WorkshopCheckout
 }) {
   const copy = workshopCopy[locale]
   const { root, enhance, reveal, copyReady } = useHeroMotion(
     copy.highlight.length,
   )
   const discount = Math.round((1 - checkout.amount / workshopPrice) * 100)
-  const formatPrice = (amount: number) =>
-    new Intl.NumberFormat(locale, {
-      style: 'currency',
-      currency: 'EUR',
-      minimumFractionDigits: amount % 100 === 0 ? 0 : 2,
-    }).format(amount / 100)
   const topicIcons = [Search, Workflow, Bot]
   return (
     <article className="work-story workshop-page">
@@ -84,36 +82,21 @@ export function WorkshopPage({
             </p>
             <div className="workshop-offer">
               <p className="workshop-price">
-                <strong>{formatPrice(checkout.amount)}</strong>{' '}
+                <strong>{formatWorkshopPrice(checkout.amount, locale)}</strong>{' '}
                 {locale === 'lv' ? 'par uzņēmumu' : 'per business'}
               </p>
               {discount > 0 ? (
                 <p className="workshop-discount">
                   <Globe2 size={16} aria-hidden="true" />
                   {copy.discount} −{discount}%
-                  <s>{formatPrice(workshopPrice)}</s>
+                  <s>{formatWorkshopPrice(workshopPrice, locale)}</s>
                 </p>
               ) : (
                 <p className="chat-note">{copy.paymentNote}</p>
               )}
             </div>
             <div className="action-row hero-actions">
-              <form action="/api/workshop-checkout" method="post">
-                <input type="hidden" name="locale" value={locale} />
-                <input
-                  type="hidden"
-                  name="shownPrice"
-                  value={checkout.amount}
-                />
-                <Button
-                  type="submit"
-                  variant="text"
-                  size="lg"
-                  disabled={!checkout.enabled}
-                >
-                  {copy.buy} <ActionIcon icon={CalendarDays} />
-                </Button>
-              </form>
+              <WorkshopCheckoutForm checkout={checkout} locale={locale} />
               <Link
                 className={buttonVariants({ variant: 'outline', size: 'lg' })}
                 to={workshopChatPaths[locale]}

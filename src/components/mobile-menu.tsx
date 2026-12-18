@@ -152,7 +152,7 @@ export function MobileMenu({
                       if (
                         event.target instanceof Element &&
                         event.target.closest(
-                          'a, button:not(.theme-toggle):not(:disabled)',
+                          'a, button:not(:disabled, [type="submit"])',
                         )
                       )
                         setOpen(false)

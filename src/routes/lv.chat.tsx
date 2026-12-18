@@ -1,12 +1,20 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { ChatScreen, loadChatPage, validateChatSearch } from './chat'
+import { workshopSlug } from '../../shared/workshop'
+import {
+  ChatScreen,
+  loadChatPage,
+  redirectLegacyWorkshopChat,
+  validateChatSearch,
+} from './chat'
 
 export const Route = createFileRoute('/lv/chat')({
+  beforeLoad: ({ search }) =>
+    redirectLegacyWorkshopChat('/lv/chat', search.service),
   validateSearch: validateChatSearch,
-  loader: () => loadChatPage(),
+  loader: () => loadChatPage(true),
   head: () => ({
     meta: [
-      { title: 'Parunāsim par darbnīcu | Quantum Digital' },
+      { title: 'Parunāsim par MI konsultāciju | Quantum Digital' },
       { name: 'robots', content: 'noindex, follow' },
     ],
   }),
@@ -14,7 +22,7 @@ export const Route = createFileRoute('/lv/chat')({
     return (
       <ChatScreen
         content={Route.useLoaderData()}
-        requestedService="diy-consulting"
+        requestedService={workshopSlug}
         locale="lv"
       />
     )

@@ -7,6 +7,7 @@ import { env } from 'cloudflare:workers'
 import { assertSameOrigin, hash, intakeRequest } from './intake'
 import {
   workshopBookingPaths,
+  workshopCheckoutOrigin,
   workshopPaths,
   type WorkshopLocale,
 } from '../../shared/workshop'
@@ -89,7 +90,7 @@ export async function beginWorkshopCheckout(request: Request) {
     }
     const destination = new URL(session.url)
     if (
-      destination.origin !== 'https://checkout.stripe.com' ||
+      destination.origin !== workshopCheckoutOrigin ||
       session.livemode ||
       session.mode !== 'payment' ||
       session.currency !== 'eur' ||
