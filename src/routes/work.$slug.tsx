@@ -18,7 +18,14 @@ export const Route = createFileRoute('/work/$slug')({
       ? pageHead(
           `${loaderData.study.title} | Quantum Digital`,
           loaderData.study.summary,
-          `/work/${loaderData.study.slug}`,
+          `/work/${encodeURIComponent(loaderData.study.slug)}`,
+          {
+            entity: {
+              type: 'CreativeWork',
+              name: loaderData.study.title,
+              genre: loaderData.study.category,
+            },
+          },
         )
       : {},
   component: CaseStudyPage,

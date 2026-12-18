@@ -73,7 +73,11 @@ export function WorkshopPage({
             <p className="eyebrow">
               <span className="status-dot" /> {copy.lead}
             </p>
-            <h1 id="hero-heading" className="hero-title">
+            <h1
+              aria-label={`${copy.headline} ${copy.highlight}`}
+              id="hero-heading"
+              className="hero-title"
+            >
               {copy.headline}{' '}
               <HeroEmphasis text={copy.highlight} reveal={reveal} />
             </h1>

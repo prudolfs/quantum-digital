@@ -52,15 +52,7 @@ export function ServicePage({
   related,
 }: ServicePageData) {
   const words = service.title.split(/\s+/)
-  const leadWords = words.slice(0, narrative.titleBreakAfter)
-  const lead = narrative.firstLineWords ? (
-    <>
-      {leadWords.slice(0, narrative.firstLineWords).join(' ')} <br />
-      {leadWords.slice(narrative.firstLineWords).join(' ')}
-    </>
-  ) : (
-    leadWords.join(' ')
-  )
+  const lead = words.slice(0, narrative.titleBreakAfter).join(' ')
   const highlight = words.slice(narrative.titleBreakAfter).join(' ')
   return (
     <article className="work-story service-page">
@@ -75,6 +67,7 @@ export function ServicePage({
               <DetailHeroHeading
                 key={route.slug}
                 lead={lead}
+                firstLineWords={narrative.firstLineWords}
                 highlight={highlight}
               />
               <p className="body-copy work-hero-description">

@@ -23,6 +23,8 @@ export function AnimatedDetails({
           expanded.current = opening
           const operation = ++transitionId.current
           controls.stop()
+          if (opening && !details.open)
+            controls.set({ height: 0, opacity: 0, y: reducedMotion ? 0 : -8 })
           details.open = true
           void controls
             .start({
@@ -52,7 +54,7 @@ export function AnimatedDetails({
         {summary}
       </summary>
       <motion.div
-        initial={{ height: 0, opacity: 0, y: -8 }}
+        initial={false}
         animate={controls}
         style={{ overflow: 'hidden' }}
       >

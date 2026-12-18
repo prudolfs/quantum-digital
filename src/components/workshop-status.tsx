@@ -182,7 +182,7 @@ function WorkshopResult({ locale, booking, contactEmail, order }: PanelProps) {
   return (
     <>
       <div className="booking-copy" data-error={errorTitle ? true : undefined}>
-        <h1 className="display-title">
+        <h1 className="display-title" aria-label={`${lead} ${highlight}`}>
           {lead} <HeroEmphasis key={highlight} text={highlight} reveal />
         </h1>
         <p className="body-copy" role="status">

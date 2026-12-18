@@ -12,7 +12,7 @@ export const defaultContent: PublishedContent = {
   settings: {
     homeTitle: 'Quantum Digital | Product Engineering & Applied AI',
     homeDescription:
-      'Build better products. Put AI to work. Independent product engineering, AI integrations, and workflow automation for founders and product teams.',
+      'Rudolfs Pukitis builds web and mobile products, integrates AI and automates workflows for founders and product teams through Quantum Digital.',
     heroDescription: positioning.description,
     approachDescription: positioning.approach,
     contactEmail: 'rudolfs.pukitis@proton.me',

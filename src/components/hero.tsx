@@ -40,7 +40,6 @@ export function HeroEmphasis({
 }) {
   return (
     <span className="hero-emphasis">
-      <span className="sr-only">{text}</span>
       <span aria-hidden="true" className={reveal ? 'letter-reveal' : undefined}>
         {text.split(' ').map((word, wordIndex, words) => (
           <Fragment key={`${word}-${wordIndex}`}>
@@ -66,15 +65,26 @@ export function HeroEmphasis({
 
 export function DetailHeroHeading({
   lead,
+  firstLineWords,
   highlight,
 }: {
-  lead: ReactNode
+  lead: string
+  firstLineWords?: number
   highlight: string
 }) {
   const { root, reveal } = useHeroMotion<HTMLHeadingElement>()
+  const words = lead.split(' ')
   return (
-    <h1 ref={root}>
-      {lead} <HeroEmphasis text={highlight} reveal={reveal} />
+    <h1 ref={root} aria-label={`${lead} ${highlight}`}>
+      {firstLineWords ? (
+        <>
+          {words.slice(0, firstLineWords).join(' ')} <br />
+          {words.slice(firstLineWords).join(' ')}
+        </>
+      ) : (
+        lead
+      )}{' '}
+      <HeroEmphasis text={highlight} reveal={reveal} />
     </h1>
   )
 }
@@ -171,9 +181,13 @@ export function Hero({
           <p className="eyebrow">
             <span className="status-dot" /> Product Engineering & Applied AI
           </p>
-          <h1 id="hero-heading" className="hero-title">
+          <h1
+            id="hero-heading"
+            className="hero-title"
+            aria-label={`Build better products. ${phrase}`}
+          >
             Build better
-            <br className="hero-break" /> products.
+            <br className="hero-break" /> products.{' '}
             <HeroEmphasis text={phrase} reveal={reveal} />
           </h1>
           <p className="hero-fluid-copy__description body-copy">

@@ -193,6 +193,11 @@ export const experience = [
 
 export const commonQuestions = [
   {
+    question: 'Who will build my product?',
+    answer:
+      'I’m Rudolfs Pukitis, the independent software engineer behind Quantum Digital. I work directly with you on web and mobile products, AI integrations and workflow automation, from the first technical decisions through deployment.',
+  },
+  {
     question: 'Can we start with an idea rather than a specification?',
     answer:
       'Yes. We can start with who the product is for, what they need to do, and what a useful first version should achieve. From there, we define the scope and the decisions needed to begin building.',

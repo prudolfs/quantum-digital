@@ -105,12 +105,11 @@ export function ConversationSection({
         <h2
           id={headingId}
           className="marketing-title"
+          aria-label={`${heading} ${highlight}`}
           data-conversation-heading
         >
-          {heading}
-          <br />
+          {heading} <br />
           <span>
-            <span className="sr-only">{highlight}</span>
             <span aria-hidden="true">
               {words.map(({ 0: word, index: offset }, wordIndex) => (
                 <Fragment key={offset}>

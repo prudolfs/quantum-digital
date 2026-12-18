@@ -1,8 +1,7 @@
-import { workshopPaths } from '../../shared/workshop'
+import { publicSections } from '@/lib/discovery'
+import { origin } from '@/lib/seo'
 import { createFileRoute } from '@tanstack/react-router'
-import { publicEnv } from '@/env'
 import { fetchPublishedContent } from '@/server/content'
-import { servicePageRoute } from '../../shared/service-pages'
 
 const escape = (value: string) =>
   value
@@ -16,24 +15,21 @@ export const Route = createFileRoute('/sitemap.xml')({
   server: {
     handlers: {
       GET: async () => {
-        const { caseStudies, services } = await fetchPublishedContent()
-        const origin = new URL(publicEnv.VITE_SITE_URL).origin
-        const paths = [
-          '/',
-          '/about',
-          '/chat',
-          '/privacy',
-          ...Object.values(workshopPaths),
-          ...services.flatMap((service) => {
-            const route = servicePageRoute(service)
-            return route ? [`/services/${route.slug}`] : []
-          }),
-          ...caseStudies.map(
-            (study) => `/work/${encodeURIComponent(study.slug)}`,
-          ),
-        ]
+        const sections = publicSections(await fetchPublishedContent())
+        const urls = Object.values(sections)
+          .flat()
+          .map(({ path, alternates }) => {
+            const links =
+              alternates
+                ?.map(
+                  ({ hrefLang, href }) =>
+                    `<xhtml:link rel="alternate" hreflang="${hrefLang}" href="${escape(href)}"/>`,
+                )
+                .join('') ?? ''
+            return `<url><loc>${escape(origin + path)}</loc>${links}</url>`
+          })
         return new Response(
-          `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((path) => `<url><loc>${escape(new URL(path, origin).href)}</loc></url>`).join('')}</urlset>`,
+          `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls.join('')}</urlset>`,
           {
             headers: { 'Content-Type': 'application/xml; charset=utf-8' },
           },

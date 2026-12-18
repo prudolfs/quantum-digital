@@ -21,6 +21,7 @@ export const Route = createFileRoute('/about')({
       'About | Quantum Digital',
       'Rudolfs Pukitis: 15+ years of software engineering across web, mobile, business platforms, team leadership, and independent product delivery.',
       '/about',
+      { entity: { type: 'Person' } },
     ),
   component: AboutPage,
 })
