@@ -3,7 +3,7 @@
 **Contract AI Full-Stack Engineer**
 
 [LinkedIn](https://www.linkedin.com/in/rudolfs-pukitis-33027a154) &nbsp;|&nbsp;[GitHub](https://github.com/prudolfs)  
-[rudolfs.pukitis@proton.me](mailto:rudolfs.pukitis@proton.me) &nbsp;|&nbsp;[+371 22155031](tel:+37122155031)
+[info@quantumdigital.website](mailto:info@quantumdigital.website) &nbsp;|&nbsp;[+371 22155031](tel:+37122155031)
 
 ---
 

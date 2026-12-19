@@ -15,7 +15,7 @@ export const defaultContent: PublishedContent = {
       'Rudolfs Pukitis builds web and mobile products, integrates AI and automates workflows for founders and product teams through Quantum Digital.',
     heroDescription: positioning.description,
     approachDescription: positioning.approach,
-    contactEmail: 'rudolfs.pukitis@proton.me',
+    contactEmail: 'info@quantumdigital.website',
     questions: commonQuestions.map((question) => ({ ...question })),
   },
 }
