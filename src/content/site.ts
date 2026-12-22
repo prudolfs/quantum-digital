@@ -153,7 +153,7 @@ export const caseStudies: CaseStudy[] = [
     title: 'Robotics Lab',
     category: 'Interactive software',
     summary:
-      'A robotics platform with a robot simulator, drone mission planner, visual SLAM explorer, warehouse simulation, and a greenhouse workspace for teaching, training, and comparing robot policies.',
+      'A simulation lab for robot navigation, drone missions, visual SLAM, warehouse delivery, and greenhouse robot learning. Its latest project, Flux Motion, helps skaters improve their flip tricks and learn new ones through replay and Coach feedback.',
     role: 'Engineering portfolio project',
     context:
       'Interactive robotics applications built with TypeScript, React, and Three.js, with Python, MuJoCo, and PyTorch powering the greenhouse robot-learning workspace.',
@@ -162,7 +162,7 @@ export const caseStudies: CaseStudy[] = [
     approach:
       'Combine React and TypeScript interfaces with Three.js for interactive 3D views. In the greenhouse, stream authoritative MuJoCo state from Python, review recorded demonstrations, and compare learned policies with a scripted reference.',
     delivery:
-      'A robot simulator, drone mission planner, visual SLAM explorer, warehouse delivery simulation, and Greenhouse Caretaker with manual teaching, demonstration review, imitation learning, bounded PPO practice, policy comparison, and multi-capsule missions.',
+      'A robot simulator, drone mission planner, visual SLAM explorer, warehouse delivery simulation, Greenhouse Caretaker with teaching and policy comparison, and Flux Motion with synchronized skateboard replay and a local Coach.',
     repositoryUrl: 'https://github.com/prudolfs/robotics-lab',
     featured: false,
   },

@@ -223,6 +223,13 @@ export const roboticsStory: WorkStory = {
       status:
         'Implemented robot-learning workspace · Python/MuJoCo service required; learned execution needs locally trained checkpoints. Idealized sensing and grasping remain explicit.',
     },
+    {
+      title: 'Flux Motion',
+      description:
+        'Improve the flip tricks you know and learn new ones in a skateboarding simulator. Study the pop, flick, catch, and landing with a wide camera and a virtual phone you can move around the trick. Ask Coach for a drill, then follow its timestamp to see what to work on.',
+      status:
+        'WebGPU skateboarding simulator · seeded replay runs independently. Generated Coach replies use simulation notes and require a local model and service.',
+    },
   ],
   workflowHeading: 'Make movement and estimation inspectable.',
   workflowIntro:
@@ -251,7 +258,7 @@ export const roboticsStory: WorkStory = {
   ],
   evidenceHeading: 'The application, beyond the illustration.',
   evidenceIntro:
-    'Actual application captures show a seeded warehouse, SLAM Studio, and the greenhouse learning workspace. All environments are simulated. The greenhouse uses idealized sensing and simplified grasping; these captures do not establish physical-robot performance.',
+    'Application captures show a seeded warehouse, SLAM Studio, the greenhouse learning workspace, and Flux Motion. All environments are simulated, and the greenhouse uses idealized sensing and simplified grasping.',
   evidence: [
     {
       title: 'Inspect a seeded delivery.',
@@ -286,6 +293,22 @@ export const roboticsStory: WorkStory = {
       image: '/work/robotics/greenhouse-comparison.webp',
       alt: 'Greenhouse policy comparison for validation seed 10006 showing saved BC, PPO, and scripted-reference outcomes with recorded playback.',
       caption: 'Actual application capture · recorded validation comparison',
+    },
+    {
+      title: 'Circle around a flip trick.',
+      description:
+        'The wide camera and virtual phone share a timeline. Pause both views at the same moment and rotate the phone’s tripod around the trick to see how the skater’s feet meet the deck from different angles.',
+      image: '/work/robotics/flux-motion-overview.webp',
+      alt: 'Flux Motion workbench paused during a flip trick in the wide view and phone inset, with a trick timeline and stance diagram.',
+      caption: 'Actual application capture · Flux Motion workbench · take 1',
+    },
+    {
+      title: 'Jump from Coach feedback to the catch.',
+      description:
+        'Coach uses simulation notes to suggest a flick-to-catch drill. The timestamp reopens the saved take at 1.158 seconds so you can check the suggestion against the replay.',
+      image: '/work/robotics/flux-motion-coach.webp',
+      alt: 'Flux Motion Coach showing flip trick event markers, simulation notes, and a reply linking to the catch at 1.158 seconds.',
+      caption: 'Actual application capture · Flux Motion Coach · saved reply',
     },
   ],
   decisionsHeading: 'Keep the simulation honest.',

@@ -30,7 +30,7 @@ const stories: {
   {
     slug: 'robotics-lab',
     art: 'robotics',
-    headline: 'Build a world.See how robots move.',
+    headline: 'Build a world. See how robots move.',
     steps: 4,
     repository: 'https://github.com/prudolfs/robotics-lab',
   },
@@ -62,7 +62,7 @@ for (const story of stories) {
       ).toHaveAttribute('href', story.repository)
     else await expect(page.locator('main a[href^="https://"]')).toHaveCount(0)
     await expect(page.locator('.work-evidence-grid figure')).toHaveCount(
-      story.slug === 'guided-business-builder'
+      story.slug === 'guided-business-builder' || story.slug === 'robotics-lab'
         ? 6
         : story.slug === 'service-operations-copilot'
           ? 2
@@ -84,7 +84,24 @@ for (const story of stories) {
       page.getByRole('heading', { name: 'Delivery', exact: true }),
     ).toBeVisible()
     if (story.slug === 'robotics-lab') {
-      await expect(page.locator('.work-applications > section')).toHaveCount(5)
+      const applications = page.locator('.work-applications > section')
+      await expect(applications).toHaveCount(6)
+      await expect(applications.last().getByRole('heading')).toHaveText(
+        'Flux Motion',
+      )
+      const screenshots = page.locator('.work-evidence-grid img')
+      for (const [index, name] of [
+        [4, 'flux-motion-overview'],
+        [5, 'flux-motion-coach'],
+      ] as const) {
+        const screenshot = screenshots.nth(index)
+        await expect(screenshot).toHaveAttribute(
+          'src',
+          `/work/robotics/${name}.webp`,
+        )
+        await screenshot.scrollIntoViewIfNeeded()
+        await expect(screenshot).toHaveJSProperty('naturalWidth', 1080)
+      }
       await expect(
         page.getByRole('heading', {
           name: 'Greenhouse Caretaker',

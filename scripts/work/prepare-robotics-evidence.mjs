@@ -10,11 +10,17 @@ const browser = await chromium.launch({ headless: true })
 const captures = [
   ['warehouse-overview', 'apps/warehouse-demo/screenshots/overview.png'],
   ['slam-workbench', 'apps/slam-demo/screenshots/workbench.png'],
+  ['flux-motion-overview', 'apps/flux-motion/screenshots/overview.png'],
+  [
+    'flux-motion-coach',
+    'apps/flux-motion/screenshots/coach.png',
+    'Existing application capture replaying a saved local Qwen3-VL reply based on simulation notes.',
+  ],
 ]
 const provenance = []
 try {
   const page = await browser.newPage()
-  for (const [name, path] of captures) {
+  for (const [name, path, qualification] of captures) {
     const png = await readFile(resolve(root, '../robotics-lab', path))
     const image = await page.evaluate(async (data) => {
       const original = new Image()
@@ -45,6 +51,7 @@ try {
       quality: image.quality,
       bytes: bytes.length,
       qualification:
+        qualification ??
         'Existing application capture of a simulated environment, not a new execution or physical-robot benchmark.',
     })
     console.log(name, bytes.length, 'bytes', image.width + '×' + image.height)

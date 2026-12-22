@@ -68,7 +68,8 @@ describe('published chat tools', () => {
       )
       expect(findPublishedWork(content, slug)?.related).toEqual([])
       if (slug === 'robotics-lab') {
-        expect(result.story?.applications).toHaveLength(5)
+        expect(result.story?.applications).toHaveLength(6)
+        expect(result.story?.applications?.at(-1)?.title).toBe('Flux Motion')
         expect(
           result.story?.applications?.find((app) => app.title === 'SLAM Studio')
             ?.status,
@@ -248,14 +249,41 @@ describe('published chat tools', () => {
     expect(fixture.prepare).toHaveBeenCalledWith(details, options)
     expect('submitInquiry' in fixture.tools).toBe(false)
   })
-  it('keeps system context compact and leaves case-study details to the lookup tool', () => {
+  it('indexes every selected work entry and returns its details on lookup', async () => {
     const context = chatContext(defaultContent)
-    expect(
-      context.caseStudies.find((study) => study.slug === 'care-coordination'),
-    ).toMatchObject({
-      slug: 'care-coordination',
-      url: '/work/care-coordination',
-    })
+    const fixture = tools()
+    expect(context.caseStudies).toMatchObject(
+      defaultContent.caseStudies.map(({ slug, title, summary }) => ({
+        slug,
+        title,
+        summary,
+        url: `/work/${slug}`,
+      })),
+    )
+    for (const { slug, title, url } of context.caseStudies) {
+      const result = caseStudyResultSchema.parse(
+        await fixture.tools.getCaseStudy.execute!({ slug }, options),
+      )
+      expect(result).toMatchObject({
+        available: true,
+        study: { slug, title },
+        story: { headline: expect.any(String) },
+        url,
+      })
+      if (slug === 'robotics-lab') {
+        expect(result).toMatchObject({
+          study: { summary: expect.stringContaining('Flux Motion') },
+          story: {
+            applications: expect.arrayContaining([
+              expect.objectContaining({
+                title: 'Flux Motion',
+                description: expect.stringContaining('learn new ones'),
+              }),
+            ]),
+          },
+        })
+      }
+    }
     expect(context.caseStudies[0]).not.toHaveProperty('challenge')
     expect(context).not.toHaveProperty('draft')
     expect(context).not.toHaveProperty('inquiries')

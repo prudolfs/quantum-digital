@@ -16,5 +16,23 @@
     "quality": 0.48,
     "bytes": 47160,
     "qualification": "Existing application capture of a simulated environment, not a new execution or physical-robot benchmark."
+  },
+  {
+    "name": "flux-motion-overview",
+    "source": "robotics-lab/apps/flux-motion/screenshots/overview.png",
+    "width": 1080,
+    "height": 1080,
+    "quality": 0.8,
+    "bytes": 41494,
+    "qualification": "Existing application capture of a simulated environment, not a new execution or physical-robot benchmark."
+  },
+  {
+    "name": "flux-motion-coach",
+    "source": "robotics-lab/apps/flux-motion/screenshots/coach.png",
+    "width": 1080,
+    "height": 1080,
+    "quality": 0.8,
+    "bytes": 30540,
+    "qualification": "Existing application capture replaying a saved local Qwen3-VL reply based on simulation notes."
   }
 ]

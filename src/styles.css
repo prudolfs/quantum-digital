@@ -2899,6 +2899,9 @@ nav {
 .work-caption {
   font-size: 0.875rem !important;
 }
+[data-work-slug='robotics-lab'] .work-caption {
+  margin-block-start: 1em;
+}
 .work-decisions {
   padding: 0;
   margin: 28px 0 0;

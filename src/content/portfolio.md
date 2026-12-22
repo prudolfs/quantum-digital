@@ -16,6 +16,8 @@ A mobile and web app for booking, tracking, and coordinating service jobs, with 
 
 A robotics platform with a robot simulator, 3D drone mission planner, visual SLAM explorer, seeded warehouse delivery simulation, and Greenhouse Caretaker. The greenhouse connects a React/Three.js workspace to Python/MuJoCo physics, demonstration review, PyTorch imitation learning, bounded PPO practice, and same-seed policy comparison. All environments are simulated, with idealized greenhouse sensing and grasping.
 
+Flux Motion helps skaters improve their flip tricks and learn new ones in simulation. The wide camera and movable virtual phone share a timeline, and the local Coach links its feedback to moments in the replay.
+
 [GitHub](https://github.com/prudolfs/robotics-lab)
 
 ## Guided Business Builder | 2026
