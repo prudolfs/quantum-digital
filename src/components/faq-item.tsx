@@ -7,7 +7,7 @@ export function FaqItem({
   heading = false,
 }: {
   question: string
-  answer: string
+  answer: React.ReactNode
   heading?: boolean
 }) {
   return (

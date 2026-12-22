@@ -283,8 +283,27 @@ export function WorkshopPage({
         <div className="section-shell">
           <h2 data-page-reveal>{copy.faqTitle}</h2>
           <div className="faq-list">
-            {copy.questions.map(([question, answer]) => (
-              <FaqItem key={question} question={question} answer={answer} />
+            {copy.questions.map(([question, answer, chatLabel]) => (
+              <FaqItem
+                key={question}
+                question={question}
+                answer={
+                  <>
+                    {answer}
+                    {chatLabel && (
+                      <span className="mt-3 block">
+                        <Link
+                          className="text-link"
+                          to={workshopChatPaths[locale]}
+                          search={{ service: workshopSlug }}
+                        >
+                          {chatLabel} <ActionIcon icon={MessageSquare} />
+                        </Link>
+                      </span>
+                    )}
+                  </>
+                }
+              />
             ))}
           </div>
         </div>

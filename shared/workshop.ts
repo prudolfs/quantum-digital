@@ -187,7 +187,12 @@ export const workshopCopy = {
       ],
       [
         'When can we meet?',
-        'Pay once by card, then use the private Cal.com link on the confirmation page. Choose a time at least 24 hours ahead and describe your goal. Once I approve the request, Cal.com emails the invitation. We can meet in English or Latvian.',
+        'Cal.com requires at least 24 hours’ notice. You can book after payment, so I recommend checking dates in chat before you pay. Try asking “What times are open next Thursday?” The chat shows current availability in your time zone without reserving a spot.',
+        'Check availability in chat',
+      ],
+      [
+        'How do I book a time?',
+        'Booking opens after you pay by card. Follow the private Cal.com link on the payment confirmation page, choose a time and briefly describe your goal. Once I approve your request, Cal.com emails you a calendar invitation. We can meet in English or Latvian.',
       ],
     ],
     paid: 'Payment status',
@@ -375,7 +380,12 @@ export const workshopCopy = {
       ],
       [
         'Kad varam tikties?',
-        'Samaksājiet ar karti vienā maksājumā. Maksājuma apstiprinājuma lapā atveriet privāto Cal.com saiti. Izvēlieties laiku vismaz 24 stundas iepriekš un aprakstiet savu mērķi. Kad apstiprināšu rezervāciju, Cal.com nosūtīs ielūgumu e-pastā. Konsultācija var notikt latviešu vai angļu valodā.',
+        'Vietnē Cal.com konsultācija jāpiesaka vismaz 24 stundas iepriekš. Tā kā laiku varēsiet rezervēt tikai pēc apmaksas, iesaku vispirms pajautāt čatā, piemēram, “Kādi laiki ir brīvi nākamajā ceturtdienā?” Čatā redzēsiet brīvos laikus savā laika joslā. Sarakste čatā laiku nerezervē.',
+        'Pārbaudīt brīvos laikus čatā',
+      ],
+      [
+        'Kā rezervēt laiku?',
+        'Laiku varēsiet rezervēt pēc apmaksas ar karti. Maksājuma apstiprinājuma lapā atveriet privāto Cal.com saiti, izvēlieties laiku un īsi aprakstiet savu mērķi. Kad apstiprināšu pieteikumu, Cal.com nosūtīs kalendāra ielūgumu e-pastā. Konsultācija var notikt latviešu vai angļu valodā.',
       ],
     ],
     paid: 'Maksājuma statuss',

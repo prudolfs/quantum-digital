@@ -1,5 +1,22 @@
 import { expect, test } from '@playwright/test'
 
+for (const [path, question, chat] of [
+  ['/services/ai-guidance', 'When can we meet?', '/chat'],
+  ['/lv/pakalpojumi/mi-darbnica', 'Kad varam tikties?', '/lv/chat'],
+]) {
+  test(`availability FAQ opens the workshop chat from ${path}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto(path)
+    const faq = page.locator('.workshop-faq')
+    await faq.getByText(question, { exact: true }).click()
+    await expect(faq.getByText(/24 (hours|stundas)/)).toBeVisible()
+    await faq.getByRole('link').click()
+    await expect(page).toHaveURL(`${chat}?service=ai-guidance`)
+  })
+}
+
 test('workshop pages link their localized equivalents and chats', async ({
   page,
   isMobile,
