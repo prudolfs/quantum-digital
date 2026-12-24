@@ -7,6 +7,7 @@ const sdk = vi.hoisted(() => ({
   opt_out_capturing: vi.fn(),
 }))
 vi.mock('posthog-js/dist/module', () => ({ default: sdk }))
+vi.mock('posthog-js/dist/web-vitals', () => ({}))
 vi.mock('@/env', () => ({
   publicEnv: {
     VITE_SITE_URL: 'https://example.com',
@@ -52,6 +53,13 @@ test('tracks the reviewed service route without accepting arbitrary service path
     'system-integrations',
   ])
     expect(analyticsPath(`/services/${slug}`)).toBe(`/services/${slug}`)
+  expect(analyticsPath('/services/ai-guidance/')).toBe('/services/ai-guidance')
+  expect(analyticsPath('/lv/pakalpojumi/mi-darbnica')).toBe(
+    '/lv/pakalpojumi/mi-darbnica',
+  )
+  expect(analyticsPath('/lv/chat')).toBe('/lv/chat')
+  expect(analyticsPath('/services/ai-guidance/booking')).toBeNull()
+  expect(analyticsPath('/lv/pakalpojumi/mi-darbnica/rezervacija')).toBeNull()
 })
 test('captures once without transmitting the local deduplication ID', async () => {
   const { captureAnalyticsOnce } = await import('./analytics')
@@ -166,12 +174,51 @@ test('reports the original crash once and stops on consent withdrawal', async ()
   expect(sdk.captureException).toHaveBeenCalledTimes(1)
 })
 
-test('uses standard SDK metadata without a property filter', async () => {
+test('preserves standard metadata and only sends browser metrics for eligible routes', async () => {
+  const { setAnalyticsConsent } = await import('./analytics-consent')
   const { captureAnalytics } = await import('./analytics')
   captureAnalytics('$pageview')
   await vi.waitFor(() => expect(sdk.init).toHaveBeenCalledTimes(1))
   const configuration = sdk.init.mock.calls[0][1]
-  expect(configuration.before_send).toBeUndefined()
+  expect(configuration.capture_pageleave).toBe(true)
+  expect(configuration.capture_performance).toEqual({
+    web_vitals: true,
+    web_vitals_attribution: false,
+  })
+  expect(configuration.disable_external_dependency_loading).toBe(true)
+  const filter = configuration.before_send
+  const pageview = { event: '$pageview', properties: { $device_id: 'device' } }
+  const leave = {
+    event: '$pageleave',
+    properties: { $prev_pageview_duration: 5 },
+  }
+  const vitals = {
+    event: '$web_vitals',
+    properties: {
+      $current_url: 'https://example.com/chat',
+      $web_vitals_FCP_value: 250,
+    },
+  }
+  vi.stubGlobal('performance', {
+    getEntriesByType: () => [{ name: 'https://example.com/chat' }],
+  })
+  expect(filter(pageview)).toBe(pageview)
+  expect(filter(leave).properties).toEqual({
+    ...leave.properties,
+    page_path: '/chat',
+  })
+  expect(filter(vitals).properties).toEqual({
+    ...vitals.properties,
+    page_path: '/chat',
+  })
+  location.pathname = '/about'
+  expect(filter(vitals)).toBeNull()
+  location.pathname = '/admin'
+  expect(filter(leave)).toBeNull()
+  location.pathname = '/chat'
+  setAnalyticsConsent('rejected')
+  expect(filter(leave)).toBeNull()
+  expect(filter(vitals)).toBeNull()
   expect(configuration.ip).toBe(true)
   expect(configuration.save_referrer).toBe(true)
   expect(configuration.save_campaign_params).toBe(true)

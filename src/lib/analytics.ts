@@ -1,5 +1,6 @@
-import type { PostHog } from 'posthog-js/dist/module'
+import type { BeforeSendFn, PostHog } from 'posthog-js/dist/module'
 import { servicePageRoutes } from '../../shared/service-pages'
+import { workshopChatPaths, workshopPaths } from '../../shared/workshop'
 import { publicEnv } from '@/env'
 import {
   getAnalyticsConsent,
@@ -14,12 +15,24 @@ export type AnalyticsEvent =
   | '$pageview'
   | 'chat_started'
   | 'chat_off_topic_attempt'
+  | 'chat_booking_attempted'
+  | 'chat_booking_confirmed'
+  | 'chat_booking_pending'
+  | 'workshop_checkout_attempted'
   | 'inquiry_requested'
   | 'inquiry_reviewed'
   | 'inquiry_submit_attempted'
   | 'inquiry_submitted'
   | 'inquiry_submission_failed'
 export type AnalyticsSource = 'contact_form' | 'conversation'
+const publicPaths = new Set([
+  '/',
+  '/about',
+  '/privacy',
+  ...Object.values(workshopChatPaths),
+  ...Object.values(workshopPaths),
+  ...Object.values(servicePageRoutes).map(({ slug }) => `/services/${slug}`),
+])
 const workSlugs = new Set([
   'care-coordination',
   'accounting-workflows',
@@ -29,13 +42,8 @@ const workSlugs = new Set([
   'robotics-lab',
 ])
 export function analyticsPath(pathname: string) {
-  if (['/', '/about', '/chat', '/privacy'].includes(pathname)) return pathname
-  if (
-    Object.values(servicePageRoutes).some(
-      (route) => pathname === `/services/${route.slug}`,
-    )
-  )
-    return pathname
+  pathname = pathname.replace(/\/$/, '') || '/'
+  if (publicPaths.has(pathname)) return pathname
   if (pathname.startsWith('/work/')) {
     const slug = pathname.slice('/work/'.length)
     return workSlugs.has(slug) ? pathname : '/work/:slug'
@@ -60,6 +68,24 @@ export function analyticsAllowed() {
 function allowed() {
   return analyticsAllowed() && getAnalyticsConsent() === 'accepted'
 }
+
+const filterEvent: BeforeSendFn = (event) => {
+  const path = analyticsPath(location.pathname)
+  if (!event || !allowed() || !path) return null
+  if (event.event === '$web_vitals') {
+    // The SDK measures the document load. Avoid attributing it to a later SPA route.
+    const navigation = performance.getEntriesByType('navigation')[0]
+    if (!navigation || new URL(navigation.name).pathname !== location.pathname)
+      return null
+    const url = event.properties?.$current_url
+    if (typeof url !== 'string' || new URL(url).pathname !== location.pathname)
+      return null
+  } else if (event.event !== '$pageleave') {
+    return event
+  }
+  return { ...event, properties: { ...event.properties, page_path: path } }
+}
+
 function getClient() {
   if (
     !allowed() ||
@@ -67,10 +93,16 @@ function getClient() {
     !publicEnv.VITE_POSTHOG_HOST
   )
     return Promise.resolve(undefined)
-  client ??= import('posthog-js/dist/module')
-    .then(({ default: posthog }) => {
+  client ??= Promise.all([
+    import('posthog-js/dist/module'),
+    import('posthog-js/dist/web-vitals').then(
+      () => true,
+      () => false,
+    ),
+  ])
+    .then(([{ default: posthog }, webVitals]) => {
       // Consent can be withdrawn while the SDK is being imported.
-      if (!allowed()) return undefined
+      if (!allowed() || !analyticsPath(location.pathname)) return undefined
       posthog.init(publicEnv.VITE_POSTHOG_PROJECT_TOKEN!, {
         api_host: publicEnv.VITE_POSTHOG_HOST,
         persistence: 'cookie',
@@ -83,9 +115,12 @@ function getClient() {
         person_profiles: 'never',
         autocapture: false,
         capture_pageview: false,
-        capture_pageleave: false,
+        capture_pageleave: true,
         capture_exceptions: false,
-        capture_performance: false,
+        capture_performance: {
+          web_vitals: webVitals,
+          web_vitals_attribution: false,
+        },
         capture_dead_clicks: false,
         rageclick: false,
         enable_heatmaps: false,
@@ -99,6 +134,7 @@ function getClient() {
         save_referrer: true,
         respect_dnt: true,
         ip: true,
+        before_send: filterEvent,
       })
       initialized = posthog
       posthog.opt_in_capturing({ captureEventName: false })
@@ -125,13 +161,21 @@ export function captureAnalytics(
   void getClient().then((posthog) => {
     try {
       if (!allowed()) return
-      posthog?.capture(event, {
+      const properties = {
         page_path: path,
         ...(event === 'chat_off_topic_attempt'
           ? { severity: 'warning', category: 'off_topic' }
           : {}),
         ...(source ? { source } : {}),
-      })
+      }
+      if (event === 'workshop_checkout_attempted') {
+        posthog?.capture(event, properties, {
+          transport: 'sendBeacon',
+          send_instantly: true,
+        })
+      } else {
+        posthog?.capture(event, properties)
+      }
     } catch {
       // Analytics must never affect chat, navigation, or inquiry submission.
     }

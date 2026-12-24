@@ -177,26 +177,28 @@ function PrivacyPage() {
               {privacySections['website-analytics']}
             </h2>
             <p className="body-copy">
-              PostHog helps measure public page visits and the steps from
-              starting chat to requesting, reviewing, and submitting an inquiry.
-              Analytics starts only after you accept analytics cookies. PostHog
-              stores a first-party cookie with a random visitor/device ID and a
-              session ID to count visits, including returning browsers, for up
-              to 180 days. Your accept or reject choice is saved locally so you
-              do not have to repeat it. You can change that choice below or
-              through Cookie preferences in the footer. Rejecting stops future
-              tracking and removes the analytics cookie; essential chat and
-              admin cookies remain.
+              PostHog helps measure public page visits, time on page, scroll
+              depth, loading and responsiveness, and the steps from starting
+              chat to submitting an inquiry, booking a meeting, or starting AI
+              Guidance checkout. Analytics starts only after you accept
+              analytics cookies. PostHog stores a first-party cookie with a
+              random visitor/device ID and a session ID to count visits,
+              including returning browsers, for up to 180 days. Your accept or
+              reject choice is saved locally so you do not have to repeat it.
+              You can change that choice below or through Cookie preferences in
+              the footer. Rejecting stops future tracking and removes the
+              analytics cookie; essential chat and admin cookies remain.
             </p>
             <p className="body-copy">
               PostHog receives the standard website analytics metadata: page
               URLs, referrers, campaign parameters, browser/device information,
               and approximate location inferred from your network IP address.
-              Browser inquiry events describe the step taken without adding
-              contact fields or chat transcripts; the separate server-side
-              confirmed inquiry event includes the fields described above. We
-              also count requests identified as outside the assistant’s scope,
-              without adding their question text to that analytics event.
+              Browser inquiry, booking, and checkout events describe the step
+              taken without adding contact fields, booking details, payment
+              details, or chat transcripts. The separate server-side confirmed
+              inquiry event includes the fields described above. We also count
+              requests identified as outside the assistant’s scope, without
+              adding their question text to that analytics event.
             </p>
             <p className="body-copy">
               Session replay and automatic form capture are disabled. Do Not

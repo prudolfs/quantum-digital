@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 import { CalendarDays, LoaderCircle } from 'lucide-react'
 import { ActionIcon } from '@/components/action-icon'
 import { Button } from '@/components/ui/button'
+import { captureAnalytics } from '@/lib/analytics'
 import { workshopCopy, type WorkshopLocale } from '../../shared/workshop'
 
 export type WorkshopCheckout = { enabled: boolean; amount: number }
@@ -41,6 +42,7 @@ export function WorkshopCheckoutForm({
           return
         }
         submitting.current = true
+        captureAnalytics('workshop_checkout_attempted')
         // Commit the feedback before the native form starts navigation.
         flushSync(() => setPending(true))
       }}

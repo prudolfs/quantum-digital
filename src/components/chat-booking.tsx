@@ -1,5 +1,6 @@
 import { revalidateLogic, useSelector } from '@tanstack/react-form'
 import { useId, useState } from 'react'
+import { captureAnalytics } from '@/lib/analytics'
 import {
   bookingDetailsSchema,
   bookingReceiptSchema,
@@ -70,6 +71,7 @@ export function ChatBooking({
     validators: { onDynamic: bookingDetailsSchema },
     onSubmit: async ({ value }) => {
       if (offer.status !== 'available' || !active || busy || !verified) return
+      captureAnalytics('chat_booking_attempted')
       setError('')
       try {
         const response = await fetch('/api/chat-booking', {
@@ -84,8 +86,13 @@ export function ChatBooking({
         })
         const result = await response.json()
         const parsed = bookingReceiptSchema.safeParse(result)
-        if (response.ok && parsed.success) setReceipt(parsed.data)
-        else
+        if (response.ok && parsed.success) {
+          setReceipt(parsed.data)
+          if (parsed.data.status === 'accepted')
+            captureAnalytics('chat_booking_confirmed')
+          if (parsed.data.status === 'pending')
+            captureAnalytics('chat_booking_pending')
+        } else
           setError(
             typeof result?.error === 'string'
               ? result.error

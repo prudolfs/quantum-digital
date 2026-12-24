@@ -44,6 +44,37 @@ async function interceptAnalytics(page: Page) {
   return events
 }
 
+test('reports Web Vitals and pageleave metadata after consent', async ({
+  page,
+}) => {
+  const events = await interceptAnalytics(page)
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Accept analytics' }).click()
+  await expect
+    .poll(
+      () =>
+        events.find(
+          (event) =>
+            event.event === '$web_vitals' &&
+            event.properties.$web_vitals_FCP_value,
+        ),
+      { timeout: 15_000 },
+    )
+    .toMatchObject({ properties: { page_path: '/' } })
+  await page.evaluate(() =>
+    window.dispatchEvent(new PageTransitionEvent('pagehide')),
+  )
+  await expect
+    .poll(() => events.find((event) => event.event === '$pageleave'))
+    .toMatchObject({
+      properties: {
+        page_path: '/',
+        $prev_pageview_pathname: '/',
+        $prev_pageview_duration: expect.any(Number),
+      },
+    })
+})
+
 test('reports standard SDK exceptions and an explicit setup check only after consent', async ({
   page,
 }) => {
@@ -402,8 +433,12 @@ test('tracks inline contact request, draft review and confirmed submission', asy
     .poll(() => count('inquiry_requested'), { timeout: 10_000 })
     .toBe(1)
   expect(count('inquiry_reviewed')).toBe(0)
-  await page.getByLabel('Name', { exact: true }).fill(details.name)
-  await page.getByLabel('Email', { exact: true }).fill(details.email)
+  await page
+    .getByRole('textbox', { name: 'Name', exact: true })
+    .fill(details.name)
+  await page
+    .getByRole('textbox', { name: 'Email', exact: true })
+    .fill(details.email)
   await page
     .getByRole('button', { name: 'Review inquiry', exact: true })
     .click()

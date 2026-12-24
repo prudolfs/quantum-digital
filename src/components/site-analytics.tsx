@@ -101,7 +101,7 @@ export function SiteAnalytics() {
       tabIndex={-1}
       role="dialog"
       aria-labelledby="analytics-consent-title"
-      className={`analytics-consent${pathname === '/chat' ? ' analytics-consent--chat' : ''}`}
+      className={`analytics-consent${pathname === '/chat' || pathname === '/lv/chat' ? ' analytics-consent--chat' : ''}`}
       onKeyDown={(event) => {
         if (event.key === 'Escape') close()
       }}
