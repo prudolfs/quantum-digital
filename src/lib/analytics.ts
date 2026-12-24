@@ -105,6 +105,7 @@ function getClient() {
       if (!allowed() || !analyticsPath(location.pathname)) return undefined
       posthog.init(publicEnv.VITE_POSTHOG_PROJECT_TOKEN!, {
         api_host: publicEnv.VITE_POSTHOG_HOST,
+        ui_host: 'https://eu.posthog.com',
         persistence: 'cookie',
         cookie_expiration: 180,
         cross_subdomain_cookie: false,

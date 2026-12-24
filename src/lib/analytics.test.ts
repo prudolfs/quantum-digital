@@ -12,7 +12,7 @@ vi.mock('@/env', () => ({
   publicEnv: {
     VITE_SITE_URL: 'https://example.com',
     VITE_POSTHOG_PROJECT_TOKEN: 'phc_test_project',
-    VITE_POSTHOG_HOST: 'https://eu.i.posthog.com',
+    VITE_POSTHOG_HOST: 'https://metrics.quantumdigital.website',
   },
 }))
 beforeEach(() => {
@@ -73,6 +73,8 @@ test('captures once without transmitting the local deduplication ID', async () =
   expect(sdk.init).toHaveBeenCalledWith(
     'phc_test_project',
     expect.objectContaining({
+      api_host: 'https://metrics.quantumdigital.website',
+      ui_host: 'https://eu.posthog.com',
       persistence: 'cookie',
       opt_out_capturing_by_default: true,
       opt_out_persistence_by_default: true,

@@ -2,13 +2,13 @@
 
 ## Configuration
 
-The owner's public `phc_` project token and EU ingestion host (`https://eu.i.posthog.com`) are configured in `wrangler.jsonc` as `VITE_POSTHOG_PROJECT_TOKEN` and `VITE_POSTHOG_HOST`. They are browser configuration, not Convex environment variables or Cloudflare secrets. A PostHog personal API key (`phx_`) must never be used here. See [PostHog's public-token guidance](https://posthog.com/docs/privacy).
+The owner's public `phc_` project token and managed browser ingestion host (`https://metrics.quantumdigital.website`) are configured in `wrangler.jsonc` as `VITE_POSTHOG_PROJECT_TOKEN` and `VITE_POSTHOG_HOST`. They are browser configuration, not Convex environment variables or Cloudflare secrets. A PostHog personal API key (`phx_`) must never be used here. See [PostHog's public-token guidance](https://posthog.com/docs/privacy).
 
 These two keys are included in the explicit Vite public allow-list and the guarded release build. Cloudflare Workers Builds environment variables can override them; changing them requires rebuilding and deploying. Empty both build variables to disable browser analytics. Configure a separate project or leave analytics disabled for branch previews if preview traffic should not mix with production.
 
 The server-side confirmed inquiry integration defaults to the same public project token and EU host in `shared/inquiry-event.ts`. Convex environment variables `POSTHOG_PROJECT_TOKEN` and `POSTHOG_HOST` override those defaults. Set `POSTHOG_PROJECT_TOKEN` to an empty string to disable server-side delivery, including on local/disposable Convex backends. Browser build overrides do not change the backend project. Vitest disables live backend delivery and the delivery tests mock ingestion. Deploy the Convex functions and the matching frontend privacy disclosure together to activate this change.
 
-Analytics uses normal **cookie-based tracking**. It no longer sets `cookieless_mode` or sends `$cookieless_mode`; Cookieless server hash mode is not required for these events. The EU project token and host remain the same. The SDK stays unloaded until the visitor accepts analytics, then uses first-party cookie persistence with a 180-day expiry and no cross-subdomain tracking. No person profiles or identification are added.
+Analytics uses normal **cookie-based tracking**. It no longer sets `cookieless_mode` or sends `$cookieless_mode`; Cookieless server hash mode is not required for these events. The proxy forwards browser events to the existing EU project. The SDK stays unloaded until the visitor accepts analytics, then uses first-party cookie persistence with a 180-day expiry and no cross-subdomain tracking. No person profiles or identification are added.
 
 The consent banner offers equally visible **Accept analytics** and **Reject analytics** buttons. It is hidden on admin routes and when browser privacy signals disable tracking. The chat version sits beneath the header, clear of the bottom composer. Cookie preferences in the footer and Privacy page reopen the controls. The choice is stored as `qd-analytics-consent:v1` in local storage; if storage is blocked, it is remembered for the current page only. Rejection means no cookie-based or cookieless capture. Withdrawing acceptance stops future capture and clears the SDK's tracking cookie. Consent changes synchronize across tabs. Events before acceptance are dropped, not replayed later; acceptance captures the current public route once. See [PostHog's React consent guidance](https://posthog.com/tutorials/react-cookie-banner).
 
@@ -16,7 +16,7 @@ Ordinary loopback development and browser tests skip analytics, even with Wrangl
 
 ## Reverse proxy
 
-A managed EU reverse proxy is optional and can improve delivery for consented browsers. Once PostHog verifies the DNS-only CNAME in Cloudflare, set `VITE_POSTHOG_HOST` to the new HTTPS origin and set `ui_host` to `https://eu.posthog.com` in the browser SDK. The production CSP derives its connection allowlist from `VITE_POSTHOG_HOST`. Keep the Convex ingestion host pointed at PostHog EU. Verify consent and Live Events on a test build before switching production traffic. See [PostHog’s managed proxy setup](https://posthog.com/docs/advanced/proxy).
+Browser analytics uses the PostHog-managed proxy at `https://metrics.quantumdigital.website`, backed by a DNS-only CNAME in Cloudflare. The SDK sets `ui_host` to `https://eu.posthog.com`. The production CSP derives its connection allowlist from `VITE_POSTHOG_HOST`. Convex sends confirmed inquiry events directly to `https://eu.i.posthog.com`. If Workers Builds has a `VITE_POSTHOG_HOST` override, update or remove it before rebuilding. After deployment, accept analytics and check for a request to the proxy and a matching event in PostHog Live Events. See [PostHog’s managed proxy setup](https://posthog.com/docs/advanced/proxy).
 
 ## Events
 

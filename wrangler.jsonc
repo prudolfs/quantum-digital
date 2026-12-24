@@ -18,7 +18,7 @@
     "STRIPE_WORKSHOP_REGIONAL_PRICE_ID": "price_1Uo7FtHfPXVpzpecswNcMjgp",
     "VITE_CONVEX_SITE_URL": "https://peaceful-koala-818.convex.site",
     "VITE_CONVEX_URL": "https://peaceful-koala-818.convex.cloud",
-    "VITE_POSTHOG_HOST": "https://eu.i.posthog.com",
+    "VITE_POSTHOG_HOST": "https://metrics.quantumdigital.website",
     "VITE_POSTHOG_PROJECT_TOKEN": "phc_qGc6Rwiayw2DmkqOrPBhi7JuuM4iuffFo7xP00QziQi",
     "VITE_TURNSTILE_SITE_KEY": "0x4AAAAAAB6aIcdXW2s0-u5y"
   },
