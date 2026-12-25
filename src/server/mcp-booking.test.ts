@@ -326,10 +326,10 @@ it('issues scoped public connections and revokes them through the Worker without
   expect((await connect({ ...identity, email: 'invalid' })).status).toBe(400)
   env.MCP_BOOKING_ENABLED = 'false'
   expect((await connect(identity)).status).toBe(403)
+  const issuedAt = Date.parse(now) + 1_000
+  vi.setSystemTime(issuedAt)
   const readOnly = await connection()
-  expect(readOnly.expiresAt).toBe(
-    Date.parse(now) + mcpConnectionLimits.lifetime,
-  )
+  expect(readOnly.expiresAt).toBe(issuedAt + mcpConnectionLimits.lifetime)
   env.MCP_BOOKING_ENABLED = 'true'
   const { token: publicToken } = await connection({
     ...identity,
@@ -398,7 +398,7 @@ it('issues scoped public connections and revokes them through the Worker without
   )
   expect(revoked.status).toBe(204)
   expect(await list(publicToken)).toEqual({ httpStatus: 401 })
-  vi.setSystemTime(new Date(Date.parse(now) + mcpConnectionLimits.lifetime))
+  vi.setSystemTime(readOnly.expiresAt)
   expect(await list(readOnly.token)).toEqual({ httpStatus: 401 })
   expect(
     await t.run((ctx) => ctx.db.query('mcpBookingAttendees').collect()),
@@ -421,7 +421,7 @@ it('limits public issuance per IP and across clients', async () => {
     await db.patch(limit!._id, { count: mcpConnectionLimits.issueTotal })
   })
   expect((await connect(undefined, '192.0.2.2')).status).toBe(429)
-  vi.setSystemTime(new Date(Date.parse(now) + mcpConnectionLimits.lifetime))
+  vi.setSystemTime(Date.parse(now) + mcpConnectionLimits.lifetime + 1_000)
   expect((await connect()).status).toBe(201)
 })
 

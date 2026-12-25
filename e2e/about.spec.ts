@@ -12,7 +12,7 @@ test('About explains the career journey, contributions and current work accessib
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/about')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'I’m Rudolfs.Product to engineering.',
+    'I’m Rudolfs. Product to engineering.',
   )
   await expect(page.locator('.about-journey .about-years')).toHaveText([
     '2024–present',

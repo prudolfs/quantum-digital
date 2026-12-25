@@ -169,7 +169,7 @@ test('case studies and professional profile links match the supplied references'
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/work/finance-document-assistant')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Ask the question.See the evidence.',
+    'Ask the question. See the evidence.',
   )
   await expect(page.locator('.work-hero .eyebrow')).toContainText(
     'Finance Document Assistant',

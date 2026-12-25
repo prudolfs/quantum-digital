@@ -178,6 +178,7 @@ describe('private conversation persistence', () => {
     vi.setSystemTime(new Date('2026-11-27T10:00:00Z'))
     const t = convexTest(schema, modules)
     const start = '2026-12-01T10:00:00.000Z'
+    const earlierStart = '2026-12-01T09:00:00.000Z'
     const args = {
       sessionHash: 'visitor',
       offerId: 'meeting-call',
@@ -201,7 +202,7 @@ describe('private conversation persistence', () => {
               date: '2026-12-01',
               timeZone: 'Europe/Riga',
               eventTypeId: args.eventTypeId,
-              starts: [start],
+              starts: [earlierStart, start],
             },
           },
         ],
@@ -216,9 +217,8 @@ describe('private conversation persistence', () => {
       status: 'expired',
     })
     expect(await claim({ eventTypeId: 456 })).toEqual({ status: 'expired' })
-    vi.setSystemTime(new Date(start))
-    expect(await claim()).toEqual({ status: 'expired' })
-    vi.setSystemTime(new Date('2026-11-27T10:00:00Z'))
+    vi.setSystemTime(new Date(earlierStart))
+    expect(await claim({ start: earlierStart })).toEqual({ status: 'expired' })
     const claims = await Promise.all([claim(), claim()])
     expect(claims).toEqual(
       expect.arrayContaining([

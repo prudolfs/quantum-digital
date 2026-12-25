@@ -16,6 +16,7 @@ import { profileLinks } from '@/content/site'
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   const lv = useLatvian()
+  const [copyrightYear] = useState(() => new Date().getFullYear())
   const isAdmin = useLocation({
     select: (location) =>
       location.pathname === '/admin' ||
@@ -73,7 +74,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       </main>
       <footer ref={footer} className="site-footer">
         <div className="footer-content section-shell">
-          <p>© {new Date().getFullYear()} Quantum Digital.</p>
+          <p>© {copyrightYear} Quantum Digital.</p>
           <p className="footer-description">
             {lv
               ? 'Produktu izstrāde un MI lietojums'

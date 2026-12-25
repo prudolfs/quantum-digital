@@ -56,8 +56,8 @@ test('client navigation replaces each live model and keeps its poster during loa
 })
 
 for (const [slug, headline, art] of [
-  ['care-coordination', 'One request.Everyone connected.', 'care'],
-  ['accounting-workflows', 'From a receipt.To the next step.', 'accounting'],
+  ['care-coordination', 'One request. Everyone connected.', 'care'],
+  ['accounting-workflows', 'From a receipt. To the next step.', 'accounting'],
 ]) {
   test(`${slug} discloses its reconstructions and shows the full workflow`, async ({
     page,

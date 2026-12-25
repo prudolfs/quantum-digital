@@ -35,7 +35,7 @@ test('public page containers remain centered', async ({ page }) => {
       `/services/${service.slug}`,
       '.work-hero > .section-shell',
     ]),
-    ['/chat', '.chat-content'],
+    ['/chat', '.chat-content:visible'],
   ]) {
     await page.goto(path!)
     await centered(page, page.locator(selector!))

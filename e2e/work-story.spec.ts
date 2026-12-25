@@ -11,7 +11,7 @@ test('finance story and its walkthrough stay readable with reduced motion', asyn
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto(path)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Ask the question.See the evidence.',
+    'Ask the question. See the evidence.',
   )
   await expect(page.locator('.work-model')).toHaveAttribute(
     'data-model-stage',

@@ -75,7 +75,9 @@ function BookingPlaceholder({ locale }: { locale: WorkshopLocale }) {
   )
 }
 
-let convex: ConvexReactClient | undefined
+const convex = publicEnv.VITE_CONVEX_URL
+  ? new ConvexReactClient(publicEnv.VITE_CONVEX_URL, { verbose: false })
+  : undefined
 
 type WorkshopStatusProps = {
   locale: WorkshopLocale
@@ -120,10 +122,7 @@ export function WorkshopStatus(props: WorkshopStatusProps) {
 
 function WorkshopContent(props: WorkshopStatusProps) {
   const { proof } = props.booking
-  if (proof && publicEnv.VITE_CONVEX_URL) {
-    convex ??= new ConvexReactClient(publicEnv.VITE_CONVEX_URL, {
-      verbose: false,
-    })
+  if (proof && convex) {
     return (
       <ConvexProvider client={convex}>
         <LiveWorkshopStatus {...props} proof={proof} />

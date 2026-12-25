@@ -11,19 +11,19 @@ const stories: {
   {
     slug: 'guided-business-builder',
     art: 'builder',
-    headline: 'Explain your business.Shape what comes next.',
+    headline: 'Explain your business. Shape what comes next.',
     steps: 4,
   },
   {
     slug: 'research-workflow',
     art: 'research',
-    headline: 'Research thatleads somewhere.',
+    headline: 'Research that leads somewhere.',
     steps: 6,
   },
   {
     slug: 'service-operations-copilot',
     art: 'services',
-    headline: 'Keep the joband the conversation.',
+    headline: 'Keep the job and the conversation.',
     steps: 4,
     repository: 'https://github.com/prudolfs/service-operations-copilot',
   },
