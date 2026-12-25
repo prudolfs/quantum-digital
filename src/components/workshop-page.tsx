@@ -268,6 +268,7 @@ export function WorkshopPage({
           <div data-page-reveal>
             <p className="body-copy">{copy.helpBody}</p>
             <p className="body-copy">{copy.background}</p>
+            <p className="body-copy">{copy.developerExample}</p>
             <div className="action-row">
               <Link className="text-link work-action" to="/" hash="work">
                 {copy.work} <ActionIcon icon={ArrowRight} />

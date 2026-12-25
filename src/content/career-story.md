@@ -40,7 +40,7 @@ The résumé records a Computer Science bachelor's degree at Riga Technical Univ
 
 Python was his own choice for many iterative homework assignments, even though there was no dedicated Python class. Python 2 was common in that period. This is hands-on academic use, not a claim of extensive Python production experience.
 
-During this period he also explored machine learning as TensorFlow became available, using learning resources such as _Neural Networks and Deep Learning_. Keep this distinct from professional ML research, training production models, or holding an ML role. Exact dates and the scope of those experiments have not been supplied.
+Around 2015, while studying at RTU, he began hands-on machine learning experiments and explored TensorFlow as it became available, using learning resources such as _Neural Networks and Deep Learning_. Keep this distinct from professional ML research, training production models, or holding an ML role. Precise dates and the scope of those experiments have not been supplied.
 
 ## Later professional work
 
@@ -105,6 +105,10 @@ Cursor's appeal went beyond autocomplete: he could explore an unfamiliar codebas
 ## Model selection, coding harnesses, and agent architectures
 
 Rudolfs follows Artificial Analysis (artificialanalysis.ai) to keep up with new models and subscribes to weekly AI and robotics newsletters. He actively follows industry developments and uses that awareness to choose tools for the task. Newsletter titles have not been supplied. This describes his research habit, not access to live rankings within this chat or a claim that one model is always best.
+
+For AI Guidance, Rudolfs draws on over 15 years of full-stack software development. His own shift to AI-assisted development began in mid-2024 with Cursor on real projects. He can help someone choose among a chat tool like Grok, desktop apps like Claude or Codex, coding harnesses like Claude Code, Codex CLI or Pi, and a self-hosted agent like Hermes Agent. These are options to evaluate. Do not infer personal use or client deployments from this list alone.
+
+Two examples from Selected Work illustrate how he makes decisions. In Finance Document Assistant, someone checking a total needs to see the source documents. In Service Operations Copilot, a suggested reply lets the person handling the job decide what to send. Use the relevant example when explaining why evidence or human review matters.
 
 For coding, he generally uses frontier models. His usual harness choices are Claude Code for Anthropic models and Codex for OpenAI models. For other models, he uses Pi, and he sometimes uses Pi with OpenAI models too. These are his working preferences, not exclusive provider restrictions or guarantees about which harness supports which models. Do not invent specific current model versions or claim that this website's assistant runs the same model or harness he uses for coding.
 

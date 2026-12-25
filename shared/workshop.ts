@@ -164,11 +164,17 @@ export const workshopCopy = {
     services: 'What I can help you build',
     work: 'Selected work',
     helpBody:
-      'I’m Rudolfs Pukitis. I’ve spent over 15 years building software, from mobile payment apps to the tools teams use to manage orders and accounts.',
+      'I’m Rudolfs Pukitis, a full-stack developer with over 15 years of experience. I first experimented with machine learning around 2015 while studying at Riga Technical University. In mid-2024 I started using Cursor on real projects. In 2025 I helped build an AI-powered mobile accounting app for a client.',
     background:
-      'I build AI into business software and use coding agents in my own work. We can start with your first AI workflow or dig into agent permissions, MCP integrations and deployment.',
+      'One question I ask is “How will you check the result?” In my Finance Document Assistant, you can trace an answer back to the invoice. In Service Operations Copilot, you can review a suggested reply before sending it.',
+    developerExample:
+      'If you write code, we can review your MCP integrations and decide which actions an agent should ask you to approve.',
     faqTitle: 'Before you book',
     questions: [
+      [
+        'Which AI tool should I use?',
+        'For an occasional reply, you might just paste an anonymized message into Grok or the Claude desktop app. If you handle dozens a day, we can weigh the time saved by connecting your inbox against the access you’d need to grant. For code, we can compare the Codex app with terminal tools like Claude Code, Codex CLI or Pi. If you want to run an agent on your own server, we can look at what it takes to maintain Hermes Agent.',
+      ],
       [
         'What should I bring?',
         'Bring one real problem or an idea you want to explore. A short description is enough. An anonymized email, spreadsheet or sketch can help us get started.',
@@ -357,11 +363,17 @@ export const workshopCopy = {
     services: 'Ko varu palīdzēt izveidot (angliski)',
     work: 'Darbu izlase (angliski)',
     helpBody:
-      'Esmu Rūdolfs Puķītis. Vairāk nekā 15 gadus izstrādāju programmatūru, sākot ar mobilo maksājumu lietotnēm un beidzot ar rīkiem, ko komandas izmanto pasūtījumu pārvaldībai un grāmatvedībai.',
+      'Esmu Rūdolfs Puķītis. Vairāk nekā 15 gadus izstrādāju gan lietotāju saskarnes, gan servera puses programmatūru. Ap 2015. gadu, studējot Rīgas Tehniskajā universitātē, sāku eksperimentēt ar mašīnmācīšanos. Kopš 2024. gada vidus izstrādē izmantoju MI. Sāku ar Cursor, bet 2025. gadā klientam palīdzēju izveidot mobilo grāmatvedības lietotni ar MI funkcijām.',
     background:
-      'Uzņēmumu programmatūrā integrēju MI, bet savā ikdienas darbā izmantoju programmēšanas aģentus. Varam kopā izveidot jūsu pirmo darba plūsmu ar MI vai padziļināti izpētīt aģentu piekļuves tiesības, MCP integrācijas un programmatūras izvietošanu.',
+      'Viens no maniem pirmajiem jautājumiem ir “Kā jūs pārbaudīsiet rezultātu?” Manā projektā Finance Document Assistant varat atvērt rēķinu, uz kuru balstīta atbilde. Savukārt lietotnē Service Operations Copilot pirms nosūtīšanas varat pārskatīt MI sagatavoto atbildi.',
+    developerExample:
+      'Ja programmējat, varam pārskatīt jūsu MCP integrācijas un izlemt, kurām darbībām aģentam jālūdz jūsu apstiprinājums.',
     faqTitle: 'Pirms rezervācijas',
     questions: [
+      [
+        'Kuru MI rīku izvēlēties?',
+        'Ja palīdzību atbildes sagatavošanā vajag tikai reizēm, var pietikt ar anonimizētas ziņas ievietošanu Grok čatā vai Claude datora lietotnē. Ja dienā saņemat desmitiem ziņu, izvērtēsim, vai laika ietaupījums attaisno piekļuvi e-pastam. Programmēšanai varam salīdzināt Codex datora lietotni ar komandrindas rīkiem Claude Code, Codex CLI un Pi. Ja vēlaties darbināt aģentu savā serverī, apspriedīsim, ko prasītu Hermes Agent uzturēšana.',
+      ],
       [
         'Ko sagatavot konsultācijai?',
         'Izvēlieties vienu reālu problēmu vai ideju, ko vēlaties izpētīt. Pietiks ar īsu aprakstu. Var noderēt arī anonimizēts e-pasts, tabula vai skice.',

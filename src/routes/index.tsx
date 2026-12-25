@@ -204,12 +204,13 @@ function HomePage() {
               <span>in your work.</span>
             </h2>
             <p className="body-copy">
-              Bring a spreadsheet you’ve outgrown, a question your team keeps
-              answering or a website you’d like to update yourself.
+              If you answer the same customer questions every day, is a saved
+              reply enough, or would an AI assistant save you time?
             </p>
             <p className="body-copy">
-              In a private hour online, we’ll try one example together. You’ll
-              leave with a one-page action plan.
+              I’ll draw on over 15 years of building software to help you
+              choose. Bring one task to a private hour online. We’ll test an
+              approach together and put the next steps on one page.
             </p>
           </div>
           <div
