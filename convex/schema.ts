@@ -21,6 +21,10 @@ export default defineSchema({
     status: v.union(v.literal('pending'), v.literal('paid')),
     sessionId: v.optional(v.string()),
     eventId: v.optional(v.string()),
+    bookingEmail: v.optional(v.string()),
+    emailState: v.optional(
+      v.union(v.literal('queued'), v.literal('sent'), v.literal('failed')),
+    ),
     paidAt: v.optional(v.number()),
     paymentIntentId: v.optional(v.string()),
     refundedAt: v.optional(v.number()),

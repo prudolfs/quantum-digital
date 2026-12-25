@@ -63,7 +63,11 @@ async function bookingStatus(
   if (order.refundedAt !== undefined) return { status: 'refunded' }
   if (order.status === 'pending') return { status: 'pending' }
   if (order.bookingState === 'ready' && order.bookingUrl)
-    return { status: 'ready', bookingUrl: order.bookingUrl }
+    return {
+      status: 'ready',
+      bookingUrl: order.bookingUrl,
+      ...(order.emailState ? { emailState: order.emailState } : {}),
+    }
   if (order.bookingState === 'queued' || order.bookingState === 'creating')
     return { status: 'preparing' }
   return { status: 'review' }
@@ -80,6 +84,7 @@ export const recordPayment = internalMutation({
     orderId: v.string(),
     sessionId: v.string(),
     amount: v.number(),
+    email: v.optional(v.string()),
     currency: v.string(),
     eventId: v.string(),
     livemode: v.boolean(),
@@ -116,6 +121,7 @@ export const recordPayment = internalMutation({
       .unique()
     await ctx.db.patch(id, {
       status: 'paid',
+      bookingEmail: refund ? undefined : args.email,
       eventId: order.eventId ?? args.eventId,
       paidAt: order.paidAt ?? Date.now(),
       paymentIntentId: args.paymentIntentId,
@@ -166,7 +172,11 @@ export const recordRefund = internalMutation({
       return
     }
     if (order.refundedAt !== undefined) return
-    await ctx.db.patch(order._id, { refundedAt: Date.now() })
+    await ctx.db.patch(order._id, {
+      refundedAt: Date.now(),
+      bookingEmail: undefined,
+      emailState: undefined,
+    })
     if (
       order.bookingState === 'ready' &&
       order.bookingLinkId &&

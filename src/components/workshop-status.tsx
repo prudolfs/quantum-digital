@@ -196,6 +196,13 @@ function WorkshopResult({ locale, booking, contactEmail, order }: PanelProps) {
             {copy.bookWorkshop} <ActionIcon icon={CalendarDays} />
           </a>
         )}
+        {order.status === 'ready' &&
+          order.emailState &&
+          order.emailState !== 'queued' && (
+            <p className="chat-note" role="status">
+              {order.emailState === 'sent' ? copy.emailSent : copy.emailFailed}
+            </p>
+          )}
         {order.status === 'preparing' && (
           <button
             type="button"

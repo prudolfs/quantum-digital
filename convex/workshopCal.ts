@@ -102,6 +102,16 @@ export const finishLink = internalMutation({
       bookingLinkId: link.linkId,
       bookingUrl: link.bookingUrl,
     })
+    if (!refunded) {
+      await ctx.db.patch(orderId, {
+        emailState: order.bookingEmail ? 'queued' : 'failed',
+      })
+      if (order.bookingEmail)
+        await ctx.scheduler.runAfter(0, internal.workshopEmail.send, {
+          orderId,
+          attempt: 0,
+        })
+    }
     if (refunded)
       await ctx.scheduler.runAfter(0, internal.workshopCal.revokeLink, {
         orderId,

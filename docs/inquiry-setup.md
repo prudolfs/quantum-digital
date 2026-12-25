@@ -51,3 +51,12 @@ Set `TURNSTILE_SECRET_KEY`, `AI_GATEWAY_API_KEY`, and `INTAKE_BRIDGE_SECRET` as 
 References: [Preview configuration](https://developers.cloudflare.com/workers/previews/configuration/), [Workers Builds configuration](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/).
 
 For production packaging, use `pnpm build:release`, `pnpm deploy:check`, or `pnpm deploy`. These use Wrangler/CI public settings ahead of ignored local `.env` files, so the local always-pass Turnstile site key cannot accidentally ship. Ordinary `pnpm build` retains normal Vite precedence for local testing. A guarded frontend release does not deploy Convex functions, configure secrets, or migrate existing records.
+
+## AI Guidance booking email
+
+Publish the site assets at `SITE_URL` before enabling customer mail in Convex. Check that `/workshop/email-logo.png` and `/workshop/email-payment.png` are publicly accessible over HTTPS.
+
+- Use the existing Convex `RESEND_API_KEY` and a verified sender. Set `WORKSHOP_EMAIL_FROM` to override `ADMIN_EMAIL_FROM` for customer mail.
+- Replies go to `info@quantumdigital.website` unless `WORKSHOP_EMAIL_REPLY_TO` is set. Use a monitored inbox.
+- Both Stripe modes send real emails to the checkout address using the order locale and verified amount. For localhost testing, use your own inbox and a sandbox Stripe key in `.dev.vars`. Convex reads `livemode` from the signed Stripe event and adds `[TEST]` to sandbox subjects. The email and payment page share the same single-use Cal.com link. An order awaiting manual link review only queues mail once its link is ready.
+- The order's `emailState` is `queued`, `sent` after Resend accepts the request, or `failed` if the recipient is missing or retries run out. Check Resend for actual delivery. Retries reuse the same order key after 30 seconds, 2 minutes, 10 minutes and 1 hour. A full refund stops pending retries. If delivery fails, verify the customer's order and booking status before sharing the existing link.

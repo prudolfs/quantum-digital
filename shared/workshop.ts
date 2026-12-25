@@ -211,6 +211,10 @@ export const workshopCopy = {
     received: 'Your booking link is being prepared.',
     bookingReady:
       'Request a time on Cal.com. You can invite one colleague. Once I approve your request, Cal.com will email the invitation.',
+    emailSent:
+      'We’ve also sent this link to your checkout email. You can use either copy to request a time once.',
+    emailFailed:
+      'We couldn’t confirm email delivery. Save this private link before leaving if you want to book later.',
     bookWorkshop: 'Choose a workshop time',
     bookingReview:
       'Your payment went through, but we couldn’t prepare your booking link. Email me to arrange a time.',
@@ -410,6 +414,10 @@ export const workshopCopy = {
     received: 'Tiek sagatavota rezervācijas saite.',
     bookingReady:
       'Piesakiet vēlamo konsultācijas laiku vietnē Cal.com. Varat uzaicināt vienu kolēģi. Kad apstiprināšu jūsu pieteikumu, Cal.com nosūtīs ielūgumu e-pastā.',
+    emailSent:
+      'Šo pašu saiti nosūtījām arī uz maksājuma laikā norādīto e-pasta adresi. Ar to var pieteikt laiku tikai vienreiz.',
+    emailFailed:
+      'Neizdevās pārliecināties, vai e-pasts ir nosūtīts. Ja vēlaties pieteikt laiku vēlāk, pirms lapas aizvēršanas saglabājiet privāto saiti.',
     bookWorkshop: 'Izvēlēties konsultācijas laiku',
     bookingReview:
       'Maksājums ir saņemts, bet neizdevās sagatavot rezervācijas saiti. Rakstiet man e-pastā, lai vienotos par laiku.',

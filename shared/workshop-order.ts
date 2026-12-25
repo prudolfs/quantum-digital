@@ -8,7 +8,11 @@ export type WorkshopOrderProof = {
 
 export type WorkshopOrderStatus =
   | { status: 'pending' | 'preparing' | 'review' | 'refunded' | 'unavailable' }
-  | { status: 'ready'; bookingUrl: string }
+  | {
+      status: 'ready'
+      bookingUrl: string
+      emailState?: 'queued' | 'sent' | 'failed'
+    }
 
 export type WorkshopBookingReturn = {
   order: WorkshopOrderStatus

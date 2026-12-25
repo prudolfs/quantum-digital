@@ -1,3 +1,4 @@
+import { z } from 'zod'
 import { matchesWorkshopSession } from '../shared/workshop-order'
 import { internal } from './_generated/api'
 import { httpAction } from './_generated/server'
@@ -100,6 +101,10 @@ export const stripeWorkshopWebhook = httpAction(async (ctx, request) => {
     livemode,
     orderId: session.metadata.workshopOrderId,
     sessionId: session.id,
+    email: z
+      .email()
+      .safeParse(session.customer_details?.email ?? session.customer_email)
+      .data,
     amount: session.amount_total,
     currency: session.currency,
     eventId: event.id,

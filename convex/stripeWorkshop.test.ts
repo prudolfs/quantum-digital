@@ -151,6 +151,7 @@ test('private link handoff is claim-once, buyer scoped, and revoked on full refu
     expect(await t.query(api.workshopOrders.watch, args)).toEqual({
       status: 'ready',
       bookingUrl: url,
+      emailState: 'failed',
     })
     expect(
       await t.query(api.workshopOrders.watch, { ...args, locale: 'lv' }),
@@ -337,5 +338,147 @@ test('shared webhook isolates signed live and sandbox payments and refunds, even
   } finally {
     vi.useRealTimers()
     vi.unstubAllEnvs()
+  }
+})
+
+test.each([true, false])(
+  'paid Latvian checkout retries the same booking email (livemode=%s)',
+  async (live) => {
+    vi.useFakeTimers()
+    vi.stubEnv(
+      live ? 'STRIPE_WEBHOOK_SECRET_LIVE' : 'STRIPE_WEBHOOK_SECRET_TEST',
+      secret,
+    )
+    vi.stubEnv('CAL_WORKSHOP_EVENT_TYPE_ID', '123')
+    vi.stubEnv('CAL_WORKSHOP_API_KEY', 'mock')
+    vi.stubEnv('RESEND_API_KEY', 'mock')
+    vi.stubEnv('WORKSHOP_EMAIL_FROM', 'studio@example.com')
+    vi.stubEnv('SITE_URL', 'https://example.com')
+    const url = 'https://cal.com/d/workshop-private'
+    const sends: RequestInit[] = []
+    const request = vi.fn(async (input: string, init: RequestInit) => {
+      if (input === 'https://api.resend.com/emails') {
+        sends.push(init)
+        return sends.length === 1
+          ? new Response(null, { status: 503 })
+          : Response.json({ id: 'msg' })
+      }
+      return Response.json({ data: { bookingUrl: url, linkId: 'private' } })
+    })
+    vi.stubGlobal('fetch', request)
+    try {
+      const t = convexTest(schema, modules)
+      const proof = {
+        receiptHash: 'buyer',
+        locale: 'lv' as const,
+        sessionId: live ? 'cs_live_example' : 'cs_test_example',
+      }
+      const { orderId } = await t.mutation(internal.workshopOrders.create, {
+        receiptHash: proof.receiptHash,
+        locale: proof.locale,
+        priceId: 'price_region',
+        amount: 11920,
+        livemode: live,
+      })
+      await t.mutation(internal.workshopOrders.bind, {
+        orderId,
+        sessionId: proof.sessionId,
+      })
+      const body = JSON.stringify({
+        id: 'evt_live',
+        livemode: live,
+        type: 'checkout.session.completed',
+        data: {
+          object: {
+            id: proof.sessionId,
+            livemode: live,
+            mode: 'payment',
+            metadata: { workshopOrderId: orderId },
+            amount_total: 11920,
+            currency: 'eur',
+            payment_status: 'paid',
+            payment_intent: 'pi_live',
+            payment_method_types: ['card'],
+            customer_details: { email: 'buyer@example.com' },
+          },
+        },
+      })
+      const signature = await sign(body, Math.floor(Date.now() / 1000))
+      for (let i = 0; i < 2; i++) {
+        const response = await t.fetch('/stripe/workshop', {
+          method: 'POST',
+          body,
+          headers: { 'Stripe-Signature': signature },
+        })
+        expect(response.status).toBe(204)
+      }
+      await t.finishAllScheduledFunctions(vi.runAllTimers)
+      expect(sends).toHaveLength(2)
+      expect(new Headers(sends[0].headers).get('Idempotency-Key')).toBe(
+        'workshop-booking/' + orderId,
+      )
+      expect(sends[1].headers).toEqual(sends[0].headers)
+      expect(sends[1].body).toBe(sends[0].body)
+      const email = JSON.parse(String(sends[0].body))
+      expect(email.to).toEqual(['buyer@example.com'])
+      expect(email.subject).toContain('MI konsultācija')
+      expect(email.subject.startsWith('[TEST]')).toBe(!live)
+      for (const part of [email.html, email.text]) {
+        expect(part).toContain(url)
+        expect(part).toContain('Reģionālā atlaide −20%')
+        expect(part).toContain('119,20')
+        expect(part).toContain('−29,80')
+      }
+      expect(await t.query(api.workshopOrders.watch, proof)).toEqual({
+        status: 'ready',
+        bookingUrl: url,
+        emailState: 'sent',
+      })
+      expect(
+        (await t.run((ctx) => ctx.db.get(orderId)))?.bookingEmail,
+      ).toBeUndefined()
+      await t.action(internal.workshopEmail.send, { orderId, attempt: 0 })
+      expect(sends).toHaveLength(2)
+    } finally {
+      vi.useRealTimers()
+      vi.unstubAllGlobals()
+      vi.unstubAllEnvs()
+    }
+  },
+)
+
+test('a refund clears the recipient and suppresses a queued email', async () => {
+  vi.useFakeTimers()
+  const fetchMock = vi.fn()
+  vi.stubGlobal('fetch', fetchMock)
+  try {
+    const t = convexTest(schema, modules)
+    const orderId = await t.run((ctx) =>
+      ctx.db.insert('workshopOrders', {
+        locale: 'en',
+        receiptHash: 'buyer',
+        amount: 14900,
+        priceId: 'price_full',
+        livemode: true,
+        status: 'paid',
+        paymentIntentId: 'pi_refund',
+        bookingState: 'ready',
+        bookingUrl: 'https://cal.com/d/test',
+        bookingEmail: 'buyer@example.com',
+        emailState: 'queued',
+      }),
+    )
+    await t.mutation(internal.workshopOrders.recordRefund, {
+      paymentIntentId: 'pi_refund',
+      livemode: true,
+    })
+    await t.action(internal.workshopEmail.send, { orderId, attempt: 1 })
+    expect(fetchMock).not.toHaveBeenCalled()
+    expect(
+      (await t.run((ctx) => ctx.db.get(orderId)))?.bookingEmail,
+    ).toBeUndefined()
+  } finally {
+    vi.unstubAllGlobals()
+    vi.useRealTimers()
   }
 })

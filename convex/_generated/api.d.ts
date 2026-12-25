@@ -20,6 +20,7 @@ import type * as mcpValidators from "../mcpValidators.js";
 import type * as owner from "../owner.js";
 import type * as stripeWorkshop from "../stripeWorkshop.js";
 import type * as workshopCal from "../workshopCal.js";
+import type * as workshopEmail from "../workshopEmail.js";
 import type * as workshopInbox from "../workshopInbox.js";
 import type * as workshopOrders from "../workshopOrders.js";
 
@@ -42,6 +43,7 @@ declare const fullApi: ApiFromModules<{
   owner: typeof owner;
   stripeWorkshop: typeof stripeWorkshop;
   workshopCal: typeof workshopCal;
+  workshopEmail: typeof workshopEmail;
   workshopInbox: typeof workshopInbox;
   workshopOrders: typeof workshopOrders;
 }>;
