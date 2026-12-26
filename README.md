@@ -71,7 +71,7 @@ The current release is deployed and owner-accepted. For future releases, keep pu
 
 ## Content and visuals
 
-`src/content/site.ts` holds approved bootstrap content and code-managed engagements, experience, and profile links. The public site reads its work, services, core copy, contact email and FAQs from the repository. See [Admin workflow](docs/admin-workflow.md). Versioned public assistant snapshots live in `src/content/resume.md` and `src/content/portfolio.md`. The résumé reference is `../interview-prep/utils/RESUME.md`; the portfolio reference is `../interview-prep/search/portfolio.md`. Copy describes portfolio work without inventing client metrics, endorsements, or sole authorship. Supplied repository links were included in the completed release review.
+`src/content/site.ts` holds approved bootstrap content and code-managed engagements, experience, and profile links. The public site reads its work, services, core copy, contact email and FAQs from the repository. See [Admin workflow](docs/admin-workflow.md). Versioned public assistant snapshots live in `src/content/resume.md` and `src/content/portfolio.md`. Copy describes portfolio work without inventing client metrics, endorsements, or sole authorship. Supplied repository links were included in the completed release review.
 
 The lazy hero reuses the owner’s `qd-ai-native-studio` renderer and optimized shape buffers. One WebGL fluid field drives Q → robot → rocket → diamond → Q, localized text distortion, and gold cursor sparks. Reduced-motion/graphics failure retain static artwork and readable HTML. Hidden/offscreen scenes pause; supported touch screens use softer trails and localized text distortion through passive touch listeners, preserving native scrolling and crisp DOM text at rest. The hero chunk is about 294 KB gzip; four target buffers total 144 KB. Inter is self-hosted as a single ~48 KB Latin variable font. Local graphics checks and owner device feedback informed the completed release; repeat device checks when changing effects.
 
@@ -85,6 +85,7 @@ About uses the approved résumé-grounded career journey in `src/content/about.t
 
 - [Plan](docs/plan.md)
 - [Architecture](docs/architecture.md)
+- [Learn implementation plan](docs/learn-plan.md)
 - [Style guide](docs/style.md)
 - [Content decisions](docs/content-decisions.md)
 - [Inquiry setup](docs/inquiry-setup.md)

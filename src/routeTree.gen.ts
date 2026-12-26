@@ -26,6 +26,7 @@ import { Route as ApiInquiriesRouteImport } from './routes/api.inquiries'
 import { Route as ApiInquiryDraftsRouteImport } from './routes/api.inquiry-drafts'
 import { Route as ApiMcpConnectionRouteImport } from './routes/api.mcp-connection'
 import { Route as ApiWorkshopCheckoutRouteImport } from './routes/api.workshop-checkout'
+import { Route as LearnIndexRouteImport } from './routes/learn.index'
 import { Route as LvChatRouteImport } from './routes/lv.chat'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
@@ -122,6 +123,11 @@ const ApiWorkshopCheckoutRoute = ApiWorkshopCheckoutRouteImport.update({
   path: '/api/workshop-checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnIndexRoute = LearnIndexRouteImport.update({
+  id: '/learn/',
+  path: '/learn/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LvChatRoute = LvChatRouteImport.update({
   id: '/lv/chat',
   path: '/lv/chat',
@@ -199,6 +205,7 @@ export interface FileRoutesByFullPath {
   '/lv/chat': typeof LvChatRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/learn/': typeof LearnIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/services/ai-guidance/booking': typeof ServicesAiGuidanceBookingRoute
   '/services/diy-consulting/booking': typeof ServicesDiyConsultingBookingRoute
@@ -228,6 +235,7 @@ export interface FileRoutesByTo {
   '/lv/chat': typeof LvChatRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/learn': typeof LearnIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/services/ai-guidance/booking': typeof ServicesAiGuidanceBookingRoute
   '/services/diy-consulting/booking': typeof ServicesDiyConsultingBookingRoute
@@ -258,6 +266,7 @@ export interface FileRoutesById {
   '/lv/chat': typeof LvChatRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/learn/': typeof LearnIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/services/ai-guidance/booking': typeof ServicesAiGuidanceBookingRoute
   '/services/diy-consulting/booking': typeof ServicesDiyConsultingBookingRoute
@@ -289,6 +298,7 @@ export interface FileRouteTypes {
     | '/lv/chat'
     | '/services/$slug'
     | '/work/$slug'
+    | '/learn/'
     | '/api/auth/$'
     | '/services/ai-guidance/booking'
     | '/services/diy-consulting/booking'
@@ -318,6 +328,7 @@ export interface FileRouteTypes {
     | '/lv/chat'
     | '/services/$slug'
     | '/work/$slug'
+    | '/learn'
     | '/api/auth/$'
     | '/services/ai-guidance/booking'
     | '/services/diy-consulting/booking'
@@ -347,6 +358,7 @@ export interface FileRouteTypes {
     | '/lv/chat'
     | '/services/$slug'
     | '/work/$slug'
+    | '/learn/'
     | '/api/auth/$'
     | '/services/ai-guidance/booking'
     | '/services/diy-consulting/booking'
@@ -377,6 +389,7 @@ export interface RootRouteChildren {
   LvChatRoute: typeof LvChatRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   WorkSlugRoute: typeof WorkSlugRoute
+  LearnIndexRoute: typeof LearnIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ServicesAiGuidanceBookingRoute: typeof ServicesAiGuidanceBookingRoute
   ServicesDiyConsultingBookingRoute: typeof ServicesDiyConsultingBookingRoute
@@ -507,6 +520,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiWorkshopCheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/': {
+      id: '/learn/'
+      path: '/learn'
+      fullPath: '/learn/'
+      preLoaderRoute: typeof LearnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lv/chat': {
       id: '/lv/chat'
       path: '/lv/chat'
@@ -601,6 +621,7 @@ const rootRouteChildren: RootRouteChildren = {
   LvChatRoute: LvChatRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   WorkSlugRoute: WorkSlugRoute,
+  LearnIndexRoute: LearnIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ServicesAiGuidanceBookingRoute: ServicesAiGuidanceBookingRoute,
   ServicesDiyConsultingBookingRoute: ServicesDiyConsultingBookingRoute,
