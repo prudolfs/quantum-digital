@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react'
+import { useId, type CSSProperties, type ReactNode } from 'react'
 import { useHydrated } from '@tanstack/react-router'
 
 type Range = readonly [number, number]
@@ -86,6 +86,7 @@ export function LabRange({
   max,
   step,
   disabled = false,
+  action,
   onChange,
 }: {
   label: string
@@ -94,6 +95,7 @@ export function LabRange({
   max: number
   step: number
   disabled?: boolean
+  action?: ReactNode
   onChange: (value: number) => void
 }) {
   const id = useId()
@@ -105,17 +107,25 @@ export function LabRange({
         {label}{' '}
         <span aria-hidden="true">{value.toFixed(step < 1 ? 2 : 0)}</span>
       </label>
-      <input
-        id={id}
-        className="learn-range"
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        disabled={!hydrated || disabled}
-        onChange={(event) => onChange(event.currentTarget.valueAsNumber)}
-      />
+      <div className="learn-slider-row">
+        <input
+          id={id}
+          className="learn-range"
+          style={
+            {
+              '--learn-range-progress': `${(100 * (value - min)) / (max - min)}%`,
+            } as CSSProperties
+          }
+          type="range"
+          min={min}
+          max={max}
+          step={step}
+          value={value}
+          disabled={!hydrated || disabled}
+          onChange={(event) => onChange(event.currentTarget.valueAsNumber)}
+        />
+        {action}
+      </div>
     </div>
   )
 }

@@ -1,6 +1,6 @@
 # Learn architecture
 
-`/learn` runs inside the existing TanStack Start app. TanStack Start owns the route tree, server rendering and route loaders. Learn owns the lesson catalog, lesson pages and experiments. The first machine-learning path includes seven lessons in the direct-access preview. See the [Learn plan](../learn-plan.md) for milestones and the [website architecture](../architecture.md) for the current system.
+`/learn` runs inside the existing TanStack Start app. TanStack Start owns the route tree, server rendering and route loaders. Learn owns the lesson catalog, lesson pages and experiments. The direct-access preview includes machine learning and software engineering. See the [Learn plan](../learn-plan.md) for milestones and the [website architecture](../architecture.md) for the current system.
 
 The learning section is a direct-access preview for testing. It uses `noindex` and stays outside site navigation and discovery listings until launch.
 
@@ -20,6 +20,7 @@ src/
   content/
     learn/
       machine-learning/
+      software-engineering/
   modules/
     learn/
       index.ts
@@ -44,11 +45,11 @@ Routes import page components, loaders and head metadata from `@/modules/learn`.
 
 ## Markdown lessons and code examples
 
-Lessons are plain Markdown. During dev and build, the `?lesson` import renders repository-authored Markdown with TanStack Markdown and highlights code fences with Shiki. The initial grammar set covers JavaScript, TypeScript, JSX and TSX. Other fences display as plain code. Night Owl and Night Owl Light share token markup and follow the site's theme setting, with a few token colors adjusted for readability. The catalog serves the rendered HTML, so syntax colors are present in the initial response and the tokenizers stay out of the Worker and browser bundles. [TanStack Markdown rendering](https://tanstack.com/markdown/latest/docs/core-concepts/rendering) · [Shiki dual themes](https://shiki.style/guide/dual-themes)
+Lessons are plain Markdown. During dev and build, the `?lesson` import renders repository-authored Markdown with TanStack Markdown and highlights code fences with Shiki. The grammar set covers JavaScript, TypeScript, JSX, TSX, Python and Rust. Other fences display as plain code. Night Owl and Night Owl Light share token markup and follow the site's theme setting, with a few token colors adjusted for readability. The catalog serves the rendered HTML, so syntax colors are present in the initial response and the tokenizers stay out of the Worker and browser bundles. [TanStack Markdown rendering](https://tanstack.com/markdown/latest/docs/core-concepts/rendering) · [Shiki dual themes](https://shiki.style/guide/dual-themes)
 
-Each subject has an ordered `subject.ts` file next to its Markdown lessons. The first example is [Machine learning](../../src/content/learn/machine-learning/subject.ts). The subject file declares the subject and topic titles and slugs, and each lesson's title, slug, summary, introduction, difficulty, publication status and optional experiment ID. The Markdown body contains the explanation, code fences, and references below the experiment. Keep the lesson slug stable when moving it between topics. Write section headings starting at level two because the page renders the level-one title.
+Each subject has an ordered `subject.ts` file next to its Markdown lessons. The first example is [Machine learning](../../src/content/learn/machine-learning/subject.ts). The subject file declares the subject and topic titles and slugs, and each lesson's title, slug, summary, introduction, difficulty, publication status and optional experiment ID. Put the motivating example and instructions before the optional `<!-- learn:experiment -->` marker. The renderer places the lab there. Put the worked interpretation, code fences, and references after the marker. Lessons without a lab use one continuous Markdown body. Keep the lesson slug stable when moving it between topics. Write section headings starting at level two because the page renders the level-one title.
 
-The catalog checks the metadata shape, duplicate slugs, and experiment IDs. A draft can remain under `docs/` during editing or be listed with status `draft`. Catalog views and routes expose lessons with status `published`, which means available in the direct-access preview during this rollout. A Learn-owned registry maps each validated experiment ID to its React component below the introduction. The machine-learning labs share chart and range-control primitives. Forward and backward propagation also share the same model and network diagram. New labs server-render the initial figure and values, then enable the controls after hydration. Fenced snippets remain text. [TanStack Markdown syntax profile](https://tanstack.com/markdown/latest/docs/core-concepts/syntax-profile)
+The catalog checks the metadata shape, duplicate slugs, and experiment IDs. A draft can remain under `docs/` during editing or be listed with status `draft`. Catalog views and routes expose lessons with status `published`, which means available in the direct-access preview during this rollout. A Learn-owned registry maps each validated experiment ID to its React component at the author’s marker, or below the introduction when the marker is omitted. The machine-learning labs share chart and range-control primitives. Forward and backward propagation also share the same model and network diagram. New labs server-render the initial figure and values, then enable the controls after hydration. Fenced snippets remain text. [TanStack Markdown syntax profile](https://tanstack.com/markdown/latest/docs/core-concepts/syntax-profile)
 
 ## Animation and physics experiments
 

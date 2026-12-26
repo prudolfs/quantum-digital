@@ -1,6 +1,14 @@
+## Turn a loss into an update
+
+We know how to score a miss. Now we need a way to decide whether to increase or decrease a weight. To make that decision visible, temporarily set the network aside. This lab has one parameter, the prediction `w` itself. The target is 2, so the loss is the squared distance `(w − 2)²`. The curve is every possible loss for that one parameter.
+
+Start at −1 and take one step with rate 0.20. Then reset and try 1.05. Before each step, use the displayed slope to predict the direction and check whether the loss actually goes down.
+
+<!-- learn:experiment -->
+
 ## What to observe
 
-The curve shows the loss for a one-weight prediction problem with target 2. A prediction of `w` gives the squared loss `(w − 2)²`. It starts at weight −1 with loss 9. The slope there is −6, which means nudging the weight upward makes this loss smaller.
+At weight −1, a small move to the right reduces the distance to the target of 2. The slope there is −6, so subtracting a positive learning rate times the slope moves the weight right. On the other side of the minimum the slope becomes positive, which reverses that direction.
 
 Take one step with the default rate of 0.20. Subtracting the rate times the slope moves the weight to **0.20** and the loss drops to **3.24**. At the next step, the slope is gentler because the weight is closer to 2.
 

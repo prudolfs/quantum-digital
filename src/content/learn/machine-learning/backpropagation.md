@@ -1,8 +1,16 @@
+## Which weight should change?
+
+In gradient descent, we supplied a slope to the optimizer. Bring back Sample A and the network from the forward-pass lesson. This time we want the slope of the loss with respect to the connection from the first input to the first hidden unit. A change to that weight affects the hidden unit, the network output, and finally the error against the target of 1.
+
+Use the backward step buttons to follow those operations from the error back to the weight. Then widen the **Weight perturbation** slider. The two dots on the second chart show a separate numerical check, using two actual loss measurements near the same weight.
+
+<!-- learn:experiment -->
+
 ## What to observe
 
-Use the same inputs and parameters as the [forward pass](/learn/machine-learning/forward-propagation). The output is about 0.557, the target is 1, and the single-example squared loss has a negative slope with respect to the output. Increasing the output a little would reduce the loss.
+Use the same inputs and parameters as the [forward pass](/learn/machine-learning/forward-propagation). The output is about 0.557 and the target is 1. Moving the output a little closer to 1 lowers its squared loss, so the derivative of loss with respect to the output is negative at this point. Increasing the output a little would reduce the loss.
 
-Follow the arrows backward to the connection from the first input to the first hidden unit. At each operation, multiply the gradient arriving from the loss by the operation's **local derivative**. That is the chain rule. If one value affects the loss along several paths, add the contributions when those paths meet. The chosen weight has one path in this network, so the trace only needs a product.
+Follow the arrows backward to the connection from the first input to the first hidden unit. At each operation, multiply the gradient arriving from the loss by the operation's **local derivative**. That is the chain rule. If one value affects the loss along several paths, add the contributions when those paths meet. The chosen weight has one path in this network, so the trace only needs a product. In order, the affected values are the first hidden sum, the first hidden activation, the output sum, the prediction, and finally the loss. Backpropagation reads that chain in reverse.
 
 ## Trace one weight
 

@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { machineLearning } from '@/content/learn/machine-learning/subject'
+import { softwareEngineering } from '@/content/learn/software-engineering/subject'
 import { learnExperimentIds } from './experiments/ids'
 
 const slugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
@@ -12,7 +13,7 @@ const lessonSchema = z.object({
   difficulty: z.enum(['introductory', 'intermediate', 'advanced']),
   status: z.enum(['draft', 'published']),
   experiment: z.enum(learnExperimentIds).optional(),
-  bodyHtml: label,
+  body: z.object({ openingHtml: label.nullable(), bodyHtml: label }),
 })
 const subjectSchema = z.object({
   slug: slugSchema,
@@ -35,7 +36,9 @@ function requireUniqueSlugs<T extends { slug: string }>(
     throw new Error(`Duplicate Learn slug in ${description}`)
 }
 
-export const subjects = z.array(subjectSchema).parse([machineLearning])
+export const subjects = z
+  .array(subjectSchema)
+  .parse([machineLearning, softwareEngineering])
 requireUniqueSlugs(subjects, 'subjects')
 for (const subject of subjects) {
   requireUniqueSlugs(subject.topics, subject.slug)

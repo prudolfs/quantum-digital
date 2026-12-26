@@ -67,12 +67,18 @@ export function LessonPage({
             <p className="learn-objective">{lesson.summary}</p>
             <p className="learn-prose">{lesson.introduction}</p>
           </header>
+          {lesson.body.openingHtml && (
+            <div
+              className="learn-markdown learn-opening"
+              dangerouslySetInnerHTML={{ __html: lesson.body.openingHtml }}
+            />
+          )}
           {lesson.experiment && (
             <LessonExperiment key={lesson.experiment} id={lesson.experiment} />
           )}
           <div
             className="learn-markdown"
-            dangerouslySetInnerHTML={{ __html: lesson.bodyHtml }}
+            dangerouslySetInnerHTML={{ __html: lesson.body.bodyHtml }}
           />
           <nav className="learn-lesson-end" aria-label="Lesson navigation">
             <Link

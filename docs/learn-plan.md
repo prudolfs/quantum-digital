@@ -181,12 +181,15 @@ The seven-lesson [machine-learning path](learn/machine-learning/README.md) is av
 
 ### Phase 5 — Add practical software-engineering topics
 
-- [ ] Develop the architecture and code structure draft into a lesson about dependency direction, module depth and package boundaries.
-- [ ] Develop the interface architecture draft into practical React and React Native lessons.
-- [ ] Develop the service architecture draft into Node.js, Bun, Python and FastAPI examples.
-- [ ] Develop the AI workflow draft into lessons on structured outputs, retrieval, tool boundaries and evaluation, with LangChain or LangGraph examples where they illustrate the design.
-- [ ] Add Rust and migration topics when there is enough material and a clear learning objective.
-- [ ] Add cross-links between related concepts and technologies.
+The [software engineering path](learn/software-engineering/README.md) is available in the direct-access preview at `/learn/software-engineering`.
+
+- [x] Develop the architecture and code structure draft into a lesson about dependency direction, module depth and package boundaries.
+- [x] Develop the interface architecture draft into practical React and React Native lessons.
+- [x] Develop the service architecture draft into Node.js, Bun, Python and FastAPI examples.
+- [x] Develop the AI workflow draft into lessons on structured outputs, retrieval, tool boundaries and evaluation, with a LangChain structured-output example and a LangGraph workflow sketch.
+- [x] Add a Rust migration lesson with a stable validation contract and shared parity fixtures.
+- [x] Add cross-links between related concepts and technologies.
+- [x] Verify the subject navigation, lab interactions, code highlighting and JavaScript-free reading before the next phase.
 
 ### Phase 6 — Add external learning-resource pages
 

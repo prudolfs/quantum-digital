@@ -1,11 +1,22 @@
 import { Link } from '@tanstack/react-router'
-import { ArrowRight, BrainCircuit } from 'lucide-react'
+import {
+  ArrowRight,
+  BookOpen,
+  BrainCircuit,
+  CodeXml,
+  type LucideIcon,
+} from 'lucide-react'
 import { ActionIcon } from '@/components/action-icon'
 import type { loadLearnLibrary, loadLearnSubject } from './catalog'
 import { PerceptronFigure } from './experiments/perceptron-figure'
 
 type Library = Awaited<ReturnType<typeof loadLearnLibrary>>
 type Subject = NonNullable<Awaited<ReturnType<typeof loadLearnSubject>>>
+
+const subjectIcons: Record<string, LucideIcon> = {
+  'machine-learning': BrainCircuit,
+  'software-engineering': CodeXml,
+}
 
 export function LibraryPage({ featured, subjects }: Library) {
   return (
@@ -40,30 +51,33 @@ export function LibraryPage({ featured, subjects }: Library) {
       <section className="learn-topic" aria-labelledby="learn-subjects">
         <h2 id="learn-subjects">Subjects</h2>
         <ul className="learn-rows">
-          {subjects.map((subject) => (
-            <li key={subject.slug}>
-              <Link
-                className="learn-row learn-subject-row"
-                to="/learn/$subject"
-                params={{ subject: subject.slug }}
-              >
-                <BrainCircuit
-                  className="learn-row-icon"
-                  aria-hidden="true"
-                  strokeWidth={2.25}
-                />
-                <span>
-                  <strong>{subject.title}</strong>
-                  <span>{subject.summary}</span>
-                </span>
-                <ArrowRight
-                  className="learn-row-arrow"
-                  aria-hidden="true"
-                  strokeWidth={2.5}
-                />
-              </Link>
-            </li>
-          ))}
+          {subjects.map((subject) => {
+            const Icon = subjectIcons[subject.slug] ?? BookOpen
+            return (
+              <li key={subject.slug}>
+                <Link
+                  className="learn-row learn-subject-row"
+                  to="/learn/$subject"
+                  params={{ subject: subject.slug }}
+                >
+                  <Icon
+                    className="learn-row-icon"
+                    aria-hidden="true"
+                    strokeWidth={2.25}
+                  />
+                  <span>
+                    <strong>{subject.title}</strong>
+                    <span>{subject.summary}</span>
+                  </span>
+                  <ArrowRight
+                    className="learn-row-arrow"
+                    aria-hidden="true"
+                    strokeWidth={2.5}
+                  />
+                </Link>
+              </li>
+            )
+          })}
         </ul>
       </section>
     </div>

@@ -25,7 +25,7 @@ export const machineLearning = {
           difficulty: 'introductory',
           status: 'published',
           experiment: 'perceptron-threshold',
-          bodyHtml: perceptron,
+          body: perceptron,
         },
         {
           slug: 'activation-functions',
@@ -36,7 +36,7 @@ export const machineLearning = {
           difficulty: 'introductory',
           status: 'published',
           experiment: 'activation-curves',
-          bodyHtml: activationFunctions,
+          body: activationFunctions,
         },
         {
           slug: 'forward-propagation',
@@ -47,7 +47,7 @@ export const machineLearning = {
           difficulty: 'introductory',
           status: 'published',
           experiment: 'forward-pass',
-          bodyHtml: forwardPropagation,
+          body: forwardPropagation,
         },
       ],
     },
@@ -64,7 +64,7 @@ export const machineLearning = {
           difficulty: 'introductory',
           status: 'published',
           experiment: 'squared-error',
-          bodyHtml: lossFunctions,
+          body: lossFunctions,
         },
         {
           slug: 'gradient-descent',
@@ -75,7 +75,7 @@ export const machineLearning = {
           difficulty: 'introductory',
           status: 'published',
           experiment: 'gradient-steps',
-          bodyHtml: gradientDescent,
+          body: gradientDescent,
         },
         {
           slug: 'backpropagation',
@@ -86,7 +86,7 @@ export const machineLearning = {
           difficulty: 'intermediate',
           status: 'published',
           experiment: 'backward-pass',
-          bodyHtml: backpropagation,
+          body: backpropagation,
         },
         {
           slug: 'generalization',
@@ -98,7 +98,7 @@ export const machineLearning = {
           difficulty: 'intermediate',
           status: 'published',
           experiment: 'training-run',
-          bodyHtml: generalization,
+          body: generalization,
         },
       ],
     },

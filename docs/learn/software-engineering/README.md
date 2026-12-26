@@ -1,12 +1,16 @@
 # Software engineering learning path
 
-These drafts teach code structure through decisions that carry across web, mobile, backend and AI projects. Start with one change a team needs to make, then trace which contracts and files it should affect.
+Eight lessons are available in the direct-access preview at `/learn/software-engineering`. The running example is a lesson catalog with web and mobile readers, a bulk importer, and recommendations.
 
-| Lesson                                                                        | What to practice                                                                                           |
-| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| [Architecture and code structure](architecture-and-code-structure.md)         | Draw dependency arrows, design a small module API and recognize when a package boundary earns its cost.    |
-| [React and React Native feature boundaries](react-and-react-native.md)        | Give each kind of state one owner and isolate platform-specific behavior.                                  |
-| [Service architecture with Node.js, Bun and FastAPI](service-architecture.md) | Separate the transport, use case and adapters. Model deadlines and retries at the operation boundary.      |
-| [AI workflows and tool boundaries](ai-workflows.md)                           | Start with a fixed flow, constrain model-driven choices and evaluate retrieval and outcomes independently. |
+| Lesson                                                                                                                      | What to practice                                                                   |
+| --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [Architecture and code structure](../../../src/content/learn/software-engineering/architecture-and-code-structure.md)       | Compare how many files change when a catalog rule has one owner.                   |
+| [React feature boundaries](../../../src/content/learn/software-engineering/react-feature-boundaries.md)                     | Give route, catalog, and component state their own lifetimes.                      |
+| [React Native feature boundaries](../../../src/content/learn/software-engineering/react-native-feature-boundaries.md)       | Share bookmark behavior and reconcile offline changes.                             |
+| [Service boundaries in Node.js and Bun](../../../src/content/learn/software-engineering/node-and-bun-service-boundaries.md) | Compare import retries after a response is lost.                                   |
+| [Service boundaries in Python and FastAPI](../../../src/content/learn/software-engineering/fastapi-service-boundaries.md)   | Test request validation and the import use case at their own boundaries.           |
+| [Migrate a small module to Rust](../../../src/content/learn/software-engineering/rust-migration.md)                         | Specify a stable validation contract and check the same fixtures in both runtimes. |
+| [AI workflows and tool boundaries](../../../src/content/learn/software-engineering/ai-workflows.md)                         | Validate ranking results and give the model a bounded role in a fixed workflow.    |
+| [Evaluate an AI workflow by stage](../../../src/content/learn/software-engineering/ai-evaluation.md)                        | Compare fixture retrievers and measure recall before judging answers.              |
 
-A small lesson catalog is the running example. Start with finding and rendering a lesson, then consider a mobile viewer, a bulk import and suggested lesson references. Each step introduces a different reason to draw a boundary. See [Learn architecture](../architecture.md) for how the first step applies to Quantum Digital.
+Review the path using its previous and next links. Try both modes in the import lab, then compare the two retrievers on a query with expected lessons and one with no match. The [Learn architecture](../architecture.md) describes how the same feature boundaries apply in this repo.
