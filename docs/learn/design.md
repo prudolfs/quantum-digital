@@ -4,6 +4,12 @@
 
 Learn should feel like a Quantum Digital field guide with a working experiment on the page. The reading surface uses the site's existing light and dark modes. Night Owl informs the code and experiment panels, where a few recurring colors help readers follow a change from input to output.
 
+## FigCraft prototype
+
+Open the [editable FigCraft file](prototypes/learn.figcraft) or the [browser walkthrough](prototypes/learn-walkthrough.html). The six frames cover the library, the machine-learning subject, the desktop lesson in both themes, a moved threshold, and the [mobile lesson layout](prototypes/learn-walkthrough.html#s3).
+
+In the desktop walkthrough, open Machine learning and select the perceptron lesson. Click the threshold track to switch from 0.50 to 0.65. The sample's score stays at 0.57 and its predicted class changes from 1 to 0. Reset restores the first state. The lesson header theme button switches between the dark and light examples. The walkthrough uses linked screen states, with the mobile frame included for layout review.
+
 ## Visual system
 
 Use the site's wordmark, Inter, theme toggle, gutters and focus treatment. Keep the existing site shell. Within Learn, use left-aligned text, quiet surfaces and spacing to show structure. The most expressive element is the concept in motion, such as a decision boundary that moves when the reader adjusts its threshold.
@@ -66,6 +72,12 @@ Narrow lesson
 
 Align the breadcrumb, title, prose and visual to the same reading edge. An experiment may use the full article width while prose keeps its reading measure. At narrow widths the plot and controls stack in document order. Long code lines scroll inside the code block.
 
+## Icons and motion
+
+- Use `lucide-react` icons for recognizable actions and navigation. For prominent text actions such as “Open the lesson” or “Next lesson,” follow the homepage’s text-plus-trailing-icon treatment and reuse `ActionIcon`. Use VectorCraft for original icons when a subject or experiment needs a symbol of its own. Match Lucide’s optical size and stroke weight, and keep the editable master with its SVG export.
+- Prefer icon-only buttons for familiar utilities such as theme, copy code, play and pause, or reset when the surrounding controls make the action clear. Use the existing shadcn `Button` icon size and give each control an accessible name that describes its current action. Keep focus visible and touch targets comfortable. Icons paired with visible action text can be hidden from assistive technology.
+- Reuse the site’s Motion treatment for selected introductions and featured visuals. Use subtle transitions to show an experiment responding, such as the decision boundary moving after a threshold change. Keep the plot, reading column and controls stable while the contents update. With reduced motion, show the result immediately and keep the server-rendered lesson readable before hydration.
+
 ## First experiment
 
 In **How a perceptron makes a decision**, start with two input features and fixed weights. Show the resulting decision boundary and one labeled sample. The reader moves the threshold and watches the line shift. The sample's weighted score stays fixed while its predicted class changes when the threshold crosses the score. That single change gives the reader a question to test before reading the explanation.
@@ -82,4 +94,4 @@ Code examples use Markdown fences with the technical surface and the site's them
 
 The first page's primary visual is the plot itself. Use native HTML and a browser-rendered diagram for content that changes with user input. Vector Craft is a candidate for fixed illustrations, and Photo Craft for preparing raster assets. Fig Craft or Paper can be used if we want an editable layout review. Blender is a good fit when spatial depth teaches the concept, such as a camera projection or 3D motion lesson. Start with the Markdown wireframes and move to an editable design file if the layout needs closer visual comparison.
 
-Review the library, subject and first lesson at narrow and wide viewport widths in both themes. Check heading wrap, keyboard navigation, focus visibility, contrast on the rendered surfaces, readability of code and chart labels, and the JavaScript-free view. The preview remains directly accessible at `/learn` during review. See the [Learn plan](../learn-plan.md) and [Quantum Digital style guide](../style.md).
+Review the library, subject and first lesson at narrow and wide viewport widths in both themes. Check heading wrap, keyboard navigation, icon-only button names, focus visibility, contrast on the rendered surfaces, readability of code and chart labels, reduced motion, and the JavaScript-free view. The preview remains directly accessible at `/learn` during review. See the [Learn plan](../learn-plan.md) and [Quantum Digital style guide](../style.md).
