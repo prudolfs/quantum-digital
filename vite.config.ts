@@ -4,6 +4,7 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 import { unstable_readConfig } from 'wrangler'
+import { learnMarkdown } from './scripts/learn/markdown'
 import { publicBuildDefines } from './src/lib/public-build-env'
 
 export default defineConfig(({ mode }) => ({
@@ -18,6 +19,7 @@ export default defineConfig(({ mode }) => ({
   resolve: { tsconfigPaths: true },
   ssr: { noExternal: ['@convex-dev/better-auth'] },
   plugins: [
+    learnMarkdown(),
     cloudflare({ viteEnvironment: { name: 'ssr' } }),
     tailwindcss(),
     tanstackStart(),

@@ -1,4 +1,5 @@
 import { lazyRouteComponent } from '@tanstack/react-router'
+import learnCss from './learn.css?url'
 
 export { loadLearnLesson, loadLearnLibrary, loadLearnSubject } from './catalog'
 export const LibraryPage = lazyRouteComponent(
@@ -16,6 +17,7 @@ export const LessonPage = lazyRouteComponent(
 
 export function learnHead(title: string, description?: string) {
   return {
+    links: [{ rel: 'stylesheet', href: learnCss }],
     meta: [
       { title: `${title} | Quantum Digital` },
       { name: 'robots', content: 'noindex' },

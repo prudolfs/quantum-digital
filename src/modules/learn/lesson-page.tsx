@@ -1,15 +1,8 @@
-import './learn.css'
-import { lazy, Suspense } from 'react'
-import { Markdown } from '@tanstack/markdown/react'
-import { ClientOnly, Link } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react'
 import { ActionIcon } from '@/components/action-icon'
 import type { loadLearnLesson } from './catalog'
-import { PerceptronFigure, sampleScore } from './experiments/perceptron-figure'
-
-const PerceptronControls = lazy(
-  () => import('./experiments/perceptron-controls'),
-)
+import { LessonExperiment } from './experiments/experiment'
 
 export type LearnLessonData = NonNullable<
   Awaited<ReturnType<typeof loadLearnLesson>>
@@ -43,11 +36,19 @@ export function LessonPage({
   return (
     <div className="learn-page">
       <nav className="learn-breadcrumb" aria-label="Breadcrumb">
-        <Link to="/learn">Learn</Link>
+        <Link to="/learn" activeOptions={{ exact: true }}>
+          Learn
+        </Link>
         <span aria-hidden="true">/</span>
-        <Link to="/learn/$subject" params={{ subject: subject.slug }}>
+        <Link
+          to="/learn/$subject"
+          params={{ subject: subject.slug }}
+          activeOptions={{ exact: true }}
+        >
           {subject.title}
         </Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{lesson.title}</span>
       </nav>
       <details className="learn-mobile-lessons">
         <summary>
@@ -66,24 +67,16 @@ export function LessonPage({
             <p className="learn-objective">{lesson.summary}</p>
             <p className="learn-prose">{lesson.introduction}</p>
           </header>
-          {lesson.experiment === 'perceptron-threshold' && (
-            <section
-              aria-label="Perceptron threshold experiment"
-              className="learn-experiment"
-            >
-              <ClientOnly fallback={<PerceptronFallback />}>
-                <Suspense fallback={<PerceptronFallback />}>
-                  <PerceptronControls />
-                </Suspense>
-              </ClientOnly>
-            </section>
+          {lesson.experiment && (
+            <LessonExperiment key={lesson.experiment} id={lesson.experiment} />
           )}
-          <div className="learn-markdown">
-            <Markdown>{lesson.body}</Markdown>
-          </div>
+          <div
+            className="learn-markdown"
+            dangerouslySetInnerHTML={{ __html: lesson.bodyHtml }}
+          />
           <nav className="learn-lesson-end" aria-label="Lesson navigation">
             <Link
-              className="text-link"
+              className="learn-lesson-link"
               to={previous ? '/learn/$subject/$lesson' : '/learn/$subject'}
               params={
                 previous
@@ -91,33 +84,22 @@ export function LessonPage({
                   : { subject: subject.slug }
               }
             >
-              <ArrowLeft aria-hidden="true" size={17} />{' '}
-              {previous?.title ?? subject.title}
+              <ActionIcon icon={ArrowLeft} />
+              <span>{previous?.title ?? subject.title}</span>
             </Link>
             {next && (
               <Link
-                className="text-link"
+                className="learn-lesson-link learn-lesson-link-next"
                 to="/learn/$subject/$lesson"
                 params={{ subject: subject.slug, lesson: next.slug }}
               >
-                {next.title} <ActionIcon icon={ArrowRight} />
+                <span>{next.title}</span>
+                <ActionIcon icon={ArrowRight} />
               </Link>
             )}
           </nav>
         </article>
       </div>
     </div>
-  )
-}
-
-function PerceptronFallback() {
-  return (
-    <>
-      <PerceptronFigure />
-      <p className="learn-static-result">
-        At threshold 0.50, Sample A scores {sampleScore.toFixed(2)} and belongs
-        to class 1. At threshold 0.65, the same sample belongs to class 0.
-      </p>
-    </>
   )
 }

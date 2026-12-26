@@ -12,7 +12,7 @@ In the desktop walkthrough, open Machine learning and select the perceptron less
 
 ## Visual system
 
-Use the site's wordmark, Inter, theme toggle, gutters and focus treatment. Keep the existing site shell. Within Learn, use left-aligned text, quiet surfaces and spacing to show structure. The most expressive element is the concept in motion, such as a decision boundary that moves when the reader adjusts its threshold.
+Use the site's wordmark, Inter, theme toggle, gutters and focus treatment. Keep the existing site shell. Within Learn, use left-aligned text, quiet surfaces and spacing to show structure. Reuse the homepage hexagon tile geometry and blue glow at the top of the Learn pages, with a darker tile stroke in light mode. Fade them into the reading canvas. The most expressive element is the concept in motion, such as a decision boundary that moves when the reader adjusts its threshold.
 
 | Role              | Dark      | Light     | Where it appears                                  |
 | ----------------- | --------- | --------- | ------------------------------------------------- |
@@ -33,7 +33,7 @@ Use Inter for headings, body and controls. Start with a fluid 32–48px lesson t
 
 **Subject** · Show a short overview and lessons grouped into topics. Each row gives the lesson title and the idea the reader will work through. Number lessons when the order reflects actual prerequisites.
 
-**Lesson** · Lead with the title and a one-sentence learning objective. Use a single narrow rail for subject navigation on wide screens. On smaller screens, place the same links in an inline “Lessons in this subject” disclosure below the breadcrumb. Use a separate inline contents list only for longer lessons with several meaningful sections.
+**Lesson** · Lead with the title and a one-sentence learning objective. Use a sticky rail below the header for subject navigation on wide screens. Mark the current lesson in the rail with a square edge and a blue rule. Reserve blue in the breadcrumb for the current page. On smaller screens, place the same links in an inline “Lessons in this subject” disclosure below the breadcrumb. Use a separate inline contents list only for longer lessons with several meaningful sections.
 
 ```text
 Wide lesson
@@ -88,7 +88,7 @@ Reuse the project's Base UI shadcn primitives and variants for controls. Use the
 
 ## Code and motion lessons
 
-Code examples use Markdown fences with the technical surface and the site's theme toggle. Keep syntax colors subordinate to the example. For a live physics experiment, use the same surface, place controls and readings in regular HTML next to the scene, and give the reader a concrete prompt such as “Does doubling acceleration double the distance traveled in the same time from rest?” A paused, labeled opening frame also serves as the static example. See [Learn architecture](architecture.md) for renderer choices.
+Code examples use Markdown fences with Night Owl and Night Owl Light highlighting tied to the site's theme toggle. Keep syntax colors subordinate to the example. For a live physics experiment, use the same surface, place controls and readings in regular HTML next to the scene, and give the reader a concrete prompt such as “Does doubling acceleration double the distance traveled in the same time from rest?” A paused, labeled opening frame also serves as the static example. See [Learn architecture](architecture.md) for renderer choices.
 
 ## Artwork and review
 

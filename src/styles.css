@@ -3408,7 +3408,13 @@ nav {
   padding-top: 20px;
   margin-top: 12px;
 }
-:root[data-theme='light'] :is(.hero-section, .work-hero, .chat-page--live) {
+:root[data-theme='light']
+  :is(
+    .hero-section,
+    .work-hero,
+    .chat-page--live,
+    .site-frame:has(> .page-content > .learn-page)
+  ) {
   --hero-glow: radial-gradient(
     ellipse at 80% 42%,
     #cdeeff 0%,

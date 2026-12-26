@@ -1,4 +1,10 @@
-import perceptron from './perceptron.md?raw'
+import activationFunctions from './activation-functions.md?lesson'
+import backpropagation from './backpropagation.md?lesson'
+import forwardPropagation from './forward-propagation.md?lesson'
+import generalization from './generalization.md?lesson'
+import gradientDescent from './gradient-descent.md?lesson'
+import lossFunctions from './loss-functions.md?lesson'
+import perceptron from './perceptron.md?lesson'
 
 export const machineLearning = {
   slug: 'machine-learning',
@@ -19,7 +25,80 @@ export const machineLearning = {
           difficulty: 'introductory',
           status: 'published',
           experiment: 'perceptron-threshold',
-          body: perceptron,
+          bodyHtml: perceptron,
+        },
+        {
+          slug: 'activation-functions',
+          title: 'What an activation changes',
+          summary: 'Compare three ways to turn the same score into an output.',
+          introduction:
+            'The weighted sum and bias give a unit one number. The activation determines what it passes forward.',
+          difficulty: 'introductory',
+          status: 'published',
+          experiment: 'activation-curves',
+          bodyHtml: activationFunctions,
+        },
+        {
+          slug: 'forward-propagation',
+          title: 'Follow a prediction through a network',
+          summary: 'Trace two inputs through a hidden layer to one prediction.',
+          introduction:
+            'Each layer passes its outputs to the next. Step through the network and see where a change first shows up.',
+          difficulty: 'introductory',
+          status: 'published',
+          experiment: 'forward-pass',
+          bodyHtml: forwardPropagation,
+        },
+      ],
+    },
+    {
+      slug: 'how-models-learn',
+      title: 'How models learn',
+      lessons: [
+        {
+          slug: 'loss-functions',
+          title: 'How wrong was that prediction?',
+          summary: 'Turn errors on individual examples into one loss.',
+          introduction:
+            'A known target lets us measure how far a prediction missed. Squared error gives larger misses more weight.',
+          difficulty: 'introductory',
+          status: 'published',
+          experiment: 'squared-error',
+          bodyHtml: lossFunctions,
+        },
+        {
+          slug: 'gradient-descent',
+          title: 'Take a gradient descent step',
+          summary: 'Use a slope and a learning rate to change one weight.',
+          introduction:
+            'The slope tells you which direction lowers the loss near the current weight. The learning rate controls how far to go.',
+          difficulty: 'introductory',
+          status: 'published',
+          experiment: 'gradient-steps',
+          bodyHtml: gradientDescent,
+        },
+        {
+          slug: 'backpropagation',
+          title: 'Follow the gradient backward',
+          summary: 'Trace how one weight changes the final loss.',
+          introduction:
+            'Reuse the network from the forward pass. Starting at the loss, work backward through each operation that depends on the chosen weight.',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiment: 'backward-pass',
+          bodyHtml: backpropagation,
+        },
+        {
+          slug: 'generalization',
+          title: 'Check whether learning generalizes',
+          summary:
+            'Choose a checkpoint and test it on examples it has never seen.',
+          introduction:
+            'A lower training loss can hide worsening predictions on unseen examples. Compare the curves before choosing where to stop.',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiment: 'training-run',
+          bodyHtml: generalization,
         },
       ],
     },

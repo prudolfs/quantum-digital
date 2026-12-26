@@ -12,7 +12,7 @@ const lessonSchema = z.object({
   difficulty: z.enum(['introductory', 'intermediate', 'advanced']),
   status: z.enum(['draft', 'published']),
   experiment: z.enum(learnExperimentIds).optional(),
-  body: label,
+  bodyHtml: label,
 })
 const subjectSchema = z.object({
   slug: slugSchema,

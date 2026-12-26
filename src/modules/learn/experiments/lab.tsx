@@ -1,0 +1,121 @@
+import { useId, type ReactNode } from 'react'
+import { useHydrated } from '@tanstack/react-router'
+
+type Range = readonly [number, number]
+type Point = readonly [number, number]
+type ChartScale = {
+  x: (value: number) => number
+  y: (value: number) => number
+  points: (points: readonly Point[]) => string
+}
+
+export function Chart({
+  title,
+  description,
+  xLabel,
+  yLabel,
+  xRange,
+  yRange,
+  legend,
+  children,
+}: {
+  title: string
+  description: string
+  xLabel: string
+  yLabel: string
+  xRange: Range
+  yRange: Range
+  legend?: ReactNode
+  children: (scale: ChartScale) => ReactNode
+}) {
+  const titleId = useId()
+  const x = (value: number) =>
+    64 + (516 * (value - xRange[0])) / (xRange[1] - xRange[0])
+  const y = (value: number) =>
+    234 - (204 * (value - yRange[0])) / (yRange[1] - yRange[0])
+  const points = (values: readonly Point[]) =>
+    values.map(([a, b]) => `${x(a)},${y(b)}`).join(' ')
+  const ticks = [0, 0.25, 0.5, 0.75, 1]
+
+  return (
+    <figure className="learn-figure">
+      <figcaption className="learn-figure-heading">{title}</figcaption>
+      <svg viewBox="0 0 615 287" role="img" aria-labelledby={titleId}>
+        <title id={titleId}>{description}</title>
+        {ticks.map((tick) => {
+          const positionX = 64 + 516 * tick
+          const positionY = 234 - 204 * tick
+          return (
+            <g key={tick} className="learn-plot-grid">
+              <line x1={positionX} x2={positionX} y1={30} y2={234} />
+              <line x1={64} x2={580} y1={positionY} y2={positionY} />
+            </g>
+          )
+        })}
+        {children({ x, y, points })}
+        <g className="learn-chart-label">
+          <text x={64} y={20}>
+            {yLabel}
+          </text>
+          <text x={53} y={36} textAnchor="end">
+            {yRange[1]}
+          </text>
+          <text x={53} y={234} textAnchor="end">
+            {yRange[0]}
+          </text>
+          <text x={64} y={255} textAnchor="middle">
+            {xRange[0]}
+          </text>
+          <text x={580} y={255} textAnchor="middle">
+            {xRange[1]}
+          </text>
+          <text x={580} y={280} textAnchor="end">
+            {xLabel}
+          </text>
+        </g>
+      </svg>
+      {legend && <ul className="learn-legend">{legend}</ul>}
+    </figure>
+  )
+}
+
+export function LabRange({
+  label,
+  value,
+  min,
+  max,
+  step,
+  disabled = false,
+  onChange,
+}: {
+  label: string
+  value: number
+  min: number
+  max: number
+  step: number
+  disabled?: boolean
+  onChange: (value: number) => void
+}) {
+  const id = useId()
+  const hydrated = useHydrated()
+
+  return (
+    <div className="learn-lab-range">
+      <label htmlFor={id}>
+        {label}{' '}
+        <span aria-hidden="true">{value.toFixed(step < 1 ? 2 : 0)}</span>
+      </label>
+      <input
+        id={id}
+        className="learn-range"
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        disabled={!hydrated || disabled}
+        onChange={(event) => onChange(event.currentTarget.valueAsNumber)}
+      />
+    </div>
+  )
+}

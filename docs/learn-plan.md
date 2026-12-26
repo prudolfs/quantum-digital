@@ -166,15 +166,18 @@ Add further experiment types, callout and code treatments, and charting tools wh
 
 ### Phase 4 — Publish the first machine-learning learning path
 
+The seven-lesson [machine-learning path](learn/machine-learning/README.md) is available in the direct-access preview. Its subject page is `/learn/machine-learning`.
+
 - [x] Organize the existing neural-network and machine-learning notes into a coherent learning path.
-- [ ] Start with the concepts needed to understand neural networks.
-- [ ] Create original explanations inspired by the learning approach of Michael Nielsen's book.
+- [x] Introduce the perceptron, weights, bias and activation functions before moving to a small network.
+- [x] Write original explanations and examples, crediting external references where they inform a lesson.
 - [x] Build an interactive perceptron as the first platform slice.
-- [ ] Build a visualization for forward propagation.
-- [ ] Build an experiment for loss and gradient descent.
-- [ ] Explore an interactive explanation of backpropagation.
-- [ ] Add practical examples and references.
-- [ ] Review the learning path from the perspective of someone encountering the concepts for the first time.
+- [x] Build a step-through visualization for forward propagation.
+- [x] Build experiments for squared error and gradient descent.
+- [x] Explain backpropagation with a reverse trace and a numerical gradient check.
+- [x] Add an evaluation lab with training, validation and held-out test data.
+- [x] Add practical examples and further reading to each lesson.
+- [x] Review the lesson sequence, numerical examples, keyboard controls and JavaScript-free reading before the next phase.
 
 ### Phase 5 — Add practical software-engineering topics
 

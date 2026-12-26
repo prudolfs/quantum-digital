@@ -1,4 +1,3 @@
-import './learn.css'
 import { Link } from '@tanstack/react-router'
 import { ArrowRight, BrainCircuit } from 'lucide-react'
 import { ActionIcon } from '@/components/action-icon'
@@ -44,16 +43,24 @@ export function LibraryPage({ featured, subjects }: Library) {
           {subjects.map((subject) => (
             <li key={subject.slug}>
               <Link
-                className="learn-row"
+                className="learn-row learn-subject-row"
                 to="/learn/$subject"
                 params={{ subject: subject.slug }}
               >
-                <BrainCircuit aria-hidden="true" size={19} />
+                <BrainCircuit
+                  className="learn-row-icon"
+                  aria-hidden="true"
+                  strokeWidth={2.25}
+                />
                 <span>
                   <strong>{subject.title}</strong>
                   <span>{subject.summary}</span>
                 </span>
-                <ArrowRight aria-hidden="true" size={19} />
+                <ArrowRight
+                  className="learn-row-arrow"
+                  aria-hidden="true"
+                  strokeWidth={2.5}
+                />
               </Link>
             </li>
           ))}
@@ -67,7 +74,9 @@ export function SubjectPage({ slug, title, summary, topics }: Subject) {
   return (
     <div className="learn-page">
       <nav className="learn-breadcrumb" aria-label="Breadcrumb">
-        <Link to="/learn">Learn</Link>
+        <Link to="/learn" activeOptions={{ exact: true }}>
+          Learn
+        </Link>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{title}</span>
       </nav>
@@ -94,7 +103,11 @@ export function SubjectPage({ slug, title, summary, topics }: Subject) {
                     <strong>{lesson.title}</strong>
                     <span>{lesson.summary}</span>
                   </span>
-                  <ArrowRight aria-hidden="true" size={19} />
+                  <ArrowRight
+                    className="learn-row-arrow"
+                    aria-hidden="true"
+                    strokeWidth={2.5}
+                  />
                 </Link>
               </li>
             ))}
