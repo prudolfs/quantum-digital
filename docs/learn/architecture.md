@@ -1,15 +1,15 @@
 # Learn architecture
 
-`/learn` will be a feature inside the existing TanStack Start app. TanStack Start owns the route tree, server rendering and route loaders. Learn owns the lesson catalog, lesson pages and experiments. The layout below is a proposal for the first implementation. See the [Learn plan](../learn-plan.md) for milestones and the [website architecture](../architecture.md) for the current system.
+`/learn` runs inside the existing TanStack Start app. TanStack Start owns the route tree, server rendering and route loaders. Learn owns the lesson catalog, lesson pages and experiments. The first implementation covers the library, machine-learning subject and perceptron lesson. See the [Learn plan](../learn-plan.md) for milestones and the [website architecture](../architecture.md) for the current system.
 
-The initial `/learn` route is a direct-access preview for testing. It uses `noindex` and stays outside site navigation and discovery listings until launch.
+The learning section is a direct-access preview for testing. It uses `noindex` and stays outside site navigation and discovery listings until launch.
 
 ## What to borrow
 
 - **Robotics Lab** groups runnable applications under `apps/` and reusable capabilities under `packages/`. Apps compose packages, and packages stay independent of the apps that call them. Use the same dependency direction inside Quantum Digital. Consider a workspace package when another application needs to consume a stable capability or it needs a separate build, runtime or dependency boundary.
 - **QD Editor** gives features a focused entry point. The scene editor can import the asset editor's frame picker without knowing how asset collections, selection or previews work. Use that approach for Learn with ordinary imports. TanStack Start already provides routing and page composition.
 
-## Proposed layout
+## Layout
 
 ```text
 src/
@@ -24,6 +24,7 @@ src/
     learn/
       index.ts
       catalog.ts
+    catalog.server.ts
       lesson-page.tsx
       experiments/
 ```
@@ -39,17 +40,15 @@ The lesson URL includes a subject and lesson slug. Topics group lessons in navig
 
 ## Module interface
 
-Routes import named exports from `@/modules/learn`. The first routes might need `listSubjects()`, `getSubject(slug)`, `resolveLesson(subjectSlug, lessonSlug)` and a `LessonPage` component. Add the exports their callers actually need. Within the feature, use direct relative imports between files. Keep catalog indexing, metadata parsing, exercise parameters and renderer setup private.
-
-For a lesson request, the route asks Learn for a lesson and maps a missing result to the router's 404. Learn resolves the published entry, its metadata and neighboring lesson links. The route uses the metadata for the page head and hands the public lesson data to the renderer. Pass serializable data through loaders. Keep experiment component imports in the rendering path and any server-only I/O behind a server-only entry point or Start server function. Keep interactive visualization code on a lazy loading path and render the essential explanation in server HTML.
-
-Use the same catalog rules for the home listing, subject navigation and direct lesson URLs. Author-facing drafts should stay outside the public catalog and out of published bundles. Validate metadata and duplicate slugs during content checks so broken entries are caught before release.
+Routes import page components, loaders and head metadata from `@/modules/learn`. The catalog runs behind Start server functions. It validates metadata and selects published subjects, topics and lessons before returning serializable page data. The routes translate a missing catalog entry into a 404 and add `noindex` to preview pages. Learn pages load on demand, and the threshold controls load separately from the static figure.
 
 ## Markdown lessons and code examples
 
 Use plain Markdown with the [TanStack Markdown React adapter](https://tanstack.com/markdown/latest/docs/guides/react). Fenced code blocks provide semantic code rendering and language metadata. Start with readable plain fences and add [TanStack Highlight](https://tanstack.com/markdown/latest/docs/guides/syntax-highlighting) for the languages used in the first lessons. Apply the Learn theme colors via CSS and keep highlighting work on the server or at build time where practical. Consider [build-time Shiki](https://shiki.style/guide/dual-themes) if we want VS Code-style grammar and theme fidelity or need language coverage the first highlighter lacks.
 
-Start with one optional experiment ID in lesson metadata. The catalog validates it against known experiments, and the lesson renderer uses that ID to load one React component at the experiment slot after the objective and introduction. Keep fenced snippets as readable text. Play, step and reset belong to the registered experiment. Revisit inline embeds if a lesson needs multiple experiments at different points in its prose. [TanStack Markdown syntax profile](https://tanstack.com/markdown/latest/docs/core-concepts/syntax-profile)
+Each subject has an ordered `subject.ts` file next to its Markdown lessons. The first example is [Machine learning](../../src/content/learn/machine-learning/subject.ts). The subject file declares the subject and topic titles and slugs, and each lesson's title, slug, summary, introduction, difficulty, publication status and optional experiment ID. The Markdown body contains the explanation, code fences, and references below the experiment. Keep the lesson slug stable when moving it between topics. Write section headings starting at level two because the page renders the level-one title.
+
+The catalog checks the metadata shape, duplicate slugs, and experiment IDs. A draft can remain under `docs/` during editing or be listed with status `draft`. Catalog views and routes expose lessons with status `published`, which means available in the direct-access preview during this rollout. The renderer uses the experiment ID to mount the matching React component below the introduction. Fenced snippets remain text. [TanStack Markdown syntax profile](https://tanstack.com/markdown/latest/docs/core-concepts/syntax-profile)
 
 ## Animation and physics experiments
 
@@ -57,6 +56,6 @@ Use [PixiJS](https://pixijs.com/8.x/guides/components/application) for a moving 
 
 Keep Pixi inside the lazily loaded experiments that use it. The reading page renders a static labeled example and explanation in server HTML. Start paused and support keyboard controls, reset, and step. Pause active work when the page is hidden or the experiment is offscreen, and release rendering resources on unmount. Use the existing visualization approach for static diagrams and charts.
 
-## First slice
+## First review
 
-Implement one subject page and one complete lesson with the real catalog and renderer. Give the lesson one interactive experiment with a readable static explanation. Verify direct navigation, missing or unpublished slugs, metadata, keyboard use and the JavaScript-free view before expanding the catalog.
+Open `/learn`, select Machine learning, and open the perceptron lesson. Try moving the threshold past 0.57 and resetting it, then check the lesson in both site themes and in the mobile layout.

@@ -31,6 +31,8 @@ import { Route as LvChatRouteImport } from './routes/lv.chat'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
 import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
+import { Route as LearnSubjectIndexRouteImport } from './routes/learn.$subject.index'
+import { Route as LearnSubjectLessonRouteImport } from './routes/learn.$subject.$lesson'
 import { Route as ServicesAiGuidanceIndexRouteImport } from './routes/services.ai-guidance.index'
 import { Route as ServicesAiGuidanceBookingRouteImport } from './routes/services.ai-guidance.booking'
 import { Route as ServicesDiyConsultingIndexRouteImport } from './routes/services.diy-consulting.index'
@@ -148,6 +150,16 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnSubjectIndexRoute = LearnSubjectIndexRouteImport.update({
+  id: '/learn/$subject/',
+  path: '/learn/$subject/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnSubjectLessonRoute = LearnSubjectLessonRouteImport.update({
+  id: '/learn/$subject/$lesson',
+  path: '/learn/$subject/$lesson',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesAiGuidanceIndexRoute = ServicesAiGuidanceIndexRouteImport.update({
   id: '/services/ai-guidance/',
   path: '/services/ai-guidance/',
@@ -207,8 +219,10 @@ export interface FileRoutesByFullPath {
   '/work/$slug': typeof WorkSlugRoute
   '/learn/': typeof LearnIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/learn/$subject/$lesson': typeof LearnSubjectLessonRoute
   '/services/ai-guidance/booking': typeof ServicesAiGuidanceBookingRoute
   '/services/diy-consulting/booking': typeof ServicesDiyConsultingBookingRoute
+  '/learn/$subject/': typeof LearnSubjectIndexRoute
   '/services/ai-guidance/': typeof ServicesAiGuidanceIndexRoute
   '/services/diy-consulting/': typeof ServicesDiyConsultingIndexRoute
   '/lv/pakalpojumi/mi-darbnica/rezervacija': typeof LvPakalpojumiMiDarbnicaRezervacijaRoute
@@ -237,8 +251,10 @@ export interface FileRoutesByTo {
   '/work/$slug': typeof WorkSlugRoute
   '/learn': typeof LearnIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/learn/$subject/$lesson': typeof LearnSubjectLessonRoute
   '/services/ai-guidance/booking': typeof ServicesAiGuidanceBookingRoute
   '/services/diy-consulting/booking': typeof ServicesDiyConsultingBookingRoute
+  '/learn/$subject': typeof LearnSubjectIndexRoute
   '/services/ai-guidance': typeof ServicesAiGuidanceIndexRoute
   '/services/diy-consulting': typeof ServicesDiyConsultingIndexRoute
   '/lv/pakalpojumi/mi-darbnica/rezervacija': typeof LvPakalpojumiMiDarbnicaRezervacijaRoute
@@ -268,8 +284,10 @@ export interface FileRoutesById {
   '/work/$slug': typeof WorkSlugRoute
   '/learn/': typeof LearnIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/learn/$subject/$lesson': typeof LearnSubjectLessonRoute
   '/services/ai-guidance/booking': typeof ServicesAiGuidanceBookingRoute
   '/services/diy-consulting/booking': typeof ServicesDiyConsultingBookingRoute
+  '/learn/$subject/': typeof LearnSubjectIndexRoute
   '/services/ai-guidance/': typeof ServicesAiGuidanceIndexRoute
   '/services/diy-consulting/': typeof ServicesDiyConsultingIndexRoute
   '/lv/pakalpojumi/mi-darbnica/rezervacija': typeof LvPakalpojumiMiDarbnicaRezervacijaRoute
@@ -300,8 +318,10 @@ export interface FileRouteTypes {
     | '/work/$slug'
     | '/learn/'
     | '/api/auth/$'
+    | '/learn/$subject/$lesson'
     | '/services/ai-guidance/booking'
     | '/services/diy-consulting/booking'
+    | '/learn/$subject/'
     | '/services/ai-guidance/'
     | '/services/diy-consulting/'
     | '/lv/pakalpojumi/mi-darbnica/rezervacija'
@@ -330,8 +350,10 @@ export interface FileRouteTypes {
     | '/work/$slug'
     | '/learn'
     | '/api/auth/$'
+    | '/learn/$subject/$lesson'
     | '/services/ai-guidance/booking'
     | '/services/diy-consulting/booking'
+    | '/learn/$subject'
     | '/services/ai-guidance'
     | '/services/diy-consulting'
     | '/lv/pakalpojumi/mi-darbnica/rezervacija'
@@ -360,8 +382,10 @@ export interface FileRouteTypes {
     | '/work/$slug'
     | '/learn/'
     | '/api/auth/$'
+    | '/learn/$subject/$lesson'
     | '/services/ai-guidance/booking'
     | '/services/diy-consulting/booking'
+    | '/learn/$subject/'
     | '/services/ai-guidance/'
     | '/services/diy-consulting/'
     | '/lv/pakalpojumi/mi-darbnica/rezervacija'
@@ -391,8 +415,10 @@ export interface RootRouteChildren {
   WorkSlugRoute: typeof WorkSlugRoute
   LearnIndexRoute: typeof LearnIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  LearnSubjectLessonRoute: typeof LearnSubjectLessonRoute
   ServicesAiGuidanceBookingRoute: typeof ServicesAiGuidanceBookingRoute
   ServicesDiyConsultingBookingRoute: typeof ServicesDiyConsultingBookingRoute
+  LearnSubjectIndexRoute: typeof LearnSubjectIndexRoute
   ServicesAiGuidanceIndexRoute: typeof ServicesAiGuidanceIndexRoute
   ServicesDiyConsultingIndexRoute: typeof ServicesDiyConsultingIndexRoute
   LvPakalpojumiMiDarbnicaRezervacijaRoute: typeof LvPakalpojumiMiDarbnicaRezervacijaRoute
@@ -555,6 +581,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/$subject/': {
+      id: '/learn/$subject/'
+      path: '/learn/$subject'
+      fullPath: '/learn/$subject/'
+      preLoaderRoute: typeof LearnSubjectIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/$subject/$lesson': {
+      id: '/learn/$subject/$lesson'
+      path: '/learn/$subject/$lesson'
+      fullPath: '/learn/$subject/$lesson'
+      preLoaderRoute: typeof LearnSubjectLessonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/ai-guidance/': {
       id: '/services/ai-guidance/'
       path: '/services/ai-guidance'
@@ -623,8 +663,10 @@ const rootRouteChildren: RootRouteChildren = {
   WorkSlugRoute: WorkSlugRoute,
   LearnIndexRoute: LearnIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
+  LearnSubjectLessonRoute: LearnSubjectLessonRoute,
   ServicesAiGuidanceBookingRoute: ServicesAiGuidanceBookingRoute,
   ServicesDiyConsultingBookingRoute: ServicesDiyConsultingBookingRoute,
+  LearnSubjectIndexRoute: LearnSubjectIndexRoute,
   ServicesAiGuidanceIndexRoute: ServicesAiGuidanceIndexRoute,
   ServicesDiyConsultingIndexRoute: ServicesDiyConsultingIndexRoute,
   LvPakalpojumiMiDarbnicaRezervacijaRoute:

@@ -1,0 +1,25 @@
+import { lazyRouteComponent } from '@tanstack/react-router'
+
+export { loadLearnLesson, loadLearnLibrary, loadLearnSubject } from './catalog'
+export const LibraryPage = lazyRouteComponent(
+  () => import('./pages'),
+  'LibraryPage',
+)
+export const SubjectPage = lazyRouteComponent(
+  () => import('./pages'),
+  'SubjectPage',
+)
+export const LessonPage = lazyRouteComponent(
+  () => import('./lesson-page'),
+  'LessonPage',
+)
+
+export function learnHead(title: string, description?: string) {
+  return {
+    meta: [
+      { title: `${title} | Quantum Digital` },
+      { name: 'robots', content: 'noindex' },
+      ...(description ? [{ name: 'description', content: description }] : []),
+    ],
+  }
+}

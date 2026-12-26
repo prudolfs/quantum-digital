@@ -27,6 +27,8 @@ Focus on deeper concepts and mental models that are valuable to understand, rath
 
 #### Machine learning and AI
 
+See the [machine-learning path](learn/machine-learning/README.md) for the first sequence and experiment ideas.
+
 - [ ] Machine learning foundations and core concepts.
 - [ ] Neural networks and perceptrons.
 - [ ] Activation functions, weights and biases.
@@ -41,7 +43,7 @@ Focus on deeper concepts and mental models that are valuable to understand, rath
 
 Primary inspiration and reference:
 
-- Michael Nielsen, _Neural Networks and Deep Learning_: https://neuralnetworksanddeeplearning.com/
+- Michael Nielsen, _Neural Networks and Deep Learning_ (book inspiration).
 
 #### Animation, physics and computer graphics
 
@@ -129,44 +131,45 @@ Build inside the existing TanStack Start app. The [Learn architecture](learn/arc
 
 ### Phase 1 — Organize the learning material
 
+The [machine-learning path](learn/machine-learning/README.md) records the source inventory, lesson order, gaps and proposed experiments.
+
 - [x] Draft the software engineering path around architecture, code structure and practical examples.
 - [x] Document the proposed `/learn` module boundaries.
-- [ ] Identify the existing machine-learning content and related notes.
-- [ ] Group the machine-learning material into topics and potential lessons.
-- [ ] Identify gaps, duplicated material and explanations that need updating.
-- [ ] Decide which concepts benefit most from diagrams, animations or experiments.
-- [ ] Keep a clear distinction between original material, personal notes and external references.
+- [x] Identify the existing machine-learning content and related notes.
+- [x] Group the machine-learning material into topics and potential lessons.
+- [x] Identify gaps, duplicated material and explanations that need updating.
+- [x] Decide which concepts benefit most from diagrams, animations or experiments.
+- [x] Keep a clear distinction between original material, personal notes and external references.
 
 ### Phase 2 — Define the content model and learning experience
 
-- [ ] Define the Markdown content structure and metadata convention.
-- [ ] Define the hierarchy: subject → section/topic → lesson.
-- [ ] Define reusable lesson elements: explanation, diagram, experiment, code example, observation and references.
+- [x] Define the first Markdown content structure and its companion metadata in [Learn architecture](learn/architecture.md).
+- [x] Define the hierarchy of subjects, topics, and lessons.
+- [x] Define the lesson structure around an explanation, diagram or experiment, code example, observation and references.
 - [x] Draft the [Learn design proposal](learn/design.md), including light and dark palettes and page wireframes.
 - [x] Agree on the design direction before implementing the library, subject and lesson layouts.
-- [ ] Use a catalog-validated experiment ID in lesson metadata to select the React experiment.
-- [ ] Document conventions so Codex can work with the content and platform consistently.
+- [x] Use a catalog-validated experiment ID in lesson metadata to select the React experiment.
+- [x] Document the authoring and publishing conventions.
 
 ### Phase 3 — Build the initial platform
 
-- [x] Add a direct-access preview at `/learn`.
-- [ ] Build the subject overview.
-- [ ] Implement subject, topic and lesson navigation.
-- [ ] Implement TanStack Markdown rendering and verify fenced code, links and headings on the first lesson.
-- [ ] Add reusable components for callouts, diagrams, code examples, references and experiments.
-- [ ] Add the first reusable interactive visualization component.
-- [ ] Prototype the PixiJS motion lab when starting the animation and physics path.
-- [ ] Integrate D3.js where a custom visualization requires it.
-- [ ] Integrate TanStack Charts where structured charts are appropriate.
-- [ ] Check responsive layouts, accessibility and navigation.
-- [ ] Verify that content remains readable and useful without interactive features.
+First review checkpoint covers a complete path from the library to one experiment. Review it before expanding the learning path in Phase 4.
+
+- [x] Add a direct-access preview at `/learn` without homepage navigation or public discovery.
+- [x] Build the library and machine-learning subject overview.
+- [x] Implement subject, topic and lesson navigation based on the published catalog.
+- [x] Render the first lesson with TanStack Markdown, including headings, links and fenced code.
+- [x] Add the perceptron threshold experiment with a readable server-rendered figure and explanation.
+- [x] Check navigation, unpublished URLs, responsive layouts, both themes, keyboard controls and JavaScript-free reading.
+
+Add further experiment types, callout and code treatments, and charting tools when the relevant lesson needs them. Pilot PixiJS when the animation and physics path starts.
 
 ### Phase 4 — Publish the first machine-learning learning path
 
-- [ ] Organize the existing neural-network and machine-learning notes into a coherent learning path.
+- [x] Organize the existing neural-network and machine-learning notes into a coherent learning path.
 - [ ] Start with the concepts needed to understand neural networks.
 - [ ] Create original explanations inspired by the learning approach of Michael Nielsen's book.
-- [ ] Build an interactive perceptron or small neural-network experiment.
+- [x] Build an interactive perceptron as the first platform slice.
 - [ ] Build a visualization for forward propagation.
 - [ ] Build an experiment for loss and gradient descent.
 - [ ] Explore an interactive explanation of backpropagation.
