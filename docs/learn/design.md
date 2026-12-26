@@ -1,0 +1,85 @@
+# Learn design proposal
+
+**Status** · General direction agreed. Review the rendered pages during implementation.
+
+Learn should feel like a Quantum Digital field guide with a working experiment on the page. The reading surface uses the site's existing light and dark modes. Night Owl informs the code and experiment panels, where a few recurring colors help readers follow a change from input to output.
+
+## Visual system
+
+Use the site's wordmark, Inter, theme toggle, gutters and focus treatment. Keep the existing site shell. Within Learn, use left-aligned text, quiet surfaces and spacing to show structure. The most expressive element is the concept in motion, such as a decision boundary that moves when the reader adjusts its threshold.
+
+| Role              | Dark      | Light     | Where it appears                                  |
+| ----------------- | --------- | --------- | ------------------------------------------------- |
+| Reading canvas    | `#030812` | `#FFFFFF` | Existing site background                          |
+| Reading text      | `#F7FBFF` | `#102C45` | Existing site text                                |
+| Technical surface | `#011627` | `#F5F9FC` | Code examples and experiment plots                |
+| Lavender          | `#C792EA` | `#743B9B` | Syntax keywords and model boundaries              |
+| Teal              | `#7FDBCA` | `#166B61` | Syntax literals and measured outputs              |
+| Amber             | `#F5B85B` | `#B75400` | The point under inspection or a meaningful change |
+
+Inherit the site's blue for links, actions and keyboard focus. Keep the additional colors scoped to Learn through semantic tokens in the existing stylesheet, driven by the site's theme setting. Pair plot colors with labels, marker shapes or line styles. An amber point also has a ring and a label, and the decision boundary has a distinct line style.
+
+Use Inter for headings, body and controls. Start with a fluid 32–48px lesson title, 26–32px section headings, and 17–18px reading text at about 1.65 line height. Keep prose around 64–70 characters wide. Reserve the existing system monospace stack for code and numeric readouts. Keep line numbers for examples that refer to specific lines.
+
+## Page layouts
+
+**Library** · Start with a short introduction, one featured lesson with a real preview of its experiment, and a compact list of available subjects. The preview uses the same visual as the lesson so the reader knows what they are opening.
+
+**Subject** · Show a short overview and lessons grouped into topics. Each row gives the lesson title and the idea the reader will work through. Number lessons when the order reflects actual prerequisites.
+
+**Lesson** · Lead with the title and a one-sentence learning objective. Use a single narrow rail for subject navigation on wide screens. On smaller screens, place the same links in an inline “Lessons in this subject” disclosure below the breadcrumb. Use a separate inline contents list only for longer lessons with several meaningful sections.
+
+```text
+Wide lesson
+┌────────────────────────────────────────────────────────────────┐
+│ Quantum Digital                                      Theme      │
+├────────────────────────────────────────────────────────────────┤
+│ Learn / Machine learning                                        │
+│                                                                 │
+│ In this subject       How a perceptron makes a decision         │
+│ ● Perceptron          See how one threshold changes a decision. │
+│   Forward pass        A short explanation and labeled example.  │
+│   Loss and training   ┌─────────────────────────────────────┐   │
+│                       │ Decision boundary                   │   │
+│                       │ Plot, axis labels and selected point │  │
+│                       │ Threshold       [control]     Reset  │  │
+│                       │ Score and predicted class           │   │
+│                       └─────────────────────────────────────┘   │
+│                       What to observe                           │
+│                       Code example / references / next lesson   │
+└────────────────────────────────────────────────────────────────┘
+
+Narrow lesson
+┌─────────────────────────────────┐
+│ Quantum Digital          Theme  │
+│ Learn / Machine learning        │
+│ ▸ Lessons in this subject       │
+│ How a perceptron makes          │
+│ a decision                      │
+│ Objective and short explanation │
+│ Decision boundary plot          │
+│ Threshold • value • Reset       │
+│ Score and predicted class       │
+│ Observation, code, next lesson  │
+└─────────────────────────────────┘
+```
+
+Align the breadcrumb, title, prose and visual to the same reading edge. An experiment may use the full article width while prose keeps its reading measure. At narrow widths the plot and controls stack in document order. Long code lines scroll inside the code block.
+
+## First experiment
+
+In **How a perceptron makes a decision**, start with two input features and fixed weights. Show the resulting decision boundary and one labeled sample. The reader moves the threshold and watches the line shift. The sample's weighted score stays fixed while its predicted class changes when the threshold crosses the score. That single change gives the reader a question to test before reading the explanation.
+
+Place the labeled threshold control after the plot, show its current value, and provide Reset. Keep the numeric score and the predicted class in text, including when color is unavailable. The default HTML view includes a labeled figure and a sentence describing what changes as the threshold increases. Motion responds to reader input and becomes an immediate update with reduced motion.
+
+Reuse the project's Base UI shadcn primitives and variants for controls. Use the existing `Button` for reset and `Field` primitives where they help associate labels and values. Start with a native range control for the single threshold. Use an ordinary figure and caption for the plot, and preserve the explanation if the interactive renderer fails.
+
+## Code and motion lessons
+
+Code examples use Markdown fences with the technical surface and the site's theme toggle. Keep syntax colors subordinate to the example. For a live physics experiment, use the same surface, place controls and readings in regular HTML next to the scene, and give the reader a concrete prompt such as “Does doubling acceleration double the distance traveled in the same time from rest?” A paused, labeled opening frame also serves as the static example. See [Learn architecture](architecture.md) for renderer choices.
+
+## Artwork and review
+
+The first page's primary visual is the plot itself. Use native HTML and a browser-rendered diagram for content that changes with user input. Vector Craft is a candidate for fixed illustrations, and Photo Craft for preparing raster assets. Fig Craft or Paper can be used if we want an editable layout review. Blender is a good fit when spatial depth teaches the concept, such as a camera projection or 3D motion lesson. Start with the Markdown wireframes and move to an editable design file if the layout needs closer visual comparison.
+
+Review the library, subject and first lesson at narrow and wide viewport widths in both themes. Check heading wrap, keyboard navigation, focus visibility, contrast on the rendered surfaces, readability of code and chart labels, and the JavaScript-free view. The preview remains directly accessible at `/learn` during review. See the [Learn plan](../learn-plan.md) and [Quantum Digital style guide](../style.md).

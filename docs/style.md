@@ -6,6 +6,8 @@ Use a cinematic dark-blue identity with generous spacing, large editorial headin
 
 Keep positioning and website copy in [the plan](plan.md). This document defines visual treatment, not additional services or product scope.
 
+The [Learn design proposal](learn/design.md) applies this visual system to lesson pages, code and interactive experiments.
+
 ## Color tokens
 
 | Token            | Value     | Role                                           |

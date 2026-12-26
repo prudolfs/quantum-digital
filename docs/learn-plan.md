@@ -58,7 +58,7 @@ Primary inspiration and references:
 - Keith Peters, _Foundation ActionScript 3.0 Animation: Making Things Move!_
 - Keith Peters, _AdvancED ActionScript 3.0 Animation (Friends of Ed Adobe Learning Library)_
 
-Use these books as inspiration for explanations and experiments. Create original teaching material rather than reproducing copyrighted text or illustrations.
+Use these books as inspiration for original explanations, TypeScript examples and interactive experiments. Start with one moving object and build toward springs, collisions and particle systems. The first motion lab can let readers change acceleration, step the simulation, and compare the object's position and velocity over time. Use [PixiJS](https://pixijs.com/8.x/guides/components/application) where a continuously rendered 2D scene helps explain the behavior, with [PixiJS React](https://react.pixijs.io/getting-started/) as the first option for composing the scene in React.
 
 ### 2. Software engineering and applied development
 
@@ -117,7 +117,7 @@ Build inside the existing TanStack Start app. The [Learn architecture](learn/arc
 
 - [ ] Build the learning section into the existing Quantum Digital website at `/learn`.
 - [ ] Reuse the existing React, TanStack Start, Tailwind and shadcn/ui foundations where appropriate.
-- [ ] Keep educational content in Markdown/MDX files with structured metadata.
+- [ ] Keep educational content in Markdown files with structured metadata and fenced code examples.
 - [ ] Group learning behavior under `src/modules/learn/`. Keep its catalog, lesson rendering and experiments behind a small public interface.
 - [ ] Define a lightweight content convention for titles, subjects, topics, difficulty, status, references and lesson type.
 - [ ] Make lessons addressable by stable URLs.
@@ -139,12 +139,12 @@ Build inside the existing TanStack Start app. The [Learn architecture](learn/arc
 
 ### Phase 2 — Define the content model and learning experience
 
-- [ ] Define the Markdown/MDX content structure and metadata convention.
+- [ ] Define the Markdown content structure and metadata convention.
 - [ ] Define the hierarchy: subject → section/topic → lesson.
 - [ ] Define reusable lesson elements: explanation, diagram, experiment, code example, observation and references.
-- [ ] Establish the visual design direction for `/learn`.
-- [ ] Design the subject overview, topic navigation and lesson page layouts.
-- [ ] Decide how interactive React components are embedded in lessons.
+- [x] Draft the [Learn design proposal](learn/design.md), including light and dark palettes and page wireframes.
+- [x] Agree on the design direction before implementing the library, subject and lesson layouts.
+- [ ] Use a catalog-validated experiment ID in lesson metadata to select the React experiment.
 - [ ] Document conventions so Codex can work with the content and platform consistently.
 
 ### Phase 3 — Build the initial platform
@@ -152,9 +152,10 @@ Build inside the existing TanStack Start app. The [Learn architecture](learn/arc
 - [x] Add a direct-access preview at `/learn`.
 - [ ] Build the subject overview.
 - [ ] Implement subject, topic and lesson navigation.
-- [ ] Implement Markdown/MDX rendering.
+- [ ] Implement TanStack Markdown rendering and verify fenced code, links and headings on the first lesson.
 - [ ] Add reusable components for callouts, diagrams, code examples, references and experiments.
 - [ ] Add the first reusable interactive visualization component.
+- [ ] Prototype the PixiJS motion lab when starting the animation and physics path.
 - [ ] Integrate D3.js where a custom visualization requires it.
 - [ ] Integrate TanStack Charts where structured charts are appropriate.
 - [ ] Check responsive layouts, accessibility and navigation.
