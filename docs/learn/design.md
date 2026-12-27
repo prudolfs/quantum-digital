@@ -96,6 +96,8 @@ Reuse the project's Base UI shadcn primitives and variants for controls. Use the
 
 Use live parameter changes, animated transitions, and play, pause or step controls when they help readers see cause and effect. A short written observation or initial figure can introduce the experiment. The dynamic experience runs in JavaScript.
 
+The first motion lab puts the frame-based and elapsed-time updates on two aligned tracks with the same scale. Position is visible in the marker and measured in the table alongside velocity. Use the same tracks for a static comparison in the library hero.
+
 Code examples use Markdown fences with Night Owl and Night Owl Light highlighting tied to the site's theme toggle. Keep syntax colors subordinate to the example. For a live physics experiment, use the same surface, place controls and readings in regular HTML next to the scene, and give the reader a concrete prompt such as “Does doubling acceleration double the distance traveled in the same time from rest?” A paused, labeled opening frame also serves as the static example. See [Learn architecture](architecture.md) for renderer choices.
 
 ## Artwork and review

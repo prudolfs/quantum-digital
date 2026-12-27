@@ -7,6 +7,7 @@ import {
   BrainCircuit,
   CodeXml,
   Boxes,
+  MoveRight,
   type LucideIcon,
 } from 'lucide-react'
 import { ActionIcon } from '@/components/action-icon'
@@ -16,6 +17,8 @@ import type {
   loadLearnPath,
   loadLearnSubject,
 } from './catalog'
+import { buildMotionRun } from './experiments/motion-model'
+import { MotionTracks } from './experiments/motion-tracks'
 import { PerceptronFigure } from './experiments/perceptron-figure'
 import { LearnBreadcrumb, LearnPathLink } from './navigation'
 
@@ -26,10 +29,25 @@ type Path = NonNullable<Awaited<ReturnType<typeof loadLearnPath>>>
 const subjectIcons: Record<string, LucideIcon> = {
   'machine-learning': BrainCircuit,
   'software-engineering': CodeXml,
+  'animation-and-physics': MoveRight,
 }
 
 function SubjectVisual({ subject }: { subject: string }) {
   if (subject === 'machine-learning') return <PerceptronFigure />
+  if (subject === 'animation-and-physics') {
+    const sample = buildMotionRun(30, 20)[60]
+    return (
+      <figure className="learn-figure learn-motion-hero">
+        <figcaption className="learn-figure-heading">
+          After two seconds at 30 FPS
+        </figcaption>
+        <MotionTracks sample={sample} />
+        <p className="learn-lab-message">
+          Frame-based update: 30 units. Elapsed-time update: 80 units.
+        </p>
+      </figure>
+    )
+  }
   if (subject !== 'software-engineering') return null
 
   return (

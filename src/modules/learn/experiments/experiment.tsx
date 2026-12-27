@@ -47,6 +47,9 @@ const experiments = {
   'network-capstone': lazyRouteComponent(
     () => import('./network-capstone-lab'),
   ),
+  'frame-rate-motion': lazyRouteComponent(
+    () => import('./frame-rate-motion-lab'),
+  ),
   'catalog-boundary': CatalogBoundaryLab,
   'import-retry': ImportRetryLab,
   'retrieval-evaluation': RetrievalEvaluationLab,

@@ -1403,3 +1403,130 @@
   display: block;
   color: var(--learn-amber);
 }
+
+.learn-motion-tracks {
+  --learn-motion-inset: 12px;
+  --learn-motion-lane-height: 48px;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 0.6rem;
+  padding: 0.45rem 0.55rem 0.6rem;
+  border-block: 1px solid var(--color-border);
+}
+
+.learn-motion-labels,
+.learn-motion-lanes {
+  display: grid;
+  grid-template-rows: repeat(2, var(--learn-motion-lane-height));
+  align-items: center;
+}
+
+.learn-motion-labels {
+  color: var(--color-ice);
+  font-size: clamp(0.75rem, 2.4vw, 0.875rem);
+}
+
+.learn-motion-display {
+  position: relative;
+}
+
+.learn-motion-lanes {
+  padding-inline: var(--learn-motion-inset);
+}
+
+.learn-motion-lane {
+  --lane-color: var(--learn-violet);
+  position: relative;
+  height: 2rem;
+}
+
+.learn-motion-lane[data-lane='elapsedTime'] {
+  --lane-color: var(--learn-teal);
+}
+
+.learn-motion-axis,
+.learn-motion-trail,
+.learn-motion-disc {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.learn-motion-axis {
+  inset-inline: 0;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.learn-motion-disc {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: var(--lane-color);
+}
+
+.learn-motion-trail {
+  height: 4px;
+  background: var(--lane-color);
+  opacity: 0.55;
+}
+
+.learn-motion-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.learn-motion-canvas canvas {
+  display: block;
+}
+
+.learn-motion-tracks[data-renderer='pixi']
+  :is(.learn-motion-disc, .learn-motion-trail) {
+  visibility: hidden;
+}
+
+.learn-motion-scale {
+  grid-column: 2;
+  position: relative;
+  min-height: 1rem;
+  margin-inline: var(--learn-motion-inset);
+  color: var(--color-muted);
+  font: 0.75rem var(--font-mono);
+}
+
+.learn-motion-scale span {
+  position: absolute;
+  translate: -50% 0;
+}
+
+.learn-motion-scale span:first-child {
+  left: 0;
+}
+
+.learn-motion-scale span:nth-child(2) {
+  left: calc(100% / 3);
+}
+
+.learn-motion-scale span:nth-child(3) {
+  left: calc(200% / 3);
+}
+
+.learn-motion-scale span:last-child {
+  left: 100%;
+}
+
+.learn-motion-values :is(th, td) {
+  white-space: nowrap;
+}
+
+.learn-motion-hero {
+  display: grid;
+  align-content: center;
+  gap: 0.75rem;
+  min-height: 13rem;
+}
+
+.learn-motion-hero .learn-motion-tracks {
+  border-block-end: 0;
+}

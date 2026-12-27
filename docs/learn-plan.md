@@ -169,9 +169,11 @@ Pause for review before starting the TypeScript motion path in Phase 11.
 
 ### Phase 11 — Pilot the TypeScript motion path
 
-- [ ] Add a motion subject and its first lesson on position, velocity, acceleration and elapsed time using one moving object.
-- [ ] Build an experiment comparing frame-based and elapsed-time updates at different frame rates. Show the TypeScript update and pilot PixiJS for the rendering.
-- [ ] Review the lesson and the experiment before choosing follow-ups on bounce, friction or springs.
+- [x] Add a motion subject and its first lesson on position, velocity, acceleration and elapsed time using one moving object.
+- [x] Build an experiment comparing frame-based and elapsed-time updates at different frame rates. Show the TypeScript update and pilot PixiJS for the rendering.
+- [x] Review the lesson and the experiment before choosing follow-ups on bounce, friction or springs.
+
+Pause for review of [Make motion independent of frame rate](../src/content/learn/animation-and-physics/position-velocity-and-time.md) before starting Phase 12.
 
 ### Phase 12 — Add external learning-resource pages
 

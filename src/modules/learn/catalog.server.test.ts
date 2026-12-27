@@ -71,6 +71,15 @@ vi.mock('@/content/learn/software-engineering/subject', () => ({
   },
 }))
 
+vi.mock('@/content/learn/animation-and-physics/subject', () => ({
+  animationAndPhysics: {
+    slug: 'empty-motion-subject',
+    title: 'Empty motion subject',
+    summary: 'Contains no published lessons',
+    paths: [],
+  },
+}))
+
 import {
   lessonSections,
   parentPaths,

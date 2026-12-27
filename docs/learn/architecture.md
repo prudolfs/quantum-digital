@@ -22,6 +22,7 @@ src/
     learn/
       machine-learning/
       software-engineering/
+      animation-and-physics/
   modules/
     learn/
       index.ts
@@ -55,9 +56,9 @@ The catalog checks the metadata shape, duplicate slugs, and experiment IDs. A dr
 
 ## Animation and physics experiments
 
-Use [PixiJS](https://pixijs.com/8.x/guides/components/application) for a moving 2D scene when continuous rendering, sprites or many moving elements help teach the concept. Try [`@pixi/react`](https://react.pixijs.io/getting-started/) to declare the scene. The simulation owns position, velocity and time advancement in plain TypeScript. Pixi draws snapshots, and React owns the controls and accessible numeric readouts. For lessons about integration, the step size is explicit and independent of the display frame rate. A step action advances exactly one simulation step. A running scene updates its drawn objects per frame and publishes readouts at a readable cadence.
+The [motion pilot](../../src/content/learn/animation-and-physics/position-velocity-and-time.md) uses plain TypeScript for position, velocity and elapsed time. The experiment precomputes two trajectories at the selected simulated frame rate. Play maps the browser's elapsed time to those frames, and Step advances exactly one simulated frame. React owns the controls and numeric readouts.
 
-Keep Pixi inside the lazily loaded experiments that use it. The reading page renders a static labeled example and explanation in server HTML. Start paused and support keyboard controls, reset, and step. Pause active work when the page is hidden or the experiment is offscreen, and release rendering resources on unmount. Use the existing visualization approach for static diagrams and charts.
+The pilot initializes a [PixiJS application](https://pixijs.com/8.x/guides/components/application) with the Canvas2D renderer and Pixi's CSP compatibility module after hydration. It draws two sets of markers on demand, with the HTML tracks available while Pixi loads or if the canvas is unavailable. Playback starts paused and pauses when the page is hidden or the lab leaves the viewport. The lab releases the canvas and its observers on unmount. Consider [`@pixi/react`](https://react.pixijs.io/getting-started/) when a later scene benefits from declarative scene composition.
 
 ## First review
 

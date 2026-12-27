@@ -135,6 +135,10 @@ test('lesson explanations remain readable without JavaScript', async ({
         name: 'Follow the signal back to the reader',
       }),
     ).toBeVisible()
+    await page.goto('/learn/animation-and-physics/position-velocity-and-time')
+    await expect(
+      page.getByRole('heading', { name: 'Put the units into TypeScript' }),
+    ).toBeVisible()
   } finally {
     await page.close()
   }
@@ -552,5 +556,66 @@ test('the neural-network path ends with a complete training and test experiment'
   await expect(picker).toContainText('Epoch 0')
   await expect(
     sequence.getByRole('link', { name: 'Neural networks overview' }),
+  ).toBeVisible()
+})
+
+test('the motion subject compares frame-based and elapsed-time updates in Pixi', async ({
+  page,
+}) => {
+  const subject = '/learn/animation-and-physics'
+  await page.goto('/learn')
+  await page
+    .getByRole('region', { name: 'Subjects', exact: true })
+    .getByRole('link', { name: /^Animation and physics/ })
+    .click()
+  await expect(page).toHaveURL(subject)
+  await page.getByRole('link', { name: /^Motion in TypeScript/ }).click()
+  await page
+    .getByRole('link', { name: /^Make motion independent of frame rate/ })
+    .click()
+  await expect(page).toHaveURL(`${subject}/position-velocity-and-time`)
+
+  const lab = page.getByRole('region', { name: 'Lesson experiment' })
+  await expect(lab.locator('[data-renderer=pixi] canvas')).toBeVisible()
+  const rate = lab.getByRole('combobox', { name: 'Simulated frame rate' })
+  await rate.press('ArrowDown')
+  await page.getByRole('option', { name: '30 FPS' }).click()
+  const step = lab.getByRole('button', { name: 'Step one frame' })
+  await step.press('Enter')
+  await expect(lab.getByRole('status')).toContainText(
+    'Frame 1. Frame-based position 0.34 units. Elapsed-time position 0.68 units.',
+  )
+  await lab.getByRole('button', { name: 'Play motion' }).click()
+  await expect(lab.getByRole('button', { name: 'Replay motion' })).toBeEnabled()
+  await expect(lab.getByRole('row', { name: /Frame-based/ })).toContainText(
+    '30.00 units',
+  )
+  await expect(lab.getByRole('row', { name: /Elapsed time/ })).toContainText(
+    '80.00 units',
+  )
+
+  await rate.click()
+  await page.getByRole('option', { name: '120 FPS' }).click()
+  await expect(lab.getByRole('status')).toContainText('Frame 0.')
+  await lab.getByRole('button', { name: 'Play motion' }).click()
+  await expect(lab.getByRole('button', { name: 'Replay motion' })).toBeEnabled()
+  await expect(lab.getByRole('row', { name: /Frame-based/ })).toContainText(
+    '240.00 units',
+  )
+  await expect(lab.getByRole('row', { name: /Elapsed time/ })).toContainText(
+    '80.00 units',
+  )
+  await lab.getByRole('button', { name: 'Reset motion' }).click()
+  await expect(lab.getByRole('status')).toContainText('Frame 0.')
+
+  await lab.getByRole('combobox', { name: 'Acceleration' }).click()
+  await page.getByRole('option', { name: '0 units/s²', exact: true }).click()
+  await step.press('Enter')
+  const elapsed = lab.getByRole('row', { name: /Elapsed time/ })
+  await expect(
+    elapsed.getByRole('cell', { name: '0.17 units', exact: true }),
+  ).toBeVisible()
+  await expect(
+    elapsed.getByRole('cell', { name: '20.00 units/s', exact: true }),
   ).toBeVisible()
 })

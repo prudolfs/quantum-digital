@@ -18,7 +18,7 @@ Start with subject → path → lesson. Add one optional layer of paths when a b
 | Software engineering  | Migration and interoperability  | Put the existing Rust port here. Grow a dedicated Rust path if later lessons form a sequence around migration, interoperability and parity.                                                                    |
 | Software engineering  | Applied AI                      | Put the existing AI workflows and evaluation lessons here. Make LangChain discoverable in the path summary and the relevant lesson. Add a dedicated path when there is a sequence around workflows or tooling. |
 | Machine learning      | Neural networks                 | Keep the seven-lesson foundations sequence together and place the training capstone at its end. Add deeper model paths as their lessons arrive.                                                                |
-| Animation and physics | Motion in TypeScript            | Add the subject when the first motion lesson is ready. Expand into simulation and graphics as the material grows.                                                                                              |
+| Animation and physics | Motion in TypeScript            | Start with the frame-rate lesson. Expand into simulation and graphics as the material grows.                                                                                                                   |
 
 Show only branches with lessons available in the preview. Subject pages describe what the reader will learn and offer links to the areas and paths they can enter. Path pages show an ordered sequence and any prerequisites or related paths. A short branch can show its first lesson directly.
 
