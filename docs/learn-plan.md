@@ -144,10 +144,12 @@ Pause for review in the direct-access preview before adding the foundation pilot
 
 ### Phase 8 — Pilot the React and Node.js foundations
 
-- [ ] Add a React foundations lesson on why React exists, components, state ownership and identity. Build a list-reorder experiment where the reader predicts what happens to a draft with different keys.
-- [ ] Add a Node.js foundations lesson on the event loop. Build a comparison that shows how a CPU-heavy handler affects an unrelated request while a handler waiting on I/O lets other work proceed.
-- [ ] Link each pilot to its existing applied follow-up and verify lesson order, keyboard use and the static explanation in the direct-access preview.
-- [ ] Review the two pilots for conceptual progression and usefulness as a refresher before expanding the path.
+- [x] Add a React foundations lesson on why React exists, components, state ownership and identity. Build a list-reorder experiment where the reader predicts what happens to a draft with different keys.
+- [x] Add a Node.js foundations lesson on the event loop. Build a comparison that shows how a CPU-heavy handler affects an unrelated request while a handler waiting on I/O lets other work proceed.
+- [x] Link each pilot to its existing applied follow-up and verify lesson order, keyboard use and the static explanation in the direct-access preview.
+- [x] Review the two pilots for conceptual progression and usefulness as a refresher before expanding the path.
+
+Pause for review of the [foundation pilots](learn/software-engineering/README.md#foundation-pilots-in-the-preview) before starting Phase 9.
 
 ### Phase 9 — Extend the software-engineering foundations
 

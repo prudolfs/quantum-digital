@@ -7,6 +7,8 @@ export const learnExperimentIds = [
   'backward-pass',
   'training-run',
   'catalog-boundary',
+  'react-state-identity',
+  'node-event-loop',
   'import-retry',
   'retrieval-evaluation',
 ] as const

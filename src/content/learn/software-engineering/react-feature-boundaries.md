@@ -2,7 +2,7 @@
 
 A reader opens the perceptron lesson from a shared link, moves the threshold to 0.65, then follows the link to Activations. When they press Back, the previous lesson address should return. In this example the threshold starts fresh because it was a temporary experiment setting. If the product later promises shareable experiment settings, the threshold becomes part of the URL and should restore with it.
 
-The [catalog module](/learn/software-engineering/architecture-and-code-structure) from the previous lesson owns which lessons are published and their order. The React page puts those results together with the reader's temporary choices.
+The [catalog module](/learn/software-engineering/architecture-and-code-structure) owns which lessons are published and their order. The React page puts those results together with the reader's temporary choices.
 
 | Value                        | Owner                                                                                               |
 | ---------------------------- | --------------------------------------------------------------------------------------------------- |
@@ -43,7 +43,7 @@ The label gives the control a name. The range value is stored once, and the pred
 
 A lesson change can remount the experiment using its lesson ID as a React key. Put a setting above that keyed subtree only if the product promises it will survive the transition. A theme setting, for example, belongs with the site shell because it applies to every lesson.
 
-Consider the bug if a page stores both the threshold and a separate predicted class. Changing a sample or resetting the slider has to update both values in the right order. Computing the class from the current score and threshold removes that coordination requirement. If the reader bookmarks the lesson from a phone, the bookmark has a different lifetime again. That is the [next lesson's problem](/learn/software-engineering/react-native-feature-boundaries).
+Consider the bug if a page stores both the threshold and a separate predicted class. Changing a sample or resetting the slider has to update both values in the right order. Computing the class from the current score and threshold removes that coordination requirement. If the reader bookmarks the lesson from a phone, the bookmark has a different lifetime again. That is the problem explored in [React Native feature boundaries](/learn/software-engineering/react-native-feature-boundaries).
 
 ## Try it in a real feature
 

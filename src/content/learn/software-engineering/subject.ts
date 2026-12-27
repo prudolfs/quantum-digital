@@ -1,4 +1,6 @@
 import architecture from './architecture-and-code-structure.md?lesson'
+import reactFoundations from './react-components-and-state.md?lesson'
+import nodeFoundations from './node-event-loop.md?lesson'
 import react from './react-feature-boundaries.md?lesson'
 import reactNative from './react-native-feature-boundaries.md?lesson'
 import nodeAndBun from './node-and-bun-service-boundaries.md?lesson'
@@ -45,6 +47,18 @@ export const softwareEngineering = {
             'Decide what owns state and how long it should live in a web feature.',
           lessons: [
             {
+              slug: 'react-components-and-state',
+              title: 'React components, state and identity',
+              summary:
+                'Follow a draft through a list reorder and see what React preserves.',
+              introduction:
+                'Use a small lesson editor to see why React renders from state and how it decides which row keeps a draft.',
+              difficulty: 'introductory',
+              status: 'published',
+              experiment: 'react-state-identity',
+              body: reactFoundations,
+            },
+            {
               slug: 'react-feature-boundaries',
               title: 'React feature boundaries',
               summary:
@@ -88,8 +102,20 @@ export const softwareEngineering = {
           slug: 'node-and-bun',
           title: 'Node.js and Bun',
           summary:
-            'Follow a request through a service and recover safely when a response is lost.',
+            'Follow how Node.js schedules requests, then design a service that can safely retry an import.',
           lessons: [
+            {
+              slug: 'node-event-loop',
+              title: 'How the Node.js event loop handles two requests',
+              summary:
+                'Compare waiting for I/O with occupying the JavaScript thread.',
+              introduction:
+                'Follow a slow lesson import and a quick request that arrives while the import is in progress.',
+              difficulty: 'introductory',
+              status: 'published',
+              experiment: 'node-event-loop',
+              body: nodeFoundations,
+            },
             {
               slug: 'node-and-bun-service-boundaries',
               title: 'Service boundaries in Node.js and Bun',

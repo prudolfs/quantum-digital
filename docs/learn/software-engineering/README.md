@@ -1,16 +1,20 @@
 # Software engineering learning path
 
+## Foundation pilots in the preview
+
+- [React components, state and identity](../../../src/content/learn/software-engineering/react-components-and-state.md) starts with why React renders from state. Reorder editable lesson rows to see what stable IDs preserve, then continue with _React feature boundaries_.
+- [How the Node.js event loop handles two requests](../../../src/content/learn/software-engineering/node-event-loop.md) compares a pending I/O operation with synchronous JavaScript. Step or play the model, then continue with _Service boundaries in Node.js and Bun_.
+
 ## Planned foundations
 
-- **React components, state and identity.** Explain how React keeps a UI in sync with changing state. Reorder a list with an unsaved draft and compare how different keys affect which row keeps it. Continue with *React feature boundaries*.
-- **The Node.js event loop.** Compare an I/O wait with a CPU-heavy handler and observe what happens to an unrelated request. Continue with *Service boundaries in Node.js and Bun*. A later streams lesson will cover backpressure.
-- **React Native state lifetime.** Scroll a row offscreen in a virtualized list and compare what happens to its draft when state lives in the row or above the list. Continue with *React Native feature boundaries*.
+- **React Native state lifetime.** Scroll a row offscreen in a virtualized list and compare what happens to its draft when state lives in the row or above the list. Continue with _React Native feature boundaries_.
+- **Node.js streams.** Compare a fast producer with a slow consumer and follow how backpressure limits the work in flight.
 
-Review the [subject and path hierarchy](../information-architecture.md#proposed-curriculum-map) before adding the React and Node.js pilots. See the [Learn plan](../../learn-plan.md).
+See the [Learn plan](../../learn-plan.md) for phase checkpoints.
 
 ## Applied lessons in the preview
 
-Eight lessons are available at `/learn/software-engineering`. The running example is a lesson catalog with web and mobile readers, a bulk importer, and recommendations.
+Eight applied lessons are available at `/learn/software-engineering`. The running example is a lesson catalog with web and mobile readers, a bulk importer, and recommendations.
 
 | Lesson                                                                                                                      | What to practice                                                                   |
 | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |

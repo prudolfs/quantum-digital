@@ -117,6 +117,14 @@ test('lesson explanations remain readable without JavaScript', async ({
         name: 'Measure the user-facing result as well',
       }),
     ).toBeVisible()
+    await page.goto(`${software}/react-components-and-state`)
+    await expect(
+      page.getByRole('heading', { name: 'Why the two runs differ' }),
+    ).toBeVisible()
+    await page.goto(`${software}/node-event-loop`)
+    await expect(
+      page.getByRole('heading', { name: 'Follow the JavaScript thread' }),
+    ).toBeVisible()
   } finally {
     await page.close()
   }
@@ -183,10 +191,15 @@ test('subject and nested path pages lead to existing lesson URLs', async ({
   )
 
   const sequence = page.getByRole('navigation', { name: 'Lesson navigation' })
-  await expect(sequence.getByRole('link')).toHaveCount(1)
+  await expect(sequence.getByRole('link')).toHaveCount(2)
   await expect(
     sequence.getByRole('link', { name: 'React overview' }),
   ).toHaveAttribute('href', `${software}/topics/frontend-and-mobile/react`)
+  await expect(
+    sequence.getByRole('link', {
+      name: 'React components, state and identity',
+    }),
+  ).toHaveAttribute('href', `${software}/react-components-and-state`)
 })
 
 test('mobile breadcrumbs and the local lesson menu work without JavaScript', async ({
@@ -227,7 +240,7 @@ test('mobile breadcrumbs and the local lesson menu work without JavaScript', asy
     await expect(
       sequence.getByRole('link', { name: 'React feature boundaries' }),
     ).toHaveAttribute('aria-current', 'page')
-    await expect(sequence.getByRole('link')).toHaveCount(1)
+    await expect(sequence.getByRole('link')).toHaveCount(2)
     await breadcrumb.getByRole('link', { name: 'React', exact: true }).click()
     await expect(
       page.getByRole('heading', { level: 1, name: 'React', exact: true }),
@@ -298,4 +311,86 @@ test('invalid Learn paths stay unpublished and Learn stays out of site discovery
   expect(tooDeep.status()).toBe(404)
   expect(await sitemap.text()).not.toContain('/learn')
   expect(await home.text()).not.toMatch(/href="\/learn(?:[/"?#])/)
+})
+
+test('React drafts follow stable IDs and stay in the same slot with position keys', async ({
+  page,
+}) => {
+  await page.goto(`${software}/topics/frontend-and-mobile/react`)
+  await page
+    .getByRole('link', { name: /^React components, state and identity/ })
+    .click()
+  const lab = page.getByRole('region', { name: 'Lesson experiment' })
+  const activation = lab.getByRole('textbox', { name: 'Draft for Activation' })
+  const perceptron = lab.getByRole('textbox', { name: 'Draft for Perceptron' })
+  const reverse = lab.getByRole('button', { name: 'Reverse order' })
+
+  await activation.fill('Explain sigmoid')
+  await reverse.press('Enter')
+  await expect(lab.getByRole('textbox').first()).toHaveAccessibleName(
+    'Draft for Perceptron',
+  )
+  await expect(activation).toHaveValue('Explain sigmoid')
+  await expect(perceptron).toHaveValue('')
+
+  const strategy = lab.getByRole('combobox', { name: 'Key strategy' })
+  await strategy.press('ArrowDown')
+  await page.getByRole('option', { name: 'List position' }).click()
+  await expect(activation).toHaveValue('')
+  await activation.fill('Compare the slopes')
+  await reverse.press('Enter')
+  await expect(perceptron).toHaveValue('Compare the slopes')
+  await expect(activation).toHaveValue('')
+  await lab.getByRole('button', { name: 'Reset drafts' }).click()
+  await expect(perceptron).toHaveValue('')
+
+  await page
+    .getByRole('navigation', { name: 'Lesson navigation' })
+    .getByRole('link', { name: 'React feature boundaries' })
+    .click()
+  await expect(page).toHaveURL(`${software}/react-feature-boundaries`)
+})
+
+test('the Node.js trace distinguishes I/O wait from event-loop blocking', async ({
+  page,
+}) => {
+  await page.goto(`${software}/topics/backend-services/node-and-bun`)
+  await page
+    .getByRole('link', {
+      name: /^How the Node.js event loop handles two requests/,
+    })
+    .click()
+  const lab = page.getByRole('region', { name: 'Lesson experiment' })
+  const step = lab.getByRole('button', { name: 'Step forward' })
+  await expect(step).toBeEnabled()
+  await step.press('Enter')
+  await expect(
+    lab.getByText('Can respond at 100 ms. Waited 0 ms.'),
+  ).toBeVisible()
+  await expect(lab.getByText('Queued since 100 ms.')).toBeVisible()
+  await step.press('Enter')
+  await expect(
+    lab.getByText('Can respond at 300 ms. Waited 200 ms.'),
+  ).toBeVisible()
+
+  await lab.getByRole('combobox', { name: 'Request B arrives at' }).click()
+  await page.getByRole('option', { name: '250 ms' }).click()
+  await lab.getByRole('button', { name: 'Play timeline' }).click()
+  await expect(
+    lab.getByRole('button', { name: 'Pause timeline' }),
+  ).toBeVisible()
+  await expect(
+    lab.getByText('Can respond at 250 ms. Waited 0 ms.'),
+  ).toBeVisible()
+  await expect(
+    lab.getByText('Can respond at 300 ms. Waited 50 ms.'),
+  ).toBeVisible()
+  await lab.getByRole('button', { name: 'Reset timeline' }).click()
+  await expect(lab.getByRole('status')).toContainText('A starts in both runs')
+
+  await page
+    .getByRole('navigation', { name: 'Lesson navigation' })
+    .getByRole('link', { name: 'Service boundaries in Node.js and Bun' })
+    .click()
+  await expect(page).toHaveURL(`${software}/node-and-bun-service-boundaries`)
 })
