@@ -1,6 +1,6 @@
 # Machine learning path
 
-All seven lessons are available in the direct-access preview at `/learn/machine-learning`. The path starts with a single prediction, follows the values through a small network, then shows how training changes its parameters and how to check the result on unseen data.
+Seven lessons are available in the direct-access preview at `/learn/machine-learning`. They cover the steps from a single prediction to training and evaluation. The planned capstone will let readers trace those steps on one network and dataset. See the [Learn plan](../../learn-plan.md).
 
 Use arithmetic and a two-feature plot at the start. Introduce a slope when the reader needs to choose an update, and the chain rule when one parameter affects the loss through several operations. Keep those explanations with the lesson that uses them.
 
@@ -32,10 +32,11 @@ Give each interactive lesson a labeled default figure and a short written observ
 
 ## Gaps and boundaries between lessons
 
+- **End-to-end capstone.** Use one original dataset and network to connect a prediction, its loss, one weight’s gradient and update, and the next prediction. After training, use validation data to choose a checkpoint and held-out examples to check generalization. Link back to the existing lessons for each calculation.
 - **From hand-picked weights to a trained model.** The current lesson holds weights fixed. Introduce bias in the activation lesson, then explain that adding a bias of `−threshold` expresses the same decision at a zero cutoff. In the training sequence, use a smooth activation such as sigmoid when taking derivatives. Explain the hard class cutoff separately.
 - **Forward pass, loss, gradient and update.** Give each step one home. The forward lesson computes the output, the loss lesson compares it with a target, backpropagation computes gradients, and the optimizer updates parameters. Reuse the same small network for the forward and backward diagrams.
 - **Repeated gradient explanations.** The calculus and ML references both cover descent. Introduce it once with a one-parameter example where the slope and next value are visible. Anchor the backward lesson to that explanation when expanding to several parameters. Leave optimizer variants for later.
 - **Training loss and evaluation.** Show fixed training, validation and test splits. Use validation to select a stopping point and test to check the result afterward. Keep this vocabulary distinct from the retrieval and task metrics in the applied-AI material.
-- **Beyond the first path.** Put architectures such as attention and transformers in a later deep-learning branch. Keep embeddings, retrieval and tool calling in applied AI so the first path ends with a complete training and evaluation loop.
+- **Beyond the first path.** Put architectures such as attention and transformers in a later deep-learning branch. Keep embeddings, retrieval and tool calling in applied AI.
 
 For review, open the perceptron lesson and follow the next-lesson links. Try changing one input on the forward pass, comparing learning rates on the loss curve, and choosing a checkpoint using validation loss before revealing its held-out test error.

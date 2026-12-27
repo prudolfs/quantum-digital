@@ -1,6 +1,16 @@
 # Software engineering learning path
 
-Eight lessons are available in the direct-access preview at `/learn/software-engineering`. The running example is a lesson catalog with web and mobile readers, a bulk importer, and recommendations.
+## Planned foundations
+
+- **React components, state and identity.** Explain how React keeps a UI in sync with changing state. Reorder a list with an unsaved draft and compare how different keys affect which row keeps it. Continue with *React feature boundaries*.
+- **The Node.js event loop.** Compare an I/O wait with a CPU-heavy handler and observe what happens to an unrelated request. Continue with *Service boundaries in Node.js and Bun*. A later streams lesson will cover backpressure.
+- **React Native state lifetime.** Scroll a row offscreen in a virtualized list and compare what happens to its draft when state lives in the row or above the list. Continue with *React Native feature boundaries*.
+
+Review the [subject and path hierarchy](../information-architecture.md#proposed-curriculum-map) before adding the React and Node.js pilots. See the [Learn plan](../../learn-plan.md).
+
+## Applied lessons in the preview
+
+Eight lessons are available at `/learn/software-engineering`. The running example is a lesson catalog with web and mobile readers, a bulk importer, and recommendations.
 
 | Lesson                                                                                                                      | What to practice                                                                   |
 | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |

@@ -2,132 +2,66 @@
 
 ## Project vision
 
-Build a free, visual and practical learning library for the `/learn` section of Quantum Digital.
+Build a free, visual learning library for working engineers at `/learn` on Quantum Digital. A reader who returns once or twice a year should be able to recover the mental model behind familiar technology and use it to predict behavior, diagnose problems and review code produced by coding agents.
 
-The platform should help people understand important concepts through visual explanations, experiments and practical examples. It is not intended to be a blog, a general programming-fundamentals course, or a replacement for platforms such as Brilliant.
+Favor mechanisms that stay useful across framework and tooling changes. Introduce syntax, API recipes and performance techniques when they help explain a concrete engineering decision. Start with one problem and develop it across a lesson sequence so each new concept answers a question the reader already has.
 
-The content will grow alongside the author's own learning and engineering experience. Working drafts live in this repository so they can be reviewed and developed alongside the learning platform.
+## Editorial principles
 
-## Educational principles
+- Give each lesson a question the reader can answer by the end. Explain why the problem exists before introducing the mechanism.
+- Where an experiment helps, ask the reader to predict an outcome, change one input, and explain what they observe. Connect the result to a debugging or code review decision where it fits.
+- Introduce prerequisites at the point of use. Keep the main explanation short enough for a refresher and link to deeper lessons or references.
+- Use matching values in the explanation, code and visualization so readers can trace the same example across them.
+- Use working notes as editorial input. Write original explanations, examples and visuals, and credit external material where it informs the lesson.
+- Give lessons stable links and a clear sequence. Release useful slices as they are ready for review.
 
-- [ ] Make learning as visual as reasonably possible: use diagrams, animations, interactive models and clear visual explanations.
-- [ ] Encourage experimentation: let learners change inputs, parameters or code and observe the results.
-- [ ] Prioritize understanding over memorization. Explain how and why things work, including trade-offs and practical implications.
-- [ ] Connect theory to practical engineering and real applications.
-- [ ] Introduce prerequisites briefly when needed, but do not recreate broad beginner courses in mathematics, programming languages or algorithms.
-- [ ] Avoid artificial gamification. Curiosity, experimentation and understanding should drive the experience.
-- [ ] Keep individual concepts and lessons independently accessible and linkable.
-- [ ] Cite useful books, documentation, research and external learning resources. Distinguish original explanations from referenced material.
+## Curriculum scope
 
-## Content scope
+The topics below guide editorial decisions. The phase checklists track concrete deliverables.
 
-### 1. Computer science and applied concepts
+See the [Learn information architecture](learn/information-architecture.md) for proposed subject and path placement, responsive breadcrumbs, local lesson navigation and URL compatibility.
 
-Focus on deeper concepts and mental models that are valuable to understand, rather than teaching general fundamentals from scratch.
+### Software engineering
 
-#### Machine learning and AI
+- **React.** Start with why React exists and how components describe UI from state. Cover data flow, state ownership, identity and keys, and when effects synchronize with something outside React. Introduce `useMemo` and `useCallback` when a measured performance case calls for them.
+- **React Native.** Carry the React model onto devices. Use a virtualized list to examine which state survives when rows unmount, then explore native boundaries and platform behavior where they affect an engineering decision.
+- **Node.js.** Start with how the event loop handles I/O and how CPU-heavy JavaScript delays other work. Follow with streams and backpressure. Use HTTP handlers as a setting for the examples and keep framework setup brief.
+- **Applied engineering.** Keep the existing lessons on architecture, feature and service boundaries, retries, validation, Rust migration, and AI workflows and evaluation. Use them as follow-ups to the relevant foundations. Bun, Python, FastAPI, LangChain and LangGraph can illustrate decisions in those lessons. Give a tool a dedicated lesson when there is a reusable concept to teach.
 
-See the [machine-learning path](learn/machine-learning/README.md) for the first sequence and experiment ideas.
+See the [software engineering path](learn/software-engineering/README.md) for the existing lesson map and planned foundations.
 
-- [ ] Machine learning foundations and core concepts.
-- [ ] Neural networks and perceptrons.
-- [ ] Activation functions, weights and biases.
-- [ ] Forward propagation.
-- [ ] Loss functions and optimization.
-- [ ] Gradient descent and learning rates.
-- [ ] Backpropagation.
-- [ ] Training, evaluation and overfitting.
-- [ ] Deep learning concepts.
-- [ ] Large language model concepts and internals.
-- [ ] Practical AI application concepts, including RAG, embeddings and tool calling.
+### Machine learning and AI
 
-Primary inspiration and reference:
+- **Neural networks under the hood.** The current sequence covers perceptrons, weights and biases, activations, the forward pass, loss, gradient descent, backpropagation and generalization. Connect those ideas in one original worked example that follows a small network from prediction through a parameter update to evaluation on unseen data. [Machine-learning path](learn/machine-learning/README.md) · [Michael Nielsen’s *Neural Networks and Deep Learning*](https://web.archive.org/web/20250831152854/http://neuralnetworksanddeeplearning.com)
+- **Later topics.** Deep learning architectures, attention and language model internals are candidates for follow-on paths. Embeddings, retrieval, tool calling and workflow evaluation belong with applied AI.
 
-- Michael Nielsen, _Neural Networks and Deep Learning_ (book inspiration).
+### Animation, physics and computer graphics
 
-#### Animation, physics and computer graphics
+- Start with one object. Use position, velocity, acceleration and elapsed time to explain how motion becomes a TypeScript update function. Let readers compare what happens at different frame rates.
+- Build toward bounce, friction, forces and mass, springs and easing, collisions, and particle systems. Introduce the math when it lets the reader produce or explain a new kind of motion.
+- Use original TypeScript examples and simulations. Keep simulation math readable on its own and use PixiJS for a continuously rendered 2D scene when it makes the result clearer. [PixiJS](https://pixijs.com/8.x/guides/components/application) · [PixiJS React](https://react.pixijs.io/getting-started/)
+- Editorial inspiration comes from Keith Peters’ _Foundation ActionScript 3.0 Animation: Making Things Move!_ and _AdvancED ActionScript 3.0 Animation_.
 
-- [ ] Explore programming concepts through motion and physical behaviour.
-- [ ] Velocity and acceleration.
-- [ ] Forces, friction and mass.
-- [ ] Springs and easing.
-- [ ] Particle systems.
-- [ ] Collision detection and response.
-- [ ] Other useful simulation and graphics concepts as the material develops.
+### External learning resources
 
-Primary inspiration and references:
+- **Databases.** [Database School](https://databaseschool.com/)
+- **Three.js.** [Three.js Journey](https://threejs-journey.com/)
 
-- Keith Peters, _Foundation ActionScript 3.0 Animation: Making Things Move!_
-- Keith Peters, _AdvancED ActionScript 3.0 Animation (Friends of Ed Adobe Learning Library)_
+### Visualization approach
 
-Use these books as inspiration for original explanations, TypeScript examples and interactive experiments. Start with one moving object and build toward springs, collisions and particle systems. The first motion lab can let readers change acceleration, step the simulation, and compare the object's position and velocity over time. Use [PixiJS](https://pixijs.com/8.x/guides/components/application) where a continuously rendered 2D scene helps explain the behavior, with [PixiJS React](https://react.pixijs.io/getting-started/) as the first option for composing the scene in React.
-
-### 2. Software engineering and applied development
-
-These sections should focus on practical engineering knowledge, deeper concepts, architecture, ecosystem details and lessons from real development experience. They should not become introductory syntax courses.
-
-- [ ] React.
-- [ ] React Native.
-- [ ] Node.js.
-- [ ] Bun.
-- [ ] Python, particularly for AI engineering.
-- [ ] FastAPI.
-- [ ] LangChain.
-- [ ] Rust and migration/interoperability topics as a possible future section.
-
-The [software engineering path](learn/software-engineering/README.md) starts with architecture and code structure, then applies the same ideas to interfaces, web services and AI workflows. Use the drafts as the starting point for publishable lessons and hands-on exercises.
-
-### 3. External learning resources
-
-Include these as useful external learning destinations. These are resource pages, not subjects the platform needs to teach in depth.
-
-- [ ] **Databases** — provide a short introduction and link to Database School: https://databaseschool.com/
-- [ ] **Three.js** — provide a short introduction and link to Three.js Journey: https://threejs-journey.com/
-
-Do not recreate their courses or compete with their specialized teaching. Make it clear that these are external resources.
-
-## Learning experience and content format
-
-- [ ] Organize content into subjects, sections, topics and individual lessons rather than chronological blog posts.
-- [ ] Give each lesson a clear learning objective and a concise explanation of the concept.
-- [ ] Prefer an interactive visualization when it materially improves understanding.
-- [ ] Use diagrams, animations, charts and code examples where appropriate.
-- [ ] Include practical experiments with adjustable parameters or inputs where possible.
-- [ ] Explain what learners should observe and why the result matters.
-- [ ] Include practical code examples when they help connect a concept to implementation.
-- [ ] Link related lessons and prerequisite concepts.
-- [ ] Include references and further reading for each relevant topic.
-- [ ] Allow the library to grow incrementally; publish useful sections without waiting for an entire subject to be complete.
-
-## Visualization approach
-
-Use the visualization technology that best fits each learning experience. Avoid forcing every lesson into one charting library.
-
-- [ ] Use **D3.js** for custom, data-driven and interactive visualizations such as neural networks, force-directed graphs, simulations and complex diagrams: https://d3js.org/
-- [ ] Use **TanStack Charts** for structured charts such as training metrics, statistical plots, comparisons and time series: https://tanstack.com/charts/latest
-- [ ] Use React and SVG directly for simpler diagrams and interactive components when that is the clearest solution.
-- [ ] Build reusable visualization components that can be embedded in multiple lessons.
-- [ ] Keep visualization logic separate from lesson content.
-- [ ] Make visualizations responsive and usable on different screen sizes.
-- [ ] Provide labels, explanations and accessible alternatives so that meaning is not conveyed by visuals alone.
+- Use React and SVG for simple diagrams and interactive controls. Consider D3 for custom data-driven visuals and TanStack Charts for structured time series, comparisons or training metrics when a lesson needs them. [D3.js](https://d3js.org/) · [TanStack Charts](https://tanstack.com/charts/latest)
+- Keep experiment logic separate from lesson content. Reuse visualization components when the same model or presentation serves multiple lessons.
+- Provide responsive layouts, named keyboard-accessible controls and a readable figure with a written observation.
 
 ## Technical direction
 
 During development, open `/learn` directly for testing. Keep it out of homepage links, site navigation and the sitemap, with `noindex` on the preview. Add public discovery when the learning section is ready to launch.
 
-Build inside the existing TanStack Start app. The [Learn architecture](learn/architecture.md) describes how routes compose the feature and where its content, rendering and experiments belong.
-
-- [ ] Build the learning section into the existing Quantum Digital website at `/learn`.
-- [ ] Reuse the existing React, TanStack Start, Tailwind and shadcn/ui foundations where appropriate.
-- [ ] Keep educational content in Markdown files with structured metadata and fenced code examples.
-- [ ] Group learning behavior under `src/modules/learn/`. Keep its catalog, lesson rendering and experiments behind a small public interface.
-- [ ] Define a lightweight content convention for titles, subjects, topics, difficulty, status, references and lesson type.
-- [ ] Make lessons addressable by stable URLs.
-- [ ] Keep working lesson drafts and publishable lesson content versioned in this repository.
-- [ ] Use Git as the initial content-management workflow.
-- [ ] Avoid adding a database, authentication, learner accounts, progress tracking or a complex CMS until a real requirement emerges.
+Use the existing TanStack Start app, React, Tailwind and shadcn/ui. Keep working drafts and Markdown lessons with structured metadata in Git. Give lessons stable URLs and group Learn behavior under `src/modules/learn/`, with a small public interface for routes. The [Learn architecture](learn/architecture.md) describes the content conventions and module boundaries. Revisit persistence, accounts, progress tracking and content-management tools when a lesson or publishing workflow requires them.
 
 ## Implementation phases
+
+Completed phases record the work delivered to the preview. A checked task describes that deliverable's scope. Mark pending tasks as they are completed and pause after each phase for review before starting the next.
 
 ### Phase 1 — Organize the learning material
 
@@ -191,26 +125,53 @@ The [software engineering path](learn/software-engineering/README.md) is availab
 - [x] Add cross-links between related concepts and technologies.
 - [x] Verify the subject navigation, lab interactions, code highlighting and JavaScript-free reading before the next phase.
 
-### Phase 6 — Add external learning-resource pages
+### Phase 6 — Align the curriculum and plan navigation
 
-- [ ] Add a Database learning-resource page linking to https://databaseschool.com/
-- [ ] Add a Three.js learning-resource page linking to https://threejs-journey.com/
-- [ ] Explain briefly what each resource covers and why it is recommended.
-- [ ] Clearly identify the destinations as external learning resources rather than original Quantum Digital courses.
+- [x] Record the audience, editorial priorities, scope and review order in this plan.
+- [x] Map the existing software engineering lessons to their role as applied follow-ups and document the machine-learning capstone gap.
+- [x] Document the proposed subject and path hierarchy, placement of existing lessons, and navigation at narrow and wide widths.
 
-### Phase 7 — Improve and expand incrementally
+### Phase 7 — Implement and review the subject and path hierarchy
 
-- [ ] Collect feedback from learners.
-- [ ] Improve lessons where experiments or explanations are unclear.
-- [ ] Add more visualizations where they provide meaningful educational value.
-- [ ] Expand topics based on genuine learning needs and engineering experience.
-- [ ] Keep references and technical examples up to date.
-- [ ] Maintain the platform as a free, openly accessible learning resource.
+- [ ] Extend the catalog and browse pages for ordered paths, with an optional nested path level. Place the existing lessons and preserve their URLs.
+- [ ] Add a [hero carousel](learn/design.md#planned-library-hero) to `/learn` that showcases every available top-level subject with a short description and a link to its overview.
+- [ ] Derive desktop and compact mobile breadcrumbs from catalog ancestry.
+- [ ] Scope the desktop rail, mobile lesson disclosure and previous/next links to the current path.
+- [ ] Verify carousel coverage, deep links, hidden drafts, long paths, keyboard access, both themes and JavaScript-free navigation. Review in the direct-access preview before adding the foundation pilots.
 
-## First milestone
+### Phase 8 — Pilot the React and Node.js foundations
 
-The first milestone is not a complete educational platform or a complete machine-learning course.
+- [ ] Add a React foundations lesson on why React exists, components, state ownership and identity. Build a list-reorder experiment where the reader predicts what happens to a draft with different keys.
+- [ ] Add a Node.js foundations lesson on the event loop. Build a comparison that shows how a CPU-heavy handler affects an unrelated request while a handler waiting on I/O lets other work proceed.
+- [ ] Link each pilot to its existing applied follow-up and verify lesson order, keyboard use and the static explanation in the direct-access preview.
+- [ ] Review the two pilots for conceptual progression and usefulness as a refresher before expanding the path.
 
-It is a working `/learn` experience with a clear content model and one thoughtfully developed machine-learning learning path. It should demonstrate the intended approach: visual explanations, practical experiments and a focus on understanding.
+### Phase 9 — Extend the software-engineering foundations
 
-Once that foundation works, expand the library using the repository’s lesson drafts and new knowledge developed along the way.
+- [ ] Add a React Native foundations lesson on state lifetime in a virtualized list. Let readers compare what happens to an unsaved draft when a row unmounts and state lives in the row or above the list.
+- [ ] Follow the Node.js event-loop lesson with a streams and backpressure lesson that compares a fast producer with a slow consumer.
+- [ ] Connect both lessons to the existing applied material and review the updated paths in the preview.
+
+### Phase 10 — Connect the machine-learning sequence
+
+- [ ] Add an original capstone using one small network and dataset. Trace a prediction, calculate the loss, follow one gradient and parameter update, and check the trained network on unseen inputs.
+- [ ] Link the capstone to the seven existing lessons and verify that the prose, code and experiment use the same values.
+- [ ] Review the full sequence from the first perceptron lesson through the capstone.
+
+### Phase 11 — Pilot the TypeScript motion path
+
+- [ ] Add a motion subject and its first lesson on position, velocity, acceleration and elapsed time using one moving object.
+- [ ] Build an experiment comparing frame-based and elapsed-time updates at different frame rates. Show the TypeScript update and pilot PixiJS for the rendering.
+- [ ] Review the lesson and the experiment before choosing follow-ups on bounce, friction or springs.
+
+### Phase 12 — Add external learning-resource pages
+
+- [ ] Add a database resource page linking to [Database School](https://databaseschool.com/).
+- [ ] Add a Three.js resource page linking to [Three.js Journey](https://threejs-journey.com/).
+- [ ] Describe what each external course covers and when a Learn reader might want to visit it.
+
+## Ongoing maintenance
+
+- Use learner feedback and engineering experience to choose new lessons and clarify existing explanations or experiments.
+- Keep references and code examples current.
+- Maintain the published library as a free learning resource.

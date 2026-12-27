@@ -29,7 +29,17 @@ Use Inter for headings, body and controls. Start with a fluid 32–48px lesson t
 
 ## Page layouts
 
+These layouts describe the initial preview. For the next navigation review, see the [subject and path layouts](information-architecture.md#lesson-navigation), including compact mobile breadcrumbs and a desktop rail scoped to the current path.
+
 **Library** · Start with a short introduction, one featured lesson with a real preview of its experiment, and a compact list of available subjects. The preview uses the same visual as the lesson so the reader knows what they are opening.
+
+### Planned library hero
+
+Put a carousel at the top of `/learn` with one slide per available top-level subject. Give each slide the subject name, a short description of what readers can learn or try, and an “Explore [subject]” link to its overview. Use a representative visual or experiment preview where it helps introduce the subject.
+
+Let readers advance the slides with labeled previous and next controls. Keep the carousel manual, support touch and keyboard use, and respect reduced motion. Keep the full subject list below the hero so readers can scan every description and open any subject directly, including without JavaScript.
+
+### Subject and lesson
 
 **Subject** · Show a short overview and lessons grouped into topics. Each row gives the lesson title and the idea the reader will work through. Number lessons when the order reflects actual prerequisites.
 

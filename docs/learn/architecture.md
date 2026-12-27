@@ -39,6 +39,8 @@ src/
 
 The lesson URL includes a subject and lesson slug. Topics group lessons in navigation and can change without moving lesson URLs. Lesson slugs need to be unique within a subject. The [software engineering drafts](software-engineering/README.md) are editorial material under `docs/`. A reviewed lesson moves into the publishable content tree when the platform is ready for it.
 
+The [information architecture proposal](information-architecture.md) describes the next change to the catalog. Browsable paths will replace the flat topic groups in navigation and use separate browse URLs, with existing lesson URLs preserved.
+
 ## Module interface
 
 Routes import page components, loaders and head metadata from `@/modules/learn`. The catalog runs behind Start server functions. It validates metadata and selects published subjects, topics and lessons before returning serializable page data. The routes translate a missing catalog entry into a 404 and add `noindex` to preview pages. Learn pages load on demand, and the threshold controls load separately from the static figure.
