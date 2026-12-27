@@ -304,7 +304,7 @@ test('the desktop rail stays local and keeps the current lesson in view', async 
   ).toBeVisible()
   const footer = page.getByRole('navigation', { name: 'Lesson navigation' })
   await expect(
-    footer.getByRole('link', { name: 'Neural networks overview' }),
+    footer.getByRole('link', { name: 'Train and test a small neural network' }),
   ).toBeVisible()
 })
 
@@ -479,4 +479,78 @@ test('the streams lab shows queue growth and resumes production after drain', as
     .getByRole('link', { name: 'Service boundaries in Node.js and Bun' })
     .click()
   await expect(page).toHaveURL(`${software}/node-and-bun-service-boundaries`)
+})
+
+test('the neural-network path ends with a complete training and test experiment', async ({
+  page,
+}) => {
+  const subject = '/learn/machine-learning'
+  let lesson = 'perceptron'
+  await page.goto(`${subject}/${lesson}`)
+
+  const sequence = page.getByRole('navigation', { name: 'Lesson navigation' })
+  for (const next of [
+    'activation-functions',
+    'forward-propagation',
+    'loss-functions',
+    'gradient-descent',
+    'backpropagation',
+    'generalization',
+    'train-a-small-network',
+  ]) {
+    const nextLink = sequence.locator(`[href="${subject}/${next}"]`)
+    await nextLink.click()
+    await expect(page).toHaveURL(`${subject}/${next}`)
+    await expect(
+      sequence.locator(`[href="${subject}/${lesson}"]`),
+    ).toBeVisible()
+    lesson = next
+  }
+
+  const trace = page.getByRole('region', {
+    name: 'Trace the first training example',
+  })
+  const advance = trace.getByRole('button', { name: 'Next trace step' })
+  const calculation = trace.getByRole('status')
+  await expect(advance).toBeEnabled()
+  await expect(calculation).toContainText('0.55746')
+  await advance.press('Enter')
+  await expect(calculation).toContainText('0.19584')
+  await advance.press('Enter')
+  await expect(calculation).toContainText('-0.03189')
+  await advance.press('Enter')
+  await expect(calculation).toContainText('0.61595')
+  await expect(calculation).toContainText('0.15786')
+  await trace
+    .getByRole('button', { name: 'Previous trace step' })
+    .press('Enter')
+  await expect(calculation).toContainText('-0.03189')
+
+  const trial = page.getByRole('region', {
+    name: 'Choose a checkpoint, then test it',
+  })
+  const picker = trial.getByRole('combobox', { name: 'Checkpoint epoch' })
+  const report = trial.getByRole('status')
+  const results = trial.getByRole('table', {
+    name: 'Held-out predictions at epoch 200',
+  })
+  await expect(results).toHaveCount(0)
+  await picker.press('ArrowDown')
+  await page.getByRole('option', { name: 'Epoch 200' }).click()
+  await expect(report).toContainText('Validation 0.05610')
+  await expect(report).not.toContainText('Held-out')
+  await trial
+    .getByRole('button', { name: 'Reveal held-out test' })
+    .press('Enter')
+  await expect(results.getByRole('row')).toHaveCount(7)
+  await expect(results.getByText('Miss', { exact: true })).toHaveCount(1)
+  await expect(report).toContainText('Held-out test 0.06297 · 5 of 6 correct')
+  await expect(picker).toBeDisabled()
+  await trial.getByRole('button', { name: 'Restart checkpoint choice' }).click()
+  await expect(results).toHaveCount(0)
+  await expect(picker).toBeEnabled()
+  await expect(picker).toContainText('Epoch 0')
+  await expect(
+    sequence.getByRole('link', { name: 'Neural networks overview' }),
+  ).toBeVisible()
 })

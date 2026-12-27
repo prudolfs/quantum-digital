@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { secondInput, type forward } from './network'
+import type { evaluateNetwork } from './network'
 
 const nodes = [
   { x: 70, y: 82, label: 'x₁', layer: 0 },
@@ -21,27 +21,31 @@ export function NetworkFigure({
   values,
   stage,
   backward = false,
+  caption,
 }: {
-  values: ReturnType<typeof forward>
+  values: ReturnType<typeof evaluateNetwork>
   stage: number
   backward?: boolean
+  caption?: string
 }) {
   const title = useId()
   const arrow = useId()
   const numbers = [
     values.input,
-    secondInput,
+    values.secondInput,
     values.h1,
     values.h2,
     values.prediction,
   ]
   const activeLayer = backward ? Math.max(0, 2 - stage) : stage
   const direction = backward ? 'Backward pass' : 'Forward pass'
-  const description = `${direction}. Inputs ${values.input.toFixed(2)} and ${secondInput}. Hidden outputs ${values.h1.toFixed(3)} and ${values.h2.toFixed(3)}. Prediction ${values.prediction.toFixed(3)}.`
+  const description = `${direction}. Inputs ${values.input.toFixed(2)} and ${values.secondInput.toFixed(2)}. Hidden outputs ${values.h1.toFixed(3)} and ${values.h2.toFixed(3)}. Prediction ${values.prediction.toFixed(3)}.`
 
   return (
     <figure className="learn-figure">
-      <figcaption className="learn-figure-heading">{direction}</figcaption>
+      <figcaption className="learn-figure-heading">
+        {caption ?? direction}
+      </figcaption>
       <svg viewBox="0 0 620 254" role="img" aria-labelledby={title}>
         <title id={title}>{description}</title>
         <defs>

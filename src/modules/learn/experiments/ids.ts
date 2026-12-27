@@ -6,6 +6,7 @@ export const learnExperimentIds = [
   'gradient-steps',
   'backward-pass',
   'training-run',
+  'network-capstone',
   'catalog-boundary',
   'react-state-identity',
   'node-event-loop',

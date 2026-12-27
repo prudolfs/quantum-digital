@@ -44,6 +44,9 @@ const experiments = {
     () => import('./virtualized-list-lab'),
   ),
   'stream-backpressure': lazyRouteComponent(() => import('./backpressure-lab')),
+  'network-capstone': lazyRouteComponent(
+    () => import('./network-capstone-lab'),
+  ),
   'catalog-boundary': CatalogBoundaryLab,
   'import-retry': ImportRetryLab,
   'retrieval-evaluation': RetrievalEvaluationLab,

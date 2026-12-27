@@ -38,7 +38,7 @@ const selected = checkpoints.reduce((best, candidate) =>
 const finalError = meanLoss(selected, testExamples)
 ```
 
-You have now traced the full loop: make a prediction, measure the error, calculate a gradient, update the model, and check whether it improves on data it did not train on.
+In [Train and test a small neural network](/learn/machine-learning/train-a-small-network), apply this checkpoint workflow to the same network you traced in the forward-pass and backpropagation lessons.
 
 For a related example in an application, see [Evaluate an AI workflow by stage](/learn/software-engineering/ai-evaluation).
 

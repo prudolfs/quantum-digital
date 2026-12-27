@@ -33,7 +33,7 @@ See the [software engineering path](learn/software-engineering/README.md) for th
 
 ### Machine learning and AI
 
-- **Neural networks under the hood.** The current sequence covers perceptrons, weights and biases, activations, the forward pass, loss, gradient descent, backpropagation and generalization. Connect those ideas in one original worked example that follows a small network from prediction through a parameter update to evaluation on unseen data. [Machine-learning path](learn/machine-learning/README.md) · [Michael Nielsen’s _Neural Networks and Deep Learning_](https://web.archive.org/web/20250831152854/http://neuralnetworksanddeeplearning.com)
+- **Neural networks under the hood.** The sequence covers perceptrons, weights and biases, activations, the forward pass, loss, gradient descent, backpropagation and generalization. It ends with an original worked example that follows a small network from prediction through a parameter update to evaluation on unseen data. [Machine-learning path](learn/machine-learning/README.md) · [Michael Nielsen’s _Neural Networks and Deep Learning_](https://web.archive.org/web/20250831152854/http://neuralnetworksanddeeplearning.com)
 - **Later topics.** Deep learning architectures, attention and language model internals are candidates for follow-on paths. Embeddings, retrieval, tool calling and workflow evaluation belong with applied AI.
 
 ### Animation, physics and computer graphics
@@ -161,9 +161,11 @@ Pause for review before starting the machine-learning capstone in Phase 10.
 
 ### Phase 10 — Connect the machine-learning sequence
 
-- [ ] Add an original capstone using one small network and dataset. Trace a prediction, calculate the loss, follow one gradient and parameter update, and check the trained network on unseen inputs.
-- [ ] Link the capstone to the seven existing lessons and verify that the prose, code and experiment use the same values.
-- [ ] Review the full sequence from the first perceptron lesson through the capstone.
+- [x] Add an original capstone using one small network and dataset. Trace a prediction, calculate the loss, follow one gradient and parameter update, and check the trained network on unseen inputs.
+- [x] Link the capstone to the seven existing lessons and verify that the prose, code and experiment use the same values.
+- [x] Review the full sequence from the first perceptron lesson through the capstone.
+
+Pause for review before starting the TypeScript motion path in Phase 11.
 
 ### Phase 11 — Pilot the TypeScript motion path
 

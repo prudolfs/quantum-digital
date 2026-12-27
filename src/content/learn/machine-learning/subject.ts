@@ -4,6 +4,7 @@ import forwardPropagation from './forward-propagation.md?lesson'
 import generalization from './generalization.md?lesson'
 import gradientDescent from './gradient-descent.md?lesson'
 import lossFunctions from './loss-functions.md?lesson'
+import networkCapstone from './train-a-small-network.md?lesson'
 import perceptron from './perceptron.md?lesson'
 
 export const machineLearning = {
@@ -105,6 +106,23 @@ export const machineLearning = {
               status: 'published',
               experiment: 'training-run',
               body: generalization,
+            },
+          ],
+        },
+        {
+          title: 'Put it together',
+          lessons: [
+            {
+              slug: 'train-a-small-network',
+              title: 'Train and test a small neural network',
+              summary:
+                'Follow one prediction through training and evaluate the result on unseen inputs.',
+              introduction:
+                'Use the same two-input network to choose a practice exercise from accuracy and confidence scores.',
+              difficulty: 'intermediate',
+              status: 'published',
+              experiment: 'network-capstone',
+              body: networkCapstone,
             },
           ],
         },
