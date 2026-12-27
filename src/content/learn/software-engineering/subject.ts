@@ -2,6 +2,8 @@ import architecture from './architecture-and-code-structure.md?lesson'
 import reactFoundations from './react-components-and-state.md?lesson'
 import nodeFoundations from './node-event-loop.md?lesson'
 import react from './react-feature-boundaries.md?lesson'
+import reactNativeState from './react-native-virtualized-list-state.md?lesson'
+import streamFlow from './node-streams-and-backpressure.md?lesson'
 import reactNative from './react-native-feature-boundaries.md?lesson'
 import nodeAndBun from './node-and-bun-service-boundaries.md?lesson'
 import fastapi from './fastapi-service-boundaries.md?lesson'
@@ -78,6 +80,18 @@ export const softwareEngineering = {
             'Build native features that can share behavior and cope with offline changes.',
           lessons: [
             {
+              slug: 'react-native-virtualized-list-state',
+              title: 'State lifetime in React Native lists',
+              summary:
+                'Follow an unsaved draft as a virtualized row unmounts and returns.',
+              introduction:
+                'Use a small scrollable catalog to decide which state belongs to a row and which belongs to the screen.',
+              difficulty: 'introductory',
+              status: 'published',
+              experiment: 'virtualized-list-state',
+              body: reactNativeState,
+            },
+            {
               slug: 'react-native-feature-boundaries',
               title: 'React Native feature boundaries',
               summary:
@@ -115,6 +129,18 @@ export const softwareEngineering = {
               status: 'published',
               experiment: 'node-event-loop',
               body: nodeFoundations,
+            },
+            {
+              slug: 'node-streams-and-backpressure',
+              title: 'Node.js streams and backpressure',
+              summary:
+                'See what a slow destination queues when the producer keeps sending.',
+              introduction:
+                'Follow the same batch of lesson records through two streams and see what changes when the producer waits for the destination.',
+              difficulty: 'introductory',
+              status: 'published',
+              experiment: 'stream-backpressure',
+              body: streamFlow,
             },
             {
               slug: 'node-and-bun-service-boundaries',

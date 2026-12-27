@@ -56,7 +56,7 @@ wait
 
 When a generated handler looks asynchronous, locate each point where it waits and the synchronous work between those points. Measure an unrelated request during the slow operation. If that request stalls too, profile the synchronous work before deciding whether to shrink it, move it off the event-loop thread, or change the surrounding design.
 
-In [Service boundaries in Node.js and Bun](/learn/software-engineering/node-and-bun-service-boundaries), follow the importer into a different question: what happens when the write finishes and the client never receives the response?
+In [Node.js streams and backpressure](/learn/software-engineering/node-streams-and-backpressure), follow the importer into a different question. If reading and writing can both proceed asynchronously, how far ahead should the reader get?
 
 ## Further reading
 

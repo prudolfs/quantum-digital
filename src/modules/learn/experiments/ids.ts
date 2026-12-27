@@ -9,6 +9,8 @@ export const learnExperimentIds = [
   'catalog-boundary',
   'react-state-identity',
   'node-event-loop',
+  'virtualized-list-state',
+  'stream-backpressure',
   'import-retry',
   'retrieval-evaluation',
 ] as const

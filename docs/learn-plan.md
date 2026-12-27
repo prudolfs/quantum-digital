@@ -153,9 +153,11 @@ Pause for review of the [foundation pilots](learn/software-engineering/README.md
 
 ### Phase 9 — Extend the software-engineering foundations
 
-- [ ] Add a React Native foundations lesson on state lifetime in a virtualized list. Let readers compare what happens to an unsaved draft when a row unmounts and state lives in the row or above the list.
-- [ ] Follow the Node.js event-loop lesson with a streams and backpressure lesson that compares a fast producer with a slow consumer.
-- [ ] Connect both lessons to the existing applied material and review the updated paths in the preview.
+- [x] Add a React Native foundations lesson on state lifetime in a virtualized list. Let readers compare what happens to an unsaved draft when a row unmounts and state lives in the row or above the list.
+- [x] Follow the Node.js event-loop lesson with a streams and backpressure lesson that compares a fast producer with a slow consumer.
+- [x] Connect both lessons to the existing applied material and review the updated paths in the preview.
+
+Pause for review before starting the machine-learning capstone in Phase 10.
 
 ### Phase 10 — Connect the machine-learning sequence
 

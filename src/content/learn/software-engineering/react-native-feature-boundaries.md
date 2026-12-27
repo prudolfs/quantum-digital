@@ -1,6 +1,6 @@
 ## Share the intent across platforms
 
-In the previous lesson, a temporary threshold reset when the reader left the page. A bookmark has the opposite requirement. A reader saves a lesson on their phone in airplane mode, closes the app, and expects the saved lesson to appear when they reopen it. The bookmark needs a durable owner.
+In [State lifetime in React Native lists](/learn/software-engineering/react-native-virtualized-list-state), the screen could keep a draft after its row unmounted. A bookmark needs to last even after the screen closes. A reader saves a lesson on their phone in airplane mode, closes the app, and expects the saved lesson to appear when they reopen it. The bookmark needs a durable owner.
 
 A mobile reader can share catalog IDs, bookmark rules, and the math behind an experiment with a web reader. Each app still owns its navigation and controls. The web reader handles URLs and browser input. The React Native reader handles native navigation, gestures, and device storage.
 

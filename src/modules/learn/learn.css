@@ -1249,3 +1249,116 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.learn-window-toolbar,
+.learn-queue-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.learn-window-toolbar p,
+.learn-queue-notice {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.learn-window-viewport {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  overflow-anchor: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  scrollbar-gutter: stable;
+  background: var(--learn-technical);
+}
+
+.learn-window-viewport ol {
+  position: relative;
+  list-style: none;
+}
+
+.learn-window-row {
+  position: absolute;
+  inset-inline: 0;
+  padding: 0.4rem;
+}
+
+.learn-window-row .learn-draft-row {
+  height: 100%;
+}
+
+.learn-queue-comparison {
+  display: grid;
+  gap: 1rem;
+}
+
+.learn-queue-track {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.75rem 0.25rem 0.85rem;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.learn-queue-heading h3 {
+  color: var(--color-ice);
+  font-size: 0.9375rem;
+}
+
+.learn-queue-heading strong {
+  color: var(--learn-teal);
+  font: 0.875rem var(--font-mono);
+}
+
+.learn-queue-slots {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(0.18rem, 0.75vw, 0.45rem);
+}
+
+.learn-queue-slots span {
+  position: relative;
+  min-height: 1.15rem;
+  border-radius: 2px;
+  background: var(--color-border);
+}
+
+.learn-queue-slots [data-filled='true'] {
+  background: var(--learn-teal);
+}
+
+.learn-queue-slots [data-filled='true'][data-over='true'] {
+  background: var(--learn-violet);
+}
+
+.learn-queue-slots [data-marker='true']::after {
+  position: absolute;
+  inset-block: -0.15rem;
+  inset-inline-end: calc(-1 * clamp(0.09rem, 0.375vw, 0.225rem));
+  border-inline-end: 1px dashed var(--color-white);
+  content: '';
+}
+
+.learn-queue-readouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  font-size: 0.8125rem;
+}
+
+.learn-queue-readouts dt {
+  color: var(--color-muted);
+}
+
+.learn-queue-readouts dd {
+  color: var(--color-ice);
+  font-family: var(--font-mono);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .learn-queue-slots span {
+    transition: background-color 200ms ease-out;
+  }
+}

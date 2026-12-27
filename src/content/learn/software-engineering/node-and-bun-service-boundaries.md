@@ -27,7 +27,7 @@ async function importBatches(
 }
 ```
 
-Awaiting a commit before pulling the next batch avoids starting a separate write for every record at once. The producing stream still needs bounded buffering, and the storage adapter needs its own timeout or cancellation support. An abort check between batches can stop the next write, while an in-flight write has its own outcome to reconcile.
+Awaiting a commit before pulling the next batch avoids starting a separate write for every record at once. The producing stream still needs [backpressure to bound buffering](/learn/software-engineering/node-streams-and-backpressure), and the storage adapter needs its own timeout or cancellation support. An abort check between batches can stop the next write, while an in-flight write has its own outcome to reconcile.
 
 ## Keep runtime adapters small
 

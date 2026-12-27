@@ -3,12 +3,9 @@
 ## Foundation pilots in the preview
 
 - [React components, state and identity](../../../src/content/learn/software-engineering/react-components-and-state.md) starts with why React renders from state. Reorder editable lesson rows to see what stable IDs preserve, then continue with _React feature boundaries_.
-- [How the Node.js event loop handles two requests](../../../src/content/learn/software-engineering/node-event-loop.md) compares a pending I/O operation with synchronous JavaScript. Step or play the model, then continue with _Service boundaries in Node.js and Bun_.
-
-## Planned foundations
-
-- **React Native state lifetime.** Scroll a row offscreen in a virtualized list and compare what happens to its draft when state lives in the row or above the list. Continue with _React Native feature boundaries_.
-- **Node.js streams.** Compare a fast producer with a slow consumer and follow how backpressure limits the work in flight.
+- [State lifetime in React Native lists](../../../src/content/learn/software-engineering/react-native-virtualized-list-state.md) follows an unsaved draft through a row unmount and remount, then continues with _React Native feature boundaries_ and the lifetime of offline bookmarks.
+- [How the Node.js event loop handles two requests](../../../src/content/learn/software-engineering/node-event-loop.md) compares a pending I/O operation with synchronous JavaScript.
+- [Node.js streams and backpressure](../../../src/content/learn/software-engineering/node-streams-and-backpressure.md) extends the Node.js path with two queues feeding a slower destination. Follow it with _Service boundaries in Node.js and Bun_ to look at batch commits and safe retries.
 
 See the [Learn plan](../../learn-plan.md) for phase checkpoints.
 
