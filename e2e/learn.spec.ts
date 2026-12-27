@@ -100,22 +100,202 @@ test('the machine-learning lesson frames the experiment and the slider still wor
   )
 })
 
-test('the retrieval example shows its selected options without JavaScript', async ({
+test('lesson explanations remain readable without JavaScript', async ({
   browser,
   baseURL,
 }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL })
   try {
     await page.goto(`${software}/ai-evaluation`)
-    const experiment = page.locator('.learn-experiment')
     await expect(
-      experiment.getByRole('combobox', { name: 'Query' }),
-    ).toContainText('Lost acknowledgement')
+      page.getByRole('heading', {
+        name: 'A missed lesson has several possible causes',
+      }),
+    ).toBeVisible()
     await expect(
-      experiment.getByRole('combobox', { name: 'Retriever' }),
-    ).toContainText('Title matching')
-    await expect(experiment.getByRole('status')).toContainText('50%')
+      page.getByRole('heading', {
+        name: 'Measure the user-facing result as well',
+      }),
+    ).toBeVisible()
   } finally {
     await page.close()
   }
+})
+
+test('the hero showcases every subject and links to the selected overview', async ({
+  page,
+}) => {
+  await page.goto('/learn')
+  const carousel = page.getByRole('region', { name: 'Explore Learn subjects' })
+  const directory = page.getByRole('region', { name: 'Subjects', exact: true })
+  await expect(directory.getByRole('link').first()).toBeVisible()
+  const entries = await directory.getByRole('link').evaluateAll((links) =>
+    links.map((link) => ({
+      title: link.querySelector('strong')!.textContent!,
+      summary: link.querySelector('strong')!.nextElementSibling!.textContent!,
+      href: link.getAttribute('href'),
+    })),
+  )
+  expect(entries.length).toBeGreaterThan(1)
+  const next = carousel.getByRole('button', { name: 'Next subject' })
+  await expect(next).toBeEnabled()
+  await page.evaluate(() => document.fonts.ready)
+  const controlPosition = () =>
+    next.evaluate(
+      (button) => button.getBoundingClientRect().top + window.scrollY,
+    )
+  const initialPosition = await controlPosition()
+  for (const { title, summary, href } of entries) {
+    await expect(carousel.getByRole('heading', { name: title })).toBeVisible()
+    await expect(
+      carousel.locator('[data-active=true]').getByText(summary),
+    ).toBeVisible()
+    expect(await controlPosition()).toBeCloseTo(initialPosition)
+    await expect(
+      carousel.getByRole('link', { name: `Explore ${title}` }),
+    ).toHaveAttribute('href', href!)
+    await next.press('Enter')
+  }
+  await expect(
+    carousel.getByRole('heading', { name: entries[0].title }),
+  ).toBeVisible()
+  await carousel.getByRole('button', { name: 'Previous subject' }).click()
+  const last = entries.at(-1)!
+  await carousel.getByRole('link', { name: `Explore ${last.title}` }).click()
+  await expect(
+    page.getByRole('heading', { level: 1, name: last.title }),
+  ).toBeVisible()
+})
+
+test('subject and nested path pages lead to existing lesson URLs', async ({
+  page,
+}) => {
+  await page.goto(software)
+  await page.getByRole('link', { name: /^Frontend and mobile/ }).click()
+  await expect(page).toHaveURL(`${software}/topics/frontend-and-mobile`)
+  await page.getByRole('link', { name: /^React Decide/ }).click()
+  await expect(page).toHaveURL(`${software}/topics/frontend-and-mobile/react`)
+  await page.getByRole('link', { name: /^React feature boundaries/ }).click()
+  await expect(page).toHaveURL(`${software}/react-feature-boundaries`)
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute(
+    'content',
+    'noindex',
+  )
+
+  const sequence = page.getByRole('navigation', { name: 'Lesson navigation' })
+  await expect(sequence.getByRole('link')).toHaveCount(1)
+  await expect(
+    sequence.getByRole('link', { name: 'React overview' }),
+  ).toHaveAttribute('href', `${software}/topics/frontend-and-mobile/react`)
+})
+
+test('mobile breadcrumbs and the local lesson menu work without JavaScript', async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({
+    javaScriptEnabled: false,
+    baseURL,
+    viewport: { width: 320, height: 680 },
+  })
+  try {
+    await page.goto(`${software}/react-feature-boundaries`)
+    const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' })
+    await expect(
+      breadcrumb.getByRole('link', { name: 'React', exact: true }),
+    ).toBeVisible()
+    await expect(
+      breadcrumb.getByRole('link', { name: 'Learn', exact: true }),
+    ).toBeHidden()
+    const disclosure = breadcrumb.locator('.learn-ancestors summary')
+    await disclosure.press('Enter')
+    await expect(
+      breadcrumb.getByRole('link', { name: 'Frontend and mobile' }),
+    ).toBeVisible()
+    await expect(
+      breadcrumb.getByRole('link', { name: 'Software engineering' }),
+    ).toBeVisible()
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320)
+    await disclosure.press('Enter')
+    await page.locator('.learn-mobile-lessons summary').press('Enter')
+    const sequence = page.getByRole('navigation', {
+      name: 'Lessons in React',
+      exact: true,
+    })
+    await expect(
+      sequence.getByRole('link', { name: 'React feature boundaries' }),
+    ).toHaveAttribute('aria-current', 'page')
+    await expect(sequence.getByRole('link')).toHaveCount(1)
+    await breadcrumb.getByRole('link', { name: 'React', exact: true }).click()
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'React', exact: true }),
+    ).toBeVisible()
+    await page.goto('/learn')
+    await expect(
+      page
+        .getByRole('region', { name: 'Subjects', exact: true })
+        .getByRole('link', { name: /Software engineering/ }),
+    ).toBeVisible()
+  } finally {
+    await page.close()
+  }
+})
+
+test('the desktop rail stays local and keeps the current lesson in view', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'desktop rail')
+  await page.setViewportSize({ width: 1050, height: 330 })
+  await page.goto('/learn/machine-learning/generalization')
+  const rail = page.getByRole('navigation', {
+    name: 'Lessons in Neural networks',
+  })
+  const current = rail.getByRole('link', {
+    name: 'Check whether learning generalizes',
+  })
+  await expect(current).toHaveAttribute('aria-current', 'page')
+  const scroll = rail.locator('.learn-rail-scroll')
+  await expect
+    .poll(() =>
+      scroll.evaluate((node) => {
+        const active = node
+          .querySelector('[aria-current=page]')!
+          .getBoundingClientRect()
+        const bounds = node.getBoundingClientRect()
+        return (
+          node.scrollTop > 0 &&
+          active.bottom <= bounds.bottom + 1 &&
+          active.top >= bounds.top - 1
+        )
+      }),
+    )
+    .toBe(true)
+  await rail
+    .getByText('From a single decision to a network', { exact: true })
+    .press('Enter')
+  await expect(
+    rail.getByRole('link', { name: 'How a perceptron makes a decision' }),
+  ).toBeVisible()
+  const footer = page.getByRole('navigation', { name: 'Lesson navigation' })
+  await expect(
+    footer.getByRole('link', { name: 'Neural networks overview' }),
+  ).toBeVisible()
+})
+
+test('invalid Learn paths stay unpublished and Learn stays out of site discovery', async ({
+  request,
+}) => {
+  const [missing, tooDeep, sitemap, home] = await Promise.all([
+    request.get(`${software}/topics/draft-branch`),
+    request.get(`${software}/topics/frontend-and-mobile/react/extra`),
+    request.get('/sitemap.xml'),
+    request.get('/'),
+  ])
+  expect(missing.status()).toBe(404)
+  expect(tooDeep.status()).toBe(404)
+  expect(await sitemap.text()).not.toContain('/learn')
+  expect(await home.text()).not.toMatch(/href="\/learn(?:[/"?#])/)
 })

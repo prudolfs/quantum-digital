@@ -11,11 +11,13 @@ export const softwareEngineering = {
   slug: 'software-engineering',
   title: 'Software engineering',
   summary:
-    'Design clear module boundaries, reliable services, and measurable AI workflows.',
-  topics: [
+    'Explore how React features, backend services and AI workflows behave through practical examples.',
+  paths: [
     {
-      slug: 'architecture-and-interfaces',
-      title: 'Architecture and interfaces',
+      slug: 'architecture',
+      title: 'Architecture and code structure',
+      summary:
+        'Give rules clear owners and design module boundaries that hold as the code grows.',
       lessons: [
         {
           slug: 'architecture-and-code-structure',
@@ -28,55 +30,106 @@ export const softwareEngineering = {
           experiment: 'catalog-boundary',
           body: architecture,
         },
+      ],
+    },
+    {
+      slug: 'frontend-and-mobile',
+      title: 'Frontend and mobile',
+      summary:
+        'Trace how state, data and platform behavior shape web and native interfaces.',
+      paths: [
         {
-          slug: 'react-feature-boundaries',
-          title: 'React feature boundaries',
+          slug: 'react',
+          title: 'React',
           summary:
-            'Give route data, component state, and derived values clear owners.',
-          introduction:
-            'Start with the perceptron reader and decide what should survive a reload or a change of lesson.',
-          difficulty: 'introductory',
-          status: 'published',
-          body: react,
+            'Decide what owns state and how long it should live in a web feature.',
+          lessons: [
+            {
+              slug: 'react-feature-boundaries',
+              title: 'React feature boundaries',
+              summary:
+                'Give route data, component state, and derived values clear owners.',
+              introduction:
+                'Start with the perceptron reader and decide what should survive a reload or a change of lesson.',
+              difficulty: 'introductory',
+              status: 'published',
+              body: react,
+            },
+          ],
         },
         {
-          slug: 'react-native-feature-boundaries',
-          title: 'React Native feature boundaries',
+          slug: 'react-native',
+          title: 'React Native',
           summary:
-            'Share bookmark behavior and give storage and navigation platform adapters.',
-          introduction:
-            'Trace an offline bookmark through local storage, reconnection, and acknowledgement.',
-          difficulty: 'intermediate',
-          status: 'published',
-          body: reactNative,
+            'Build native features that can share behavior and cope with offline changes.',
+          lessons: [
+            {
+              slug: 'react-native-feature-boundaries',
+              title: 'React Native feature boundaries',
+              summary:
+                'Share bookmark behavior and give storage and navigation platform adapters.',
+              introduction:
+                'Trace an offline bookmark through local storage, reconnection, and acknowledgement.',
+              difficulty: 'intermediate',
+              status: 'published',
+              body: reactNative,
+            },
+          ],
         },
       ],
     },
     {
-      slug: 'services-and-migrations',
-      title: 'Services and migrations',
+      slug: 'backend-services',
+      title: 'Backend services',
+      summary:
+        'Design services around request handling, validation and repeatable operations.',
+      paths: [
+        {
+          slug: 'node-and-bun',
+          title: 'Node.js and Bun',
+          summary:
+            'Follow a request through a service and recover safely when a response is lost.',
+          lessons: [
+            {
+              slug: 'node-and-bun-service-boundaries',
+              title: 'Service boundaries in Node.js and Bun',
+              summary:
+                'Make a lesson import safe to retry after a lost response.',
+              introduction:
+                'Follow one import through the HTTP handler, the use case, and the storage adapter.',
+              difficulty: 'intermediate',
+              status: 'published',
+              experiment: 'import-retry',
+              body: nodeAndBun,
+            },
+          ],
+        },
+        {
+          slug: 'python-and-fastapi',
+          title: 'Python and FastAPI',
+          summary:
+            'Give request validation and service rules their own boundaries.',
+          lessons: [
+            {
+              slug: 'fastapi-service-boundaries',
+              title: 'Service boundaries in Python and FastAPI',
+              summary: 'Separate request validation from the import rules.',
+              introduction:
+                'Apply the same import boundary in Python, with a small FastAPI endpoint that plans an import.',
+              difficulty: 'intermediate',
+              status: 'published',
+              body: fastapi,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      slug: 'migration-and-interoperability',
+      title: 'Migration and interoperability',
+      summary:
+        'Port a module to Rust and check that its callers see the same results.',
       lessons: [
-        {
-          slug: 'node-and-bun-service-boundaries',
-          title: 'Service boundaries in Node.js and Bun',
-          summary: 'Make a lesson import safe to retry after a lost response.',
-          introduction:
-            'Follow one import through the HTTP handler, the use case, and the storage adapter.',
-          difficulty: 'intermediate',
-          status: 'published',
-          experiment: 'import-retry',
-          body: nodeAndBun,
-        },
-        {
-          slug: 'fastapi-service-boundaries',
-          title: 'Service boundaries in Python and FastAPI',
-          summary: 'Separate request validation from the import rules.',
-          introduction:
-            'Apply the same import boundary in Python, with a small FastAPI endpoint that plans an import.',
-          difficulty: 'intermediate',
-          status: 'published',
-          body: fastapi,
-        },
         {
           slug: 'rust-migration',
           title: 'Migrate a small module to Rust',
@@ -93,6 +146,8 @@ export const softwareEngineering = {
     {
       slug: 'applied-ai',
       title: 'Applied AI',
+      summary:
+        'Build and evaluate bounded workflows with examples using LangChain and LangGraph.',
       lessons: [
         {
           slug: 'ai-workflows',

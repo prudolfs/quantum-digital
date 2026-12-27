@@ -17,6 +17,7 @@ src/
     learn.index.tsx
     learn.$subject.index.tsx
     learn.$subject.$lesson.tsx
+    learn.$subject.topics.$.tsx
   content/
     learn/
       machine-learning/
@@ -25,7 +26,8 @@ src/
     learn/
       index.ts
       catalog.ts
-    catalog.server.ts
+      catalog.server.ts
+      navigation.tsx
       lesson-page.tsx
       experiments/
 ```
@@ -33,13 +35,11 @@ src/
 | Location             | Responsibility                                                                                                                                                  |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src/routes/`        | Bind URLs to pages. Read route params, call the catalog, handle missing entries and set page metadata.                                                          |
-| `src/content/learn/` | Store publishable Markdown, lesson metadata and prose in Git. Topic groupings can live in subject metadata.                                                     |
+| `src/content/learn/` | Store publishable Markdown and subject metadata in Git. Subject metadata owns path placement and lesson order.                                                  |
 | `src/modules/learn/` | Own content discovery, validation, ordering, navigation, rendering and the experiment implementations. Begin with a few files and group internals as they grow. |
 | `src/components/ui/` | Provide the site's existing UI primitives to Learn. Keep lesson-specific components inside Learn until another feature needs them.                              |
 
-The lesson URL includes a subject and lesson slug. Topics group lessons in navigation and can change without moving lesson URLs. Lesson slugs need to be unique within a subject. The [software engineering drafts](software-engineering/README.md) are editorial material under `docs/`. A reviewed lesson moves into the publishable content tree when the platform is ready for it.
-
-The [information architecture proposal](information-architecture.md) describes the next change to the catalog. Browsable paths will replace the flat topic groups in navigation and use separate browse URLs, with existing lesson URLs preserved.
+The canonical lesson URL includes a subject and lesson slug. Browse paths under `/learn/$subject/topics/` can include one nested path level. Moving a lesson between paths within its subject preserves its URL. The catalog reserves the lesson slug `topics` for the browse prefix. See the [Learn information architecture](information-architecture.md) for path placement and responsive navigation.
 
 ## Module interface
 
@@ -49,7 +49,7 @@ Routes import page components, loaders and head metadata from `@/modules/learn`.
 
 Lessons are plain Markdown. During dev and build, the `?lesson` import renders repository-authored Markdown with TanStack Markdown and highlights code fences with Shiki. The grammar set covers JavaScript, TypeScript, JSX, TSX, Python and Rust. Other fences display as plain code. Night Owl and Night Owl Light share token markup and follow the site's theme setting, with a few token colors adjusted for readability. The catalog serves the rendered HTML, so syntax colors are present in the initial response and the tokenizers stay out of the Worker and browser bundles. [TanStack Markdown rendering](https://tanstack.com/markdown/latest/docs/core-concepts/rendering) · [Shiki dual themes](https://shiki.style/guide/dual-themes)
 
-Each subject has an ordered `subject.ts` file next to its Markdown lessons. The first example is [Machine learning](../../src/content/learn/machine-learning/subject.ts). The subject file declares the subject and topic titles and slugs, and each lesson's title, slug, summary, introduction, difficulty, publication status and optional experiment ID. Put the motivating example and instructions before the optional `<!-- learn:experiment -->` marker. The renderer places the lab there. Put the worked interpretation, code fences, and references after the marker. Lessons without a lab use one continuous Markdown body. Keep the lesson slug stable when moving it between topics. Write section headings starting at level two because the page renders the level-one title.
+Each subject has an ordered `subject.ts` file next to its Markdown lessons. It declares browsable paths and each lesson's title, slug, summary, introduction, difficulty, publication status and optional experiment ID. Place each lesson once, either directly under a path or under one of its named sections. Sections share the path URL and preserve the order of the sequence. Put the motivating example and instructions before the optional `<!-- learn:experiment -->` marker. The renderer places the lab there. Put the worked interpretation, code fences, and references after the marker. Lessons without a lab use one continuous Markdown body. Write section headings starting at level two because the page renders the level-one title. [Machine learning subject definition](../../src/content/learn/machine-learning/subject.ts)
 
 The catalog checks the metadata shape, duplicate slugs, and experiment IDs. A draft can remain under `docs/` during editing or be listed with status `draft`. Catalog views and routes expose lessons with status `published`, which means available in the direct-access preview during this rollout. A Learn-owned registry maps each validated experiment ID to its React component at the author’s marker, or below the introduction when the marker is omitted. The machine-learning labs share chart and range-control primitives. Forward and backward propagation also share the same model and network diagram. New labs server-render the initial figure and values, then enable the controls after hydration. Fenced snippets remain text. [TanStack Markdown syntax profile](https://tanstack.com/markdown/latest/docs/core-concepts/syntax-profile)
 

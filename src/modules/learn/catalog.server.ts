@@ -5,6 +5,9 @@ import { learnExperimentIds } from './experiments/ids'
 
 const slugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
 const label = z.string().trim().min(1)
+const pathKey = slugSchema.or(
+  z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/),
+)
 const lessonSchema = z.object({
   slug: slugSchema,
   title: label,
@@ -15,53 +18,135 @@ const lessonSchema = z.object({
   experiment: z.enum(learnExperimentIds).optional(),
   body: z.object({ openingHtml: label.nullable(), bodyHtml: label }),
 })
+const pathSchema = z.object({
+  slug: slugSchema,
+  title: label,
+  summary: label,
+  lessons: z.array(lessonSchema).default([]),
+  sections: z
+    .array(z.object({ title: label, lessons: z.array(lessonSchema) }))
+    .default([]),
+  nextPath: pathKey.optional(),
+})
 const subjectSchema = z.object({
   slug: slugSchema,
   title: label,
   summary: label,
-  topics: z.array(
-    z.object({
-      slug: slugSchema,
-      title: label,
-      lessons: z.array(lessonSchema),
-    }),
-  ),
+  paths: z.array(pathSchema.extend({ paths: z.array(pathSchema).default([]) })),
 })
 
-function requireUniqueSlugs<T extends { slug: string }>(
-  entries: T[],
-  description: string,
-) {
-  if (new Set(entries.map((entry) => entry.slug)).size !== entries.length)
-    throw new Error(`Duplicate Learn slug in ${description}`)
+function requireUnique(labels: string[], description: string) {
+  if (new Set(labels).size !== labels.length)
+    throw new Error(`Duplicate Learn entry in ${description}`)
 }
 
-export const subjects = z
-  .array(subjectSchema)
-  .parse([machineLearning, softwareEngineering])
-requireUniqueSlugs(subjects, 'subjects')
-for (const subject of subjects) {
-  requireUniqueSlugs(subject.topics, subject.slug)
-  requireUniqueSlugs(
-    subject.topics.flatMap((topic) => topic.lessons),
+type Path = z.infer<typeof pathSchema>
+type Lesson = z.infer<typeof lessonSchema>
+
+function indexPath(path: Path, parent?: string) {
+  const key = parent ? `${parent}/${path.slug}` : path.slug
+  requireUnique(
+    path.sections.map((section) => section.title),
+    key,
+  )
+  return {
+    key,
+    parent,
+    title: path.title,
+    summary: path.summary,
+    nextPath: path.nextPath,
+    sections: [{ title: null, lessons: path.lessons }, ...path.sections],
+  }
+}
+
+function indexSubject({ paths, ...subject }: z.infer<typeof subjectSchema>) {
+  const entries = paths.flatMap((path) => [
+    indexPath(path),
+    ...path.paths.map((child) => indexPath(child, path.slug)),
+  ])
+  requireUnique(
+    entries.map((path) => path.key),
     subject.slug,
   )
+  const allLessons = entries.flatMap((path) =>
+    path.sections.flatMap((section) => section.lessons),
+  )
+  requireUnique(
+    allLessons.map((lesson) => lesson.slug),
+    subject.slug,
+  )
+  if (allLessons.some((lesson) => lesson.slug === 'topics'))
+    throw new Error(`Reserved Learn lesson slug 'topics' in ${subject.slug}`)
+
+  const keys = new Set(entries.map((path) => path.key))
+  for (const path of entries) {
+    if (
+      path.nextPath &&
+      (path.nextPath === path.key || !keys.has(path.nextPath))
+    )
+      throw new Error(
+        `Invalid Learn follow-on path in ${subject.slug}/${path.key}`,
+      )
+  }
+
+  return {
+    ...subject,
+    paths: entries
+      .map((path) => ({
+        ...path,
+        sections: path.sections
+          .map(({ title, lessons }) => ({
+            title,
+            lessons: lessons.filter((lesson) => lesson.status === 'published'),
+          }))
+          .filter((section) => section.lessons.length > 0),
+      }))
+      .filter(
+        (path, _, published) =>
+          path.sections.length > 0 ||
+          published.some(
+            (child) => child.parent === path.key && child.sections.length > 0,
+          ),
+      ),
+  }
 }
 
-export function lessonLink({
-  slug,
-  title,
-  summary,
-}: z.infer<typeof lessonSchema>) {
+const catalog = z
+  .array(subjectSchema)
+  .parse([machineLearning, softwareEngineering])
+requireUnique(
+  catalog.map((subject) => subject.slug),
+  'subjects',
+)
+
+export const subjects = catalog
+  .map(indexSubject)
+  .filter((subject) => subject.paths.length)
+
+export type LearnSubject = (typeof subjects)[number]
+export type LearnPath = LearnSubject['paths'][number]
+
+export function pathLink({ key, title, summary }: LearnPath) {
+  return { key, title, summary }
+}
+
+export function lessonLink({ slug, title, summary }: Lesson) {
   return { slug, title, summary }
 }
 
-export function publishedTopics(subject: z.infer<typeof subjectSchema>) {
-  return subject.topics
-    .map(({ slug, title, lessons }) => ({
-      slug,
-      title,
-      lessons: lessons.filter((lesson) => lesson.status === 'published'),
-    }))
-    .filter((topic) => topic.lessons.length > 0)
+export function subjectPaths(subject: LearnSubject, parent?: string) {
+  return subject.paths.filter((path) => path.parent === parent)
+}
+
+export function parentPaths(subject: LearnSubject, path: LearnPath) {
+  return subjectPaths(subject)
+    .filter((entry) => entry.key === path.parent)
+    .map(pathLink)
+}
+
+export function lessonSections(path: LearnPath) {
+  return path.sections.map(({ title, lessons }) => ({
+    title,
+    lessons: lessons.map(lessonLink),
+  }))
 }

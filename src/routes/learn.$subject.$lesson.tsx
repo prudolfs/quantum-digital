@@ -5,6 +5,7 @@ export const Route = createFileRoute('/learn/$subject/$lesson')({
   loader: async ({ params }) => {
     const lesson = await loadLearnLesson({ data: params })
     if (!lesson) throw notFound()
+    await LessonPage.preload?.()
     return lesson
   },
   head: ({ loaderData }) =>

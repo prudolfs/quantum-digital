@@ -1,29 +1,31 @@
+import { Suspense } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react'
 import { ActionIcon } from '@/components/action-icon'
 import type { loadLearnLesson } from './catalog'
 import { LessonExperiment } from './experiments/experiment'
+import { LearnBreadcrumb, LearnPathLink } from './navigation'
 
 export type LearnLessonData = NonNullable<
   Awaited<ReturnType<typeof loadLearnLesson>>
 >
 
-export function LessonPage({
+function LessonLinks({
   subject,
   lesson,
   navigation,
-  previous,
-  next,
-}: LearnLessonData) {
-  function lessonLinks() {
-    return (
+}: Pick<LearnLessonData, 'subject' | 'lesson' | 'navigation'>) {
+  return navigation.map((section) => {
+    const active = section.lessons.some((entry) => entry.slug === lesson.slug)
+    const links = (
       <ul className="learn-lesson-links">
-        {navigation.map((entry) => (
+        {section.lessons.map((entry) => (
           <li key={entry.slug}>
             <Link
               to="/learn/$subject/$lesson"
               params={{ subject: subject.slug, lesson: entry.slug }}
               aria-current={entry.slug === lesson.slug ? 'page' : undefined}
+              activeOptions={{ exact: true }}
             >
               {entry.title}
             </Link>
@@ -31,35 +33,76 @@ export function LessonPage({
         ))}
       </ul>
     )
-  }
+    if (!section.title) return <div key="lessons">{links}</div>
+    return (
+      <details className="learn-rail-section" key={section.title} open={active}>
+        <summary>
+          {section.title}
+          <ChevronDown size={16} aria-hidden="true" />
+        </summary>
+        {links}
+      </details>
+    )
+  })
+}
 
+function followActiveLesson(list: HTMLDivElement | null) {
+  const active = list?.querySelector('[aria-current="page"]')
+  if (!list || !active) return
+  const observer = new ResizeObserver(() => {
+    if (!list.clientHeight) return
+    const viewport = list.getBoundingClientRect()
+    const current = active.getBoundingClientRect()
+    if (current.bottom > viewport.bottom)
+      list.scrollTop += current.bottom - viewport.bottom
+    else if (current.top < viewport.top)
+      list.scrollTop -= viewport.top - current.top
+  })
+  observer.observe(list)
+  return () => observer.disconnect()
+}
+
+export function LessonPage({
+  subject,
+  path,
+  ancestors,
+  lesson,
+  navigation,
+  previous,
+  next,
+  followOn,
+}: LearnLessonData) {
+  const navLabel = `Lessons in ${path.title}`
+  const links = (
+    <LessonLinks key={lesson.slug} {...{ subject, lesson, navigation }} />
+  )
   return (
     <div className="learn-page">
-      <nav className="learn-breadcrumb" aria-label="Breadcrumb">
-        <Link to="/learn" activeOptions={{ exact: true }}>
-          Learn
-        </Link>
-        <span aria-hidden="true">/</span>
-        <Link
-          to="/learn/$subject"
-          params={{ subject: subject.slug }}
-          activeOptions={{ exact: true }}
-        >
-          {subject.title}
-        </Link>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{lesson.title}</span>
-      </nav>
-      <details className="learn-mobile-lessons">
+      <LearnBreadcrumb
+        current={lesson.title}
+        subject={subject}
+        paths={[...ancestors, path]}
+      />
+      <details className="learn-mobile-lessons" key={lesson.slug}>
         <summary>
-          Lessons in this subject <ChevronDown aria-hidden="true" size={16} />
+          {navLabel} <ChevronDown aria-hidden="true" size={16} />
         </summary>
-        <nav aria-label="Lessons in this subject">{lessonLinks()}</nav>
+        <nav aria-label={navLabel}>{links}</nav>
       </details>
       <div className="learn-lesson-layout">
-        <nav className="learn-lesson-rail" aria-label="Lessons in this subject">
-          <p>In this subject</p>
-          {lessonLinks()}
+        <nav className="learn-lesson-rail" aria-label={navLabel}>
+          <LearnPathLink
+            className="learn-rail-overview"
+            subject={subject.slug}
+            path={path}
+          />
+          <div
+            className="learn-rail-scroll"
+            key={lesson.slug}
+            ref={followActiveLesson}
+          >
+            {links}
+          </div>
         </nav>
         <article className="learn-lesson">
           <header className="learn-lesson-header">
@@ -74,26 +117,38 @@ export function LessonPage({
             />
           )}
           {lesson.experiment && (
-            <LessonExperiment key={lesson.experiment} id={lesson.experiment} />
+            <Suspense>
+              <LessonExperiment
+                key={lesson.experiment}
+                id={lesson.experiment}
+              />
+            </Suspense>
           )}
           <div
             className="learn-markdown"
             dangerouslySetInnerHTML={{ __html: lesson.body.bodyHtml }}
           />
           <nav className="learn-lesson-end" aria-label="Lesson navigation">
-            <Link
-              className="learn-lesson-link"
-              to={previous ? '/learn/$subject/$lesson' : '/learn/$subject'}
-              params={
-                previous
-                  ? { subject: subject.slug, lesson: previous.slug }
-                  : { subject: subject.slug }
-              }
-            >
-              <ActionIcon icon={ArrowLeft} />
-              <span>{previous?.title ?? subject.title}</span>
-            </Link>
-            {next && (
+            {previous ? (
+              <Link
+                className="learn-lesson-link"
+                to="/learn/$subject/$lesson"
+                params={{ subject: subject.slug, lesson: previous.slug }}
+              >
+                <ActionIcon icon={ArrowLeft} />
+                <span>{previous.title}</span>
+              </Link>
+            ) : (
+              <LearnPathLink
+                className="learn-lesson-link"
+                subject={subject.slug}
+                path={path}
+              >
+                <ActionIcon icon={ArrowLeft} />
+                <span>{path.title} overview</span>
+              </LearnPathLink>
+            )}
+            {next ? (
               <Link
                 className="learn-lesson-link learn-lesson-link-next"
                 to="/learn/$subject/$lesson"
@@ -102,6 +157,26 @@ export function LessonPage({
                 <span>{next.title}</span>
                 <ActionIcon icon={ArrowRight} />
               </Link>
+            ) : followOn ? (
+              <LearnPathLink
+                className="learn-lesson-link learn-lesson-link-next"
+                subject={subject.slug}
+                path={followOn}
+              >
+                <span>{followOn.title}</span>
+                <ActionIcon icon={ArrowRight} />
+              </LearnPathLink>
+            ) : (
+              previous && (
+                <LearnPathLink
+                  className="learn-lesson-link learn-lesson-link-next"
+                  subject={subject.slug}
+                  path={path}
+                >
+                  <span>{path.title} overview</span>
+                  <ActionIcon icon={ArrowRight} />
+                </LearnPathLink>
+              )
             )}
           </nav>
         </article>

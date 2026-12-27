@@ -37,6 +37,7 @@ import { Route as ServicesAiGuidanceIndexRouteImport } from './routes/services.a
 import { Route as ServicesAiGuidanceBookingRouteImport } from './routes/services.ai-guidance.booking'
 import { Route as ServicesDiyConsultingIndexRouteImport } from './routes/services.diy-consulting.index'
 import { Route as ServicesDiyConsultingBookingRouteImport } from './routes/services.diy-consulting.booking'
+import { Route as LearnSubjectTopicsSplatRouteImport } from './routes/learn.$subject.topics.$'
 import { Route as LvPakalpojumiMiDarbnicaIndexRouteImport } from './routes/lv.pakalpojumi.mi-darbnica.index'
 import { Route as LvPakalpojumiMiDarbnicaRezervacijaRouteImport } from './routes/lv.pakalpojumi.mi-darbnica.rezervacija'
 
@@ -183,6 +184,11 @@ const ServicesDiyConsultingBookingRoute =
     path: '/services/diy-consulting/booking',
     getParentRoute: () => rootRouteImport,
   } as any)
+const LearnSubjectTopicsSplatRoute = LearnSubjectTopicsSplatRouteImport.update({
+  id: '/learn/$subject/topics/$',
+  path: '/learn/$subject/topics/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LvPakalpojumiMiDarbnicaIndexRoute =
   LvPakalpojumiMiDarbnicaIndexRouteImport.update({
     id: '/lv/pakalpojumi/mi-darbnica/',
@@ -225,6 +231,7 @@ export interface FileRoutesByFullPath {
   '/learn/$subject/': typeof LearnSubjectIndexRoute
   '/services/ai-guidance/': typeof ServicesAiGuidanceIndexRoute
   '/services/diy-consulting/': typeof ServicesDiyConsultingIndexRoute
+  '/learn/$subject/topics/$': typeof LearnSubjectTopicsSplatRoute
   '/lv/pakalpojumi/mi-darbnica/rezervacija': typeof LvPakalpojumiMiDarbnicaRezervacijaRoute
   '/lv/pakalpojumi/mi-darbnica/': typeof LvPakalpojumiMiDarbnicaIndexRoute
 }
@@ -257,6 +264,7 @@ export interface FileRoutesByTo {
   '/learn/$subject': typeof LearnSubjectIndexRoute
   '/services/ai-guidance': typeof ServicesAiGuidanceIndexRoute
   '/services/diy-consulting': typeof ServicesDiyConsultingIndexRoute
+  '/learn/$subject/topics/$': typeof LearnSubjectTopicsSplatRoute
   '/lv/pakalpojumi/mi-darbnica/rezervacija': typeof LvPakalpojumiMiDarbnicaRezervacijaRoute
   '/lv/pakalpojumi/mi-darbnica': typeof LvPakalpojumiMiDarbnicaIndexRoute
 }
@@ -290,6 +298,7 @@ export interface FileRoutesById {
   '/learn/$subject/': typeof LearnSubjectIndexRoute
   '/services/ai-guidance/': typeof ServicesAiGuidanceIndexRoute
   '/services/diy-consulting/': typeof ServicesDiyConsultingIndexRoute
+  '/learn/$subject/topics/$': typeof LearnSubjectTopicsSplatRoute
   '/lv/pakalpojumi/mi-darbnica/rezervacija': typeof LvPakalpojumiMiDarbnicaRezervacijaRoute
   '/lv/pakalpojumi/mi-darbnica/': typeof LvPakalpojumiMiDarbnicaIndexRoute
 }
@@ -324,6 +333,7 @@ export interface FileRouteTypes {
     | '/learn/$subject/'
     | '/services/ai-guidance/'
     | '/services/diy-consulting/'
+    | '/learn/$subject/topics/$'
     | '/lv/pakalpojumi/mi-darbnica/rezervacija'
     | '/lv/pakalpojumi/mi-darbnica/'
   fileRoutesByTo: FileRoutesByTo
@@ -356,6 +366,7 @@ export interface FileRouteTypes {
     | '/learn/$subject'
     | '/services/ai-guidance'
     | '/services/diy-consulting'
+    | '/learn/$subject/topics/$'
     | '/lv/pakalpojumi/mi-darbnica/rezervacija'
     | '/lv/pakalpojumi/mi-darbnica'
   id:
@@ -388,6 +399,7 @@ export interface FileRouteTypes {
     | '/learn/$subject/'
     | '/services/ai-guidance/'
     | '/services/diy-consulting/'
+    | '/learn/$subject/topics/$'
     | '/lv/pakalpojumi/mi-darbnica/rezervacija'
     | '/lv/pakalpojumi/mi-darbnica/'
   fileRoutesById: FileRoutesById
@@ -421,6 +433,7 @@ export interface RootRouteChildren {
   LearnSubjectIndexRoute: typeof LearnSubjectIndexRoute
   ServicesAiGuidanceIndexRoute: typeof ServicesAiGuidanceIndexRoute
   ServicesDiyConsultingIndexRoute: typeof ServicesDiyConsultingIndexRoute
+  LearnSubjectTopicsSplatRoute: typeof LearnSubjectTopicsSplatRoute
   LvPakalpojumiMiDarbnicaRezervacijaRoute: typeof LvPakalpojumiMiDarbnicaRezervacijaRoute
   LvPakalpojumiMiDarbnicaIndexRoute: typeof LvPakalpojumiMiDarbnicaIndexRoute
 }
@@ -623,6 +636,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesDiyConsultingBookingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/$subject/topics/$': {
+      id: '/learn/$subject/topics/$'
+      path: '/learn/$subject/topics/$'
+      fullPath: '/learn/$subject/topics/$'
+      preLoaderRoute: typeof LearnSubjectTopicsSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lv/pakalpojumi/mi-darbnica/': {
       id: '/lv/pakalpojumi/mi-darbnica/'
       path: '/lv/pakalpojumi/mi-darbnica'
@@ -669,6 +689,7 @@ const rootRouteChildren: RootRouteChildren = {
   LearnSubjectIndexRoute: LearnSubjectIndexRoute,
   ServicesAiGuidanceIndexRoute: ServicesAiGuidanceIndexRoute,
   ServicesDiyConsultingIndexRoute: ServicesDiyConsultingIndexRoute,
+  LearnSubjectTopicsSplatRoute: LearnSubjectTopicsSplatRoute,
   LvPakalpojumiMiDarbnicaRezervacijaRoute:
     LvPakalpojumiMiDarbnicaRezervacijaRoute,
   LvPakalpojumiMiDarbnicaIndexRoute: LvPakalpojumiMiDarbnicaIndexRoute,

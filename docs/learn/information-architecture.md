@@ -1,6 +1,6 @@
 # Learn information architecture
 
-This proposal adds room for more subjects and deeper learning paths. Review the hierarchy and navigation in the direct-access preview before adding the React and Node.js foundation lessons. See the [Learn plan](../learn-plan.md).
+The direct-access preview uses this hierarchy for subjects and learning paths. Review navigation before adding the React and Node.js foundation lessons. See the [Learn plan](../learn-plan.md).
 
 ## Subjects, paths and lessons
 
@@ -10,19 +10,19 @@ Start with subject → path → lesson. Add one optional layer of paths when a b
 
 ## Proposed curriculum map
 
-| Subject | Browse area | Paths and lesson placement |
-| --- | --- | --- |
-| Software engineering | Architecture and code structure | The existing architecture lesson covers module and dependency boundaries. |
-| Software engineering | Frontend and mobile | **React** and **React Native** each get a path with foundations followed by the existing feature-boundary lesson. Cross-link React state and identity as a prerequisite for the native path. |
-| Software engineering | Backend services | **Node.js and Bun** starts with the Node event loop and streams, then links to the existing service and retry lesson. **Python and FastAPI** houses the existing validation and service-boundary lesson. |
-| Software engineering | Migration and interoperability | Put the existing Rust port here. Grow a dedicated Rust path if later lessons form a sequence around migration, interoperability and parity. |
-| Software engineering | Applied AI | Put the existing AI workflows and evaluation lessons here. Make LangChain discoverable in the path summary and the relevant lesson. Add a dedicated path when there is a sequence around workflows or tooling. |
-| Machine learning | Neural networks | Keep the seven-lesson foundations sequence together and place the training capstone at its end. Add deeper model paths as their lessons arrive. |
-| Animation and physics | Motion in TypeScript | Add the subject when the first motion lesson is ready. Expand into simulation and graphics as the material grows. |
+| Subject               | Browse area                     | Paths and lesson placement                                                                                                                                                                                     |
+| --------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Software engineering  | Architecture and code structure | The existing architecture lesson covers module and dependency boundaries.                                                                                                                                      |
+| Software engineering  | Frontend and mobile             | **React** and **React Native** each get a path with foundations followed by the existing feature-boundary lesson. Cross-link React state and identity as a prerequisite for the native path.                   |
+| Software engineering  | Backend services                | **Node.js and Bun** starts with the Node event loop and streams, then links to the existing service and retry lesson. **Python and FastAPI** houses the existing validation and service-boundary lesson.       |
+| Software engineering  | Migration and interoperability  | Put the existing Rust port here. Grow a dedicated Rust path if later lessons form a sequence around migration, interoperability and parity.                                                                    |
+| Software engineering  | Applied AI                      | Put the existing AI workflows and evaluation lessons here. Make LangChain discoverable in the path summary and the relevant lesson. Add a dedicated path when there is a sequence around workflows or tooling. |
+| Machine learning      | Neural networks                 | Keep the seven-lesson foundations sequence together and place the training capstone at its end. Add deeper model paths as their lessons arrive.                                                                |
+| Animation and physics | Motion in TypeScript            | Add the subject when the first motion lesson is ready. Expand into simulation and graphics as the material grows.                                                                                              |
 
 Show only branches with lessons available in the preview. Subject pages describe what the reader will learn and offer links to the areas and paths they can enter. Path pages show an ordered sequence and any prerequisites or related paths. A short branch can show its first lesson directly.
 
-On `/learn`, use the same published subject list to populate the hero carousel and the subject directory. Each subject supplies a short reader-facing description and a link to its overview. See the [library hero design](design.md#planned-library-hero).
+On `/learn`, use the same published subject list to populate the hero carousel and the subject directory. Each subject supplies a short reader-facing description and a link to its overview. See the [library hero design](design.md#library-hero).
 
 ## Lesson navigation
 
@@ -56,7 +56,7 @@ React feature boundaries
 ## Catalog and routes
 
 - Evolve the Learn catalog to own ordered paths and lesson placement. Derive subject and path listings, ancestor links, the local rail and previous/next from the same data. The route layer consumes those views through Learn’s existing module interface.
-- Keep existing lesson URLs, such as `/learn/software-engineering/react-feature-boundaries`, as canonical addresses. Add browse URLs under a dedicated prefix such as `/learn/software-engineering/topics/frontend-and-mobile/react`. Keep existing subject URLs. Check the reserved prefix against existing slugs before implementing the route.
+- Existing lesson and subject URLs remain canonical. Browse URLs use the `topics` prefix, as in `/learn/software-engineering/topics/frontend-and-mobile/react`. The catalog reserves that slug within each subject.
 - Validate unique lesson slugs within a subject, unique path segments among siblings, a single home per lesson and valid cross-links. Keep draft-only branches out of listings and return a 404 for paths without visible content. Keep `noindex` and direct access during review.
 
 ## Review cases

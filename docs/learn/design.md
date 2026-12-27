@@ -29,21 +29,17 @@ Use Inter for headings, body and controls. Start with a fluid 32–48px lesson t
 
 ## Page layouts
 
-These layouts describe the initial preview. For the next navigation review, see the [subject and path layouts](information-architecture.md#lesson-navigation), including compact mobile breadcrumbs and a desktop rail scoped to the current path.
-
-**Library** · Start with a short introduction, one featured lesson with a real preview of its experiment, and a compact list of available subjects. The preview uses the same visual as the lesson so the reader knows what they are opening.
-
-### Planned library hero
+### Library hero
 
 Put a carousel at the top of `/learn` with one slide per available top-level subject. Give each slide the subject name, a short description of what readers can learn or try, and an “Explore [subject]” link to its overview. Use a representative visual or experiment preview where it helps introduce the subject.
 
-Let readers advance the slides with labeled previous and next controls. Keep the carousel manual, support touch and keyboard use, and respect reduced motion. Keep the full subject list below the hero so readers can scan every description and open any subject directly, including without JavaScript.
+Let readers advance the slides with labeled previous and next controls. Keep the carousel manual, support touch and keyboard use, and respect reduced motion. The hero can use JavaScript for gestures, slide changes and motion. Keep the full subject list below it so readers can scan every description and open any subject directly, including without JavaScript.
 
 ### Subject and lesson
 
-**Subject** · Show a short overview and lessons grouped into topics. Each row gives the lesson title and the idea the reader will work through. Number lessons when the order reflects actual prerequisites.
+**Subject and path** · Show a short overview and links to the available paths. Once readers reach a path, show the lesson sequence and any nested paths. Each row gives the title and the idea the reader will work through.
 
-**Lesson** · Lead with the title and a one-sentence learning objective. Use a sticky rail below the header for subject navigation on wide screens. Mark the current lesson in the rail with a square edge and a blue rule. Reserve blue in the breadcrumb for the current page. On smaller screens, place the same links in an inline “Lessons in this subject” disclosure below the breadcrumb. Use a separate inline contents list only for longer lessons with several meaningful sections.
+**Lesson** · Lead with the title and a one-sentence learning objective. Keep a sticky, path-scoped rail below the header on wide screens, with a square edge and blue rule marking the current lesson. Use compact breadcrumbs and an inline disclosure for the same local lesson links on mobile. See the [lesson navigation layouts](information-architecture.md#lesson-navigation). The original prototype is shown below.
 
 ```text
 Wide lesson
@@ -98,10 +94,12 @@ Reuse the project's Base UI shadcn primitives and variants for controls. Use the
 
 ## Code and motion lessons
 
+Use live parameter changes, animated transitions, and play, pause or step controls when they help readers see cause and effect. A short written observation or initial figure can introduce the experiment. The dynamic experience runs in JavaScript.
+
 Code examples use Markdown fences with Night Owl and Night Owl Light highlighting tied to the site's theme toggle. Keep syntax colors subordinate to the example. For a live physics experiment, use the same surface, place controls and readings in regular HTML next to the scene, and give the reader a concrete prompt such as “Does doubling acceleration double the distance traveled in the same time from rest?” A paused, labeled opening frame also serves as the static example. See [Learn architecture](architecture.md) for renderer choices.
 
 ## Artwork and review
 
 The first page's primary visual is the plot itself. Use native HTML and a browser-rendered diagram for content that changes with user input. Vector Craft is a candidate for fixed illustrations, and Photo Craft for preparing raster assets. Fig Craft or Paper can be used if we want an editable layout review. Blender is a good fit when spatial depth teaches the concept, such as a camera projection or 3D motion lesson. Start with the Markdown wireframes and move to an editable design file if the layout needs closer visual comparison.
 
-Review the library, subject and first lesson at narrow and wide viewport widths in both themes. Check heading wrap, keyboard navigation, icon-only button names, focus visibility, contrast on the rendered surfaces, readability of code and chart labels, reduced motion, and the JavaScript-free view. The preview remains directly accessible at `/learn` during review. See the [Learn plan](../learn-plan.md) and [Quantum Digital style guide](../style.md).
+Review the library, subject and first lesson at narrow and wide viewport widths in both themes. Check heading wrap, keyboard navigation, icon-only button names, focus visibility, contrast on the rendered surfaces, readability of code and chart labels, and reduced motion. Check reading and basic navigation with JavaScript disabled. Dynamic graphs, interactive examples and the carousel controls can use JavaScript. The preview remains directly accessible at `/learn` during review. See the [Learn plan](../learn-plan.md) and [Quantum Digital style guide](../style.md).

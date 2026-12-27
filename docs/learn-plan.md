@@ -14,6 +14,7 @@ Favor mechanisms that stay useful across framework and tooling changes. Introduc
 - Use matching values in the explanation, code and visualization so readers can trace the same example across them.
 - Use working notes as editorial input. Write original explanations, examples and visuals, and credit external material where it informs the lesson.
 - Give lessons stable links and a clear sequence. Release useful slices as they are ready for review.
+- Keep lesson prose and basic navigation available in the initial HTML. Interactive graphs, labs and carousel controls can rely on JavaScript.
 
 ## Curriculum scope
 
@@ -32,7 +33,7 @@ See the [software engineering path](learn/software-engineering/README.md) for th
 
 ### Machine learning and AI
 
-- **Neural networks under the hood.** The current sequence covers perceptrons, weights and biases, activations, the forward pass, loss, gradient descent, backpropagation and generalization. Connect those ideas in one original worked example that follows a small network from prediction through a parameter update to evaluation on unseen data. [Machine-learning path](learn/machine-learning/README.md) · [Michael Nielsen’s *Neural Networks and Deep Learning*](https://web.archive.org/web/20250831152854/http://neuralnetworksanddeeplearning.com)
+- **Neural networks under the hood.** The current sequence covers perceptrons, weights and biases, activations, the forward pass, loss, gradient descent, backpropagation and generalization. Connect those ideas in one original worked example that follows a small network from prediction through a parameter update to evaluation on unseen data. [Machine-learning path](learn/machine-learning/README.md) · [Michael Nielsen’s _Neural Networks and Deep Learning_](https://web.archive.org/web/20250831152854/http://neuralnetworksanddeeplearning.com)
 - **Later topics.** Deep learning architectures, attention and language model internals are candidates for follow-on paths. Embeddings, retrieval, tool calling and workflow evaluation belong with applied AI.
 
 ### Animation, physics and computer graphics
@@ -51,7 +52,7 @@ See the [software engineering path](learn/software-engineering/README.md) for th
 
 - Use React and SVG for simple diagrams and interactive controls. Consider D3 for custom data-driven visuals and TanStack Charts for structured time series, comparisons or training metrics when a lesson needs them. [D3.js](https://d3js.org/) · [TanStack Charts](https://tanstack.com/charts/latest)
 - Keep experiment logic separate from lesson content. Reuse visualization components when the same model or presentation serves multiple lessons.
-- Provide responsive layouts, named keyboard-accessible controls and a readable figure with a written observation.
+- Provide responsive layouts and named keyboard-accessible controls. Use a written observation or opening figure to introduce the experiment when it helps the reader.
 
 ## Technical direction
 
@@ -133,11 +134,13 @@ The [software engineering path](learn/software-engineering/README.md) is availab
 
 ### Phase 7 — Implement and review the subject and path hierarchy
 
-- [ ] Extend the catalog and browse pages for ordered paths, with an optional nested path level. Place the existing lessons and preserve their URLs.
-- [ ] Add a [hero carousel](learn/design.md#planned-library-hero) to `/learn` that showcases every available top-level subject with a short description and a link to its overview.
-- [ ] Derive desktop and compact mobile breadcrumbs from catalog ancestry.
-- [ ] Scope the desktop rail, mobile lesson disclosure and previous/next links to the current path.
-- [ ] Verify carousel coverage, deep links, hidden drafts, long paths, keyboard access, both themes and JavaScript-free navigation. Review in the direct-access preview before adding the foundation pilots.
+- [x] Extend the catalog and browse pages for ordered paths, with an optional nested path level. Place the existing lessons and preserve their URLs.
+- [x] Add a [hero carousel](learn/design.md#library-hero) to `/learn` that showcases every available top-level subject with a short description and a link to its overview.
+- [x] Derive desktop and compact mobile breadcrumbs from catalog ancestry.
+- [x] Scope the desktop rail, mobile lesson disclosure and previous/next links to the current path.
+- [x] Verify carousel coverage, deep links, hidden drafts, long paths, keyboard access and both themes. With JavaScript disabled, verify reading and basic navigation.
+
+Pause for review in the direct-access preview before adding the foundation pilots.
 
 ### Phase 8 — Pilot the React and Node.js foundations
 

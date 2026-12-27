@@ -1,7 +1,12 @@
 import { lazyRouteComponent } from '@tanstack/react-router'
 import learnCss from './learn.css?url'
 
-export { loadLearnLesson, loadLearnLibrary, loadLearnSubject } from './catalog'
+export {
+  loadLearnLesson,
+  loadLearnLibrary,
+  loadLearnPath,
+  loadLearnSubject,
+} from './catalog'
 export const LibraryPage = lazyRouteComponent(
   () => import('./pages'),
   'LibraryPage',
@@ -10,6 +15,7 @@ export const SubjectPage = lazyRouteComponent(
   () => import('./pages'),
   'SubjectPage',
 )
+export const PathPage = lazyRouteComponent(() => import('./pages'), 'PathPage')
 export const LessonPage = lazyRouteComponent(
   () => import('./lesson-page'),
   'LessonPage',
