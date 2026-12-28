@@ -56,7 +56,9 @@ test('the machine-learning lesson frames the experiment and the slider still wor
     page.getByRole('heading', { name: 'One sample, two measurements' }),
   ).toBeVisible()
   const experiment = page.locator('.learn-experiment')
-  await experiment.getByRole('slider', { name: 'Threshold' }).press('End')
+  const threshold = experiment.getByRole('slider', { name: 'Threshold' })
+  await expect(threshold).toBeEnabled()
+  await threshold.press('End')
   await expect(experiment.getByRole('status')).toContainText(
     'Predicted class 0',
   )
@@ -571,4 +573,66 @@ test('the animation book paths link motion foundations to the advanced examples'
   await expect(page.locator('article pre').first()).toContainText('Filter.from')
   await sequence.getByRole('link', { name: 'Tweens and timelines' }).click()
   await expect(page).toHaveURL(`${subject}/advanced-tweens-and-timelines`)
+})
+
+test('compare a burst and inspect the evidence sent to the assistant', async ({
+  page,
+}) => {
+  await page.goto(`${software}/node-streams-and-backpressure`)
+  const lab = page.locator('.learn-experiment')
+  const time = lab.getByRole('slider', { name: 'Time (s)' })
+  await expect(time).toBeEnabled()
+  await time.press('End')
+  await expect(lab).toContainText('0 KiB queued')
+  await lab.getByRole('button', { name: 'Backpressure on' }).click()
+  await expect(lab).toContainText('24 KiB queued')
+  await page.goto(`${software}/ai-hybrid-retrieval`)
+  await expect(lab.getByRole('status')).toContainText('unexplained')
+  const depth = lab.getByRole('slider')
+  await expect(depth).toBeEnabled()
+  await depth.press('ArrowRight')
+  await expect(lab.getByRole('status')).toContainText('expired')
+})
+
+test('drag a boundary and compare validation runs', async ({ page }) => {
+  await page.goto('/learn/machine-learning/perceptron')
+  const lab = page.locator('.learn-experiment')
+  await expect(lab.getByRole('slider')).toBeEnabled()
+  const plot = lab.getByRole('img')
+  await plot.scrollIntoViewIfNeeded()
+  const box = await plot.boundingBox()
+  if (!box) throw new Error('Missing boundary plot')
+  await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.5)
+  await page.mouse.down()
+  await page.mouse.move(box.x + box.width * 0.84, box.y + box.height * 0.24, {
+    steps: 5,
+  })
+  await page.mouse.up()
+  await expect(lab.getByRole('status')).toContainText('Predicted class 0')
+  await page.goto('/learn/machine-learning/generalization')
+  const epoch = lab.getByRole('slider', { name: 'Epoch' })
+  await expect(epoch).toBeEnabled()
+  await epoch.press('ArrowRight')
+  const before = await lab.getByRole('status').innerText()
+  await lab.getByRole('slider', { name: 'Comparison rate' }).press('End')
+  await expect(lab.getByRole('status')).not.toHaveText(before)
+})
+
+test('save a velocity path, reflect off the wall and replay', async ({
+  page,
+}) => {
+  await page.goto('/learn/animation-and-physics/position-velocity-and-time')
+  const lab = page.locator('.learn-experiment')
+  const time = lab.getByRole('slider', { name: 'Time (s)' })
+  await expect(time).toBeEnabled()
+  await lab.getByRole('button', { name: 'Save path' }).click()
+  await lab.getByRole('slider', { name: 'Horizontal (px/s)' }).press('End')
+  await time.press('End')
+  await expect(lab).toContainText('Δx 480 px')
+  await expect(lab).toContainText('Δy -56 px')
+  await lab.getByRole('button', { name: 'Replay' }).click()
+  await lab.getByRole('button', { name: 'Pause' }).click()
+  await lab.getByRole('button', { name: 'Reset experiment' }).click()
+  await expect(lab).toContainText('100.0 px/s')
+  await expect(time).toHaveValue('0')
 })

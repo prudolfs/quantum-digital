@@ -69,6 +69,7 @@ export const appliedAI = {
                 'Fuse two rankings and inspect what happens when the same result appears twice or falls outside the reader’s access scope.',
               difficulty: 'intermediate',
               status: 'published',
+              experiment: 'retrieval-depth',
               body: hybridRetrieval,
             },
             {

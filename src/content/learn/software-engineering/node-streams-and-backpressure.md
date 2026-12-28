@@ -10,6 +10,8 @@ An `EventEmitter` calls its listeners synchronously in registration order. A pro
 
 A `Buffer` holds bytes. Decode bytes with their actual encoding. A chunk can end in the middle of a UTF-8 character, so use a decoder or a stream’s encoding support for incremental text. Use `fs/promises` for small files and streams for long or unbounded inputs. Readable, writable, duplex, and transform streams cover different data flow. Backpressure lets downstream consumers slow upstream producers. Use promise-based `pipeline` to connect streams, propagate errors, and honor a cancellation signal. [Node.js buffers](https://nodejs.org/api/buffer.html) · [Node.js streams](https://nodejs.org/api/stream.html)
 
+<!-- learn:experiment -->
+
 ## Example · Compress a file without buffering it
 
 Save as `src/compress.ts`. Run `node src/compress.ts notes.txt notes.txt.gz`. The output is first written in a private temporary directory beside the destination, then renamed after a successful pipeline. Use a new destination path. The final rename can replace an existing destination. The input and output should identify different files.

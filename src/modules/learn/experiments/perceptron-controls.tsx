@@ -14,7 +14,7 @@ export default function PerceptronControls() {
 
   return (
     <>
-      <PerceptronFigure threshold={threshold} />
+      <PerceptronFigure threshold={threshold} onChange={setThreshold} />
       <div className="learn-controls">
         <LabRange
           label="Threshold"

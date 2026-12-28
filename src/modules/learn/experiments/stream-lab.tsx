@@ -1,0 +1,139 @@
+import { useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { LabRange } from './lab'
+import { Playback, usePlayback } from './playback'
+import { streamTrace } from './simulation'
+
+export default function StreamLab() {
+  const clock = usePlayback(8)
+  const [producer, setProducer] = useState(8)
+  const [consumer, setConsumer] = useState(3)
+  const [respect, setRespect] = useState(true)
+  const trace = streamTrace(producer, consumer, respect)
+  const tick = Math.floor(clock.time * 10 + 1e-8)
+  const frame = trace[tick]
+  const max = Math.max(
+    12,
+    ...streamTrace(producer, consumer, false).map((f) => f.queued),
+  )
+  const y = (n: number) => 200 - (160 * n) / max
+  const path = trace.map((f, i) => `${24 + i * 6.6},${y(f.queued)}`)
+  return (
+    <div ref={clock.ref} className="learn-figure learn-demo">
+      <h3 className="learn-figure-heading">How much data is waiting?</h3>
+      <p className="learn-lab-message">
+        Write 1 KiB chunks for six seconds. At 8 KiB the writer pauses until the
+        queue drains. Shaded bands show pauses. Toggle backpressure to compare
+        the same instant.
+      </p>
+      <svg
+        viewBox="0 0 576 254"
+        role="img"
+        aria-label="Queue size over eight seconds. Amber bands mark paused writes."
+      >
+        {[0, 2, 4, 6, 8].map((t) => (
+          <g key={t}>
+            <path d={`M${24 + t * 66} 32v168`} className="learn-plot-grid" />
+            <text
+              x={24 + t * 66}
+              y="238"
+              textAnchor="middle"
+              className="learn-chart-label"
+            >
+              {t}s
+            </text>
+          </g>
+        ))}
+        {trace.map((f, i) =>
+          f.waiting && i < 80 ? (
+            <rect
+              key={i}
+              x={24 + i * 6.6}
+              width={6.7}
+              y={32}
+              height={168}
+              fill="var(--learn-amber)"
+              opacity=".18"
+            />
+          ) : null,
+        )}
+        <path d="M24 200h528" className="learn-plot-grid" />
+        <path d={`M24 ${y(8)}h528`} className="learn-boundary" />
+        <text x="24" y={y(8) - 9} className="learn-chart-label">
+          8 KiB
+        </text>
+        <polyline
+          points={path.join(' ')}
+          stroke="var(--learn-teal)"
+          opacity=".62"
+          strokeWidth="3"
+          fill="none"
+        />
+        <polyline
+          points={path.slice(0, tick + 1).join(' ')}
+          stroke="var(--learn-teal)"
+          strokeWidth="4"
+          fill="none"
+        />
+        <path
+          d={`M${24 + tick * 6.6} 29V210`}
+          stroke="var(--learn-amber)"
+          strokeWidth="2"
+        />
+        <circle
+          cx={24 + tick * 6.6}
+          cy={y(frame.queued)}
+          r="8"
+          className="learn-sample-ring"
+        />
+      </svg>
+      <div className="learn-demo-values">
+        <span>{frame.queued} KiB queued</span>
+        <span>{frame.pauses} pauses</span>
+        <span>
+          {tick >= 60
+            ? frame.queued
+              ? 'Draining'
+              : 'Empty'
+            : frame.waiting
+              ? 'Paused'
+              : 'Writing'}
+        </span>
+      </div>
+      <div className="learn-demo-pair">
+        <LabRange
+          label="Write (KiB/s)"
+          min={1}
+          max={10}
+          step={1}
+          value={producer}
+          onChange={setProducer}
+        />
+        <LabRange
+          label="Read (KiB/s)"
+          min={1}
+          max={10}
+          step={1}
+          value={consumer}
+          onChange={setConsumer}
+        />
+      </div>
+      <Button
+        size="sm"
+        variant="outline"
+        aria-pressed={respect}
+        onClick={() => setRespect(!respect)}
+      >
+        Backpressure {respect ? 'on' : 'off'}
+      </Button>
+      <Playback
+        clock={clock}
+        reset={() => {
+          setProducer(8)
+          setConsumer(3)
+          setRespect(true)
+        }}
+      />
+    </div>
+  )
+}

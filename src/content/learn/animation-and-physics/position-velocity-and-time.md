@@ -8,6 +8,8 @@ To aim a velocity toward a point, take `atan2(target.y - y, target.x - x)` and m
 
 Update velocity with `v += a * dt`, then position with `p += v * dt`. This is semi-implicit Euler integration. Gravity near the ground is a constant downward acceleration, so add it to `ay` even when the object’s current velocity points up. With constant acceleration, `p += oldV * dt + 0.5 * a * dt * dt` gives the exact displacement over that step.
 
+<!-- learn:experiment -->
+
 ## Example · Steer a ship with thrust
 
 Use Left and Right to turn and Up to accelerate. The ship keeps its velocity when you release Up. The ship is drawn facing right, in the same direction as a zero-radian heading.

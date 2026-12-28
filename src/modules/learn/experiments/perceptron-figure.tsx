@@ -1,3 +1,4 @@
+import { useDrag } from './use-drag'
 import { useId } from 'react'
 
 export const defaultThreshold = 0.5
@@ -31,9 +32,15 @@ export const sampleScore = score(...sample)
 
 export function PerceptronFigure({
   threshold = defaultThreshold,
+  onChange,
 }: {
   threshold?: number
+  onChange?: (value: number) => void
 }) {
+  const drag = useDrag((px, py) => {
+    const value = ((px - x(0)) / 555) * weightX + ((y(0) - py) / 242) * weightY
+    onChange?.(Math.min(75, Math.max(30, Math.round(value))) / 100)
+  })
   const descriptionId = useId()
   const xTop = (threshold * 100 - weightY) / weightX
   const xBottom = (threshold * 100) / weightX
@@ -56,9 +63,14 @@ export function PerceptronFigure({
   return (
     <figure className="learn-figure">
       <figcaption className="learn-figure-heading">
-        Decision boundary
+        {onChange ? 'Drag the boundary past Sample A' : 'Decision boundary'}
       </figcaption>
-      <svg viewBox="0 0 615 282" role="img" aria-labelledby={descriptionId}>
+      <svg
+        {...(onChange ? drag : {})}
+        viewBox="0 -6 615 294"
+        role="img"
+        aria-labelledby={descriptionId}
+      >
         <title id={descriptionId}>
           {`Two input features. A dashed boundary separates class 0 squares from class 1 circles. Sample A has score ${sampleScore.toFixed(2)} and is in class ${Number(sampleScore >= threshold)} at threshold ${threshold.toFixed(2)}.`}
         </title>
@@ -86,6 +98,18 @@ export function PerceptronFigure({
           y2={y(right[1])}
           className="learn-boundary"
         />
+        {onChange && (
+          <g
+            transform={`translate(${x((left[0] + right[0]) / 2)} ${y((left[1] + right[1]) / 2)})`}
+          >
+            <circle r="14" fill="var(--learn-violet)" />
+            <path
+              d="M-3 -5v10 M3 -5v10"
+              stroke="var(--learn-technical)"
+              strokeWidth="2.5"
+            />
+          </g>
+        )}
         {points.map(([a, b]) =>
           score(a, b) >= threshold ? (
             <circle

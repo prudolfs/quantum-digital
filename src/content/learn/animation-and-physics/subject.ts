@@ -101,6 +101,7 @@ export const animationAndPhysics = {
                 'Steer a wrapped ship with the arrow keys and compare what happens while thrust is held and after it is released.',
               difficulty: 'introductory',
               status: 'published',
+              experiment: 'velocity-launch',
               body: velocity,
             },
             {

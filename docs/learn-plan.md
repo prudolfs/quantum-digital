@@ -232,13 +232,17 @@ Pause for review of the Python and Deep learning paths before starting Phase 17.
 
 ### Phase 18 — Prototype interactive visuals and stable loading
 
-- [ ] Walk the three subjects and five Animation and physics paths. Map each lesson to the hidden state, timing or spatial relationship worth exploring. Record the reader’s prediction, first action, observable result and follow-up challenge. Start with one working example per subject.
-- [ ] **Software engineering.** Drag producer and consumer rates on a live stream timeline. Show queued bytes and blocked writes together. Toggle backpressure and replay the same burst. Try a second trace where changing retrieval depth reveals which evidence reaches an answer.
-- [ ] **Machine learning.** Drag a decision boundary through samples and inspect the changing predictions. Fork a training run from the same seed, change the learning rate and scrub both loss curves together.
-- [ ] **Animation and physics.** Launch an object by dragging its velocity vector. Leave a ghost trajectory for comparison, then change one component and replay. Step through a collision or orbit a projection scene to inspect depth.
-- [ ] Prototype the loading sequence on the perceptron and one canvas scene. Send article HTML and a deterministic SVG or pre-rendered poster matching the initial simulation state. Reserve responsive space for the scene, controls, captions and results in the server layout. Use a same-size skeleton if a frame is unavailable. Keep loading and retry feedback inside that space.
-- [ ] Preload the visible hero and prepare labs near the viewport. Keep the opening frame until the live renderer draws, then swap in place. Delay scripts, fonts and assets independently in review. Compare the position of the next paragraph before and after each swap. Reject any visible jump.
-- [ ] Review desktop and phone recordings. Select prototypes readers can discover, change, understand and repeat without a walkthrough. Record which interaction patterns can serve other lessons.
+- [x] Walk the three subjects and five Animation and physics paths. Map each lesson to the hidden state, timing or spatial relationship worth exploring. Record the reader’s prediction, first action, observable result and follow-up challenge. Start with one working example per subject.
+- [x] **Software engineering.** Drag producer and consumer rates on a live stream timeline. Show queued bytes and blocked writes together. Toggle backpressure and replay the same burst. Try a second trace where changing retrieval depth reveals which evidence reaches an answer.
+- [x] **Machine learning.** Drag a decision boundary through samples and inspect the changing predictions. Fork a training run from the same seed, change the learning rate and scrub both loss curves together.
+- [x] **Animation and physics.** Launch an object by dragging its velocity vector. Leave a ghost trajectory for comparison, then change one component and replay. Step through a collision or orbit a projection scene to inspect depth.
+- [x] Prototype the loading sequence on the perceptron and one canvas scene. Send article HTML and a deterministic SVG or pre-rendered poster matching the initial simulation state. Reserve responsive space for the scene, controls, captions and results in the server layout. Use a same-size skeleton if a frame is unavailable. Keep loading and retry feedback inside that space.
+- [x] Preload the visible hero and prepare labs near the viewport. Keep the opening frame until the live renderer draws, then swap in place. Delay scripts, fonts and assets independently in review. Compare the position of the next paragraph before and after each swap. Reject any visible jump.
+- [x] Review desktop and phone recordings. Select prototypes readers can discover, change, understand and repeat without a walkthrough. Record which interaction patterns can serve other lessons.
+
+[Review the five experiments, loading measurements and lesson inventory](learn/phase-18.md). Native controls cover the prototype keyboard interactions. See the [shortcut decision](learn/architecture.md#experiment-keyboard-controls) before adding custom bindings.
+
+Pause here for review before Phase 19.
 
 ### Phase 19 — Build the article experiments
 

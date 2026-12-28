@@ -8,6 +8,8 @@ An embedding maps a query or document to a vector. Record the model revision, pa
 
 Lexical search helps with exact names, versions, and error codes. Dense search helps with paraphrases. Apply authorization filters to both candidate searches. Retrieve enough candidates from each, fuse ranks with Reciprocal Rank Fusion (RRF), then optionally rerank the strongest candidates. A reranker can improve precision within the set it receives. Evaluate candidate recall separately and tune by query type. [RRF in hybrid search](https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking)
 
+<!-- learn:experiment -->
+
 ## Example · Fuse authorized rankings
 
 Save as `app/retrieval.py` and run `uv run python -m app.retrieval`. In this tiny fixture both search methods return precomputed ranks over the full corpus. The application filters them before fusion. Configure real search backends to filter before taking their top candidates, and recheck access when loading source text.

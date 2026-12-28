@@ -1,6 +1,6 @@
 # Learn architecture
 
-`/learn` runs inside the existing TanStack Start app. TanStack Start owns the route tree, server rendering and route loaders. Learn owns the lesson catalog, lesson pages and experiments. The direct-access preview includes machine learning and software engineering. See the [Learn plan](../learn-plan.md) for milestones and the [website architecture](../architecture.md) for the current system.
+`/learn` runs inside the existing TanStack Start app. TanStack Start owns the route tree, server rendering and route loaders. Learn owns the lesson catalog, lesson pages and experiments. The direct-access preview includes machine learning, software engineering, and animation and physics. See the [Learn plan](../learn-plan.md) for milestones and the [website architecture](../architecture.md) for the current system.
 
 The learning section is a direct-access preview for testing. It uses `noindex` and stays outside site navigation and discovery listings until launch.
 
@@ -44,7 +44,7 @@ The canonical lesson URL includes a subject and lesson slug. Browse paths under 
 
 ## Module interface
 
-Routes import page components, loaders and head metadata from `@/modules/learn`. The catalog runs behind Start server functions. It validates metadata and selects published subjects, topics and lessons before returning serializable page data. The routes translate a missing catalog entry into a 404 and add `noindex` to preview pages. Learn pages load on demand, and the threshold controls load separately from the static figure.
+Routes import page components, loaders and head metadata from `@/modules/learn`. The catalog runs behind Start server functions. It validates metadata and selects published subjects, topics and lessons before returning serializable page data. The routes translate a missing catalog entry into a 404 and add `noindex` to preview pages. Learn pages load on demand. The hero figures ship inline with the library. Experiment modules load by ID with the lesson, including the first frame and control layout. The launch scene keeps its SVG in place while canvas adds a trail during playback.
 
 ## Markdown lessons and code examples
 
@@ -60,8 +60,12 @@ The catalog checks the metadata shape, duplicate slugs, and experiment IDs. A dr
 
 The 29 animation lessons show complete TypeScript examples for separate Vite practice projects. The [foundation scene helper](../../src/content/learn/animation-and-physics/motion-pixijs-and-typescript.md#shared-pixijs-scene) sets up the canvas, stage, and pointer input. The [advanced setup](../../src/content/learn/animation-and-physics/advanced-collision-detection.md#run-the-examples) adds an explicit renderer choice for the shader lesson. The foundational 3D chapters use Canvas 2D with their own projection and drawing code.
 
-Learn renders the examples as highlighted code. The figure on the Animation and physics carousel uses the same velocity components as the book's velocity lesson. The visual phases will choose which examples to turn into in-page experiments.
+Learn renders the examples as highlighted code. The figure on the Animation and physics carousel uses the same velocity components as the book's velocity lesson. The velocity lesson also includes a short interactive launch scene. See the [Phase 18 review](phase-18.md).
 
 ## First review
 
 Open `/learn`, select Machine learning, and open the perceptron lesson. Try moving the threshold past 0.57 and resetting it, then check the lesson in both site themes and in the mobile layout.
+
+## Experiment keyboard controls
+
+Use native range keys for precise values and Space or Enter on focused buttons. Keep playback local to the active lab. Phase 18 needs no global shortcuts. If a later exercise needs several simultaneous commands, evaluate [TanStack Hotkeys](https://tanstack.com/hotkeys/latest/docs/framework/react/reference/functions/useHotkey) with a focusable scene ref as the target and an explicit enabled state. Show the bindings alongside equivalent touch controls. Leave text entry, sliders, page scrolling and browser shortcuts alone.

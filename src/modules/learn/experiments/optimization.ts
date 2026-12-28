@@ -18,7 +18,7 @@ const training = samples(1, 0.3).map((sample) => ({
 const validation = samples(0.9, 0.29)
 const test = samples(0.8, 0.31)
 
-export function trainingRun() {
+export function trainingRun(rate = 0.3) {
   let weightX = 0
   let weightZ = 0
   const predict = (x: number, z: number) => weightX * x + weightZ * z
@@ -42,8 +42,8 @@ export function trainingRun() {
       gradientX += (2 * error * x) / training.length
       gradientZ += (2 * error * z) / training.length
     }
-    weightX -= 0.3 * gradientX
-    weightZ -= 0.3 * gradientZ
+    weightX -= rate * gradientX
+    weightZ -= rate * gradientZ
     return checkpoint
   })
 }

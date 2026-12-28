@@ -12,6 +12,8 @@ export default function GeneralizationLab() {
   const [epoch, setEpoch] = useState(0)
   const [chosen, setChosen] = useState(false)
   const hydrated = useHydrated()
+  const [rate, setRate] = useState(0.1)
+  const comparison = trainingRun(rate)
   const selected = run[epoch]
 
   return (
@@ -33,6 +35,10 @@ export default function GeneralizationLab() {
               <span className="learn-key learn-key-dashed" />
               Validation
             </li>
+            <li>
+              <span className="learn-key" />
+              Validation at {rate.toFixed(2)}
+            </li>
           </>
         }
       >
@@ -47,6 +53,18 @@ export default function GeneralizationLab() {
               points={points(
                 run.map(({ epoch: n, validation }) => [n, validation]),
               )}
+            />
+            <polyline
+              className="learn-curve"
+              points={points(
+                comparison.map(({ epoch: n, validation }) => [n, validation]),
+              )}
+            />
+            <circle
+              className="learn-sample-dot"
+              cx={x(epoch)}
+              cy={y(comparison[epoch].validation)}
+              r={6}
             />
             <line
               className="learn-boundary"
@@ -71,6 +89,19 @@ export default function GeneralizationLab() {
         )}
       </Chart>
       <div className="learn-controls">
+        <p className="learn-lab-message">
+          Both runs start at zero. Change the comparison rate and find which run
+          reaches its lowest validation loss first. The original uses 0.30.
+        </p>
+        <LabRange
+          label="Comparison rate"
+          min={0.05}
+          max={0.65}
+          step={0.05}
+          value={rate}
+          onChange={setRate}
+          disabled={chosen}
+        />
         <LabRange
           label="Epoch"
           min={0}
@@ -101,6 +132,7 @@ export default function GeneralizationLab() {
         <p className="learn-readout" role="status">
           <span>Training {selected.train.toFixed(4)}</span>
           <span>Validation {selected.validation.toFixed(4)}</span>
+          <span>Comparison {comparison[epoch].validation.toFixed(4)}</span>
           {chosen && <span>Held-out test {selected.test.toFixed(4)}</span>}
         </p>
       </div>
