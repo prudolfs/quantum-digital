@@ -8,6 +8,8 @@ Keep floor and actors in separate containers. Draw compact surface objects by th
 
 Store the tile map as rows of terrain IDs. Use one lookup for walkability and another for the view. For continuous motion, move in world coordinates, check the swept footprint or small substeps, then reproject the final world position. [The pathfinding example](/learn/animation-and-physics/advanced-pathfinding) computes a route around blocked tiles.
 
+<!-- learn:experiment motion-tiles -->
+
 ## Example · Pick and sort a tile map
 
 Click a floor diamond to move the orange marker. Blue blocks occupy blocked cells. Tile coordinates identify centers, so picking rounds to the nearest integer on each projected ground axis.

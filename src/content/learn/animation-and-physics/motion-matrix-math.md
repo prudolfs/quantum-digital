@@ -10,6 +10,8 @@ Treat points as column vectors. In `translation * rotation * scale * point`, the
 
 The determinant of the linear part is `a*d - b*c`. A determinant of zero means the transform has no inverse. For an invertible transform, `Matrix.applyInverse` maps a transformed point back to its original space. To convert a pointer into the local coordinates of a display object, `view.toLocal(point)` accounts for the scene graph.
 
+<!-- learn:experiment motion-matrix -->
+
 ## Example · Rotate a scaled grid around a moving pivot
 
 The two shapes get transforms from the same functions. In one, scale happens before rotation. In the other, rotation happens before scale. Watch how the shapes differ as they turn.

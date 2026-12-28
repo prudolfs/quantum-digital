@@ -2,11 +2,15 @@
 
 Request a microphone from a button handler and connect its stream to a Web Audio `AnalyserNode`. For time-domain data, root mean square (RMS) measures recent signal level. Smooth it with a time-dependent coefficient such as `1 - exp(-dt / timeConstant)`. For an activity event, use separate thresholds to switch on and off. Convert the level into lift, scale, or another control after calibrating to the ambient noise. [MDN AnalyserNode](https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode)
 
+<!-- learn:experiment motion-sound -->
+
 ## Sample camera frames
 
 Feed a stream into a muted, inline video element. For an efficient preview, use a video texture. For analysis, draw downsampled frames into a Canvas 2D context and read their RGBA bytes. Mirroring the preview means mirroring the tracked coordinates too. The example mirrors at the sampling step, so preview and tracking already agree.
 
 Average the locations of pixels near a target color to track an object. A more robust detector uses a region of interest and separates hue from brightness. For motion, compare each frame’s luminance against a previous frame. For edges, obtain a gradient by differencing adjacent luminance values, or apply a Sobel kernel to reduce sensitivity to isolated noise. If you sample more often than the camera updates, use `requestVideoFrameCallback()` to process each new frame once. [MDN video frame callback](https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement/requestVideoFrameCallback)
+
+<!-- learn:experiment motion-tracker -->
 
 ## Example · Sound meter and color tracker
 

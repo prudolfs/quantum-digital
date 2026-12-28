@@ -6,11 +6,15 @@ In the default screen coordinates, angle zero points right and positive angles t
 
 Use `Math.atan2(dy, dx)` to recover an angle across all four quadrants. `Math.asin` and `Math.acos` return principal angles for ratios between `−1` and `1`. Clamp a calculated ratio to that interval if floating-point error can push it outside. `Math.hypot(dx, dy)` gives the Pythagorean distance. Compare squared distances when you only need to know which distance is shorter.
 
+<!-- learn:experiment motion-heading -->
+
 ## Waves and orbits
 
 A sine wave is `center + amplitude * Math.sin(2 * Math.PI * frequency * time + phase)`. Use it for vertical movement while x advances linearly, or for a pulse by applying it to scale. Pick a center and amplitude whose sum and difference stay within the desired range. Combining angles of different frequencies yields a more complex repeating or slowly changing pattern.
 
 For an ellipse use the same angle for x and y, but use different radii. Equal radii make a circle. To draw a sampled wave, advance x at equal intervals and evaluate sine at each x. To animate the wave, add a time-dependent phase.
+
+<!-- learn:experiment motion-wave -->
 
 ## Example · Follow an ellipse and face the pointer
 

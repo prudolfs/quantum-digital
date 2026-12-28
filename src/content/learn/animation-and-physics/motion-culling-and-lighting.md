@@ -4,11 +4,15 @@ List a face’s vertices in a consistent order around its outward side. Compute 
 
 For a perspective camera at the origin, the vector toward the camera from point A is `-A`. Keep the face when `dot(normal, -A) > 0`. In screen space, the sign of a triangle’s signed area also tells you its winding for triangles fully in front of the camera. The y-down coordinate system determines which sign corresponds to each orientation.
 
+<!-- learn:experiment motion-culling -->
+
 ## Ordering and directional light
 
 Backface culling is appropriate for closed opaque solids. A sheet of paper or translucent surface may need both sides drawn. Culling removes rear-facing polygons, while depth sorting orders the remaining surfaces across objects. Sorting by depth is convenient for small meshes. Intersecting polygons and some overlapping depth cycles need splitting or a depth buffer.
 
 Normalize the face normal and the vector pointing toward a distant light. A diffuse Lambert term is `max(0, dot(normal, light))`. Mix in an ambient term so surfaces facing away from the light are still visible. Multiply the base color by the resulting brightness for a flat-shaded face. Using a different normal at each vertex and interpolating lighting values can produce a smoother surface.
+
+<!-- learn:experiment motion-light -->
 
 ## Example · Shade and cull the spinning cube
 

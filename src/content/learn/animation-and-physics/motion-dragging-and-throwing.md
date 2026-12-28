@@ -8,6 +8,8 @@ For a drag that can leave the canvas, native pointer capture keeps move and rele
 
 Measure recent position differences in parent-space pixels and divide by the elapsed seconds. Release the object with that velocity and resume the simulation. A short sample window reduces jitter. Expire old movement samples after a pause so a stationary release stays stationary. Clear velocity on cancellation.
 
+<!-- learn:experiment motion-throw -->
+
 ## Example · Throw a ball
 
 Drag the ball and let go. Pause before releasing to leave the ball in place. The scene uses a fixed stage with no transform, so PixiJS’s renderer can map native events directly to simulation coordinates.

@@ -313,9 +313,13 @@ Pause for review before 22B.
 
 #### 22B — Animation and physics first
 
-- [ ] Cover Motion in TypeScript (7 articles) and Simulation (7). Reuse time controls, direct manipulation, trails, vector overlays and baseline comparisons where they help readers predict motion.
-- [ ] Cover Graphics (5), Spatial simulation (6) and Advanced graphics (4). Use SVG or Canvas for clear diagrams, PixiJS for dense moving scenes and Three.js for depth and camera work where it improves the explanation.
-- [ ] Review all 29 follow-up ideas, starting with the eight priorities in the checklist. Include multiple sections where they teach distinct concepts. Keep the primary interaction easy to find and the article concise.
+- [x] Cover Motion in TypeScript (7 articles) and Simulation (7). Reuse time controls, direct manipulation, trails, vector overlays and baseline comparisons where they help readers predict motion.
+- [x] Cover Graphics (5), Spatial simulation (6) and Advanced graphics (4). Use SVG or Canvas for clear diagrams, PixiJS for dense moving scenes and Three.js for depth and camera work where it improves the explanation.
+- [x] Review all 29 follow-up ideas, starting with the eight priorities in the checklist. Include multiple sections where they teach distinct concepts. Keep the primary interaction easy to find and the article concise.
+
+[Review the 22B experiments and follow-up decisions](learn/phase-22.md#22b-review). All 29 Animation and physics articles now have experiments. Ten have two sections. All eight priority follow-ups are built. The coverage check reports 49 experiments across 39 of 97 articles, leaving six Machine learning and 52 Software engineering articles for 22C.
+
+Pause for review before 22C.
 
 #### 22C — Machine learning and software engineering
 

@@ -8,6 +8,8 @@ The acceleration grows rapidly at short distances. You can soften the force by r
 
 A spring-based node garden often links nearby bodies. Choose a rest length, multiply displacement from that length by stiffness, and project the force along the connection. When the distance falls below the rest length, the link repels. Farther away, it attracts. You can fade a drawn line as distance approaches its cutoff. If links are attached to bodies with unequal masses, divide each force by the appropriate mass. Stable link graphs can be represented as pairs of node indices.
 
+<!-- learn:experiment motion-orbit -->
+
 ## Example · A small gravity system
 
 Two bodies start with sideways velocity around a large central mass. Recompute the attraction for small substeps and wrap the drawn position when a particle moves beyond the canvas.

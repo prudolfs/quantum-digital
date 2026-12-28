@@ -1538,3 +1538,46 @@
     font-size: 27px;
   }
 }
+.physics-lab .learn-launch {
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  background-size: 5% 9.333%;
+  background-position: center;
+}
+.physics-lab svg text {
+  font: 500 19px var(--font-mono);
+  paint-order: stroke;
+  stroke: var(--learn-technical);
+  stroke-width: 5px;
+  pointer-events: none;
+  user-select: none;
+}
+.physics-lab .learn-motion-stats {
+  margin-bottom: 0.7rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.physics-lab .learn-motion-stats strong {
+  white-space: nowrap;
+}
+.physics-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-block: 0.6rem;
+}
+.physics-choices button {
+  flex: 1;
+}
+.physics-reset {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+@container (max-width:25rem) {
+  .physics-lab svg text {
+    font-size: 24px;
+  }
+  .physics-lab .learn-motion-stats strong {
+    font-size: clamp(0.62rem, 3.8cqi, 0.8rem);
+  }
+}

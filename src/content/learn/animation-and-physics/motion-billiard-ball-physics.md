@@ -10,6 +10,8 @@ Use the unit normal `n` from A to B and relative velocity `vB - vA`. With their 
 
 Correct penetration separately, moving each body by a share proportional to inverse mass. Skip the impulse for an already separating pair to prevent repeated rebounds. In a dense cluster, several solver passes help resolve contacts that previous corrections may have moved. Use a smaller simulation step or swept tests for fast balls.
 
+<!-- learn:experiment motion-billiards -->
+
 ## Example · An impulse table
 
 Click the table to shoot the yellow ball toward the pointer. The larger ball has more mass and responds less to the same impulse.

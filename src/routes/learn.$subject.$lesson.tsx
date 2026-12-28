@@ -6,6 +6,15 @@ export const Route = createFileRoute('/learn/$subject/$lesson')({
     const lesson = await loadLearnLesson({ data: params })
     if (!lesson) throw notFound()
     await LessonPage.preload?.()
+    if (typeof window !== 'undefined') {
+      const { prepareExperiment } =
+        await import('@/modules/learn/experiments/experiment')
+      await Promise.allSettled(
+        lesson.lesson.body.flatMap(({ lab }) =>
+          lab ? [prepareExperiment(lab.id)] : [],
+        ),
+      )
+    }
     return lesson
   },
   head: ({ loaderData }) =>

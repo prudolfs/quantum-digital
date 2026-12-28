@@ -10,6 +10,8 @@ A circle nearing a one-sided surface makes contact when its center’s signed di
 
 Reflect only the approaching normal component. In world coordinates use `v′ = v - (1 + restitution) * dot(v, n) * n`. Checking approach direction and the preceding position prevents a ball below a one-sided surface from jumping back above it. For several ramps, choose the earliest time of impact and then test any remaining motion against the other surfaces.
 
+<!-- learn:experiment motion-ramp -->
+
 ## Example · Drop a ball onto two ramps
 
 Click to start the ball above the first ramp. The demo sweeps the circle over each ramp face for the current time step and uses the first contact.

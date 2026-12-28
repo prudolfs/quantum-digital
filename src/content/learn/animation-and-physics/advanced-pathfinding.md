@@ -8,6 +8,8 @@ For four directions, Manhattan distance times the cheapest possible step works. 
 
 When adding diagonals, reject those that pass between blocked cardinal cells. A character with a footprint may need a grid expanded by its radius. To smooth the finished route, join waypoints only after a segment clearance test. To add terrain costs, charge for entering each tile and keep the heuristic scaled by the minimum movement cost. Replan when the goal or map changes, and use [arrive steering](/learn/animation-and-physics/advanced-steering-behaviors#desired-velocity-and-steering) to slow the agent near the last point.
 
+<!-- learn:experiment motion-search -->
+
 ## Example · Compare route length and terrain cost
 
 Click a walkable cell. Dark-blue tiles take four times as much effort to enter as normal tiles. Cyan cells show the chosen route.

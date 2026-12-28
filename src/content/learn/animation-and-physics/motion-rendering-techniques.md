@@ -14,6 +14,8 @@ A `FillGradient` supplies linear or radial color stops at offsets from `0` to `1
 
 Load a URL with `await Assets.load<Texture>(url)` and pass the texture to a `Sprite`. Put external images in the project’s public directory or import URLs through the bundler. Use a sprite sheet to share a texture among many frames. Generated graphics can stay as `Graphics`, be rendered into a texture, or use a Canvas surface via `Texture.from(canvas)`. When pixel contents change after creating a Canvas texture, call `texture.source.update()`. Share frequently reused textures and unload them only after their consumers are gone.
 
+<!-- learn:experiment motion-paint -->
+
 ## Example · Curve, gradient, and a generated bitmap
 
 Here the quadratic crosses its chosen midpoint. The bitmap illustrates tinting and an animated blur and needs no external file.

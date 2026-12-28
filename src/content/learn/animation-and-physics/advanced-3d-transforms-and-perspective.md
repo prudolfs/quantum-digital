@@ -10,6 +10,8 @@ Sort nonintersecting faces back to front by average camera depth for a simple pa
 
 Given a screen coordinate, the matching camera ray has direction `((sx - cx)/f, (sy - cy)/f, 1)`. Multiply by a known z to recover a point on that plane, or intersect the ray with a mesh to pick it. To point a model at a target, normalize `target - position` as its forward vector. Use cross products with a reference up vector to construct the other basis vectors, choosing a different reference when up and forward are parallel.
 
+<!-- learn:experiment motion-camera -->
+
 ## Example · Project a rotating cube
 
 Move the pointer to rotate. Click to switch the vertical field of view between `45°` and `70°`.

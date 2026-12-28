@@ -4,6 +4,8 @@ For a Brownian-style random walk, add small independent displacements on each ax
 
 Sample x and y independently for a uniform rectangle. For a uniform disk, choose a uniform angle and use radius `R * sqrt(u)` for a uniform random number `u` in `[0, 1)`. The square root accounts for the greater area of outer rings. Using radius `R * u` gives a center-biased sample. For a scalar bias, `u ** power` clusters toward `0` for powers greater than `1` and toward `1` for powers between `0` and `1`.
 
+<!-- learn:experiment motion-distribution -->
+
 ## Frames, timers, and clocks
 
 Use the PixiJS ticker to coordinate updates with display frames. A browser timer such as `setInterval` is useful for independent jobs like spawning an object every few seconds, but its callback can arrive late. For motion at a known speed, use elapsed time in your displacement. For scheduled visual playback from an absolute clock, compute phase from `performance.now() - start`. This lets the phase catch up when a tab becomes visible.
@@ -15,6 +17,8 @@ A fixed physics step gives collision and spring calculations a consistent time i
 Elastic equal-mass collisions exchange the velocities along the normal, keeping each body’s tangential component. A shortcut adds `dot(vB - vA, n) * n` to A’s velocity and subtracts it from B’s if they are approaching. Use the same penetration correction as in [billiard ball physics](/learn/animation-and-physics/motion-billiard-ball-physics).
 
 Trigger sound from a collision event or a transition into contact. An overlap checked on every frame can repeat the sound while the bodies are still touching. Browsers generally require a user gesture before starting audio. For a sampled effect, fetch an audio file you can use, decode it once with `AudioContext.decodeAudioData`, and create a fresh buffer-source node for each playback. Use the simulation event to choose when to trigger it and the Web Audio clock to schedule its envelope.
+
+<!-- learn:experiment motion-clock -->
 
 ## Example · Fixed-step motion with an impact effect
 

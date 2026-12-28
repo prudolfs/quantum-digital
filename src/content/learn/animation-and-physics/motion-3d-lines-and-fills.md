@@ -10,6 +10,8 @@ Apply motion to the object’s transform. This preserves the local vertex coordi
 
 A triangle crossing the near plane should be clipped in camera space. For each crossing edge, interpolate the intersection at the near depth and keep the portion in front. The demo keeps the whole mesh well beyond the near plane, so all its vertices can be projected directly. [The culling and lighting lesson](/learn/animation-and-physics/motion-culling-and-lighting) adds face orientation and shading.
 
+<!-- learn:experiment motion-wire -->
+
 ## Example · Spin a cube and inspect its wireframe
 
 Click the canvas to toggle fills. The edges connect indexed vertices. The diagonal across each face is visible only in wireframe mode.

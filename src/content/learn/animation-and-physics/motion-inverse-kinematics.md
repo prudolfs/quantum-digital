@@ -8,6 +8,8 @@ To reach with a fixed base and many segments, alternate two passes. In a backwar
 
 For lengths `a` and `b`, a target at distance `d` is reachable when `|a - b| ≤ d ≤ a + b`. Clamp `d` to that interval for unreachable targets. Use the law of cosines on the triangle to find the internal angle at the base. Its cosine is `(a² + d² - b²) / (2 * a * d)`. Add or subtract the result of `acos` from the target direction to select which side the elbow bends. Clamp the cosine against floating-point error and choose a fallback orientation when the target is exactly at the base.
 
+<!-- learn:experiment motion-inverse -->
+
 ## Example · Point a two-link arm
 
 Move the pointer to set the target. Click to switch bend direction. The small white marker shows where the solved arm can actually reach.

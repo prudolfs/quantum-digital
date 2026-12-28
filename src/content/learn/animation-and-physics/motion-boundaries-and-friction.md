@@ -4,9 +4,13 @@ Use `app.screen` for the edges of a fixed scene. For a circle centered at `x` wi
 
 For a bounce, the center stays between `r` and `width - r`. Clamp an overlapping position to the wall and reflect its outward normal velocity. A restitution of `1` preserves the magnitude of that velocity. A value from `0` to `1` reduces it. The tangential component stays the same on a frictionless wall. Small time steps reduce overshoot. For fast bodies, compute the time of impact and use any remaining part of the step after reflecting.
 
+<!-- learn:experiment motion-edges -->
+
 ## Friction and drag
 
 A simple dry-friction model reduces speed by a fixed amount per second while preserving its direction. If `speed > 0`, multiply both components by `Math.max(0, speed - deceleration * dt) / speed`. This stops the object without reversing it. Exponential drag instead multiplies velocity by `Math.exp(-rate * dt)`. It approaches zero smoothly and works well for damping a ship. To reproduce a multiplier of `0.95` per frame at `60` FPS, use `0.95 ** (60 * dt)`.
+
+<!-- learn:experiment motion-drag-race -->
 
 ## Example · Bounce inside the viewport
 

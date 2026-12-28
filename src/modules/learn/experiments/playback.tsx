@@ -4,8 +4,8 @@ import { Pause, Play, RotateCcw, StepForward } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { LabRange } from './lab'
 
-export function usePlayback(duration: number) {
-  const [time, setTime] = useState(0)
+export function usePlayback(duration: number, initial = 0) {
+  const [time, setTime] = useState(initial)
   const [requested, setPlaying] = useState(false)
   const playing = requested && time < duration
   const ref = useRef<HTMLDivElement>(null)
@@ -47,6 +47,10 @@ export function usePlayback(duration: number) {
     ref,
     duration,
     seek,
+    restart() {
+      setTime(0)
+      setPlaying(true)
+    },
     toggle() {
       if (time >= duration) setTime(0)
       setPlaying(!playing)

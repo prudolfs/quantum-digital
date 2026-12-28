@@ -64,6 +64,7 @@ export const animationAndPhysics = {
                 'Create the shared scene helper, then use an interactive dot to trace input through the stage and ticker.',
               difficulty: 'introductory',
               status: 'published',
+              experiments: ['motion-parent'],
               body: pixiSetup,
             },
             {
@@ -75,6 +76,7 @@ export const animationAndPhysics = {
                 'Combine sine and cosine to move around an ellipse, then use the pointer to set the heading.',
               difficulty: 'introductory',
               status: 'published',
+              experiments: ['motion-heading', 'motion-wave'],
               body: trigonometry,
             },
             {
@@ -86,6 +88,7 @@ export const animationAndPhysics = {
                 'Compare shapes described by curves with a texture produced by drawing to a canvas.',
               difficulty: 'introductory',
               status: 'published',
+              experiments: ['motion-paint'],
               body: rendering,
             },
           ],
@@ -114,6 +117,7 @@ export const animationAndPhysics = {
                 'Watch a ball bounce inside the viewport and compare its direction and speed before and after each contact.',
               difficulty: 'introductory',
               status: 'published',
+              experiments: ['motion-edges', 'motion-drag-race'],
               body: boundaries,
             },
             {
@@ -124,6 +128,7 @@ export const animationAndPhysics = {
                 'Drag and throw a ball, then see how the pointer’s last movement sets the ball’s free motion.',
               difficulty: 'introductory',
               status: 'published',
+              experiments: ['motion-throw'],
               body: throwing,
             },
           ],
@@ -149,6 +154,7 @@ export const animationAndPhysics = {
                 'Move the pointer and observe how the eased object and the spring chain respond to a sudden change in target.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['motion-spring'],
               body: springs,
             },
             {
@@ -160,6 +166,7 @@ export const animationAndPhysics = {
                 'Move the pointer circle to see how overlap testing changes which objects are highlighted.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['motion-circles'],
               body: collisions,
             },
             {
@@ -171,6 +178,7 @@ export const animationAndPhysics = {
                 'Drop the ball onto two ramps and follow how the contact changes normal and tangential velocity.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['motion-ramp'],
               body: rotation,
             },
             {
@@ -182,6 +190,7 @@ export const animationAndPhysics = {
                 'Watch a table of balls transfer velocity during contact, then compare what changes when their masses differ.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['motion-billiards'],
               body: billiards,
             },
             {
@@ -193,6 +202,7 @@ export const animationAndPhysics = {
                 'Observe a small gravity system and see how softening keeps the force finite when bodies pass close together.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['motion-orbit'],
               body: particles,
             },
             {
@@ -203,6 +213,7 @@ export const animationAndPhysics = {
                 'Use a phase to drive two legs and see how a change at the hip changes the knee and foot positions.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['motion-forward', 'motion-walk'],
               body: forwardKinematics,
             },
             {
@@ -213,6 +224,7 @@ export const animationAndPhysics = {
                 'Move the target outside the arm’s reach, then compare the bend choices on a reachable target.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['motion-inverse'],
               body: inverseKinematics,
             },
           ],
@@ -238,6 +250,7 @@ export const animationAndPhysics = {
                 'Watch the same projection make nearby points larger as bodies bounce inside a 3D box.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['motion-depth'],
               body: projection,
             },
             {
@@ -249,6 +262,7 @@ export const animationAndPhysics = {
                 'Toggle between fills and wireframe on a spinning cube to see what the connectivity and draw order contribute.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['motion-wire'],
               body: faces,
             },
             {
@@ -260,6 +274,7 @@ export const animationAndPhysics = {
                 'Move the light, then toggle shading so you can separate surface orientation from illumination.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['motion-culling', 'motion-light'],
               body: lighting,
             },
           ],
@@ -276,6 +291,7 @@ export const animationAndPhysics = {
                 'Rotate a scaled grid and follow which coordinates change as the pivot moves.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['motion-matrix'],
               body: matrices,
             },
             {
@@ -287,6 +303,7 @@ export const animationAndPhysics = {
                 'Follow a fixed-step bounce and compare how two radial sampling rules place particles around a point.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['motion-distribution', 'motion-clock'],
               body: fixedStep,
             },
           ],
@@ -312,6 +329,7 @@ export const animationAndPhysics = {
                 'Move a probe across generated silhouettes to see where bounding geometry and the fine overlap test give different results.',
               difficulty: 'advanced',
               status: 'published',
+              experiments: ['motion-silhouette'],
               body: advancedCollisions,
             },
             {
@@ -323,6 +341,7 @@ export const animationAndPhysics = {
                 'Move the pointer and see how multiple forces produce a flock without controlling every agent individually.',
               difficulty: 'advanced',
               status: 'published',
+              experiments: ['motion-steering'],
               body: steering,
             },
             {
@@ -334,6 +353,7 @@ export const animationAndPhysics = {
                 'Pick tiles with the pointer and compare their grid position with their screen position.',
               difficulty: 'advanced',
               status: 'published',
+              experiments: ['motion-tiles'],
               body: isometric,
             },
             {
@@ -345,6 +365,7 @@ export const animationAndPhysics = {
                 'Use the same start and destination to compare a route with fewer steps against one with lower total cost.',
               difficulty: 'advanced',
               status: 'published',
+              experiments: ['motion-search'],
               body: pathfinding,
             },
           ],
@@ -361,6 +382,7 @@ export const animationAndPhysics = {
                 'Try the inputs independently. Track a color region with video and use the audio data to drive a meter.',
               difficulty: 'advanced',
               status: 'published',
+              experiments: ['motion-sound', 'motion-tracker'],
               body: mediaInput,
             },
             {
@@ -372,6 +394,7 @@ export const animationAndPhysics = {
                 'Run the same motion through different stepping rules, then move the anchor of a Verlet rope.',
               difficulty: 'advanced',
               status: 'published',
+              experiments: ['motion-integration', 'motion-rope'],
               body: integration,
             },
           ],
@@ -397,6 +420,7 @@ export const animationAndPhysics = {
                 'Rotate a cube and change the field of view to see how view-space depth affects its projected size.',
               difficulty: 'advanced',
               status: 'published',
+              experiments: ['motion-camera'],
               body: perspective,
             },
             {
@@ -408,6 +432,7 @@ export const animationAndPhysics = {
                 'Move a curve handle and a textured mesh vertex, then compare how each edit changes the result.',
               difficulty: 'advanced',
               status: 'published',
+              experiments: ['motion-curve', 'motion-texture'],
               body: meshes,
             },
             {
@@ -419,6 +444,7 @@ export const animationAndPhysics = {
                 'Move the center of a local twirl and see which pixels the filter changes while the scene stays in place.',
               difficulty: 'advanced',
               status: 'published',
+              experiments: ['motion-kernel', 'motion-twirl'],
               body: filters,
             },
           ],
@@ -435,6 +461,7 @@ export const animationAndPhysics = {
                 'Scrub and replay the same timeline to see how position, scale, and rotation respond to one time value.',
               difficulty: 'advanced',
               status: 'published',
+              experiments: ['motion-tween'],
               body: tweens,
             },
           ],

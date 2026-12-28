@@ -4,11 +4,15 @@ A state holds position and velocity. An acceleration function can depend on posi
 
 Midpoint RK2 samples the derivative at a trial half-step. Classical RK4 uses four samples with weights `1`, `2`, `2`, `1` divided by `6`. Each sample must recompute the force from its trial state and time. Strong forces, collisions, and other abrupt changes may still require smaller steps or explicit collision handling.
 
+<!-- learn:experiment motion-integration -->
+
 ## Verlet points and constraints
 
 Position Verlet keeps each particle’s current and previous position. With a fixed time step, its displacement is approximately `current - previous`. The update is `next = current + displacement + acceleration × dt²`. A rigid stick corrects its endpoints toward a rest distance. Split the correction by inverse mass, with a pinned point assigned zero inverse mass. Iterate the constraints, including boundaries, after integrating. To build a hinge, let two sticks share a point and add an angle constraint only when the joint needs limits. Braced triangles preserve shape better than unbraced rectangles.
 
 This example uses a fixed-step accumulator and limits catch-up after long pauses. Smaller timesteps or more solver iterations help when the rope stretches under load. [PixiJS ticker guide](https://pixijs.com/8.x/guides/components/ticker)
+
+<!-- learn:experiment motion-rope -->
 
 ## Example · Compare integrators and move a Verlet rope
 

@@ -4,11 +4,15 @@ A segment starts at its joint and ends at `start + length * (cos(angle), sin(ang
 
 With PixiJS you can nest containers to inherit parent transforms, or calculate the whole pose from an array of angles and draw its joints and segments. The latter makes foot positions available to the simulation without reading back display transforms. In [inverse kinematics](/learn/animation-and-physics/motion-inverse-kinematics), the desired endpoint is the input and the pose is the result.
 
+<!-- learn:experiment motion-forward -->
+
 ## Make a walk cycle
 
 Offset two legs by half a cycle. The hip angle swings back and forth. Bend the knee most during the swing phase, when that foot is off the ground. Expose cadence, stride amplitude, and knee bend as parameters. Small changes to the timing are often more convincing than large changes to the joint angles.
 
 To move the body across the ground, record the stance foot’s world position at touchdown. Then adjust the root by the difference between that planted point and the foot position computed from the current pose. When the foot releases, allow root velocity and gravity to carry the character forward until the next touchdown. Wrap the root and any planted contact points by the same amount at a screen boundary. For uneven terrain, use IK to adapt the feet to ground height.
+
+<!-- learn:experiment motion-walk -->
 
 ## Example · Two legs driven by phase
 

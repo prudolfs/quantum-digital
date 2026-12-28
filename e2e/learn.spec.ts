@@ -1082,6 +1082,13 @@ test('lesson disclosures follow history and allow closing every section', async 
   )
   const open = menu.locator('.learn-rail-section[open] > summary')
   async function checkCurrent(title: string) {
+    // The URL and active link can update while the destination lab is loading.
+    // Wait for the article itself before issuing the next history navigation.
+    await expect(page.locator('article h1')).toHaveText(
+      page.url().endsWith('/perceptron')
+        ? 'How a perceptron makes a decision'
+        : 'Check whether learning generalizes',
+    )
     await expect(menu.locator('[aria-current="page"]')).toHaveAttribute(
       'href',
       new URL(page.url()).pathname,
@@ -1281,4 +1288,108 @@ test('published catalog experiment coverage', async ({
     `Learn coverage: ${report.length - missing.length}/${report.length} articles, ${total} experiments, ${missing.length} uncovered`,
   )
   expect(new Set(missing)).toEqual(new Set(uncovered))
+})
+
+for (const [path, count] of [
+  ['motion-in-typescript', 7],
+  ['simulation', 8],
+  ['graphics', 7],
+  ['spatial-simulation', 8],
+  ['advanced-graphics', 6],
+] as const) {
+  test(
+    'physics controls change the scene and reset in ' + path,
+    async ({ page, isMobile }) => {
+      test.setTimeout(60_000)
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      if (isMobile) await page.setViewportSize({ width: 320, height: 780 })
+      await page.goto('/learn/animation-and-physics/topics/' + path)
+      const links = await page
+        .locator('.learn-row')
+        .evaluateAll((rows) =>
+          rows.map((row) => (row as HTMLAnchorElement).pathname),
+        )
+      let checked = 0
+      for (const href of links) {
+        await page.goto(href)
+        await expect(page.locator('#experiment')).toBeVisible()
+        await page.evaluate(() => document.fonts.ready)
+        for (const lab of await page.locator('.physics-lab').all()) {
+          const slider = lab.getByRole('slider').first()
+          await expect(slider).toBeEnabled()
+          const scene = lab.locator('.learn-launch')
+          const original = await scene.innerHTML()
+          const measure = () =>
+            lab.evaluate((el) => [
+              el.clientHeight,
+              el.scrollWidth - el.clientWidth,
+            ])
+          const [height, overflow] = await measure()
+          expect(overflow, href).toBe(0)
+          await slider.press('Home')
+          if ((await scene.innerHTML()) === original) await slider.press('End')
+          expect(await scene.innerHTML(), href).not.toBe(original)
+          expect(await measure(), href).toEqual([height, 0])
+          await lab.getByRole('button', { name: 'Reset experiment' }).click()
+          expect(await scene.innerHTML(), href).toBe(original)
+          checked++
+        }
+      }
+      expect(checked).toBe(count)
+    },
+  )
+}
+
+test('A* supports painting walls with keyboard and pointer', async ({
+  page,
+}) => {
+  await page.goto(
+    '/learn/animation-and-physics/advanced-pathfinding#experiment',
+  )
+  const lab = page.locator('#experiment')
+  const grid = lab.getByRole('application')
+  await expect(lab.getByRole('slider').first()).toBeEnabled()
+  const scene = () => grid.innerHTML()
+  const start = await scene()
+  await grid.press('Space')
+  expect(await scene()).not.toBe(start)
+  await lab.getByRole('button', { name: 'Reset experiment' }).click()
+  expect(await scene()).toBe(start)
+  await grid.click({ position: { x: 50, y: 45 } })
+  expect(await scene()).not.toBe(start)
+})
+
+test('client navigation commits both figures together after a delayed module', async ({
+  page,
+}) => {
+  let release!: () => void
+  const gate = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  await page.route('**/integration-*.js', async (route) => {
+    await gate
+    await route.continue()
+  })
+  await page.goto('/learn/animation-and-physics/topics/spatial-simulation')
+  const requested = page.waitForRequest('**/integration-*.js')
+  const link = page.locator(
+    '.learn-row[href$="/advanced-numerical-integration"]',
+  )
+  await link.click({ noWaitAfter: true })
+  await requested
+  try {
+    await expect(page.locator('article.learn-lesson')).toHaveCount(0)
+  } finally {
+    release()
+  }
+  await expect(page.locator('.physics-lab')).toHaveCount(2)
+  const next = page.locator('#experiment-motion-rope + .learn-markdown')
+  const top = () =>
+    next.evaluate((el) => el.getBoundingClientRect().top + scrollY)
+  const before = await top()
+  const time = page
+    .locator('#experiment-motion-rope')
+    .getByRole('slider', { name: 'Time (s)' })
+  await time.press('End')
+  expect(await top()).toBeCloseTo(before, 0)
 })

@@ -38,6 +38,8 @@ Use a `for` loop to update a collection during one frame. Use `app.ticker.add(ca
 
 Make a display object interactive with `eventMode = 'static'`. A pointer event can bubble from its target up through the scene graph. Use `event.target` for the object that was hit and `event.currentTarget` for the listener’s object. The DOM handles keyboard events. Use `event.code` for physical control placement and `event.key` for the character or logical key. Clear held keys on blur and remove listeners when tearing down a scene in a long-lived application.
 
+<!-- learn:experiment motion-parent -->
+
 ## Example · Pointer targets and keyboard movement
 
 Click the canvas to move the dot. Use the arrow keys to move it continuously, or switch tabs and return to check that the keys reset.

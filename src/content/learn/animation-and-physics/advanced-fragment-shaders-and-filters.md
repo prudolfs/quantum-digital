@@ -4,11 +4,15 @@ A fragment shader runs for each fragment of the geometry being drawn. Scalars, v
 
 Pixel operations such as a twirl work by inverse mapping. For every output coordinate, compute where to read the input. Rotate the offset from a center by an angle that falls to zero at a chosen radius. Using local coordinates derived from normalized texture coordinates makes the effect follow its object. Compute distances in pixels or correct for aspect ratio to keep the twirl circular.
 
+<!-- learn:experiment motion-kernel -->
+
 ## Fills, filters, and blend modes
 
 A shader attached to a mesh can generate a procedural fill directly from its UVs. A filter samples a rendered object or container as a texture before compositing it into the scene. The filter input texture can exceed the object’s active region, so account for frame scale and clamp displaced samples to the valid region. For blend modes that need both source and background colors, use a supported PixiJS blend mode or a compositing pass with both textures available. Keep premultiplied alpha consistent with the renderer.
 
 The example uses PixiJS’s default filter vertex shader and provides a WebGL fragment shader. Both stages use high precision for their shared uniforms. To support WebGPU as well, supply a corresponding WGSL program with matching resources. [PixiJS filters guide](https://pixijs.com/8.x/guides/components/filters)
+
+<!-- learn:experiment motion-twirl -->
 
 ## Example · Animate a local twirl
 

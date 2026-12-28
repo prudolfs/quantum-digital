@@ -8,6 +8,8 @@ Parallel tracks can animate position, rotation, scale, and opacity on the same t
 
 An application can attach lifecycle callbacks at the playback boundary. Fire completion on the transition from before the end to at or past it. Cancellation removes the ticker callback or replaces its active command. Start a replacement tween from the current sampled value if the transition should be continuous.
 
+<!-- learn:experiment motion-tween -->
+
 ## Example · Scrub or replay a timeline
 
 Press **Play** to replay the sequence. Drag the slider to pause and inspect any frame. Position, scale, rotation, and opacity follow independent tracks.

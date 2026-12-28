@@ -10,6 +10,8 @@ Add z and its velocity component to the model. Gravity typically still acts only
 
 A 3D distance is `Math.hypot(dx, dy, dz)`. Compare its square with the squared radius sum for spheres. Use the resulting direction as the normal for a 3D collision response. To rotate around y, you can use `x′ = x cos(a) + z sin(a)` and `z′ = -x sin(a) + z cos(a)`, with y unchanged. Perform rotations around the chosen pivot by translating to and from it.
 
+<!-- learn:experiment motion-depth -->
+
 ## Example · Perspective and bouncing in a box
 
 This first software renderer draws camera-facing disks. Their radii shrink with depth. A disk crossing another on screen can pass behind it because drawing order is determined by camera-space z.

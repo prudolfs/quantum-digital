@@ -80,6 +80,12 @@ Link to the first lab with `#experiment`. Later labs use `#experiment-<id>`, suc
 
 Stream, velocity, frame timing and ship thrust each create an independent clock with the shared playback hook. Only advance simulated time while playback is requested, the lab intersects the viewport and the document is visible. Stop the frame loop on cleanup and start with a fresh timestamp on return. The launch uses a 2D canvas trail over the same model as its SVG path. No persistent WebGL resources are allocated.
 
+### Physics scenes
+
+The [physics stage](../../src/modules/learn/experiments/physics/stage.tsx) shares the range, reset and playback controls. A scene declares its question, controls, optional gesture handling and a function that computes the diagram and measurements from those inputs and simulated time. The native SVG stage uses a 560 × 300 coordinate system. Three.js vectors and rotations drive the projected cube, lighting normals and camera ray tests. Small deterministic scenes keep the first frame available in server HTML. Camera and audio labs use synthetic signals without device access.
+
+On client navigation the lesson loader prepares the destination’s experiment modules before committing its content. Direct loads retain server-rendered figures while individual modules hydrate. The coverage test and five physics path tests in [the Learn suite](../../e2e/learn.spec.ts) check the published routes and controls.
+
 ## Animation and physics examples
 
 The 29 animation lessons show complete TypeScript examples for separate Vite practice projects. The [foundation scene helper](../../src/content/learn/animation-and-physics/motion-pixijs-and-typescript.md#shared-pixijs-scene) sets up the canvas, stage, and pointer input. The [advanced setup](../../src/content/learn/animation-and-physics/advanced-collision-detection.md#run-the-examples) adds an explicit renderer choice for the shader lesson. The foundational 3D chapters use Canvas 2D with their own projection and drawing code.

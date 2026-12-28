@@ -10,6 +10,8 @@ For circles, compare `dx * dx + dy * dy` with `(radiusA + radiusB) ** 2`. Strict
 
 Loop with `i < j` to test each pair once. For many objects, a grid or a spatial tree can reject distant pairs before the exact check. Separate **detection** from **response**. Overlap can trigger a color change, a spring force, or an impulse. At high speed, consider swept collision tests or smaller time steps because two objects can cross between samples.
 
+<!-- learn:experiment motion-circles -->
+
 ## Example · Visualize circle collisions
 
 Move the yellow sensor into any circle. This example compares every pair and collects their contact points for display. It leaves motion and collision detection independent.

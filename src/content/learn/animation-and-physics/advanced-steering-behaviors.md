@@ -10,6 +10,8 @@ Project a nearby obstacle’s center onto the vehicle’s forward direction. If 
 
 Flocking combines separation from close neighbors, alignment with their mean velocity, and cohesion toward their mean position. Compute all three from the same frame’s snapshot. The [collision grid](/learn/animation-and-physics/advanced-collision-detection#broad-phase-for-many-objects) can speed up neighbor searches in larger scenes.
 
+<!-- learn:experiment motion-steering -->
+
 ## Example · A flock follows the pointer
 
 Move the pointer to guide the flock. Try increasing the separation weight and watch the group spread out.

@@ -10,6 +10,8 @@ Insert each object’s bounds into every grid cell it covers. Objects in the sam
 
 The grid below treats bounds as half-open intervals. Its collision rule requires shared interior pixels. Fast objects can still tunnel between discrete samples. Substeps or a swept test address that case.
 
+<!-- learn:experiment motion-silhouette -->
+
 ## Example · Match overlapping silhouettes
 
 Move the pointer to move the cyan ring. An object turns orange when its solid pixels overlap the ring. Place a small object in the hole to see the difference between box overlap and a mask hit.

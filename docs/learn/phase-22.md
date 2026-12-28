@@ -22,6 +22,20 @@ The pilot brings coverage to **12 of 97 articles** with **13 experiments**. Anim
 
 Run `pnpm build` and then `pnpm exec playwright test e2e/learn.spec.ts --project=desktop-chromium -g "published catalog experiment coverage"` against the current preview. The check walks the published directory, validates the rendered sections and anchors, prints totals and attaches a per-article JSON report. Remove a URL from [the temporary exceptions](../../e2e/learn-uncovered.json) when its first lab lands. A new gap or stale exception fails the check. See [placing experiments](architecture.md#placing-experiments).
 
+## 22B review
+
+All **29 Animation and physics articles** have a primary experiment. Ten have a second section. The 39 physics labs bring Learn to 49 sections in 39 articles. Six Machine learning and 52 Software engineering articles remain uncovered.
+
+| Path | Articles | Sections | Try it |
+| --- | ---: | ---: | --- |
+| Motion in TypeScript | 7 | 10 | [Flick a ball](/learn/animation-and-physics/motion-dragging-and-throwing#experiment), pause just before release and compare the two sampling windows. |
+| Simulation | 7 | 8 | [Flip the elbow](/learn/animation-and-physics/motion-inverse-kinematics#experiment) and move the target outside the dashed circle. |
+| Graphics | 5 | 7 | [Rotate the light](/learn/animation-and-physics/motion-culling-and-lighting#experiment-motion-light) until the diffuse contribution reaches zero. |
+| Spatial simulation | 6 | 8 | [Compare rope stretch](/learn/animation-and-physics/advanced-numerical-integration#experiment-motion-rope) at the same time with one and sixteen solver passes. |
+| Advanced graphics | 4 | 6 | [Move the mesh vertex](/learn/animation-and-physics/advanced-drawing-paths-and-meshes#experiment-motion-texture) with fixed UV coordinates. |
+
+The checklist records all 29 follow-up decisions. All eight priority follow-ups are interactive. Ten questions have their own section and nine share the original scene. The remaining ten are optional. The wave comparison already appears in Trigonometry. Input handling, pixel sampling, depth bounce and inverse transforms remain exercises in the article text or code. Spring chains, many-body tests, node gardens, spatial grids and flocking would each introduce a new simulation beyond the central question.
+
 ## How to use the checklist
 
 - Each unchecked article needs its first working section. A checked article already has an embedded lab. Retest those labs against the same criteria. Check new rows only after the interaction works in the article.
@@ -35,55 +49,55 @@ Run `pnpm build` and then `pnpm exec playwright test e2e/learn.spec.ts --project
 
 | Article | Primary interaction | Follow-up |
 | --- | --- | --- |
-| [x] [Basic animation concepts](../../src/content/learn/animation-and-physics/motion-basic-animation-concepts.md) | Drop frames during a race and compare distance per tick with distance per second. | Scrub the wave and change frequency while holding amplitude fixed. |
-| [ ] [PixiJS and TypeScript for animation](../../src/content/learn/animation-and-physics/motion-pixijs-and-typescript.md) | Move a parent container and inspect the child’s local and world coordinates. | Switch between pointer and keyboard input and trace what changes on the next tick. |
-| [ ] [Trigonometry for animation](../../src/content/learn/animation-and-physics/motion-trigonometry.md) | Drag a target around the origin and watch the heading cross quadrants. | Stretch the orbit into an ellipse and compare the two component waves. |
-| [ ] [Rendering techniques](../../src/content/learn/animation-and-physics/motion-rendering-techniques.md) | Drag curve handles and gradient stops to match a target stroke. | Zoom into the generated bitmap and sample individual color channels. |
-| [x] [Velocity and acceleration](../../src/content/learn/animation-and-physics/position-velocity-and-time.md) | Save a launch, change one velocity component and replay the paths together. | [x] **Rotate a ship and pulse thrust. Compare heading, velocity and acceleration arrows.** |
-| [ ] [Boundaries and friction](../../src/content/learn/animation-and-physics/motion-boundaries-and-friction.md) | Switch between bounce, wrap and clamp during the same launch. | Race friction against proportional drag and measure stopping distance. |
-| [ ] [Dragging and throwing](../../src/content/learn/animation-and-physics/motion-dragging-and-throwing.md) | Fling a ball from an off-center grip and watch the release vector. | Replay the same pointer samples with two velocity estimation windows. |
+| [x] [Basic animation concepts](../../src/content/learn/animation-and-physics/motion-basic-animation-concepts.md) | Drop frames during a race and compare distance per tick with distance per second. | Deferred · Scrub the wave and change frequency while holding amplitude fixed. |
+| [x] [PixiJS and TypeScript for animation](../../src/content/learn/animation-and-physics/motion-pixijs-and-typescript.md) | Move a parent container and inspect the child’s local and world coordinates. | Deferred · Switch between pointer and keyboard input and trace what changes on the next tick. |
+| [x] [Trigonometry for animation](../../src/content/learn/animation-and-physics/motion-trigonometry.md) | Drag a target around the origin and watch the heading cross quadrants. | Second lab · Stretch the orbit into an ellipse and compare the two component waves. |
+| [x] [Rendering techniques](../../src/content/learn/animation-and-physics/motion-rendering-techniques.md) | Drag curve handles and gradient stops to match a target stroke. | Deferred · Zoom into the generated bitmap and sample individual color channels. |
+| [x] [Velocity and acceleration](../../src/content/learn/animation-and-physics/position-velocity-and-time.md) | Save a launch, change one velocity component and replay the paths together. | Second lab · **Rotate a ship and pulse thrust. Compare heading, velocity and acceleration arrows.** |
+| [x] [Boundaries and friction](../../src/content/learn/animation-and-physics/motion-boundaries-and-friction.md) | Switch between bounce, wrap and clamp during the same launch. | Second lab · Race friction against proportional drag and measure stopping distance. |
+| [x] [Dragging and throwing](../../src/content/learn/animation-and-physics/motion-dragging-and-throwing.md) | Fling a ball from an off-center grip and watch the release vector. | Same lab · Replay the same pointer samples with two velocity estimation windows. |
 
 ### Simulation
 
 | Article | Primary interaction | Follow-up |
 | --- | --- | --- |
-| [ ] [Easing and springing](../../src/content/learn/animation-and-physics/motion-easing-and-springing.md) | Drag a target and compare easing with a damped spring’s overshoot. | Pull one end of a spring chain and trace the delay to the last link. |
-| [ ] [Collision detection](../../src/content/learn/animation-and-physics/motion-collision-detection.md) | Move circles until their boxes overlap but the circles still miss. | Add bodies and inspect which pairs pass the distance test. |
-| [ ] [Coordinate rotation and angled bounces](../../src/content/learn/animation-and-physics/motion-coordinate-rotation.md) | Rotate a ramp under a point and compare world and local coordinates. | Drop a ball near the finite ramp’s edge and step through contact. |
-| [ ] [Billiard ball physics](../../src/content/learn/animation-and-physics/motion-billiard-ball-physics.md) | Aim a glancing hit and split the velocities into normal and tangent components. | **Change mass and restitution and compare momentum and energy before and after impact.** |
-| [ ] [Particle attraction and gravity](../../src/content/learn/animation-and-physics/motion-particle-attraction.md) | Adjust initial speed and compare an orbit with an escaping trajectory. | Change the connection radius in a node garden and inspect the active pairs. |
-| [ ] [Forward kinematics and walk cycles](../../src/content/learn/animation-and-physics/motion-forward-kinematics.md) | Rotate either joint and trace the endpoint of a linked arm. | Offset the phases of two legs and compare foot trails through one stride. |
-| [ ] [Inverse kinematics](../../src/content/learn/animation-and-physics/motion-inverse-kinematics.md) | Drag a target across the reach boundary and inspect the remaining error. | **Flip elbow direction and compare two solutions for one target.** |
+| [x] [Easing and springing](../../src/content/learn/animation-and-physics/motion-easing-and-springing.md) | Drag a target and compare easing with a damped spring’s overshoot. | Deferred · Pull one end of a spring chain and trace the delay to the last link. |
+| [x] [Collision detection](../../src/content/learn/animation-and-physics/motion-collision-detection.md) | Move circles until their boxes overlap but the circles still miss. | Deferred · Add bodies and inspect which pairs pass the distance test. |
+| [x] [Coordinate rotation and angled bounces](../../src/content/learn/animation-and-physics/motion-coordinate-rotation.md) | Rotate a ramp under a point and compare world and local coordinates. | Same lab · Drop a ball near the finite ramp’s edge and step through contact. |
+| [x] [Billiard ball physics](../../src/content/learn/animation-and-physics/motion-billiard-ball-physics.md) | Aim a glancing hit and split the velocities into normal and tangent components. | Same lab · **Change mass and restitution and compare momentum and energy before and after impact.** |
+| [x] [Particle attraction and gravity](../../src/content/learn/animation-and-physics/motion-particle-attraction.md) | Adjust initial speed and compare an orbit with an escaping trajectory. | Deferred · Change the connection radius in a node garden and inspect the active pairs. |
+| [x] [Forward kinematics and walk cycles](../../src/content/learn/animation-and-physics/motion-forward-kinematics.md) | Rotate either joint and trace the endpoint of a linked arm. | Second lab · Offset the phases of two legs and compare foot trails through one stride. |
+| [x] [Inverse kinematics](../../src/content/learn/animation-and-physics/motion-inverse-kinematics.md) | Drag a target across the reach boundary and inspect the remaining error. | Same lab · **Flip elbow direction and compare two solutions for one target.** |
 
 ### Graphics
 
 | Article | Primary interaction | Follow-up |
 | --- | --- | --- |
-| [ ] [3D basics](../../src/content/learn/animation-and-physics/motion-3d-basics.md) | Slide a sphere in depth and measure its projected radius. | Step a ball through a depth bounce with linked top and front views. |
-| [ ] [3D lines and fills](../../src/content/learn/animation-and-physics/motion-3d-lines-and-fills.md) | Rotate a cube and select an edge to highlight its two vertices. | Scrub through a turn with fixed and depth-sorted face order. |
-| [ ] [Backface culling and 3D lighting](../../src/content/learn/animation-and-physics/motion-culling-and-lighting.md) | Reverse a face’s winding and watch its normal and visibility change. | **Move a light around the frozen cube and compare dot products with brightness.** |
-| [ ] [Matrix math](../../src/content/learn/animation-and-physics/motion-matrix-math.md) | Reorder rotation and scale on a grid with a draggable pivot. | Pick a transformed point and invert the matrix to recover its starting coordinates. |
-| [ ] [Tips and tricks](../../src/content/learn/animation-and-physics/motion-tips-and-tricks.md) | Compare seeded random distributions by adding samples to a histogram. | Inject a slow frame and step through the fixed-step accumulator. |
+| [x] [3D basics](../../src/content/learn/animation-and-physics/motion-3d-basics.md) | Slide a sphere in depth and measure its projected radius. | Deferred · Step a ball through a depth bounce with linked top and front views. |
+| [x] [3D lines and fills](../../src/content/learn/animation-and-physics/motion-3d-lines-and-fills.md) | Rotate a cube and select an edge to highlight its two vertices. | Same lab · Scrub through a turn with fixed and depth-sorted face order. |
+| [x] [Backface culling and 3D lighting](../../src/content/learn/animation-and-physics/motion-culling-and-lighting.md) | Reverse a face’s winding and watch its normal and visibility change. | Second lab · **Move a light around the frozen cube and compare dot products with brightness.** |
+| [x] [Matrix math](../../src/content/learn/animation-and-physics/motion-matrix-math.md) | Reorder rotation and scale on a grid with a draggable pivot. | Deferred · Pick a transformed point and invert the matrix to recover its starting coordinates. |
+| [x] [Tips and tricks](../../src/content/learn/animation-and-physics/motion-tips-and-tricks.md) | Compare seeded random distributions by adding samples to a histogram. | Second lab · Inject a slow frame and step through the fixed-step accumulator. |
 
 ### Spatial simulation
 
 | Article | Primary interaction | Follow-up |
 | --- | --- | --- |
-| [ ] [Advanced collision detection](../../src/content/learn/animation-and-physics/advanced-collision-detection.md) | Drag irregular silhouettes through a false positive in the bounding boxes. | Resize spatial grid cells and compare candidate pairs with exact hits. |
-| [ ] [Steering behaviors](../../src/content/learn/animation-and-physics/advanced-steering-behaviors.md) | Move a goal and vary the steering limit to trace the turning radius. | Balance separation and alignment in a small flock moving around an obstacle. |
-| [ ] [Isometric projection](../../src/content/learn/animation-and-physics/advanced-isometric-projection.md) | Pick a projected tile and inspect the inverse map coordinates. | Stack blocks and walk behind them to test depth order. |
-| [ ] [Pathfinding](../../src/content/learn/animation-and-physics/advanced-pathfinding.md) | Paint walls and terrain costs, then step through the A* frontier. | **Toggle diagonal corner cutting and compare route validity and cost.** |
-| [ ] [Camera and microphone input](../../src/content/learn/animation-and-physics/advanced-camera-and-microphone.md) | Scrub a generated waveform and tune the meter’s decay. | Pick a color in synthetic video and vary tolerance to track its centroid. |
-| [ ] [Numerical integration](../../src/content/learn/animation-and-physics/advanced-numerical-integration.md) | Race integrators for the same simulated time and compare drift as the step grows. | **Pin and drag a Verlet rope and measure stretch after each constraint pass.** |
+| [x] [Advanced collision detection](../../src/content/learn/animation-and-physics/advanced-collision-detection.md) | Drag irregular silhouettes through a false positive in the bounding boxes. | Deferred · Resize spatial grid cells and compare candidate pairs with exact hits. |
+| [x] [Steering behaviors](../../src/content/learn/animation-and-physics/advanced-steering-behaviors.md) | Move a goal and vary the steering limit to trace the turning radius. | Deferred · Balance separation and alignment in a small flock moving around an obstacle. |
+| [x] [Isometric projection](../../src/content/learn/animation-and-physics/advanced-isometric-projection.md) | Pick a projected tile and inspect the inverse map coordinates. | Same lab · Stack blocks and walk behind them to test depth order. |
+| [x] [Pathfinding](../../src/content/learn/animation-and-physics/advanced-pathfinding.md) | Paint walls and terrain costs, then step through the A* frontier. | Same lab · **Toggle diagonal corner cutting and compare route validity and cost.** |
+| [x] [Camera and microphone input](../../src/content/learn/animation-and-physics/advanced-camera-and-microphone.md) | Scrub a generated waveform and tune the meter’s decay. | Second lab · Pick a color in synthetic video and vary tolerance to track its centroid. |
+| [x] [Numerical integration](../../src/content/learn/animation-and-physics/advanced-numerical-integration.md) | Race integrators for the same simulated time and compare drift as the step grows. | Second lab · **Pin and drag a Verlet rope and measure stretch after each constraint pass.** |
 
 ### Advanced graphics
 
 | Article | Primary interaction | Follow-up |
 | --- | --- | --- |
-| [ ] [3D transforms and perspective](../../src/content/learn/animation-and-physics/advanced-3d-transforms-and-perspective.md) | Orbit a cube and adjust focal length to compare projected edges. | Pick a face where two overlap and inspect the depth comparison. |
-| [ ] [Drawing paths and textured meshes](../../src/content/learn/animation-and-physics/advanced-drawing-paths-and-meshes.md) | Drag path control points while inspecting the corresponding commands. | **Move a textured triangle’s vertices and inspect interpolated UV coordinates.** |
-| [ ] [Fragment shaders and filters](../../src/content/learn/animation-and-physics/advanced-fragment-shaders-and-filters.md) | Edit a small convolution kernel and inspect the neighboring pixel contributions. | **Move a twirl center and vary its radius on a generated texture.** |
-| [ ] [Tweens and timelines](../../src/content/learn/animation-and-physics/advanced-tweens-and-timelines.md) | Scrub two easing curves and compare position and instantaneous speed. | Drag track starts to overlap a sequence and replay it in reverse. |
+| [x] [3D transforms and perspective](../../src/content/learn/animation-and-physics/advanced-3d-transforms-and-perspective.md) | Orbit a cube and adjust focal length to compare projected edges. | Same lab · Pick a face where two overlap and inspect the depth comparison. |
+| [x] [Drawing paths and textured meshes](../../src/content/learn/animation-and-physics/advanced-drawing-paths-and-meshes.md) | Drag path control points while inspecting the corresponding commands. | Second lab · **Move a textured triangle’s vertices and inspect interpolated UV coordinates.** |
+| [x] [Fragment shaders and filters](../../src/content/learn/animation-and-physics/advanced-fragment-shaders-and-filters.md) | Edit a small convolution kernel and inspect the neighboring pixel contributions. | Second lab · **Move a twirl center and vary its radius on a generated texture.** |
+| [x] [Tweens and timelines](../../src/content/learn/animation-and-physics/advanced-tweens-and-timelines.md) | Scrub two easing curves and compare position and instantaneous speed. | Same lab · Drag track starts to overlap a sequence and replay it in reverse. |
 
 ## Machine learning
 

@@ -10,6 +10,8 @@ A spring uses the gap as acceleration and keeps velocity across updates. For a u
 
 For a chain, give each node a target such as its predecessor’s position with an offset. For genuine two-way springs, compute every link’s force using `(distance - restLength)` along the link, then apply equal and opposite forces before integrating any node. Multiple anchors can contribute to one node by summing their forces. A spring with a target offset keeps a preferred displacement. A spring with a rest length keeps a preferred distance in any direction.
 
+<!-- learn:experiment motion-spring -->
+
 ## Example · Easing and a spring chain
 
 Move the pointer. The yellow dot eases toward it and the blue chain follows with inertia.

@@ -4,11 +4,15 @@ Start a subpath with `moveTo`, then build it with lines, quadratic curves, or cu
 
 For compound paths, even-odd filling counts boundary crossings, while nonzero winding adds directional crossings. For an explicit enclosed hole in PixiJS, fill the outer shape, then add a hole with `.cut()`. Keep a hole fully inside its parent shape. [PixiJS graphics guide](https://pixijs.com/8.x/guides/components/scene-objects/graphics)
 
+<!-- learn:experiment motion-curve -->
+
 ## Map textures onto triangles
 
 A mesh has vertex positions, UV coordinates in texture space, and indices that select vertices for each triangle. Two triangles cover a quad. A grid of such triangles can bend a texture into a ribbon. A cylinder can use rings of vertices joined with triangles. A globe uses latitude rings and longitude segments. Duplicate vertices where the texture wraps so the two sides can use independent U coordinates.
 
 Projection changes both position and texture interpolation. A quad drawn from projected coordinates with ordinary 2D UV interpolation can show a seam at its diagonal. For a perspective plane, use `PerspectiveMesh`. For general projected 3D surfaces, carry reciprocal depth and interpolate `u/z`, `v/z`, and `1/z`, then divide the first two by the third in a shader. [PixiJS mesh guide](https://pixijs.com/8.x/guides/components/scene-objects/mesh)
+
+<!-- learn:experiment motion-texture -->
 
 ## Example · Edit a curve and a mesh
 
