@@ -1,9 +1,6 @@
+import { backendServices } from './backend-services'
 import { frontendAndMobile } from './frontend-and-mobile'
 import architecture from './architecture-and-code-structure.md?lesson'
-import nodeFoundations from './node-event-loop.md?lesson'
-import streamFlow from './node-streams-and-backpressure.md?lesson'
-import nodeAndBun from './node-and-bun-service-boundaries.md?lesson'
-import fastapi from './fastapi-service-boundaries.md?lesson'
 import rust from './rust-migration.md?lesson'
 import aiWorkflows from './ai-workflows.md?lesson'
 import aiEvaluation from './ai-evaluation.md?lesson'
@@ -34,76 +31,7 @@ export const softwareEngineering = {
       ],
     },
     frontendAndMobile,
-    {
-      slug: 'backend-services',
-      title: 'Backend services',
-      summary:
-        'Design services around request handling, validation and repeatable operations.',
-      paths: [
-        {
-          slug: 'node-and-bun',
-          title: 'Node.js and Bun',
-          summary:
-            'Follow how Node.js schedules requests, then design a service that can safely retry an import.',
-          lessons: [
-            {
-              slug: 'node-event-loop',
-              title: 'How the Node.js event loop handles two requests',
-              summary:
-                'Compare waiting for I/O with occupying the JavaScript thread.',
-              introduction:
-                'Follow a slow lesson import and a quick request that arrives while the import is in progress.',
-              difficulty: 'introductory',
-              status: 'published',
-              experiment: 'node-event-loop',
-              body: nodeFoundations,
-            },
-            {
-              slug: 'node-streams-and-backpressure',
-              title: 'Node.js streams and backpressure',
-              summary:
-                'See what a slow destination queues when the producer keeps sending.',
-              introduction:
-                'Follow the same batch of lesson records through two streams and see what changes when the producer waits for the destination.',
-              difficulty: 'introductory',
-              status: 'published',
-              experiment: 'stream-backpressure',
-              body: streamFlow,
-            },
-            {
-              slug: 'node-and-bun-service-boundaries',
-              title: 'Service boundaries in Node.js and Bun',
-              summary:
-                'Make a lesson import safe to retry after a lost response.',
-              introduction:
-                'Follow one import through the HTTP handler, the use case, and the storage adapter.',
-              difficulty: 'intermediate',
-              status: 'published',
-              experiment: 'import-retry',
-              body: nodeAndBun,
-            },
-          ],
-        },
-        {
-          slug: 'python-and-fastapi',
-          title: 'Python and FastAPI',
-          summary:
-            'Give request validation and service rules their own boundaries.',
-          lessons: [
-            {
-              slug: 'fastapi-service-boundaries',
-              title: 'Service boundaries in Python and FastAPI',
-              summary: 'Separate request validation from the import rules.',
-              introduction:
-                'Apply the same import boundary in Python, with a small FastAPI endpoint that plans an import.',
-              difficulty: 'intermediate',
-              status: 'published',
-              body: fastapi,
-            },
-          ],
-        },
-      ],
-    },
+    backendServices,
     {
       slug: 'migration-and-interoperability',
       title: 'Migration and interoperability',

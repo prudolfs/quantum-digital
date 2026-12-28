@@ -1,7 +1,6 @@
 import { lazy, Suspense, type ComponentType } from 'react'
 import { ClientOnly, lazyRouteComponent } from '@tanstack/react-router'
 import CatalogBoundaryLab from './catalog-boundary-lab'
-import ImportRetryLab from './import-retry-lab'
 import RetrievalEvaluationLab from './retrieval-evaluation-lab'
 import type { learnExperimentIds } from './ids'
 import { PerceptronFigure, sampleScore } from './perceptron-figure'
@@ -38,8 +37,6 @@ const experiments = {
   'gradient-steps': lazyRouteComponent(() => import('./gradient-lab')),
   'backward-pass': lazyRouteComponent(() => import('./backprop-lab')),
   'training-run': lazyRouteComponent(() => import('./generalization-lab')),
-  'node-event-loop': lazyRouteComponent(() => import('./node-event-loop-lab')),
-  'stream-backpressure': lazyRouteComponent(() => import('./backpressure-lab')),
   'network-capstone': lazyRouteComponent(
     () => import('./network-capstone-lab'),
   ),
@@ -47,7 +44,6 @@ const experiments = {
     () => import('./frame-rate-motion-lab'),
   ),
   'catalog-boundary': CatalogBoundaryLab,
-  'import-retry': ImportRetryLab,
   'retrieval-evaluation': RetrievalEvaluationLab,
 } satisfies Record<(typeof learnExperimentIds)[number], ComponentType>
 

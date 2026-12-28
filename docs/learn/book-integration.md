@@ -6,12 +6,7 @@ Each row maps a complete chapter, including all of its sections and examples, to
 
 ## Existing lesson URLs
 
-Use a mapped old slug as the canonical route for its replacement when the table includes it. For the routes below, point readers to the indicated canonical replacement after the destination is available. The Architecture and code structure and Rust migration lessons will be retired when the software engineering rollout is complete.
-
-| Subject              | Old lesson slug                                     | Replacement slug                |
-| -------------------- | --------------------------------------------------- | ------------------------------- |
-| Software engineering | `node-event-loop`                                   | `node-streams-and-backpressure` |
-| Software engineering | `architecture-and-code-structure`, `rust-migration` | Retire                          |
+Use the lesson slugs below when updating the catalog and internal links. Retired development URLs return 404. The Architecture and code structure and Rust migration lessons will be retired when the software engineering rollout is complete.
 
 As each Software engineering or Animation and physics path is replaced, update the subject catalog, internal links and lab registrations together. Keep all existing Machine learning lesson URLs and labs. The first two React chapters are the Phase 12 preview samples.
 
@@ -95,7 +90,7 @@ Read React chapters 1–2 before working through native state. Cross-link React 
 
 ## `node`
 
-**Placement** Software engineering / Backend services / Node.js and Bun
+**Placement** Software engineering / Backend services / Node.js and Hono
 
 Start with JavaScript and TypeScript. Read the runtime chapters before workers and real-time transport. Link to the corresponding Python service lessons for cancellation, transactions, and streaming.
 
@@ -108,11 +103,11 @@ Start with JavaScript and TypeScript. Read the runtime chapters before workers a
 
 ### HTTP and data
 
-| Chapter                                     | Lesson slug                       |
-| ------------------------------------------- | --------------------------------- |
-| 3. Build an HTTP API with Hono              | `node-and-bun-service-boundaries` |
-| 4. Validation, authentication, and security | `node-service-security`           |
-| 5. Databases and caching                    | `node-databases-and-caching`      |
+| Chapter                                     | Lesson slug                  |
+| ------------------------------------------- | ---------------------------- |
+| 3. Build an HTTP API with Hono              | `node-hono-api`              |
+| 4. Validation, authentication, and security | `node-service-security`      |
+| 5. Databases and caching                    | `node-databases-and-caching` |
 
 ### Concurrency and real-time services
 

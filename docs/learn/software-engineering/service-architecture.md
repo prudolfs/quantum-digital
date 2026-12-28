@@ -1,4 +1,4 @@
-# Service architecture with Node.js, Bun and FastAPI
+# Service architecture with Node.js and FastAPI
 
 **Learning objective** — Keep request handling, application rules and external dependencies distinct enough to test the same use case under ordinary and partial failures.
 
@@ -6,7 +6,7 @@
 
 Imagine a future bulk lesson importer. Its HTTP handler parses input, calls the import operation and translates the result to a response. The import operation checks that lesson identifiers are valid for their subject, detects duplicates and coordinates the write. Storage and job-queue details belong behind the operations the importer uses. A command-line importer can then call the same use case.
 
-Node.js and Bun examples can use the same TypeScript business rules. Keep runtime-specific file, stream and process APIs close to the code that uses them. In a Python/FastAPI example, a Pydantic request model can parse the input at the HTTP boundary, a service function can own the import, and application lifespan can own resources such as a connection pool. Use request-scoped dependencies where a resource's lifetime is tied to one request.
+In Node.js, keep runtime-specific file, stream and process APIs close to the code that uses them. In a Python/FastAPI example, a Pydantic request model can parse the input at the HTTP boundary, a service function can own the import, and application lifespan can own resources such as a connection pool. Use request-scoped dependencies where a resource's lifetime is tied to one request.
 
 ## Model failures at the operation boundary
 

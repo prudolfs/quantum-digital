@@ -1,10 +1,10 @@
 export const retrievalLessons = {
   architecture: 'Architecture and code structure',
   activation: 'What an activation changes',
-  fastapi: 'Service boundaries in Python and FastAPI',
+  fastapi: 'Build and validate a FastAPI API',
   forward: 'Follow a prediction through a network',
   native: 'Queries, persistence, and offline behavior',
-  node: 'Service boundaries in Node.js and Bun',
+  node: 'Reliability, diagnostics, and performance',
 } as const
 
 type Lesson = keyof typeof retrievalLessons

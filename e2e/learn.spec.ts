@@ -27,24 +27,16 @@ test('the module-boundary lesson introduces the change before the lab', async ({
   )
 })
 
-test('the retry lab can replay a lost response using the saved receipt', async ({
-  page,
-}) => {
-  await page.goto(`${software}/node-and-bun-service-boundaries`)
-  const policy = page.getByRole('combobox', { name: 'Retry policy' })
-  const status = page.locator('.learn-experiment').getByRole('status')
-
-  await page.getByRole('button', { name: 'Send import' }).click()
-  await expect(status).toContainText('client never got the response')
-  await page.getByRole('button', { name: 'Retry import' }).click()
-  await expect(status).toContainText('Rows stored: 4')
-  await page.getByRole('button', { name: 'Reset import' }).click()
-
-  await policy.click()
-  await page.getByRole('option', { name: 'Return the saved receipt' }).click()
-  await page.getByRole('button', { name: 'Send import' }).click()
-  await page.getByRole('button', { name: 'Retry import' }).click()
-  await expect(status).toContainText('Rows stored: 2')
+test('retired backend lesson and path URLs return 404', async ({ request }) => {
+  const retired = [
+    '/node-event-loop',
+    '/node-and-bun-service-boundaries',
+    '/topics/backend-services/node-and-bun',
+  ]
+  for (const path of retired) {
+    const response = await request.get(software + path, { maxRedirects: 0 })
+    expect(response.status()).toBe(404)
+  }
 })
 
 test('retrieval controls update the candidates and handle an empty fixture', async ({
@@ -121,9 +113,9 @@ test('lesson explanations remain readable without JavaScript', async ({
     await expect(
       page.getByRole('heading', { name: 'Render, commit, and match identity' }),
     ).toBeVisible()
-    await page.goto(`${software}/node-event-loop`)
+    await page.goto(`${software}/fastapi-service-boundaries`)
     await expect(
-      page.getByRole('heading', { name: 'Follow the JavaScript thread' }),
+      page.getByRole('heading', { name: 'ASGI, routes, and models' }),
     ).toBeVisible()
     await page.goto(`${software}/react-native-virtualized-list-state`)
     await expect(
@@ -132,7 +124,7 @@ test('lesson explanations remain readable without JavaScript', async ({
     await page.goto(`${software}/node-streams-and-backpressure`)
     await expect(
       page.getByRole('heading', {
-        name: 'Follow the signal back to the reader',
+        name: 'Buffers and backpressure',
       }),
     ).toBeVisible()
     await page.goto('/learn/animation-and-physics/position-velocity-and-time')
@@ -366,48 +358,27 @@ test('the book-based React lessons show their examples and link in chapter order
   ).toHaveAttribute('href', `${software}/react-components-and-state`)
 })
 
-test('the Node.js trace distinguishes I/O wait from event-loop blocking', async ({
+test('the Node.js and Hono path links the stream and HTTP lessons', async ({
   page,
 }) => {
-  await page.goto(`${software}/topics/backend-services/node-and-bun`)
+  await page.goto(`${software}/topics/backend-services/node-and-hono`)
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Node.js and Hono' }),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: 'Runtime fundamentals' }),
+  ).toBeVisible()
   await page
-    .getByRole('link', {
-      name: /^How the Node.js event loop handles two requests/,
-    })
-    .click()
-  const lab = page.getByRole('region', { name: 'Lesson experiment' })
-  const step = lab.getByRole('button', { name: 'Step forward' })
-  await expect(step).toBeEnabled()
-  await step.press('Enter')
-  await expect(
-    lab.getByText('Can respond at 100 ms. Waited 0 ms.'),
-  ).toBeVisible()
-  await expect(lab.getByText('Queued since 100 ms.')).toBeVisible()
-  await step.press('Enter')
-  await expect(
-    lab.getByText('Can respond at 300 ms. Waited 200 ms.'),
-  ).toBeVisible()
-
-  await lab.getByRole('combobox', { name: 'Request B arrives at' }).click()
-  await page.getByRole('option', { name: '250 ms' }).click()
-  await lab.getByRole('button', { name: 'Play timeline' }).click()
-  await expect(
-    lab.getByRole('button', { name: 'Pause timeline' }),
-  ).toBeVisible()
-  await expect(
-    lab.getByText('Can respond at 250 ms. Waited 0 ms.'),
-  ).toBeVisible()
-  await expect(
-    lab.getByText('Can respond at 300 ms. Waited 50 ms.'),
-  ).toBeVisible()
-  await lab.getByRole('button', { name: 'Reset timeline' }).click()
-  await expect(lab.getByRole('status')).toContainText('A starts in both runs')
-
-  await page
-    .getByRole('navigation', { name: 'Lesson navigation' })
-    .getByRole('link', { name: 'Node.js streams and backpressure' })
+    .getByRole('link', { name: /^Async work, files, and streams/ })
     .click()
   await expect(page).toHaveURL(`${software}/node-streams-and-backpressure`)
+  await expect(page.locator('article pre').first()).toContainText('createGzip')
+  await page
+    .getByRole('navigation', { name: 'Lesson navigation' })
+    .getByRole('link', { name: 'Build an HTTP API with Hono' })
+    .click()
+  await expect(page).toHaveURL(`${software}/node-hono-api`)
+  await expect(page.locator('article pre').first()).toContainText('zValidator')
 })
 
 test('the React Native book links its examples to the React foundations', async ({
@@ -439,40 +410,34 @@ test('the React Native book links its examples to the React foundations', async 
   )
 })
 
-test('the streams lab shows queue growth and resumes production after drain', async ({
+test('the Python book links request validation and shared backend concepts', async ({
   page,
 }) => {
-  await page.goto(`${software}/node-streams-and-backpressure`)
-  const lab = page.getByRole('region', { name: 'Lesson experiment' })
-  const step = lab.getByRole('button', { name: 'Step forward' })
-  const status = lab.getByRole('status')
-  await expect(step).toBeEnabled()
-  await step.press('Enter')
-  await expect(status).toContainText('4 queued without backpressure. 4 queued')
-  await step.press('Enter')
-  await expect(status).toContainText('7 queued without backpressure. 3 queued')
-  await expect(lab.getByText('Waiting for drain')).toBeVisible()
-  for (let tick = 3; tick <= 5; tick++) await step.press('Enter')
+  await page.goto(`${software}/topics/backend-services/python-and-fastapi`)
   await expect(
-    lab.getByText('Drain signaled. The producer sent the next records.'),
+    page.getByRole('heading', { name: 'FastAPI and data' }),
   ).toBeVisible()
-
-  await lab.getByRole('combobox', { name: 'Destination speed' }).click()
-  await page.getByRole('option', { name: '3 records per tick' }).click()
-  await expect(status).toContainText('Tick 0')
-  await lab.getByRole('button', { name: 'Play queues' }).click()
-  await expect(status).toContainText(
-    'The queues peaked at 6 without backpressure and 4 with it.',
-    { timeout: 10_000 },
-  )
-  await lab.getByRole('button', { name: 'Reset queues' }).click()
-  await expect(status).toContainText('Tick 0')
-
+  await page
+    .getByRole('link', { name: /^Build and validate a FastAPI API/ })
+    .click()
+  await expect(page).toHaveURL(`${software}/fastapi-service-boundaries`)
+  await expect(page.locator('article pre').first()).toContainText('APIRouter')
   await page
     .getByRole('navigation', { name: 'Lesson navigation' })
-    .getByRole('link', { name: 'Service boundaries in Node.js and Bun' })
+    .getByRole('link', { name: 'Dependencies, middleware, and lifespan' })
     .click()
-  await expect(page).toHaveURL(`${software}/node-and-bun-service-boundaries`)
+  await expect(page).toHaveURL(`${software}/python-dependencies-and-lifespan`)
+  await page.goto(`${software}/python-database-and-caching`)
+  await page
+    .getByRole('link', { name: 'Databases and caching', exact: true })
+    .click()
+  await expect(page).toHaveURL(`${software}/node-databases-and-caching`)
+
+  await page.setViewportSize({ width: 320, height: 680 })
+  await page.goto(`${software}/python-streaming-and-realtime`)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  )
 })
 
 test('the neural-network path ends with a complete training and test experiment', async ({

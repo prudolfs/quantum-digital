@@ -27,7 +27,7 @@ See the [Learn information architecture](learn/information-architecture.md) for 
 - **React.** Start with why React exists and how components describe UI from state. Cover data flow, state ownership, identity and keys, and when effects synchronize with something outside React. Introduce `useMemo` and `useCallback` when a measured performance case calls for them.
 - **React Native.** Carry the React model onto devices. Use a virtualized list to examine which state survives when rows unmount, then explore native boundaries and platform behavior where they affect an engineering decision.
 - **Node.js.** Start with how the event loop handles I/O and how CPU-heavy JavaScript delays other work. Follow with streams and backpressure. Use HTTP handlers as a setting for the examples and keep framework setup brief.
-- **Applied engineering.** Keep the existing lessons on architecture, feature and service boundaries, retries, validation, Rust migration, and AI workflows and evaluation. Use them as follow-ups to the relevant foundations. Bun, Python, FastAPI, LangChain and LangGraph can illustrate decisions in those lessons. Give a tool a dedicated lesson when there is a reusable concept to teach.
+- **Applied engineering.** Keep the existing lessons on architecture, feature and service boundaries, retries, validation, Rust migration, and AI workflows and evaluation. Use them as follow-ups to the relevant foundations. Node.js, Python, FastAPI, LangChain and LangGraph can illustrate decisions in those lessons. Give a tool a dedicated lesson when there is a reusable concept to teach.
 
 See the [software engineering path](learn/software-engineering/README.md) for the existing lesson map and planned foundations.
 
@@ -199,9 +199,11 @@ Pause for review of the React and React Native paths before starting Phase 14.
 
 ### Phase 14 — Expand Backend services
 
-- [ ] **Node.js and Bun (`node`).** Replace the event-loop and backpressure lesson bodies with the corresponding runtime chapters. Add runtime modules and configuration, HTTP handlers in Hono, validation and authentication, databases and caching, workers and subprocesses, SSE and WebSockets, and production diagnostics, testing, shutdown and deployment.
-- [ ] **Python and FastAPI (`python`).** Start with the Python environment and async concurrency, then build through FastAPI request validation, dependency lifetimes and middleware, transactions and caching, authentication, and streaming. Finish with dependency testing, reliability, diagnostics and deployment.
-- [ ] Cross-link the runtime paths at cancellation, backpressure, transactions and retries. Run the service examples against small local fixtures and verify the success and failure cases described in the lessons.
+- [x] **Node.js and Hono (`node`).** Publish the nine-chapter Node.js and Hono path with standalone setup, from runtime configuration through streams, HTTP and data, workers, real-time transports, reliability, testing and deployment. Replace the old lesson bodies and retire their labs and obsolete URLs.
+- [x] **Python and FastAPI (`python`).** Publish the nine-chapter Python service path with standalone uv setup, from configuration and async concurrency through validation, dependencies, storage, authentication, streaming, testing and deployment. Keep the existing FastAPI URL for the catalog example.
+- [x] Cross-link the runtime paths at cancellation, backpressure, transactions and retries. Verify all 18 lesson pages and their order in the preview. Exercise the service examples with local fixtures, including successful requests and validation, cancellation, rollback and connection handling.
+
+Pause for review of both backend paths before starting Phase 15.
 
 ### Phase 15 — Build out Applied AI
 

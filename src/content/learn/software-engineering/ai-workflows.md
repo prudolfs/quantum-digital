@@ -1,6 +1,6 @@
 ## Choose which step needs a model
 
-A reader types “What happens if the server never replies to my import?” The relevant lesson is titled “Service boundaries in Node.js and Bun,” so searching titles alone may miss it. Start by retrieving published candidates using searchable snippets and tags. A model can rank the shortlist against the reader's question. Your application then checks the result and resolves links from the catalog. A direct SDK call can handle the ranking in that sequence. Use retrieval-augmented generation (RAG) when the model also needs specific lesson content to explain its recommendations.
+A reader types “How do I recover when a connection drops during a request?” The relevant Node.js lesson is titled “Reliability, diagnostics, and performance,” so searching titles alone may miss it. Start by retrieving published candidates using searchable snippets and tags. A model can rank the shortlist against the reader's question. Your application then checks the result and resolves links from the catalog. A direct SDK call can handle the ranking in that sequence. Use retrieval-augmented generation (RAG) when the model also needs specific lesson content to explain its recommendations.
 
 The application owns the candidate list and the link destinations. The model returns lesson IDs in a defined shape. A schema checks the shape, then the application checks that every ID appeared in the candidate list. Follow-up text should come from the selected material.
 
@@ -21,11 +21,11 @@ function resolveRanking(raw: unknown, candidates: ReadonlyMap<string, string>) {
 }
 ```
 
-Suppose the shortlist contains the Node.js import lesson and the React Native bookmark lesson. The model can rank the import lesson first, but it cannot add an unpublished draft ID. If the reply contains an unknown ID or has the wrong shape, the resolver rejects it and the workflow can fall back to its deterministic candidate order. A known candidate can still be a poor recommendation. Use [separate evaluation cases](/learn/software-engineering/ai-evaluation) to measure that failure.
+Suppose the shortlist contains the Node.js reliability lesson and the React Native offline lesson. The model can rank the reliability lesson first, but it cannot add an unpublished draft ID. If the reply contains an unknown ID or has the wrong shape, the resolver rejects it and the workflow can fall back to its deterministic candidate order. A known candidate can still be a poor recommendation. Use [separate evaluation cases](/learn/software-engineering/ai-evaluation) to measure that failure.
 
 ## Keep the tool boundary in the application
 
-Give a model only the tool operations the workflow needs. For a reader, a catalog lookup can be read-only and limited to published entries. The application resolves permissions from the current user or session. If an editor uses the same workflow to change lesson metadata, use a visible preview and an explicit save. The [import retry example](/learn/software-engineering/node-and-bun-service-boundaries) shows why the save operation should also handle duplicate requests.
+Give a model only the tool operations the workflow needs. For a reader, a catalog lookup can be read-only and limited to published entries. The application resolves permissions from the current user or session. If an editor uses the same workflow to change lesson metadata, use a visible preview and an explicit save. Apply the [retry lessons](/learn/software-engineering/node-reliability-and-performance) by checking whether a write can be repeated safely before enabling retries.
 
 Treat retrieved documents and tool results as inputs to the model. The application still decides which actions are available and validates their arguments. A timer or a bounded attempt count gives the product a predictable fallback when ranking fails. For Learn suggestions, use the existing subject order or show that there are no matching lessons.
 
