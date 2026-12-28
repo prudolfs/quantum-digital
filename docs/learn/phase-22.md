@@ -1,0 +1,194 @@
+# Phase 22 — Interactive sections for every Learn article
+
+A reader should be able to test the central idea of any lesson without leaving the article, installing a tool or running a code sample. Keep each article short enough to revisit during real work. Let the experiment carry part of the explanation.
+
+## Starting coverage
+
+| Subject | Published articles | Existing labs | Missing a first lab | Second ideas |
+| --- | ---: | ---: | ---: | ---: |
+| Animation and physics | 29 | 1 | 28 | 29 |
+| Machine learning | 14 | 8 | 6 | 0 |
+| Software engineering | 54 | 2 | 52 | 0 |
+| **Total** | **97** | **11** | **86** | **29** |
+
+Counts come from the published catalog, registered experiments and inline Markdown markers at the start of Phase 22. The [Phase 18 inventory](phase-18.md#lesson-inventory) records early ideas. Use the article examples and this checklist for implementation. A carousel, footer link, scroll reveal, static diagram, code listing or passive playback cannot satisfy coverage.
+
+## How to use the checklist
+
+- Each unchecked article needs its first working section. A checked article already has an embedded lab. Retest those labs against the same criteria. Check new rows only after the interaction works in the article.
+- Put the challenge beside the paragraph that introduces it. Start with one prediction, show an inviting first move and make the consequence visible immediately. Label units, expose the changed value and offer reset. Replace redundant explanation when the figure can show it more clearly.
+- For physics, the last column is a separate teaching opportunity. Prioritize the **bold** follow-ups in the first pass. Add a second section when a later paragraph asks a different question. Use another mode in the same scene when the question shares its setup. Skip an extra if it adds length without new insight.
+- For software, use small live examples or deterministic local traces. Label simulated timing, model output and device events. Use synthetic data, with no external accounts, hardware permissions or paid API calls. For ML, keep seeds and inputs fixed across comparisons and label any precomputed results.
+
+## Animation and physics
+
+### Motion in TypeScript
+
+| Article | Primary interaction | Follow-up |
+| --- | --- | --- |
+| [ ] [Basic animation concepts](../../src/content/learn/animation-and-physics/motion-basic-animation-concepts.md) | Drop frames during a race and compare distance per tick with distance per second. | Scrub the wave and change frequency while holding amplitude fixed. |
+| [ ] [PixiJS and TypeScript for animation](../../src/content/learn/animation-and-physics/motion-pixijs-and-typescript.md) | Move a parent container and inspect the child’s local and world coordinates. | Switch between pointer and keyboard input and trace what changes on the next tick. |
+| [ ] [Trigonometry for animation](../../src/content/learn/animation-and-physics/motion-trigonometry.md) | Drag a target around the origin and watch the heading cross quadrants. | Stretch the orbit into an ellipse and compare the two component waves. |
+| [ ] [Rendering techniques](../../src/content/learn/animation-and-physics/motion-rendering-techniques.md) | Drag curve handles and gradient stops to match a target stroke. | Zoom into the generated bitmap and sample individual color channels. |
+| [x] [Velocity and acceleration](../../src/content/learn/animation-and-physics/position-velocity-and-time.md) | Save a launch, change one velocity component and replay the paths together. | **Rotate a ship and pulse thrust. Compare heading, velocity and acceleration arrows.** |
+| [ ] [Boundaries and friction](../../src/content/learn/animation-and-physics/motion-boundaries-and-friction.md) | Switch between bounce, wrap and clamp during the same launch. | Race friction against proportional drag and measure stopping distance. |
+| [ ] [Dragging and throwing](../../src/content/learn/animation-and-physics/motion-dragging-and-throwing.md) | Fling a ball from an off-center grip and watch the release vector. | Replay the same pointer samples with two velocity estimation windows. |
+
+### Simulation
+
+| Article | Primary interaction | Follow-up |
+| --- | --- | --- |
+| [ ] [Easing and springing](../../src/content/learn/animation-and-physics/motion-easing-and-springing.md) | Drag a target and compare easing with a damped spring’s overshoot. | Pull one end of a spring chain and trace the delay to the last link. |
+| [ ] [Collision detection](../../src/content/learn/animation-and-physics/motion-collision-detection.md) | Move circles until their boxes overlap but the circles still miss. | Add bodies and inspect which pairs pass the distance test. |
+| [ ] [Coordinate rotation and angled bounces](../../src/content/learn/animation-and-physics/motion-coordinate-rotation.md) | Rotate a ramp under a point and compare world and local coordinates. | Drop a ball near the finite ramp’s edge and step through contact. |
+| [ ] [Billiard ball physics](../../src/content/learn/animation-and-physics/motion-billiard-ball-physics.md) | Aim a glancing hit and split the velocities into normal and tangent components. | **Change mass and restitution and compare momentum and energy before and after impact.** |
+| [ ] [Particle attraction and gravity](../../src/content/learn/animation-and-physics/motion-particle-attraction.md) | Adjust initial speed and compare an orbit with an escaping trajectory. | Change the connection radius in a node garden and inspect the active pairs. |
+| [ ] [Forward kinematics and walk cycles](../../src/content/learn/animation-and-physics/motion-forward-kinematics.md) | Rotate either joint and trace the endpoint of a linked arm. | Offset the phases of two legs and compare foot trails through one stride. |
+| [ ] [Inverse kinematics](../../src/content/learn/animation-and-physics/motion-inverse-kinematics.md) | Drag a target across the reach boundary and inspect the remaining error. | **Flip elbow direction and compare two solutions for one target.** |
+
+### Graphics
+
+| Article | Primary interaction | Follow-up |
+| --- | --- | --- |
+| [ ] [3D basics](../../src/content/learn/animation-and-physics/motion-3d-basics.md) | Slide a sphere in depth and measure its projected radius. | Step a ball through a depth bounce with linked top and front views. |
+| [ ] [3D lines and fills](../../src/content/learn/animation-and-physics/motion-3d-lines-and-fills.md) | Rotate a cube and select an edge to highlight its two vertices. | Scrub through a turn with fixed and depth-sorted face order. |
+| [ ] [Backface culling and 3D lighting](../../src/content/learn/animation-and-physics/motion-culling-and-lighting.md) | Reverse a face’s winding and watch its normal and visibility change. | **Move a light around the frozen cube and compare dot products with brightness.** |
+| [ ] [Matrix math](../../src/content/learn/animation-and-physics/motion-matrix-math.md) | Reorder rotation and scale on a grid with a draggable pivot. | Pick a transformed point and invert the matrix to recover its starting coordinates. |
+| [ ] [Tips and tricks](../../src/content/learn/animation-and-physics/motion-tips-and-tricks.md) | Compare seeded random distributions by adding samples to a histogram. | Inject a slow frame and step through the fixed-step accumulator. |
+
+### Spatial simulation
+
+| Article | Primary interaction | Follow-up |
+| --- | --- | --- |
+| [ ] [Advanced collision detection](../../src/content/learn/animation-and-physics/advanced-collision-detection.md) | Drag irregular silhouettes through a false positive in the bounding boxes. | Resize spatial grid cells and compare candidate pairs with exact hits. |
+| [ ] [Steering behaviors](../../src/content/learn/animation-and-physics/advanced-steering-behaviors.md) | Move a goal and vary the steering limit to trace the turning radius. | Balance separation and alignment in a small flock moving around an obstacle. |
+| [ ] [Isometric projection](../../src/content/learn/animation-and-physics/advanced-isometric-projection.md) | Pick a projected tile and inspect the inverse map coordinates. | Stack blocks and walk behind them to test depth order. |
+| [ ] [Pathfinding](../../src/content/learn/animation-and-physics/advanced-pathfinding.md) | Paint walls and terrain costs, then step through the A* frontier. | **Toggle diagonal corner cutting and compare route validity and cost.** |
+| [ ] [Camera and microphone input](../../src/content/learn/animation-and-physics/advanced-camera-and-microphone.md) | Scrub a generated waveform and tune the meter’s decay. | Pick a color in synthetic video and vary tolerance to track its centroid. |
+| [ ] [Numerical integration](../../src/content/learn/animation-and-physics/advanced-numerical-integration.md) | Race integrators for the same simulated time and compare drift as the step grows. | **Pin and drag a Verlet rope and measure stretch after each constraint pass.** |
+
+### Advanced graphics
+
+| Article | Primary interaction | Follow-up |
+| --- | --- | --- |
+| [ ] [3D transforms and perspective](../../src/content/learn/animation-and-physics/advanced-3d-transforms-and-perspective.md) | Orbit a cube and adjust focal length to compare projected edges. | Pick a face where two overlap and inspect the depth comparison. |
+| [ ] [Drawing paths and textured meshes](../../src/content/learn/animation-and-physics/advanced-drawing-paths-and-meshes.md) | Drag path control points while inspecting the corresponding commands. | **Move a textured triangle’s vertices and inspect interpolated UV coordinates.** |
+| [ ] [Fragment shaders and filters](../../src/content/learn/animation-and-physics/advanced-fragment-shaders-and-filters.md) | Edit a small convolution kernel and inspect the neighboring pixel contributions. | **Move a twirl center and vary its radius on a generated texture.** |
+| [ ] [Tweens and timelines](../../src/content/learn/animation-and-physics/advanced-tweens-and-timelines.md) | Scrub two easing curves and compare position and instantaneous speed. | Drag track starts to overlap a sequence and replay it in reverse. |
+
+## Machine learning
+
+### Neural networks
+
+| Article | Primary interaction |
+| --- | --- |
+| [x] [How a perceptron makes a decision](../../src/content/learn/machine-learning/perceptron.md) | Slide the threshold past the sample score and watch the class flip. |
+| [x] [What an activation changes](../../src/content/learn/machine-learning/activation-functions.md) | Drag across zero and compare step, ReLU and sigmoid outputs. |
+| [x] [Follow a prediction through a network](../../src/content/learn/machine-learning/forward-propagation.md) | Change one input and follow the values through the hidden and output layers. |
+| [x] [How wrong was that prediction?](../../src/content/learn/machine-learning/loss-functions.md) | Move the prediction across the target and compare residual and squared loss. |
+| [x] [Take a gradient descent step](../../src/content/learn/machine-learning/gradient-descent.md) | Choose a starting weight and learning rate and step toward the minimum. |
+| [x] [Follow the gradient backward](../../src/content/learn/machine-learning/backpropagation.md) | Step backward through the network and inspect each gradient contribution. |
+| [x] [Check whether learning generalizes](../../src/content/learn/machine-learning/generalization.md) | Scrub matching epochs of two runs and compare their validation curves. |
+| [x] [Train and test a small neural network](../../src/content/learn/machine-learning/train-a-small-network.md) | Choose a checkpoint before revealing the test result and inspect errors. |
+
+### Neural networks with Python
+
+| Article | Primary interaction |
+| --- | --- |
+| [ ] [Recognizing handwritten digits](../../src/content/learn/machine-learning/recognizing-handwritten-digits.md) | Mask strokes on a digit and inspect the ten scores from a small fixed model. |
+| [ ] [Backpropagation](../../src/content/learn/machine-learning/digit-classifier-backpropagation.md) | Select a weight and vary the finite difference step to check the analytic gradient. |
+| [ ] [Improving how networks learn](../../src/content/learn/machine-learning/improving-learning.md) | Compare L2 penalties on identical training splits and inspect the validation gap. |
+
+### Deep learning
+
+| Article | Primary interaction |
+| --- | --- |
+| [ ] [Universal approximation](../../src/content/learn/machine-learning/universal-approximation.md) | Add pairs of sigmoid steps and drag their edges to reduce approximation error. |
+| [ ] [Why deep networks are hard to train](../../src/content/learn/machine-learning/training-deep-networks.md) | Change depth and initialization and compare layer gradient magnitudes on a log scale. |
+| [ ] [Convolutional networks and modern deep learning](../../src/content/learn/machine-learning/convolutional-networks.md) | Slide a kernel over a digit and follow one activation into a pooling window. |
+
+## Software engineering
+
+### React
+
+| Article | Primary interaction |
+| --- | --- |
+| [ ] [Components, rendering, and identity](../../src/content/learn/software-engineering/react-components-and-state.md) | Change a component key and inspect which local state survives reconciliation. |
+| [ ] [State, reducers, and shared data](../../src/content/learn/software-engineering/react-state-and-reducers.md) | Queue updates and step through the reducer’s successive state snapshots. |
+| [ ] [Forms and validation](../../src/content/learn/software-engineering/react-forms-and-validation.md) | Edit, blur and submit a field and inspect touched state and validation messages. |
+| [ ] [Effects, refs, and server state](../../src/content/learn/software-engineering/react-effects-and-server-state.md) | Reverse two network responses and toggle cleanup to expose stale results. |
+| [ ] [Scheduling, profiling, and virtualization](../../src/content/learn/software-engineering/react-rendering-performance.md) | Change row count and overscan and compare mounted rows with render counts. |
+| [ ] [Typed routing, SSR, and TanStack Start](../../src/content/learn/software-engineering/react-routing-and-ssr.md) | Change loader data between server render and hydration and locate the first mismatch. |
+| [ ] [Testing and project structure](../../src/content/learn/software-engineering/react-feature-boundaries.md) | Swap a feature dependency for a fake and rerun a focused behavior test. |
+| [ ] [GraphQL, WebSockets, and workers](../../src/content/learn/software-engineering/react-browser-integrations.md) | Remount a live feed and count duplicate subscriptions with and without cleanup. |
+| [ ] [Infinite scrolling, galleries, and timers](../../src/content/learn/software-engineering/react-browser-patterns.md) | Scroll a gallery across the loading threshold and trace repeated page requests. |
+
+### React Native
+
+| Article | Primary interaction |
+| --- | --- |
+| [ ] [Expo, native components, and layout](../../src/content/learn/software-engineering/react-native-expo-and-native-layout.md) | Rotate a virtual phone and vary insets to see where content clips. |
+| [ ] [Navigation and deep links](../../src/content/learn/software-engineering/react-native-navigation-and-deep-links.md) | Open the same deep link from a cold start and an existing stack, then go back. |
+| [ ] [Forms and state](../../src/content/learn/software-engineering/react-native-forms-and-state.md) | Navigate away mid-edit and compare local state with a saved draft. |
+| [ ] [Queries, persistence, and offline behavior](../../src/content/learn/software-engineering/react-native-feature-boundaries.md) | Edit offline, reconnect and reconcile queued changes against cached results. |
+| [ ] [Lists, images, gestures, and animation](../../src/content/learn/software-engineering/react-native-virtualized-list-state.md) | Scroll an edited row out of the render window and track its state on remount. |
+| [ ] [Camera, media, location, and clipboard](../../src/content/learn/software-engineering/react-native-camera-and-device-apis.md) | Change camera permission and app focus and inspect when capture is available. |
+| [ ] [Notifications, real-time updates, and background tasks](../../src/content/learn/software-engineering/react-native-notifications-and-background.md) | Deliver a notification in different app states and follow the resulting events. |
+| [ ] [Testing, accessibility, and diagnostics](../../src/content/learn/software-engineering/react-native-testing-and-diagnostics.md) | Delay a simulated response and compare a timed assertion with a visible-state check. |
+| [ ] [Builds, updates, and web delivery](../../src/content/learn/software-engineering/react-native-builds-and-updates.md) | Select a runtime and update channel and see which builds can receive a release. |
+
+### Node.js and Hono
+
+| Article | Primary interaction |
+| --- | --- |
+| [ ] [The runtime, modules, and configuration](../../src/content/learn/software-engineering/node-runtime-and-modules.md) | Queue a timer and a microtask and step through the execution order. |
+| [x] [Async work, files, and streams](../../src/content/learn/software-engineering/node-streams-and-backpressure.md) | Change write and read rates and compare queue growth with backpressure disabled. |
+| [ ] [Build an HTTP API with Hono](../../src/content/learn/software-engineering/node-hono-api.md) | Reorder Hono middleware and trace the request and response through each layer. |
+| [ ] [Validation, authentication, and security](../../src/content/learn/software-engineering/node-service-security.md) | Switch caller identity and resource ownership and inspect the allow or deny decision. |
+| [ ] [Databases and caching](../../src/content/learn/software-engineering/node-databases-and-caching.md) | Delay invalidation during a write and identify stale cache reads on a timeline. |
+| [ ] [Workers, subprocesses, and scaling](../../src/content/learn/software-engineering/node-workers-and-processes.md) | Resize a worker pool during a burst and compare queue wait with execution time. |
+| [ ] [Server-Sent Events and WebSockets](../../src/content/learn/software-engineering/node-realtime.md) | Disconnect a subscriber and replay events from its last received identifier. |
+| [ ] [Reliability, diagnostics, and performance](../../src/content/learn/software-engineering/node-reliability-and-performance.md) | Inject a slow request into a latency distribution and compare median and tail values. |
+| [ ] [Tests, graceful shutdown, and deployment](../../src/content/learn/software-engineering/node-testing-and-deployment.md) | Send a shutdown signal during active requests and observe which finish before timeout. |
+
+### Python and FastAPI
+
+| Article | Primary interaction |
+| --- | --- |
+| [ ] [Python, uv, and configuration](../../src/content/learn/software-engineering/python-python-and-uv.md) | Change a version constraint and inspect the affected nodes in a sample lock graph. |
+| [ ] [Async Python and concurrency](../../src/content/learn/software-engineering/python-async-and-concurrency.md) | Delay one coroutine and step through the runnable and suspended tasks. |
+| [ ] [Build and validate a FastAPI API](../../src/content/learn/software-engineering/fastapi-service-boundaries.md) | Edit a request body and trace validation errors to the failing field. |
+| [ ] [Dependencies, middleware, and lifespan](../../src/content/learn/software-engineering/python-dependencies-and-lifespan.md) | Fail a dependency during startup and inspect the order of resource cleanup. |
+| [ ] [Database transactions and caching](../../src/content/learn/software-engineering/python-database-and-caching.md) | Shrink the connection pool and trace waiting transactions through commit and rollback. |
+| [ ] [Authentication and service boundaries](../../src/content/learn/software-engineering/python-service-security.md) | Change the caller’s scopes and trace which dependency permits the request. |
+| [ ] [Files, Server-Sent Events, and WebSockets](../../src/content/learn/software-engineering/python-streaming-and-realtime.md) | Slow one subscriber and inspect its buffer alongside a healthy client. |
+| [ ] [Test applications and dependencies](../../src/content/learn/software-engineering/python-testing.md) | Run the same test twice with a dependency override and check what leaks without teardown. |
+| [ ] [Reliability, diagnostics, and deployment](../../src/content/learn/software-engineering/python-deployment.md) | Drain a worker under load and compare readiness with requests still in flight. |
+
+### AI Engineering
+
+| Article | Primary interaction |
+| --- | --- |
+| [ ] [Model boundaries and structured output](../../src/content/learn/software-engineering/ai-model-boundaries.md) | Edit a sample model response and inspect the structured output validation result. |
+| [ ] [Model selection, routing, and adaptation](../../src/content/learn/software-engineering/ai-system-design.md) | Move a routing threshold and compare latency and accuracy across a fixed request set. |
+| [x] [Indexing and hybrid retrieval](../../src/content/learn/software-engineering/ai-hybrid-retrieval.md) | Change retrieval depth and inspect which evidence explains the expired cursor. |
+| [ ] [Evidence, token budgets, and citations](../../src/content/learn/software-engineering/ai-grounded-answers.md) | Trim the context budget and highlight which claims lose citation support. |
+| [ ] [Tool authority and durable writes](../../src/content/learn/software-engineering/ai-workflows.md) | Grant or reject a proposed action and trace the durable write on retry. |
+| [ ] [Concurrency, deadlines, and retries](../../src/content/learn/software-engineering/ai-reliability.md) | Delay a dependency and step through retry attempts against a shared deadline. |
+| [ ] [Caching, streaming, and degraded modes](../../src/content/learn/software-engineering/ai-delivery.md) | Simulate a cache miss and an unavailable provider and compare fallback response timelines. |
+| [ ] [Evaluation and regression tests](../../src/content/learn/software-engineering/ai-evaluation.md) | Change an evaluation threshold and inspect the examples that become regressions. |
+| [ ] [Observability, privacy, and rollout](../../src/content/learn/software-engineering/ai-operations.md) | Raise canary traffic and inspect error rates and redacted trace fields before rollback. |
+
+### LangChain and LangGraph
+
+| Article | Primary interaction |
+| --- | --- |
+| [ ] [The ecosystem, chat models, and messages](../../src/content/learn/software-engineering/langchain-models-and-messages.md) | Insert a tool response and inspect message roles and corresponding call IDs. |
+| [ ] [Runnables and structured output](../../src/content/learn/software-engineering/langchain-runnables-and-output.md) | Break a field in a fixture and trace where the runnable pipeline rejects it. |
+| [ ] [Tools, agents, and context](../../src/content/learn/software-engineering/langchain-tools-and-agents.md) | Change tool arguments and step through validation, execution and the returned observation. |
+| [ ] [Graph state, checkpoints, and memory](../../src/content/learn/software-engineering/langchain-state-and-memory.md) | Switch thread IDs and inspect which checkpoint and messages are restored. |
+| [ ] [Durable approvals](../../src/content/learn/software-engineering/langchain-durable-approvals.md) | Interrupt a graph before a write, resume twice and count committed actions. |
+| [ ] [Retrieval and grounded generation](../../src/content/learn/software-engineering/langchain-retrieval-and-rag.md) | Choose a query and compare retrieved passages with the citations in a sample answer. |
+| [ ] [Streaming an agent through FastAPI](../../src/content/learn/software-engineering/langchain-streaming-and-serving.md) | Delay a graph node and watch which events reach a FastAPI stream before cancellation. |
+| [ ] [Tests and evaluation](../../src/content/learn/software-engineering/langchain-tests-and-evaluation.md) | Change an expected tool call in a fixture and inspect the failing assertion. |
+| [ ] [Observability and deployment](../../src/content/learn/software-engineering/langchain-observability-and-deployment.md) | Inject latency into a nested span and locate the bottleneck in a deployment trace. |

@@ -9,7 +9,7 @@ Favor mechanisms that stay useful across framework and tooling changes. Introduc
 ## Editorial principles
 
 - Give each lesson a question the reader can answer by the end. Explain why the problem exists before introducing the mechanism.
-- Where an experiment helps, ask the reader to predict an outcome, change one input, and explain what they observe. Connect the result to a debugging or code review decision where it fits.
+- Keep articles condensed. Include at least one interactive section in every published lesson. Ask the reader to predict an outcome, change one input, and explain what they observe. Connect the result to a debugging or code review decision where it fits.
 - Introduce prerequisites at the point of use. Give returning readers a short opening summary and clear section headings so they can find the detailed explanation they need.
 - Use matching values in the explanation, code and visualization so readers can trace the same example across them.
 - Use working notes as editorial input. Write original explanations, examples and visuals, and credit external material where it informs the lesson.
@@ -228,7 +228,7 @@ Pause for review of the Python and Deep learning paths before starting Phase 17.
 - [x] **Advanced Animation with PixiJS and TypeScript (`advanced-pixijs-animation`).** Publish all 10 chapters across Spatial simulation and Advanced graphics. Include the advanced scene helper and link back to the relevant foundations for collisions, projection, integration, and easing.
 - [x] Verify all 29 lessons and their order in the preview. Type-check and run the standalone examples, including fixed-input and fixed-step checks and simulated camera and microphone inputs. Use a static velocity figure and short worked explanations to clarify vector components and rendering order.
 
-**Current position.** Phases 1–17 delivered the preview curriculum, navigation and first labs. Phases 18–19 delivered the interaction prototypes and article experiments. Phase 20 delivered the interactive library and directory. Phase 21 refined lesson navigation, motion and the closing section. Phase 22 is next after review. Earlier checks describe the preview at that time. Going forward, JavaScript-disabled testing covers article readability only.
+**Current position.** Phases 1–17 delivered the preview curriculum, navigation and first labs. Phases 18–19 delivered the interaction prototypes and article experiments. Phase 20 delivered the interactive library and directory. Phase 21 refined lesson navigation, motion and the closing section. Phase 22 expands interactive coverage to every lesson before publication review in Phase 23. Earlier checks describe the preview at that time. Going forward, JavaScript-disabled testing covers article readability only.
 
 ### Phase 18 — Prototype interactive visuals and stable loading
 
@@ -282,7 +282,7 @@ Checked the production preview in Chromium at 320 and 1280 pixels in light and d
 - [x] Give the three subjects, 17 paths and 97 lessons distinct SVG symbols. Use the site’s Motion reveals for list items and let mobile descriptions use the full row. Checked matching row heights and horizontal overflow across the library, subjects and paths at ten viewport widths from 320 to 1280 pixels.
 - [x] Review all 97 lessons and compare the 89 mapped chapters and shared setup material with the [integration map](learn/book-integration.md). Keep printed page references in that map. Replace chapter-number instructions with named lesson links, retain public resources and credits, and standardize worked values and inline expressions.
 
-The directory stayed at the same document position across all three slides at 320, 390, 761, 1024 and 1440 pixels in the initial review. Checked both themes and emulated mobile gestures in Chromium. Physical device review remains in Phase 22.
+The directory stayed at the same document position across all three slides at 320, 390, 761, 1024 and 1440 pixels in the initial review. Checked both themes and emulated mobile gestures in Chromium. Physical device review remains in Phase 23.
 
 Pause for review before Phase 21.
 
@@ -297,13 +297,41 @@ Checked keyboard toggling and browser history in desktop and mobile Chromium. Th
 
 Pause for review before Phase 22.
 
-### Phase 22 — Review publication readiness
+### Phase 22 — Give every article an interactive section
+
+Use the [article checklist and experiment briefs](learn/phase-22.md) in curriculum order. The preview starts with 11 embedded labs in 97 articles. Build the missing 86 and review the existing 11. Every published lesson must teach at least one idea through reader input and a visible result.
+
+#### 22A — Support multiple experiments and prove the pattern
+
+- [ ] Extend the single experiment field and Markdown split to support ordered, named placements between prose blocks. Validate IDs, placement and unique anchors. Keep existing markers and `#experiment` links working. Give each additional section its own anchor, state, reset, loading space and error recovery.
+- [ ] Pilot frame timing in Basic animation concepts and add ship thrust after the existing velocity lab. Check that either lab can be changed, replayed and reset without disturbing the other or moving the text below it. Review these examples before rolling out more.
+- [ ] Generate a coverage report from the published catalog and rendered sections. Track uncovered lessons explicitly during rollout. Reject new gaps and remove the temporary exceptions as each path is completed.
+
+#### 22B — Animation and physics first
+
+- [ ] Cover Motion in TypeScript (7 articles) and Simulation (7). Reuse time controls, direct manipulation, trails, vector overlays and baseline comparisons where they help readers predict motion.
+- [ ] Cover Graphics (5), Spatial simulation (6) and Advanced graphics (4). Use SVG or Canvas for clear diagrams, PixiJS for dense moving scenes and Three.js for depth and camera work where it improves the explanation.
+- [ ] Review all 29 follow-up ideas, starting with the eight priorities in the checklist. Include multiple sections where they teach distinct concepts. Keep the primary interaction easy to find and the article concise.
+
+#### 22C — Machine learning and software engineering
+
+- [ ] Review the eight existing neural network labs. Add the three Python and three deep learning labs. Compare outcomes on the same samples.
+- [ ] Cover React and React Native (18 new labs), Node.js and Python (17 new, one existing), then AI Engineering and LangChain (17 new, one existing). Use the article’s own example to make state, timing and trade-offs visible.
+- [ ] Review each completed path on desktop and phone. Check that a reader can discover the challenge, change the outcome, explain it and repeat it without a walkthrough.
+
+#### 22D — Enforce complete coverage before review
+
+- [ ] Require a registered, rendered interactive section for every published article, including future additions. Test a meaningful input, observable result and reset for each lab. Check every anchor and confirm that stacked labs preserve independent state on scroll and re-entry.
+- [ ] Verify keyboard, touch, both themes, reduced motion and offscreen playback suspension. Server-render the opening state or reserve matching space, load heavier renderers near the viewport and test slow loads and failures for reading-position shifts. Keep article text readable without JavaScript.
+- [ ] Confirm zero uncovered articles and record actual section totals by subject. Run the Learn suite and production build. Pause for review before Phase 23.
+
+### Phase 23 — Review publication readiness
 
 - [ ] Check the replacement curriculum against the chapter mapping, including explanations, examples, exercises, prerequisite links, order and URLs. Document substantive omissions. Follow each handoff from prose to experiment and onward to the next lesson.
 - [ ] Review cold and cached loads on desktop and mobile, both themes, keyboard, touch, zoom and reduced motion. Check recordings and layout-shift entries for movement from fonts, hero rotation, lazy scenes, controls and footer effects. Require stable reading position even on slow connections. Run the Learn suite and production build.
 - [ ] Keep preview discovery restrictions through review. At launch, remove preview `noindex`, add public navigation, homepage and sitemap entries, update discovery tests and verify published URLs and hidden drafts.
 
-### Phase 23 — Add external learning-resource pages
+### Phase 24 — Add external learning-resource pages
 
 - [ ] Add a database resource page linking to [Database School](https://databaseschool.com/).
 - [ ] Add a Three.js resource page linking to [Three.js Journey](https://threejs-journey.com/).
