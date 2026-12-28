@@ -10,7 +10,7 @@ Favor mechanisms that stay useful across framework and tooling changes. Introduc
 
 - Give each lesson a question the reader can answer by the end. Explain why the problem exists before introducing the mechanism.
 - Where an experiment helps, ask the reader to predict an outcome, change one input, and explain what they observe. Connect the result to a debugging or code review decision where it fits.
-- Introduce prerequisites at the point of use. Keep the main explanation short enough for a refresher and link to deeper lessons or references.
+- Introduce prerequisites at the point of use. Give returning readers a short opening summary and clear section headings so they can find the detailed explanation they need.
 - Use matching values in the explanation, code and visualization so readers can trace the same example across them.
 - Use working notes as editorial input. Write original explanations, examples and visuals, and credit external material where it informs the lesson.
 - Give lessons stable links and a clear sequence. Release useful slices as they are ready for review.
@@ -18,7 +18,7 @@ Favor mechanisms that stay useful across framework and tooling changes. Introduc
 
 ## Curriculum scope
 
-The topics below guide editorial decisions. The phase checklists track concrete deliverables.
+The topics below describe the initial curriculum through Phase 11. Phases 12–19 define its book-based replacement.
 
 See the [Learn information architecture](learn/information-architecture.md) for proposed subject and path placement, responsive breadcrumbs, local lesson navigation and URL compatibility.
 
@@ -175,7 +175,62 @@ Pause for review before starting the TypeScript motion path in Phase 11.
 
 Pause for review of [Make motion independent of frame rate](../src/content/learn/animation-and-physics/position-velocity-and-time.md) before starting Phase 12.
 
-### Phase 12 — Add external learning-resource pages
+### Phase 12 — Map book chapters to Learn lessons
+
+The interview-prep books are already condensed. Their chapters form the body of the Learn lessons. Carry over as much of each chapter as possible, including the explanations, worked examples, code, figures, exercises and expected results where present. Keep the author's wording and sequence where they fit. Use the existing subjects and paths to organize the material, and split a long chapter into linked lessons when that makes it easier to navigate.
+
+Replace the current lesson collection with the book-based curriculum. Retire the existing prose, examples, figures and lesson-specific labs. Use the existing Learn platform and subject hierarchy to publish the replacement lessons.
+
+- [ ] Inventory the nine eligible books in `../interview-prep/books`. Skip `neural-networks-and-deep-learning` and include `neural-networks-and-deep-learning-python` in the Machine learning inventory.
+- [ ] Map every eligible chapter and its sections to a lesson or linked lesson sequence. Record prerequisites and cross-links. When material overlaps, give the full explanation one home and preserve distinct examples and platform-specific details in the relevant lessons.
+- [ ] Match existing lesson URLs to their book-based replacements where the topics correspond. When publishing each path, update the catalog, remove retired lessons and their lab registrations, and update internal links. Remove lessons without a corresponding replacement from the preview.
+- [ ] Import one chapter at a corresponding lesson URL and one at a new URL. Preserve the chapter body and add Learn metadata, an opening question where useful, lesson navigation and setup instructions that readers can follow outside the book repository.
+- [ ] Review the samples against the original chapters in the direct-access preview. Check that snippets run in the stated environment, examples and figures use the same values, and mapped lesson URLs reach their replacements. Keep the chapter mapping in the planning docs and use the references already documented there.
+
+### Phase 13 — Expand Frontend and mobile
+
+- [ ] **React (`react`).** Replace the components, state and identity lesson body with the corresponding chapter and its render-to-commit explanation. Follow it with state ownership and reducers, forms and validation, effects and server state, and measured rendering performance. Add typed routing and SSR, testing and project structure, then browser integrations and patterns such as workers, WebSockets and infinite scroll.
+- [ ] **React Native (`react-native`).** Build the path around Expo and native layout, navigation and deep links, forms, and offline data. Follow with list performance, gestures and animation, device permissions and APIs, notifications and background work, then testing, accessibility, diagnostics and delivery.
+- [ ] Cross-link shared React concepts and verify that the web and mobile examples make their platform-specific behavior visible.
+
+### Phase 14 — Expand Backend services
+
+- [ ] **Node.js and Bun (`node`).** Replace the event-loop and backpressure lesson bodies with the corresponding runtime chapters. Add runtime modules and configuration, HTTP handlers in Hono, validation and authentication, databases and caching, workers and subprocesses, SSE and WebSockets, and production diagnostics, testing, shutdown and deployment.
+- [ ] **Python and FastAPI (`python`).** Start with the Python environment and async concurrency, then build through FastAPI request validation, dependency lifetimes and middleware, transactions and caching, authentication, and streaming. Finish with dependency testing, reliability, diagnostics and deployment.
+- [ ] Cross-link the runtime paths at cancellation, backpressure, transactions and retries. Run the service examples against small local fixtures and verify the success and failure cases described in the lessons.
+
+### Phase 15 — Build out Applied AI
+
+- [ ] **AI Engineering (`ai-engineer`).** Use the book's documentation assistant to connect model selection and routing, context and structured output, hybrid retrieval and grounded answers, tool authority and durable writes, and reliability under deadlines, retries and degraded modes. Rebuild the workflow and evaluation lessons around the book's examples, including fixture-based regression checks, observability, privacy and rollout.
+- [ ] **LangChain and LangGraph (`langchain`).** Build a follow-on sequence in Applied AI that applies the same concepts through chat messages, runnables and output validation, tools and agents, state and checkpointing, durable approvals, retrieval and FastAPI streaming. Finish with testing, evaluation, observability and deployment.
+- [ ] Give shared concepts one primary lesson and cross-link the framework-specific implementation. Verify the main workflow and its failure cases with local data and scripted model responses.
+
+### Phase 16 — Extend Machine learning from foundations to deep networks
+
+- [ ] **Neural Networks and Deep Learning with Python (`neural-networks-and-deep-learning-python`).** Build the Neural networks lessons around the book's Python digit classifier. Use it to cover activations, the forward pass, backpropagation and generalization, with mini-batches, validation curves and held-out evaluation.
+- [ ] Add follow-up lessons on improving training, universal approximation, why gradients become hard to propagate through depth, and how convolution changes image models. Use the classifier to connect the math, code and training observations across the sequence.
+- [ ] Run the Python examples and check the equations, tensor shapes and reported measurements. Review the progression from individual network operations to training and evaluating the classifier.
+
+### Phase 17 — Expand Animation and physics
+
+- [ ] **Foundation Animation with PixiJS and TypeScript (`foundation-pixijs-animation`).** Rebuild Motion in TypeScript from the book's examples, starting with time, rendering, vectors and trigonometry, then boundaries and friction, dragging and throwing, and easing and springs. Follow with collision response, coordinate rotation, particle forces, forward and inverse kinematics, and 3D projection, matrices, culling and lighting.
+- [ ] **Advanced Animation with PixiJS and TypeScript (`advanced-pixijs-animation`).** Add follow-on paths for spatial simulation and graphics. Cover advanced collisions, steering, isometric projection and pathfinding, then input and numerical integration, perspective transforms, paths and textured meshes, shaders and filters, and tweens and timelines. Use the foundation lessons as prerequisites where they introduce the required math.
+- [ ] Check the TypeScript examples with fixed inputs and time steps. Review the sequence in the preview and use concise figures where they help explain coordinates, forces or rendering order.
+
+### Phase 18 — Brainstorm and prototype lesson visuals
+
+- [ ] Review the replacement lessons to find where a reader struggles to see a change over time, follow hidden state, or understand a spatial relationship. For each candidate, state what the reader should predict, what they can inspect or change, and what the result should explain.
+- [ ] Sketch a static figure and a dynamic option where appropriate. Candidates include a request and backpressure timeline, a retrieval-to-answer trace, a gradient or training-curve comparison, and a spring or collision scene.
+- [ ] Prototype a small set in the preview. Compare annotated figures, step controls, charts and continuous motion against the same teaching goal. Choose which prototypes to build and which lessons can use a static figure.
+
+### Phase 19 — Implement and polish selected visuals
+
+- [ ] Start with the strongest prototypes and reuse existing Learn experiment controls, charts and the PixiJS motion setup where they fit. Match the labels, values, units and initial state to the lesson's worked example.
+- [ ] Refine pacing, annotations and controls with a preview review. Give animated labs pause, step and reset controls where useful. Provide readable initial figures and written observations in the server-rendered lesson.
+- [ ] Verify keyboard use, focus, reduced motion, narrow layouts, both themes and reading without JavaScript. Check loading and playback on representative devices, and confirm rendering pauses offscreen and releases resources on navigation.
+- [ ] Review the replacement curriculum against the chapter mapping and in the preview. Check that each chapter's explanations, examples and exercises are represented, and record the reason for any substantive omission. Verify lesson order, prerequisite links, mapped URLs, longer path navigation and the handoff from each explanation to its visual.
+
+### Phase 20 — Add external learning-resource pages
 
 - [ ] Add a database resource page linking to [Database School](https://databaseschool.com/).
 - [ ] Add a Three.js resource page linking to [Three.js Journey](https://threejs-journey.com/).
