@@ -9,7 +9,6 @@ export const learnExperimentIds = [
   'network-capstone',
   'frame-rate-motion',
   'catalog-boundary',
-  'react-state-identity',
   'node-event-loop',
   'virtualized-list-state',
   'stream-backpressure',

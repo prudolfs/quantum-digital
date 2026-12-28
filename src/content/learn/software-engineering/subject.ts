@@ -1,5 +1,6 @@
 import architecture from './architecture-and-code-structure.md?lesson'
 import reactFoundations from './react-components-and-state.md?lesson'
+import reactState from './react-state-and-reducers.md?lesson'
 import nodeFoundations from './node-event-loop.md?lesson'
 import react from './react-feature-boundaries.md?lesson'
 import reactNativeState from './react-native-virtualized-list-state.md?lesson'
@@ -50,15 +51,25 @@ export const softwareEngineering = {
           lessons: [
             {
               slug: 'react-components-and-state',
-              title: 'React components, state and identity',
+              title: 'Components, rendering, and identity',
               summary:
-                'Follow a draft through a list reorder and see what React preserves.',
+                'Predict which row keeps a draft after the list is reordered.',
               introduction:
-                'Use a small lesson editor to see why React renders from state and how it decides which row keeps a draft.',
+                'How does React decide what to update and which state to keep? Follow a render through to the DOM, then try the same list reorder with two different key strategies.',
               difficulty: 'introductory',
               status: 'published',
-              experiment: 'react-state-identity',
               body: reactFoundations,
+            },
+            {
+              slug: 'react-state-and-reducers',
+              title: 'State, reducers, and shared data',
+              summary:
+                'Trace state through a render, implement undo and redo, and share notifications across features.',
+              introduction:
+                'Where should state live when several events change it or several components need it? Use an undoable counter and a shared inbox to compare two approaches.',
+              difficulty: 'introductory',
+              status: 'published',
+              body: reactState,
             },
             {
               slug: 'react-feature-boundaries',

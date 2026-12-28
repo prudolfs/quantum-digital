@@ -119,7 +119,7 @@ test('lesson explanations remain readable without JavaScript', async ({
     ).toBeVisible()
     await page.goto(`${software}/react-components-and-state`)
     await expect(
-      page.getByRole('heading', { name: 'Why the two runs differ' }),
+      page.getByRole('heading', { name: 'Render, commit, and match identity' }),
     ).toBeVisible()
     await page.goto(`${software}/node-event-loop`)
     await expect(
@@ -197,8 +197,10 @@ test('subject and nested path pages lead to existing lesson URLs', async ({
   await expect(page).toHaveURL(`${software}/topics/frontend-and-mobile`)
   await page.getByRole('link', { name: /^React Decide/ }).click()
   await expect(page).toHaveURL(`${software}/topics/frontend-and-mobile/react`)
-  await page.getByRole('link', { name: /^React feature boundaries/ }).click()
-  await expect(page).toHaveURL(`${software}/react-feature-boundaries`)
+  await page
+    .getByRole('link', { name: /^Components, rendering, and identity/ })
+    .click()
+  await expect(page).toHaveURL(`${software}/react-components-and-state`)
   await expect(page.locator('meta[name=robots]')).toHaveAttribute(
     'content',
     'noindex',
@@ -211,9 +213,9 @@ test('subject and nested path pages lead to existing lesson URLs', async ({
   ).toHaveAttribute('href', `${software}/topics/frontend-and-mobile/react`)
   await expect(
     sequence.getByRole('link', {
-      name: 'React components, state and identity',
+      name: 'State, reducers, and shared data',
     }),
-  ).toHaveAttribute('href', `${software}/react-components-and-state`)
+  ).toHaveAttribute('href', `${software}/react-state-and-reducers`)
 })
 
 test('mobile breadcrumbs and the local lesson menu work without JavaScript', async ({
@@ -254,7 +256,7 @@ test('mobile breadcrumbs and the local lesson menu work without JavaScript', asy
     await expect(
       sequence.getByRole('link', { name: 'React feature boundaries' }),
     ).toHaveAttribute('aria-current', 'page')
-    await expect(sequence.getByRole('link')).toHaveCount(2)
+    await expect(sequence.getByRole('link')).toHaveCount(3)
     await breadcrumb.getByRole('link', { name: 'React', exact: true }).click()
     await expect(
       page.getByRole('heading', { level: 1, name: 'React', exact: true }),
@@ -327,42 +329,31 @@ test('invalid Learn paths stay unpublished and Learn stays out of site discovery
   expect(await home.text()).not.toMatch(/href="\/learn(?:[/"?#])/)
 })
 
-test('React drafts follow stable IDs and stay in the same slot with position keys', async ({
+test('the book-based React lessons show their examples and link in chapter order', async ({
   page,
 }) => {
-  await page.goto(`${software}/topics/frontend-and-mobile/react`)
-  await page
-    .getByRole('link', { name: /^React components, state and identity/ })
-    .click()
-  const lab = page.getByRole('region', { name: 'Lesson experiment' })
-  const activation = lab.getByRole('textbox', { name: 'Draft for Activation' })
-  const perceptron = lab.getByRole('textbox', { name: 'Draft for Perceptron' })
-  const reverse = lab.getByRole('button', { name: 'Reverse order' })
-
-  await activation.fill('Explain sigmoid')
-  await reverse.press('Enter')
-  await expect(lab.getByRole('textbox').first()).toHaveAccessibleName(
-    'Draft for Perceptron',
+  await page.goto(`${software}/react-components-and-state`)
+  await expect(
+    page.getByRole('heading', {
+      name: 'Example · Keep drafts attached to their rows',
+    }),
+  ).toBeVisible()
+  await expect(page.locator('article pre').first()).toContainText(
+    'Use position keys',
   )
-  await expect(activation).toHaveValue('Explain sigmoid')
-  await expect(perceptron).toHaveValue('')
 
-  const strategy = lab.getByRole('combobox', { name: 'Key strategy' })
-  await strategy.press('ArrowDown')
-  await page.getByRole('option', { name: 'List position' }).click()
-  await expect(activation).toHaveValue('')
-  await activation.fill('Compare the slopes')
-  await reverse.press('Enter')
-  await expect(perceptron).toHaveValue('Compare the slopes')
-  await expect(activation).toHaveValue('')
-  await lab.getByRole('button', { name: 'Reset drafts' }).click()
-  await expect(perceptron).toHaveValue('')
-
-  await page
-    .getByRole('navigation', { name: 'Lesson navigation' })
-    .getByRole('link', { name: 'React feature boundaries' })
+  const sequence = page.getByRole('navigation', { name: 'Lesson navigation' })
+  await sequence
+    .getByRole('link', { name: 'State, reducers, and shared data' })
     .click()
-  await expect(page).toHaveURL(`${software}/react-feature-boundaries`)
+  await expect(page).toHaveURL(`${software}/react-state-and-reducers`)
+  await expect(page.locator('article pre').first()).toContainText(
+    'historyReducer',
+  )
+  await expect(page.locator('article pre').nth(1)).toContainText('useInbox')
+  await expect(
+    sequence.getByRole('link', { name: 'Components, rendering, and identity' }),
+  ).toHaveAttribute('href', `${software}/react-components-and-state`)
 })
 
 test('the Node.js trace distinguishes I/O wait from event-loop blocking', async ({

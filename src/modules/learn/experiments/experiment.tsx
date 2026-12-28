@@ -38,7 +38,6 @@ const experiments = {
   'gradient-steps': lazyRouteComponent(() => import('./gradient-lab')),
   'backward-pass': lazyRouteComponent(() => import('./backprop-lab')),
   'training-run': lazyRouteComponent(() => import('./generalization-lab')),
-  'react-state-identity': lazyRouteComponent(() => import('./react-state-lab')),
   'node-event-loop': lazyRouteComponent(() => import('./node-event-loop-lab')),
   'virtualized-list-state': lazyRouteComponent(
     () => import('./virtualized-list-lab'),

@@ -179,17 +179,19 @@ Pause for review of [Make motion independent of frame rate](../src/content/learn
 
 The interview-prep books are already condensed. Their chapters form the body of the Learn lessons. Carry over as much of each chapter as possible, including the explanations, worked examples, code, figures, exercises and expected results where present. Keep the author's wording and sequence where they fit. Use the existing subjects and paths to organize the material, and split a long chapter into linked lessons when that makes it easier to navigate.
 
-Replace the current lesson collection with the book-based curriculum. Retire the existing prose, examples, figures and lesson-specific labs. Use the existing Learn platform and subject hierarchy to publish the replacement lessons.
+Replace the current Software engineering and Animation and physics lesson collections with the book-based curriculum. Retire their old lesson content and labs as each path is replaced. Keep the existing Machine learning lessons, capstone and labs, and extend them in Phase 16. Use the existing Learn platform and subject hierarchy. See the [chapter and URL map](learn/book-integration.md).
 
-- [ ] Inventory the nine eligible books in `../interview-prep/books`. Skip `neural-networks-and-deep-learning` and include `neural-networks-and-deep-learning-python` in the Machine learning inventory.
-- [ ] Map every eligible chapter and its sections to a lesson or linked lesson sequence. Record prerequisites and cross-links. When material overlaps, give the full explanation one home and preserve distinct examples and platform-specific details in the relevant lessons.
-- [ ] Match existing lesson URLs to their book-based replacements where the topics correspond. When publishing each path, update the catalog, remove retired lessons and their lab registrations, and update internal links. Remove lessons without a corresponding replacement from the preview.
-- [ ] Import one chapter at a corresponding lesson URL and one at a new URL. Preserve the chapter body and add Learn metadata, an opening question where useful, lesson navigation and setup instructions that readers can follow outside the book repository.
-- [ ] Review the samples against the original chapters in the direct-access preview. Check that snippets run in the stated environment, examples and figures use the same values, and mapped lesson URLs reach their replacements. Keep the chapter mapping in the planning docs and use the references already documented there.
+- [x] Inventory the nine eligible books in `../interview-prep/books`. Skip `neural-networks-and-deep-learning` and include `neural-networks-and-deep-learning-python` in the Machine learning inventory.
+- [x] Map all 89 eligible chapters and their sections to Learn lessons. Record prerequisites and cross-links, including where related material belongs across paths.
+- [x] Map the existing lesson URLs to their replacements where the topics correspond. Record which URLs are retired during rollout and which Machine learning lessons remain.
+- [x] Import the first React chapter at the existing components lesson URL and the second chapter at a new URL. Preserve both chapter bodies and add Learn metadata, introductions, navigation and standalone setup instructions. Retire the old React identity lab.
+- [x] Compare the two samples with the source chapters, run all three code examples, and verify both sample URLs and lesson navigation in the direct-access preview.
+
+Pause for review of the [chapter and URL map](learn/book-integration.md) and the two React samples before starting Phase 13.
 
 ### Phase 13 — Expand Frontend and mobile
 
-- [ ] **React (`react`).** Replace the components, state and identity lesson body with the corresponding chapter and its render-to-commit explanation. Follow it with state ownership and reducers, forms and validation, effects and server state, and measured rendering performance. Add typed routing and SSR, testing and project structure, then browser integrations and patterns such as workers, WebSockets and infinite scroll.
+- [ ] **React (`react`).** Continue from the two Phase 12 lessons on rendering and shared state. Add forms and validation, effects and server state, and measured rendering performance. Add typed routing and SSR, testing and project structure, then browser integrations and patterns such as workers, WebSockets and infinite scroll.
 - [ ] **React Native (`react-native`).** Build the path around Expo and native layout, navigation and deep links, forms, and offline data. Follow with list performance, gestures and animation, device permissions and APIs, notifications and background work, then testing, accessibility, diagnostics and delivery.
 - [ ] Cross-link shared React concepts and verify that the web and mobile examples make their platform-specific behavior visible.
 
@@ -207,7 +209,7 @@ Replace the current lesson collection with the book-based curriculum. Retire the
 
 ### Phase 16 — Extend Machine learning from foundations to deep networks
 
-- [ ] **Neural Networks and Deep Learning with Python (`neural-networks-and-deep-learning-python`).** Build the Neural networks lessons around the book's Python digit classifier. Use it to cover activations, the forward pass, backpropagation and generalization, with mini-batches, validation curves and held-out evaluation.
+- [ ] **Neural Networks and Deep Learning with Python (`neural-networks-and-deep-learning-python`).** Keep the existing Neural networks foundations, worked capstone and labs as the entry point. Add a Python digit-classifier path that builds on them with mini-batches, batch backpropagation, validation curves and held-out evaluation. Link back to the existing explanations where the book revisits the same concepts.
 - [ ] Add follow-up lessons on improving training, universal approximation, why gradients become hard to propagate through depth, and how convolution changes image models. Use the classifier to connect the math, code and training observations across the sequence.
 - [ ] Run the Python examples and check the equations, tensor shapes and reported measurements. Review the progression from individual network operations to training and evaluating the classifier.
 

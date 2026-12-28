@@ -2,7 +2,7 @@
 
 ## Foundation pilots in the preview
 
-- [React components, state and identity](../../../src/content/learn/software-engineering/react-components-and-state.md) starts with why React renders from state. Reorder editable lesson rows to see what stable IDs preserve, then continue with _React feature boundaries_.
+- [Components, rendering, and identity](../../../src/content/learn/software-engineering/react-components-and-state.md) follows the first React book chapter, including a runnable list-reorder example. Continue with [State, reducers, and shared data](../../../src/content/learn/software-engineering/react-state-and-reducers.md) to try an undoable counter and a shared notifications inbox.
 - [State lifetime in React Native lists](../../../src/content/learn/software-engineering/react-native-virtualized-list-state.md) follows an unsaved draft through a row unmount and remount, then continues with _React Native feature boundaries_ and the lifetime of offline bookmarks.
 - [How the Node.js event loop handles two requests](../../../src/content/learn/software-engineering/node-event-loop.md) compares a pending I/O operation with synchronous JavaScript.
 - [Node.js streams and backpressure](../../../src/content/learn/software-engineering/node-streams-and-backpressure.md) extends the Node.js path with two queues feeding a slower destination. Follow it with _Service boundaries in Node.js and Bun_ to look at batch commits and safe retries.

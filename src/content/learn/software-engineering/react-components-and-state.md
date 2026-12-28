@@ -1,70 +1,79 @@
-## Keep the editor in sync
+## JSX, props, and composition
 
-Imagine a lesson editor with two rows, Activation and Perceptron. Each row has an unsaved draft. An editor can reverse the order while typing, and the draft should still belong to the same lesson.
+React provides components and rendering for user interfaces. Routing, data fetching, and application structure come from the surrounding stack. Angular supplies more of that stack as an integrated framework. Vue supports templates as well as JSX. React can render server-generated HTML and interactive client views.
 
-In a manually updated interface, every action needs to keep the labels, input values and row order in sync. React gives you another way to write the update. A component describes the UI for its current inputs and state. When either changes, React calls components to work out the next UI and then commits any changes the DOM needs. You can describe a row once and use it in both positions.
+JSX produces element descriptions. Braces evaluate JavaScript, and ordinary text interpolation is escaped by React. Treat raw HTML insertion as a separate trust boundary. Type props with object types and composition slots with `ReactNode` when they can accept text, elements, or fragments. Function components use Hooks. Class components still exist in older code, including class-based error boundaries. Higher-order components wrap a component, while custom Hooks share stateful logic without adding a wrapper to the tree. [React DOM elements](https://react.dev/reference/react-dom/components/common)
 
-## Predict which row keeps the draft
+## Render, commit, and match identity
 
-Enter a draft for **Activation** with **Lesson ID** selected. Predict where it will be after you reverse the list, then try it. Switch to **List position**, which starts a fresh comparison. Enter a draft for Activation again, wherever it is now, and reverse the list. Watch the lesson label, the draft and the key together.
+An update schedules rendering. React calls components to compute the next tree, then commits DOM changes. A child rendering can produce the same DOM as before. Fiber is the internal representation that lets React schedule units of render work. React may restart or abandon a concurrent render, so render should stay pure. Keep subscriptions, writes, and other side effects in the appropriate events or Effects. [Render and commit](https://react.dev/learn/render-and-commit)
 
-<!-- learn:experiment -->
+Within a parent, React matches elements by type, key, and position. Stable data IDs let sibling items retain their identity when reordered. An index key can attach one item’s local state or DOM input to another after insertion or reordering. A changed key deliberately resets a subtree. Keys are local to the sibling group. [Preserving and resetting state](https://react.dev/learn/preserving-and-resetting-state)
 
-## Why the two runs differ
+## Example · Keep drafts attached to their rows
 
-The list owns the order. The row receives its lesson as a prop, and the row's draft is local state. Reversing the list changes the props each row should display. React uses the component type and its place in the tree to decide whether it can reuse the existing state. Among siblings, a key can identify that place across a reorder.
-
-| Key           | What React can match after the reverse                                    | What the editor sees                                     |
-| ------------- | ------------------------------------------------------------------------- | -------------------------------------------------------- |
-| Lesson ID     | The Activation row before and after the move                              | The draft moves with Activation.                         |
-| List position | The row previously in the first position and the row now in that position | The draft stays in the slot, whose lesson label changes. |
-
-The editor uses the first rule because the draft belongs to a lesson. Use a stable ID from the data for reorderable lists. Keys are local to a set of siblings, and React does not pass them to the row as a prop.
-
-## Choose where state lives
+Type in a note and reverse the list. The note follows its topic. Then switch to position keys and repeat the experiment.
 
 ```tsx
+// src/App.tsx
 import { useState } from 'react'
 
-type Lesson = { id: string; title: string }
+type Topic = { id: string; title: string }
 
-function DraftRow({ lesson }: { lesson: Lesson }) {
-  const [draft, setDraft] = useState('')
+const topics: Topic[] = [
+  { id: 'render', title: 'Render and commit' },
+  { id: 'effects', title: 'Effects and cleanup' },
+  { id: 'state', title: 'State ownership' },
+]
 
+function TopicRow({ topic }: { topic: Topic }) {
+  const [note, setNote] = useState('')
   return (
-    <label>
-      Draft for {lesson.title}
-      <input
-        value={draft}
-        onChange={(event) => setDraft(event.currentTarget.value)}
-      />
-    </label>
+    <li className="border-b border-slate-200 py-3 last:border-b-0">
+      <label className="field">
+        {topic.title}
+        <input className="control" value={note} onChange={(event) => setNote(event.target.value)} />
+      </label>
+    </li>
   )
 }
 
-export function LessonEditor({ lessons }: { lessons: Lesson[] }) {
+export default function App() {
   const [reversed, setReversed] = useState(false)
-  const ordered = reversed ? [...lessons].reverse() : lessons
+  const [usePositions, setUsePositions] = useState(false)
+  const rows = reversed ? [...topics].reverse() : topics
 
   return (
     <>
-      <button onClick={() => setReversed((previous) => !previous)}>
-        Reverse order
-      </button>
-      {ordered.map((lesson) => (
-        <DraftRow key={lesson.id} lesson={lesson} />
-      ))}
+      <h1>List identity</h1>
+      <div className="flex flex-wrap items-center gap-4">
+        <button className="button primary" onClick={() => setReversed((value) => !value)}>
+          Reverse list
+        </button>
+        <label className="flex items-center gap-2">
+          <input type="checkbox" checked={usePositions} onChange={(event) => setUsePositions(event.target.checked)} />
+          Use position keys
+        </label>
+      </div>
+      <ul className="panel" key={usePositions ? 'positions' : 'ids'}>
+        {rows.map((topic, index) => (
+          <TopicRow key={usePositions ? index : topic.id} topic={topic} />
+        ))}
+      </ul>
     </>
   )
 }
 ```
 
-The parent stores the user's order choice. It derives the visible order during render. Each row owns its draft as long as that row remains mounted. If a Save All button needs all the drafts, or a filter can hide a row while the draft must survive, lift the drafts above the rows and keep them by lesson ID. Add an effect when there is an external system to synchronize with, such as a browser storage subscription. The order and draft calculations here belong in render and input handlers.
+## Run the example
 
-When reviewing a generated list, try editing a row and then inserting, removing or reordering an item above it. Read the key expression with the state owner in mind. In [React feature boundaries](/learn/software-engineering/react-feature-boundaries), apply the same question to the route, catalog and experiment state.
+Create a Vite React and TypeScript project, paste the example into `src/App.tsx`, then open the URL printed by Vite.
 
-## Further reading
+```sh
+npm create vite@latest react-lab -- --template react-ts
+cd react-lab
+npm install
+npm run dev
+```
 
-- [React: Render and commit](https://react.dev/learn/render-and-commit)
-- [React: Rendering lists](https://react.dev/learn/rendering-lists)
-- [React: Preserving and resetting state](https://react.dev/learn/preserving-and-resetting-state)
+The example works with the template's default CSS. To start the second run, turn on **Use position keys**, then enter a fresh note before reversing the list. Changing the key on the list resets the previous drafts.
