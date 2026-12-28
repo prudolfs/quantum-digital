@@ -31,9 +31,9 @@ Use Inter for headings, body and controls. Start with a fluid 32–48px lesson t
 
 ### Library hero
 
-Put a carousel at the top of `/learn` with one slide per available top-level subject. Give each slide the subject name, a short description of what readers can learn or try, and an “Explore [subject]” link to its overview. Use a representative visual or experiment preview where it helps introduce the subject.
+Put a carousel at the top of `/learn` with one slide per available top-level subject. Give each slide the subject name, a short description of what readers can learn or try, and an “Explore [subject]” link to its overview. Give each slide a working experiment with one direct manipulation and a keyboard equivalent.
 
-Let readers advance the slides with labeled previous and next controls. Keep the carousel manual, support touch and keyboard use, and respect reduced motion. The hero can use JavaScript for gestures, slide changes and motion. Keep the full subject list below it so readers can scan every description and open any subject directly, including without JavaScript.
+Auto-advance within a stable frame. Use labeled subject dots, pause/resume, keyboard and swipe. Pause on hover, focus or loss of visibility. After manual interaction, wait for explicit resume. Respect reduced motion. Keep the full directory below the hero aligned to its gutters, with original subject symbols and consistent text and action columns.
 
 ### Subject and lesson
 
@@ -96,7 +96,7 @@ Reuse the project's Base UI shadcn primitives and variants for controls. Use the
 
 Use live parameter changes, animated transitions, and play, pause or step controls when they help readers see cause and effect. A short written observation or initial figure can introduce the experiment. The dynamic experience runs in JavaScript.
 
-The first motion lab puts the frame-based and elapsed-time updates on two aligned tracks with the same scale. Position is visible in the marker and measured in the table alongside velocity. Use the same tracks for a static comparison in the library hero.
+In the motion hero, let readers drag a velocity vector and inspect the resulting trajectory. Start with the lesson’s 60 and 80 pixels per second components. Render the initial vector on the server and keep the same scene and control dimensions when interaction starts.
 
 Code examples use Markdown fences with Night Owl and Night Owl Light highlighting tied to the site's theme toggle. Keep syntax colors subordinate to the example. For a live physics experiment, use the same surface, place controls and readings in regular HTML next to the scene, and give the reader a concrete prompt such as “Does doubling acceleration double the distance traveled in the same time from rest?” A paused, labeled opening frame also serves as the static example. See [Learn architecture](architecture.md) for renderer choices.
 
@@ -104,4 +104,4 @@ Code examples use Markdown fences with Night Owl and Night Owl Light highlightin
 
 The first page's primary visual is the plot itself. Use native HTML and a browser-rendered diagram for content that changes with user input. Vector Craft is a candidate for fixed illustrations, and Photo Craft for preparing raster assets. Fig Craft or Paper can be used if we want an editable layout review. Blender is a good fit when spatial depth teaches the concept, such as a camera projection or 3D motion lesson. Start with the Markdown wireframes and move to an editable design file if the layout needs closer visual comparison.
 
-Review the library, subject and first lesson at narrow and wide viewport widths in both themes. Check heading wrap, keyboard navigation, icon-only button names, focus visibility, contrast on the rendered surfaces, readability of code and chart labels, and reduced motion. Check reading and basic navigation with JavaScript disabled. Dynamic graphs, interactive examples and the carousel controls can use JavaScript. The preview remains directly accessible at `/learn` during review. See the [Learn plan](../learn-plan.md) and [Quantum Digital style guide](../style.md).
+Review the library, subject and first lesson at narrow and wide viewport widths in both themes. Check heading wrap, keyboard navigation, icon-only button names, focus visibility, contrast on the rendered surfaces, readability of code and chart labels, and reduced motion. Treat JavaScript-disabled reading as a fallback check for article text only. Test navigation, carousel and experiments with JavaScript enabled, including delayed hydration and stable reading position. The preview remains directly accessible at `/learn` during review. See the [Learn plan](../learn-plan.md) and [Quantum Digital style guide](../style.md).

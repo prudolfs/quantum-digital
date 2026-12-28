@@ -32,7 +32,7 @@ On `/learn`, use the same published subject list to populate the hero carousel a
 
 ### Desktop rail and mobile path links
 
-- Put the path name and a link back to its overview at the top of the desktop rail. Show the current path’s ordered lesson links with the existing square-edge blue marker and `aria-current="page"`. If the path has sections, expand the current section and let the reader open its siblings.
+- Put the path name and a link back to its overview at the top of the desktop rail. Show the current path’s ordered lesson links with the existing square-edge blue marker and `aria-current="page"`. If the path has sections, expand the current section on entry. Opening a sibling closes the previous section. Allow all sections to be collapsed.
 - Keep the rail sticky below the site header and bound its height to the available viewport. Let the lesson list scroll within that space when needed and keep the active item visible on arrival. Use the subject and path pages for browsing other branches.
 - On mobile, use a separate inline disclosure labeled for the local sequence, such as “Lessons in React.” The breadcrumb disclosure answers where the reader is. The path disclosure helps them move between nearby lessons.
 - Derive previous and next from the published sequence within the current path. At the end, offer the path overview and link a follow-on path when the curriculum defines one.
@@ -62,4 +62,4 @@ Testing and project structure
 - Open an existing lesson URL directly and navigate up to its path and subject. Check both ends of a sequence and check that cross-links reach the intended canonical lesson.
 - Exercise a long trail and a long lesson list in both themes. Use the React example above and a dense test fixture so the review covers overflow before the real paths grow.
 - At narrow widths, confirm the trail fits, the parent and hidden ancestors remain reachable, and the full title appears in the heading. On desktop, confirm the rail stays below the header and keyboard focus can reach every link.
-- Check navigation with keyboard and without JavaScript. Confirm draft paths stay hidden and Learn stays out of the public homepage, navigation and sitemap.
+- Check navigation with JavaScript enabled using keyboard and touch. Confirm draft paths stay hidden and Learn stays out of the public homepage, navigation and sitemap.

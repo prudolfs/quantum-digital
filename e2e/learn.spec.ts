@@ -66,50 +66,54 @@ test('the machine-learning lesson frames the experiment and the slider still wor
   )
 })
 
-test('lesson explanations remain readable without JavaScript', async ({
-  browser,
-  baseURL,
-}) => {
-  const page = await browser.newPage({ javaScriptEnabled: false, baseURL })
-  try {
+test.describe('server-rendered article text', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('lesson explanations remain readable across subjects', async ({
+    page,
+  }) => {
+    const article = page.getByRole('article')
     await page.goto(`${software}/ai-evaluation`)
     await expect(
-      page.getByRole('heading', {
+      article.getByRole('heading', {
         name: 'Measure the components and the task',
       }),
     ).toBeVisible()
     await expect(
-      page.getByRole('heading', {
+      article.getByRole('heading', {
         name: 'Example · Test the application boundaries',
       }),
     ).toBeVisible()
     await page.goto(`${software}/react-components-and-state`)
     await expect(
-      page.getByRole('heading', { name: 'Render, commit, and match identity' }),
+      article.getByRole('heading', {
+        name: 'Render, commit, and match identity',
+      }),
     ).toBeVisible()
     await page.goto(`${software}/fastapi-service-boundaries`)
     await expect(
-      page.getByRole('heading', { name: 'ASGI, routes, and models' }),
+      article.getByRole('heading', { name: 'ASGI, routes, and models' }),
     ).toBeVisible()
     await page.goto(`${software}/react-native-virtualized-list-state`)
     await expect(
-      page.getByRole('heading', { name: 'Render the visible work' }),
+      article.getByRole('heading', { name: 'Render the visible work' }),
     ).toBeVisible()
     await page.goto(`${software}/node-streams-and-backpressure`)
     await expect(
-      page.getByRole('heading', {
+      article.getByRole('heading', {
         name: 'Buffers and backpressure',
       }),
     ).toBeVisible()
+    await expect(
+      article.getByText('A timer specifies the earliest time eligible to run.'),
+    ).toBeVisible()
     await page.goto('/learn/animation-and-physics/position-velocity-and-time')
     await expect(
-      page.getByRole('heading', {
+      article.getByRole('heading', {
         name: 'Position, velocity, and acceleration',
       }),
     ).toBeVisible()
-  } finally {
-    await page.close()
-  }
+  })
 })
 
 test('the hero showcases every subject and links to the selected overview', async ({
@@ -188,66 +192,55 @@ test('subject and nested path pages lead to existing lesson URLs', async ({
   ).toHaveAttribute('href', `${software}/react-state-and-reducers`)
 })
 
-test('mobile breadcrumbs and the local lesson menu work without JavaScript', async ({
-  browser,
-  baseURL,
+test('mobile breadcrumbs and the local lesson menu support keyboard navigation', async ({
+  page,
 }) => {
-  const page = await browser.newPage({
-    javaScriptEnabled: false,
-    baseURL,
-    viewport: { width: 320, height: 680 },
+  await page.setViewportSize({ width: 320, height: 680 })
+  await page.goto(`${software}/react-feature-boundaries`)
+  const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' })
+  await expect(
+    breadcrumb.getByRole('link', { name: 'React', exact: true }),
+  ).toBeVisible()
+  await expect(
+    breadcrumb.getByRole('link', { name: 'Learn', exact: true }),
+  ).toBeHidden()
+  const disclosure = breadcrumb.locator('.learn-ancestors summary')
+  await disclosure.press('Enter')
+  await expect(
+    breadcrumb.getByRole('link', { name: 'Frontend and mobile' }),
+  ).toBeVisible()
+  await expect(
+    breadcrumb.getByRole('link', { name: 'Software engineering' }),
+  ).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  )
+  await disclosure.press('Enter')
+  await page.locator('.learn-mobile-lessons > summary').press('Enter')
+  const sequence = page.getByRole('navigation', {
+    name: 'Lessons in React',
+    exact: true,
   })
-  try {
-    await page.goto(`${software}/react-feature-boundaries`)
-    const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' })
-    await expect(
-      breadcrumb.getByRole('link', { name: 'React', exact: true }),
-    ).toBeVisible()
-    await expect(
-      breadcrumb.getByRole('link', { name: 'Learn', exact: true }),
-    ).toBeHidden()
-    const disclosure = breadcrumb.locator('.learn-ancestors summary')
-    await disclosure.press('Enter')
-    await expect(
-      breadcrumb.getByRole('link', { name: 'Frontend and mobile' }),
-    ).toBeVisible()
-    await expect(
-      breadcrumb.getByRole('link', { name: 'Software engineering' }),
-    ).toBeVisible()
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth),
-    ).toBe(320)
-    await disclosure.press('Enter')
-    await page.locator('.learn-mobile-lessons > summary').press('Enter')
-    const sequence = page.getByRole('navigation', {
-      name: 'Lessons in React',
-      exact: true,
-    })
-    await expect(
-      sequence.getByRole('link', { name: 'Testing and project structure' }),
-    ).toHaveAttribute('aria-current', 'page')
-    await expect(sequence.locator('a')).toHaveCount(9)
-    await sequence
-      .getByText('React fundamentals', { exact: true })
-      .press('Enter')
-    await expect(
-      sequence.getByRole('link', {
-        name: 'Components, rendering, and identity',
-      }),
-    ).toBeVisible()
-    await breadcrumb.getByRole('link', { name: 'React', exact: true }).click()
-    await expect(
-      page.getByRole('heading', { level: 1, name: 'React', exact: true }),
-    ).toBeVisible()
-    await page.goto('/learn')
-    await expect(
-      page
-        .getByRole('region', { name: 'Subjects', exact: true })
-        .getByRole('link', { name: /Software engineering/ }),
-    ).toBeVisible()
-  } finally {
-    await page.close()
-  }
+  await expect(
+    sequence.getByRole('link', { name: 'Testing and project structure' }),
+  ).toHaveAttribute('aria-current', 'page')
+  await expect(sequence.locator('a')).toHaveCount(9)
+  await sequence.getByText('React fundamentals', { exact: true }).press('Enter')
+  await expect(
+    sequence.getByRole('link', {
+      name: 'Components, rendering, and identity',
+    }),
+  ).toBeVisible()
+  await breadcrumb.getByRole('link', { name: 'React', exact: true }).click()
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'React', exact: true }),
+  ).toBeVisible()
+  await page.goto('/learn')
+  await expect(
+    page
+      .getByRole('region', { name: 'Subjects', exact: true })
+      .getByRole('link', { name: /Software engineering/ }),
+  ).toBeVisible()
 })
 
 test('the desktop rail stays local and keeps the current lesson in view', async ({
@@ -491,57 +484,51 @@ test('the neural-network path ends with a complete training and test experiment'
 })
 
 test('the Python and deep-learning paths render the book equations and link in chapter order', async ({
-  browser,
-  baseURL,
+  page,
 }) => {
-  const page = await browser.newPage({ javaScriptEnabled: false, baseURL })
   const subject = '/learn/machine-learning'
-  try {
-    await page.goto(`${subject}/topics/neural-networks-with-python`)
-    await page
-      .getByRole('link', { name: /^Recognizing handwritten digits/ })
-      .click()
-    await expect(
-      page.locator('article math[display="block"] mfrac'),
-    ).toBeVisible()
-    await expect(
-      page.getByRole('link', { name: 'setup instructions' }),
-    ).toHaveAttribute(
-      'href',
-      `${subject}/recognizing-handwritten-digits#run-the-examples`,
-    )
-    await expect(page.locator('#run-the-examples')).toBeVisible()
+  await page.goto(`${subject}/topics/neural-networks-with-python`)
+  await page
+    .getByRole('link', { name: /^Recognizing handwritten digits/ })
+    .click()
+  await expect(
+    page.locator('article math[display="block"] mfrac'),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('link', { name: 'setup instructions' }),
+  ).toHaveAttribute(
+    'href',
+    `${subject}/recognizing-handwritten-digits#run-the-examples`,
+  )
+  await expect(page.locator('#run-the-examples')).toBeVisible()
 
-    const sequence = page.getByRole('navigation', { name: 'Lesson navigation' })
-    await sequence.getByRole('link', { name: 'Backpropagation' }).click()
-    await expect(page).toHaveURL(`${subject}/digit-classifier-backpropagation`)
-    await expect(
-      page.locator('article math').filter({ hasText: 'δ' }).first(),
-    ).toBeVisible()
-    await expect(
-      page.getByRole('link', { name: 'Follow the gradient backward' }),
-    ).toHaveAttribute('href', `${subject}/backpropagation`)
-    await sequence
-      .getByRole('link', { name: 'Improving how networks learn' })
-      .click()
-    await sequence
-      .getByRole('link', { name: 'Deep learning', exact: true })
-      .click()
-    await expect(page).toHaveURL(`${subject}/topics/deep-learning`)
-    await page.getByRole('link', { name: /^Universal approximation/ }).click()
-    await sequence
-      .getByRole('link', { name: 'Why deep networks are hard to train' })
-      .click()
-    await sequence
-      .getByRole('link', {
-        name: 'Convolutional networks and modern deep learning',
-      })
-      .click()
-    await expect(page).toHaveURL(`${subject}/convolutional-networks`)
-    await expect(page.locator('article pre').first()).toContainText('nn.Conv2d')
-  } finally {
-    await page.close()
-  }
+  const sequence = page.getByRole('navigation', { name: 'Lesson navigation' })
+  await sequence.getByRole('link', { name: 'Backpropagation' }).click()
+  await expect(page).toHaveURL(`${subject}/digit-classifier-backpropagation`)
+  await expect(
+    page.locator('article math').filter({ hasText: 'δ' }).first(),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('link', { name: 'Follow the gradient backward' }),
+  ).toHaveAttribute('href', `${subject}/backpropagation`)
+  await sequence
+    .getByRole('link', { name: 'Improving how networks learn' })
+    .click()
+  await sequence
+    .getByRole('link', { name: 'Deep learning', exact: true })
+    .click()
+  await expect(page).toHaveURL(`${subject}/topics/deep-learning`)
+  await page.getByRole('link', { name: /^Universal approximation/ }).click()
+  await sequence
+    .getByRole('link', { name: 'Why deep networks are hard to train' })
+    .click()
+  await sequence
+    .getByRole('link', {
+      name: 'Convolutional networks and modern deep learning',
+    })
+    .click()
+  await expect(page).toHaveURL(`${subject}/convolutional-networks`)
+  await expect(page.locator('article pre').first()).toContainText('nn.Conv2d')
 })
 
 test('the animation book paths link motion foundations to the advanced examples', async ({

@@ -14,7 +14,7 @@ Favor mechanisms that stay useful across framework and tooling changes. Introduc
 - Use matching values in the explanation, code and visualization so readers can trace the same example across them.
 - Use working notes as editorial input. Write original explanations, examples and visuals, and credit external material where it informs the lesson.
 - Give lessons stable links and a clear sequence. Release useful slices as they are ready for review.
-- Keep lesson prose and basic navigation available in the initial HTML. Interactive graphs, labs and carousel controls can rely on JavaScript.
+- Design and review Learn with JavaScript enabled. Give readers full control of live visuals and keep their place as scenes load and change. Serve article text, equations and code in the initial HTML as a reading fallback if scripts fail. This fallback requires no equivalent controls or simulations and must never limit the interactive design.
 
 ## Curriculum scope
 
@@ -50,9 +50,9 @@ See the [software engineering path](learn/software-engineering/README.md) for th
 
 ### Visualization approach
 
-- Use React and SVG for simple diagrams and interactive controls. Consider D3 for custom data-driven visuals and TanStack Charts for structured time series, comparisons or training metrics when a lesson needs them. [D3.js](https://d3js.org/) · [TanStack Charts](https://tanstack.com/charts/latest)
-- Keep experiment logic separate from lesson content. Reuse visualization components when the same model or presentation serves multiple lessons.
-- Provide responsive layouts and named keyboard-accessible controls. Use a written observation or opening figure to introduce the experiment when it helps the reader.
+- Make teaching visuals playable by default. Give the reader an obvious first move, immediate feedback and a way to try the opposite. Use a still image as a first frame or annotation. Keep a figure static only when interaction adds no insight.
+- Share deterministic model state across the opening frame, interactive scene, accessible readings and worked example. Use shadcn/ui for labeled controls and Motion for transitions. Prefer SVG for inspectable geometry, D3 for custom data views, TanStack Charts for linked series, PixiJS for 2D simulations and Three.js with React Three Fiber and Drei for spatial exploration.
+- Check app dependencies before choosing a renderer. The book’s PixiJS examples run separately. Load heavy renderers only for the scenes that use them. Use Vector Craft for original symbols, Photo Craft for raster assets and Blender (local MCP on port 9876) for models or rendered previews where depth matters.
 
 ## Technical direction
 
@@ -228,22 +228,46 @@ Pause for review of the Python and Deep learning paths before starting Phase 17.
 - [x] **Advanced Animation with PixiJS and TypeScript (`advanced-pixijs-animation`).** Publish all 10 chapters across Spatial simulation and Advanced graphics. Include the advanced scene helper and link back to the relevant foundations for collisions, projection, integration, and easing.
 - [x] Verify all 29 lessons and their order in the preview. Type-check and run the standalone examples, including fixed-input and fixed-step checks and simulated camera and microphone inputs. Use a static velocity figure and short worked explanations to clarify vector components and rendering order.
 
-Pause for review of the five Animation and physics paths before starting Phase 18.
+**Current position.** Phases 1–17 delivered the preview curriculum, navigation and first labs. Phases 18–19 are the active design and implementation work. Earlier checks describe the preview at that time. Going forward, JavaScript-disabled testing covers article readability only.
 
-### Phase 18 — Brainstorm and prototype lesson visuals
+### Phase 18 — Prototype interactive visuals and stable loading
 
-- [ ] Review the replacement lessons to find where a reader struggles to see a change over time, follow hidden state, or understand a spatial relationship. For each candidate, state what the reader should predict, what they can inspect or change, and what the result should explain.
-- [ ] Sketch a static figure and a dynamic option where appropriate. Candidates include a request and backpressure timeline, a retrieval-to-answer trace, a gradient or training-curve comparison, and a spring or collision scene.
-- [ ] Prototype a small set in the preview. Compare annotated figures, step controls, charts and continuous motion against the same teaching goal. Choose which prototypes to build and which lessons can use a static figure.
+- [ ] Walk the three subjects and five Animation and physics paths. Map each lesson to the hidden state, timing or spatial relationship worth exploring. Record the reader’s prediction, first action, observable result and follow-up challenge. Start with one working example per subject.
+- [ ] **Software engineering.** Drag producer and consumer rates on a live stream timeline. Show queued bytes and blocked writes together. Toggle backpressure and replay the same burst. Try a second trace where changing retrieval depth reveals which evidence reaches an answer.
+- [ ] **Machine learning.** Drag a decision boundary through samples and inspect the changing predictions. Fork a training run from the same seed, change the learning rate and scrub both loss curves together.
+- [ ] **Animation and physics.** Launch an object by dragging its velocity vector. Leave a ghost trajectory for comparison, then change one component and replay. Step through a collision or orbit a projection scene to inspect depth.
+- [ ] Prototype the loading sequence on the perceptron and one canvas scene. Send article HTML and a deterministic SVG or pre-rendered poster matching the initial simulation state. Reserve responsive space for the scene, controls, captions and results in the server layout. Use a same-size skeleton if a frame is unavailable. Keep loading and retry feedback inside that space.
+- [ ] Preload the visible hero and prepare labs near the viewport. Keep the opening frame until the live renderer draws, then swap in place. Delay scripts, fonts and assets independently in review. Compare the position of the next paragraph before and after each swap. Reject any visible jump.
+- [ ] Review desktop and phone recordings. Select prototypes readers can discover, change, understand and repeat without a walkthrough. Record which interaction patterns can serve other lessons.
 
-### Phase 19 — Implement and polish selected visuals
+### Phase 19 — Build the article experiments
 
-- [ ] Start with the strongest prototypes and reuse existing Learn experiment controls, charts and the book’s PixiJS scene helpers where they fit. Match the labels, values, units and initial state to the lesson's worked example.
-- [ ] Refine pacing, annotations and controls with a preview review. Give animated labs pause, step and reset controls where useful. Provide readable initial figures and written observations in the server-rendered lesson.
-- [ ] Verify keyboard use, focus, reduced motion, narrow layouts, both themes and reading without JavaScript. Check loading and playback on representative devices, and confirm rendering pauses offscreen and releases resources on navigation.
-- [ ] Review the replacement curriculum against the chapter mapping and in the preview. Check that each chapter's explanations, examples and exercises are represented, and record the reason for any substantive omission. Verify lesson order, prerequisite links, mapped URLs, longer path navigation and the handoff from each explanation to its visual.
+- [ ] Integrate selected prototypes alongside the relevant explanation. Audit existing labs for the same level of interaction. Give each a concrete starting challenge, direct manipulation, precise keyboard controls, live values with units, and reset. Add pause, single-step, scrub, replay and baseline comparison where they help readers investigate.
+- [ ] Let readers explore extreme inputs and recover in one action. Keep labels and readouts anchored as values change. Use text and shape alongside color. Match the lesson’s numbers and test the model against worked examples.
+- [ ] Pause rendering offscreen and in hidden tabs. Preserve the reader’s inputs on return. Release timers, listeners and GPU resources on navigation. Check coarse pointers, keyboard focus, both themes and reduced motion on narrow and wide layouts.
+- [ ] Extend `e2e/learn.spec.ts` with delayed-load checks for both SVG and canvas. Measure the document position of text below the lab through hydration, first draw, interaction, reset and failed asset loading. Check deep links and restored scroll positions. Keep the article readable if the lab fails.
 
-### Phase 20 — Add external learning-resource pages
+### Phase 20 — Polish the Learn hero and directory
+
+- [ ] Replace the catalog sketch, threshold preview and velocity diagram with compact working versions of the three experiments. Give each slide one inviting gesture and a clear subject link. Keep a stable footprint across slides at each breakpoint, including long titles.
+- [ ] Auto-advance the carousel without scrolling the document or moving focus. Replace previous/next arrows with subject-labeled dots, an active indicator and a pause/resume control. Support keyboard and swipe without stealing scene drags or vertical scrolling. Pause on hover, focus, offscreen and hidden tabs. Stop after manual selection or experimentation until resumed. Disable autoplay with reduced motion.
+- [ ] Align the directory and overview rows to the same content edges as the hero and page headings. Draw a distinct symbol for each subject using the queue, boundary and vector motifs. Align icon, title, summary and trailing action across wrapped rows. Check full-row focus, touch targets and narrow-screen gutters.
+- [ ] Update carousel tests for timed rotation, pause rules, dot selection, touch, subject links and stable directory position across every slide.
+
+### Phase 21 — Refine lesson navigation, motion and footer
+
+- [ ] Redesign the sticky desktop rail. Make the path title a clear, compact overview link with natural wrapping. Separate section labels from lesson links through spacing, weight and indentation. Keep the blue current-lesson rule and visible focus.
+- [ ] Open the current section on entry and route changes. Opening a sibling closes the previous one. Allow closing the last open section. Keep scrolling local to the rail. Test long paths, back/forward navigation and the mobile disclosure.
+- [ ] Reuse `PageReveals` and `data-page-reveal` for selected introductions, subject rows, figures and the closing section. Animate the explanation inside a figure as it comes into view. Keep prose visible, sticky containers stationary and reader-chosen state intact on re-entry. Skip decorative motion with reduced motion enabled.
+- [ ] Adapt `ConversationSection` above the site footer on Learn routes. Supply Learn copy and explicit children to replace the default chat link. Invite readers to try a first experiment on the library, start a path on overviews or explore a related challenge after a lesson. Avoid duplicating lesson navigation. Verify every destination stays in Learn.
+
+### Phase 22 — Review publication readiness
+
+- [ ] Check the replacement curriculum against the chapter mapping, including explanations, examples, exercises, prerequisite links, order and URLs. Document substantive omissions. Follow each handoff from prose to experiment and onward to the next lesson.
+- [ ] Review cold and cached loads on desktop and mobile, both themes, keyboard, touch, zoom and reduced motion. Check recordings and layout-shift entries for movement from fonts, hero rotation, lazy scenes, controls and footer effects. Require stable reading position even on slow connections. Run the Learn suite and production build.
+- [ ] Keep preview discovery restrictions through review. At launch, remove preview `noindex`, add public navigation, homepage and sitemap entries, update discovery tests and verify published URLs and hidden drafts.
+
+### Phase 23 — Add external learning-resource pages
 
 - [ ] Add a database resource page linking to [Database School](https://databaseschool.com/).
 - [ ] Add a Three.js resource page linking to [Three.js Journey](https://threejs-journey.com/).
