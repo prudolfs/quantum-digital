@@ -2,6 +2,8 @@ export const learnExperimentIds = [
   'perceptron-threshold',
   'stream-pressure',
   'velocity-launch',
+  'frame-timing',
+  'ship-thrust',
   'retrieval-depth',
   'activation-curves',
   'forward-pass',

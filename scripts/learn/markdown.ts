@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import { renderHtml } from '@tanstack/markdown/html'
 import { createHighlighter } from 'shiki'
 import { normalizePath, type Plugin } from 'vite'
+import { placements, splitLesson } from './placements'
 import { learnMath } from './math'
 
 export function learnMarkdown(): Plugin {
@@ -33,6 +34,7 @@ export function learnMarkdown(): Plugin {
           allowHtml: false,
           extensions: [
             learnMath,
+            placements,
             {
               name: 'learn-highlight',
               renderHtml(node) {
@@ -64,15 +66,7 @@ export function learnMarkdown(): Plugin {
             },
           ],
         })
-      const [first, rest, extra] = source.split(
-        /^<!-- learn:experiment -->[ \t]*$/m,
-      )
-      if (extra !== undefined)
-        this.error('A lesson can place its experiment once')
-      const body =
-        rest === undefined
-          ? { openingHtml: null, bodyHtml: render(first) }
-          : { openingHtml: render(first), bodyHtml: render(rest) }
+      const body = splitLesson(render(source))
       return `export default ${JSON.stringify(body)}`
     },
   }

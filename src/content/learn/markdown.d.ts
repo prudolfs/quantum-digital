@@ -1,4 +1,4 @@
 declare module '*.md?lesson' {
-  const content: { openingHtml: string | null; bodyHtml: string }
+  const content: Array<{ html: string; marker: string | null }>
   export default content
 }

@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { Fragment, useId } from 'react'
 import { LearnClosing } from './learn-closing'
 import { Link } from '@tanstack/react-router'
 import { ArrowLeft, ArrowRight, ChevronDown, LibraryBig } from 'lucide-react'
@@ -122,22 +122,19 @@ export function LessonPage({
               <p className="learn-objective">{lesson.summary}</p>
               <p className="learn-prose">{lesson.introduction}</p>
             </header>
-            {lesson.body.openingHtml && (
-              <div
-                className="learn-markdown learn-opening"
-                dangerouslySetInnerHTML={{ __html: lesson.body.openingHtml }}
-              />
-            )}
-            {lesson.experiment && (
-              <LessonExperiment
-                key={lesson.experiment}
-                id={lesson.experiment}
-              />
-            )}
-            <div
-              className="learn-markdown"
-              dangerouslySetInnerHTML={{ __html: lesson.body.bodyHtml }}
-            />
+            {lesson.body.map(({ html, lab }) => (
+              <Fragment key={lesson.slug + '/' + (lab?.id ?? 'end')}>
+                {html && (
+                  <div
+                    className={
+                      lab ? 'learn-markdown learn-opening' : 'learn-markdown'
+                    }
+                    dangerouslySetInnerHTML={{ __html: html }}
+                  />
+                )}
+                {lab && <LessonExperiment {...lab} />}
+              </Fragment>
+            ))}
             <nav className="learn-lesson-end" aria-label="Lesson navigation">
               {previous ? (
                 <Link

@@ -1,3 +1,5 @@
+import { renderHtml } from '@tanstack/markdown/html'
+import { placements, splitLesson } from '../../../scripts/learn/placements'
 import { expect, test, vi } from 'vitest'
 
 vi.mock('@/content/learn/machine-learning/subject', () => {
@@ -6,7 +8,7 @@ vi.mock('@/content/learn/machine-learning/subject', () => {
     summary: 'A summary',
     introduction: 'An introduction',
     difficulty: 'introductory',
-    body: { openingHtml: null, bodyHtml: '<p>Lesson</p>' },
+    body: [{ html: '<p>Lesson</p>', marker: null }],
   }
   return {
     machineLearning: {
@@ -81,6 +83,7 @@ vi.mock('@/content/learn/animation-and-physics/subject', () => ({
 }))
 
 import {
+  lessonSchema,
   lessonSections,
   parentPaths,
   subjectPaths,
@@ -101,4 +104,55 @@ test('only published lessons and their ancestors appear in the catalog', () => {
       section.lessons.map(({ slug }) => slug),
     ),
   ).toEqual([['one'], ['two']])
+})
+
+function parse(markers: string[], experiments: string[]) {
+  const source = [
+    'Intro',
+    ...markers.flatMap((marker) => [
+      '<!-- learn:experiment' + marker + ' -->',
+      'More prose',
+    ]),
+  ].join('\n\n')
+  return lessonSchema.parse({
+    slug: 'motion',
+    title: 'Motion',
+    summary: 'Summary',
+    introduction: 'Intro',
+    difficulty: 'introductory',
+    status: 'published',
+    experiments,
+    body: splitLesson(renderHtml(source, { extensions: [placements] })),
+  })
+}
+
+test('existing placements and unnamed first anchors survive multiple experiments', () => {
+  expect(parse([], ['velocity-launch']).body[0].lab?.anchor).toBe('experiment')
+  expect(
+    parse(['', ' ship-thrust'], ['velocity-launch', 'ship-thrust']).body.map(
+      (block) => block.lab?.anchor,
+    ),
+  ).toEqual(['experiment', 'experiment-ship-thrust', undefined])
+  const example = renderHtml(
+    ['```', '<!-- learn:experiment -->', '```'].join('\n'),
+    { extensions: [placements] },
+  )
+  expect(splitLesson(example)).toHaveLength(1)
+})
+test('invalid, missing, duplicate and reordered placements fail catalog validation', () => {
+  for (const [markers, ids] of [
+    [[' bad-id'], ['bad-id']],
+    [[''], []],
+    [[''], ['velocity-launch', 'ship-thrust']],
+    [
+      ['', ' velocity-launch'],
+      ['velocity-launch', 'velocity-launch'],
+    ],
+    [
+      [' ship-thrust', ' velocity-launch'],
+      ['velocity-launch', 'ship-thrust'],
+    ],
+    [[' ???'], ['velocity-launch']],
+  ])
+    expect(() => parse(markers, ids)).toThrow()
 })

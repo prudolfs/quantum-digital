@@ -52,7 +52,7 @@ export const backendServices = {
                 'Follow a file from the source through gzip and into a destination. Then try a missing input and check which files remain.',
               difficulty: 'introductory',
               status: 'published',
-              experiment: 'stream-pressure',
+              experiments: ['stream-pressure'],
               body: nodeStreams,
             },
           ],

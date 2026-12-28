@@ -10,7 +10,11 @@ Update velocity with `v += a * dt`, then position with `p += v * dt`. This is se
 
 ## Example · Steer a ship with thrust
 
-Use Left and Right to turn and Up to accelerate. The ship keeps its velocity when you release Up. The ship is drawn facing right, in the same direction as a zero-radian heading.
+The experiment starts with the ship coasting right at `60 px/s`. Aim a short burst straight up. Does the ship travel where its nose points?
+
+<!-- learn:experiment ship-thrust -->
+
+The full example below starts at rest. Use Left and Right to turn and Up to accelerate. The ship keeps its velocity when you release Up. The ship is drawn facing right, in the same direction as a zero-radian heading.
 
 ```ts
 // src/main.ts

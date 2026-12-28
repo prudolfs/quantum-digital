@@ -9,16 +9,62 @@ const label = z.string().trim().min(1)
 const pathKey = slugSchema.or(
   z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/),
 )
-const lessonSchema = z.object({
-  slug: slugSchema,
-  title: label,
-  summary: label,
-  introduction: label,
-  difficulty: z.enum(['introductory', 'intermediate', 'advanced']),
-  status: z.enum(['draft', 'published']),
-  experiment: z.enum(learnExperimentIds).optional(),
-  body: z.object({ openingHtml: label.nullable(), bodyHtml: label }),
-})
+export const lessonSchema = z
+  .object({
+    slug: slugSchema,
+    title: label,
+    summary: label,
+    introduction: label,
+    difficulty: z.enum(['introductory', 'intermediate', 'advanced']),
+    status: z.enum(['draft', 'published']),
+    experiments: z.array(z.enum(learnExperimentIds)).default([]),
+    body: z
+      .array(z.object({ html: label, marker: z.string().nullable() }))
+      .min(1),
+  })
+  .transform(({ experiments, body, ...lesson }, ctx) => {
+    const markers = body.flatMap(({ marker }) =>
+      marker === null ? [] : [marker],
+    )
+    const implicit = experiments.length === 1 && markers.length === 0
+    if (
+      new Set(experiments).size !== experiments.length ||
+      (!implicit &&
+        (markers.length !== experiments.length ||
+          markers.some(
+            (marker, i) =>
+              marker !== experiments[i] && !(i === 0 && marker === ''),
+          ))) ||
+      body.at(-1)?.marker !== null
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        message:
+          'Expected unique experiment placements in catalog order for ' +
+          lesson.slug,
+      })
+      return z.NEVER
+    }
+    const labs = experiments.map((id, i) => ({
+      id,
+      anchor: i === 0 ? 'experiment' : 'experiment-' + id,
+    }))
+    for (const lab of labs) {
+      if (body.some(({ html }) => html.includes('id="' + lab.anchor + '"'))) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'Duplicate anchor ' + lab.anchor + ' in ' + lesson.slug,
+        })
+        return z.NEVER
+      }
+    }
+    const blocks = body.map(({ html }, index) => ({
+      html,
+      lab: implicit ? null : (labs[index] ?? null),
+    }))
+    if (implicit) blocks.unshift({ html: '', lab: labs[0] })
+    return { ...lesson, body: blocks }
+  })
 const pathSchema = z.object({
   slug: slugSchema,
   title: label,

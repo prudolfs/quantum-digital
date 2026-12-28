@@ -303,9 +303,13 @@ Use the [article checklist and experiment briefs](learn/phase-22.md) in curricul
 
 #### 22A — Support multiple experiments and prove the pattern
 
-- [ ] Extend the single experiment field and Markdown split to support ordered, named placements between prose blocks. Validate IDs, placement and unique anchors. Keep existing markers and `#experiment` links working. Give each additional section its own anchor, state, reset, loading space and error recovery.
-- [ ] Pilot frame timing in Basic animation concepts and add ship thrust after the existing velocity lab. Check that either lab can be changed, replayed and reset without disturbing the other or moving the text below it. Review these examples before rolling out more.
-- [ ] Generate a coverage report from the published catalog and rendered sections. Track uncovered lessons explicitly during rollout. Reject new gaps and remove the temporary exceptions as each path is completed.
+- [x] Extend the single experiment field and Markdown split to support ordered, named placements between prose blocks. Validate IDs, placement and unique anchors. Keep existing markers and `#experiment` links working. Give each additional section its own anchor, state, reset, loading space and error recovery.
+- [x] Pilot frame timing in Basic animation concepts and add ship thrust after the existing velocity lab. Check that either lab can be changed, replayed and reset without disturbing the other or moving the text below it. Review these examples before rolling out more.
+- [x] Generate a coverage report from the published catalog and rendered sections. Track uncovered lessons explicitly during rollout. Reject new gaps and remove the temporary exceptions as each path is completed.
+
+[Review the 22A pilots and coverage report](learn/phase-22.md#22a-review). The preview now has 13 experiments across 12 articles, with 85 articles awaiting a first lab. Desktop and mobile Chromium checks covered independent playback, reset, delayed and failed imports, local retry and reading position.
+
+Pause for review before 22B.
 
 #### 22B — Animation and physics first
 

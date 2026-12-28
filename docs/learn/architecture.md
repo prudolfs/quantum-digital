@@ -52,15 +52,33 @@ Lessons are plain Markdown. During dev and build, the `?lesson` import renders r
 
 Use single dollar signs for inline equations and put display equations between standalone double-dollar lines. The Markdown import uses KaTeX to render native MathML at build time, so equations are readable in the initial HTML. [TanStack Markdown extensions](https://tanstack.com/markdown/latest/docs/guides/extensions) · [KaTeX output options](https://katex.org/docs/options.html)
 
-Each subject has an ordered `subject.ts` file next to its Markdown lessons. It declares browsable paths and each lesson's title, slug, summary, introduction, difficulty, publication status and optional experiment ID. Place each lesson once, either directly under a path or under one of its named sections. Sections share the path URL and preserve the order of the sequence. Put the motivating example and instructions before the optional `<!-- learn:experiment -->` marker. The renderer places the lab there. Put the worked interpretation, code fences, and references after the marker. Lessons without a lab use one continuous Markdown body. Write section headings starting at level two because the page renders the level-one title. [Machine learning subject definition](../../src/content/learn/machine-learning/subject.ts)
+Each subject has an ordered `subject.ts` file next to its Markdown lessons. It declares browsable paths and each lesson’s title, slug, summary, introduction, difficulty, publication status and ordered `experiments` array. Place each lesson once, directly under a path or under one of its named sections. Sections share the path URL. Start article headings at level two because the page renders the title. The catalog exposes only published lessons in the direct-access preview. [Machine learning subject definition](../../src/content/learn/machine-learning/subject.ts)
 
-The catalog checks the metadata shape, duplicate slugs, and experiment IDs. A draft can remain under `docs/` during editing or be listed with status `draft`. Catalog views and routes expose lessons with status `published`, which means available in the direct-access preview during this rollout. A Learn-owned registry maps each validated experiment ID to its React component at the author’s marker, or below the introduction when the marker is omitted. The machine-learning labs share chart and range-control primitives. Forward and backward propagation also share the same model and network diagram. New labs server-render the initial figure and values, then enable the controls after hydration. Fenced snippets remain text. [TanStack Markdown syntax profile](https://tanstack.com/markdown/latest/docs/core-concepts/syntax-profile)
+### Placing experiments
+
+Register each ID in [ids.ts](../../src/modules/learn/experiments/ids.ts) and its module in [experiment.tsx](../../src/modules/learn/experiments/experiment.tsx). List the IDs in reading order in the lesson metadata. For example, [Velocity and acceleration](../../src/content/learn/animation-and-physics/position-velocity-and-time.md) declares `experiments: ['velocity-launch', 'ship-thrust']`. Put each marker on its own line between prose blocks, adjacent to the question it answers.
+
+```md
+Predict the path of a launch.
+
+<!-- learn:experiment velocity-launch -->
+
+What happens when thrust points across the ship’s current velocity?
+
+<!-- learn:experiment ship-thrust -->
+
+Compare the velocity just before and after the engine cuts out.
+```
+
+The first marker also accepts the original `<!-- learn:experiment -->` spelling. A single lab without a marker appears immediately after the introduction. Multiple labs require explicit placement. The catalog rejects unknown or repeated IDs, mismatched order, empty prose blocks and conflicting anchors. Code fences keep marker examples literal.
+
+The machine-learning labs share chart and range-control primitives. Forward and backward propagation also share the same model and network diagram. New labs server-render the initial figure and values, then enable the controls after hydration. Fenced snippets remain text. [TanStack Markdown syntax profile](https://tanstack.com/markdown/latest/docs/core-concepts/syntax-profile)
 
 ## Experiment loading and playback
 
-Link to a lab with `#experiment`. Keep the article outside the lab’s Suspense and error boundaries. The server renders the controls and first figure together. A failed interactive import keeps the measured frame height and offers an explicit reload inside the lab. Keep the module local to the experiment so a failed import never triggers an automatic route reload.
+Link to the first lab with `#experiment`. Later labs use `#experiment-<id>`, such as `#experiment-ship-thrust`. Keep the article outside the lab’s Suspense and error boundaries. The server renders the controls and first figure together. A failed interactive import keeps the measured frame height and offers a local retry that preserves neighboring experiments. Keep the module local to the experiment so a failed import never triggers an automatic route reload.
 
-The stream and velocity labs share a playback clock. Only advance simulated time while playback is requested, the lab intersects the viewport and the document is visible. Stop the frame loop on cleanup and start with a fresh timestamp on return. The launch uses a 2D canvas trail over the same model as its SVG path. No persistent WebGL resources are allocated.
+Stream, velocity, frame timing and ship thrust each create an independent clock with the shared playback hook. Only advance simulated time while playback is requested, the lab intersects the viewport and the document is visible. Stop the frame loop on cleanup and start with a fresh timestamp on return. The launch uses a 2D canvas trail over the same model as its SVG path. No persistent WebGL resources are allocated.
 
 ## Animation and physics examples
 

@@ -4,6 +4,8 @@ Animation shows successive images quickly enough for the viewer to perceive move
 
 A procedural animation computes the next image from rules. For example, a dot moving at `120` pixels per second travels `2` pixels in a `1/60`-second update and `4` pixels in a `1/30`-second update. PixiJS draws the current scene after the update. A synchronous loop that moves the dot a hundred times in one callback still presents only its final position for that frame.
 
+<!-- learn:experiment frame-timing -->
+
 ## Predictable and interactive animation
 
 A fixed animation can come from stored frames, interpolated keyframes, or a time-dependent function. Each can give the same result at the same playback time on every run. Dynamic animation can use the pointer, previous simulation state, collisions, or random input. The playback clock still matters, but time alone may no longer determine the scene.

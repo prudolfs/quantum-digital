@@ -1,3 +1,4 @@
+import uncovered from './learn-uncovered.json' with { type: 'json' }
 import { expect, test } from '@playwright/test'
 
 const software = '/learn/software-engineering'
@@ -624,7 +625,7 @@ test('save a velocity path, reflect off the wall and replay', async ({
   page,
 }) => {
   await page.goto('/learn/animation-and-physics/position-velocity-and-time')
-  const lab = page.locator('.learn-experiment')
+  const lab = page.locator('#experiment')
   const time = lab.getByRole('slider', { name: 'Time (s)' })
   await expect(time).toBeEnabled()
   await lab.getByRole('button', { name: 'Save path' }).click()
@@ -642,15 +643,31 @@ test('save a velocity path, reflect off the wall and replay', async ({
 const learningScenes = [
   {
     name: 'SVG',
+    anchor: 'experiment',
     path: '/learn/machine-learning/perceptron',
     chunk: 'perceptron-controls',
     reset: 'Reset threshold',
   },
   {
     name: 'canvas',
+    anchor: 'experiment',
     path: '/learn/animation-and-physics/position-velocity-and-time',
     chunk: 'velocity-lab',
     reset: 'Reset experiment',
+  },
+  {
+    name: 'ship',
+    path: '/learn/animation-and-physics/position-velocity-and-time',
+    chunk: 'ship-thrust-lab',
+    reset: 'Reset experiment',
+    anchor: 'experiment-ship-thrust',
+  },
+  {
+    name: 'race',
+    path: '/learn/animation-and-physics/motion-basic-animation-concepts',
+    chunk: 'frame-timing-lab',
+    reset: 'Reset experiment',
+    anchor: 'experiment',
   },
 ]
 for (const scene of learningScenes) {
@@ -668,9 +685,9 @@ for (const scene of learningScenes) {
         if (fail) await route.abort()
         else await route.continue()
       })
-      const lab = page.locator('.learn-experiment')
+      const lab = page.locator('#' + scene.anchor)
       const paragraph = page
-        .locator('.learn-experiment + .learn-markdown p')
+        .locator('#' + scene.anchor + ' + .learn-markdown p')
         .first()
       const position = () =>
         paragraph.evaluate(
@@ -685,6 +702,17 @@ for (const scene of learningScenes) {
       if (fail) {
         await expect(lab.getByRole('alert')).toContainText('keep reading')
         await expect(paragraph).toBeVisible()
+        expect(await position()).toBeCloseTo(start, 0)
+        if (scene.name === 'ship') {
+          const neighbor = page
+            .locator('#experiment')
+            .getByRole('slider', { name: 'Horizontal (px/s)' })
+          await neighbor.press('End')
+          await page.unroute(`**/${scene.chunk}-*.js`)
+          await lab.getByRole('button', { name: 'Retry experiment' }).click()
+          await expect(lab.getByRole('slider').first()).toBeEnabled()
+          await expect(neighbor).toHaveValue('120')
+        }
       } else {
         const control = lab.getByRole('slider').first()
         await expect(control).toBeEnabled()
@@ -1129,4 +1157,128 @@ test('revisiting a figure preserves the reader’s input and respects reduced mo
   const caption = lab.locator('figcaption[data-page-reveal]')
   await expect(caption).toHaveCSS('opacity', '1')
   await expect(caption).toHaveCSS('transform', 'none')
+})
+
+test('frame timing compares distance at the same instant', async ({ page }) => {
+  await page.goto(
+    '/learn/animation-and-physics/motion-basic-animation-concepts#experiment',
+  )
+  const lab = page.locator('#experiment')
+  const time = lab.getByRole('slider', { name: 'Time (s)' })
+  await expect(time).toBeEnabled()
+  await time.press('End')
+  await expect(lab).toContainText('Gap180 px')
+  await lab.getByRole('button', { name: '60 fps' }).click()
+  await expect(lab).toContainText('Gap0 px')
+  const stall = lab.getByRole('button', { name: /Drop frames/ })
+  await stall.click()
+  await expect(lab).toContainText('Dropped24')
+  await expect(lab).toContainText('Gap48 px')
+  await lab.getByRole('button', { name: 'Replay' }).click()
+  await lab.getByRole('button', { name: 'Pause' }).click()
+  await lab.getByRole('button', { name: 'Reset experiment' }).click()
+  await expect(time).toHaveValue('0')
+  await expect(lab.getByRole('button', { name: '30 fps' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+})
+
+test('the two velocity experiments replay and reset independently', async ({
+  page,
+}) => {
+  await page.goto(
+    '/learn/animation-and-physics/position-velocity-and-time#experiment-ship-thrust',
+  )
+  const ship = page.locator('#experiment-ship-thrust')
+  const launch = page.locator('#experiment')
+  const angle = ship.getByRole('slider', { name: 'Heading (°)' })
+  const time = ship.getByRole('slider', { name: 'Time (s)' })
+  const horizontal = launch.getByRole('slider', { name: 'Horizontal (px/s)' })
+  await expect(angle).toBeEnabled()
+  await expect(ship).toBeInViewport()
+  const after = page
+    .locator('#experiment-ship-thrust + .learn-markdown p')
+    .first()
+  const top = () =>
+    after.evaluate((el) => el.getBoundingClientRect().top + scrollY)
+  const start = await top()
+  await time.press('End')
+  await expect(ship).toContainText('Vertical-90 px/s')
+  await ship.getByRole('button', { name: 'Replay' }).click()
+  await ship.getByRole('button', { name: 'Pause' }).click()
+  await angle.press('Home')
+  await time.press('End')
+  await expect(ship).toContainText('Horizontal-30 px/s')
+  await horizontal.press('End')
+  await launch.getByRole('button', { name: 'Save path' }).click()
+  await ship.getByRole('button', { name: 'Reset experiment' }).click()
+  await expect(horizontal).toHaveValue('120')
+  await expect(
+    launch.getByRole('button', { name: 'Clear saved path' }),
+  ).toBeVisible()
+  await expect(angle).toHaveValue('-90')
+  await time.press('End')
+  await launch.getByRole('button', { name: 'Reset experiment' }).click()
+  await expect(time).toHaveValue('4')
+  expect(await top()).toBeCloseTo(start, 0)
+})
+
+test('published catalog experiment coverage', async ({
+  page,
+  isMobile,
+}, testInfo) => {
+  test.skip(isMobile, 'The published catalog is shared across devices')
+  await page.goto('/learn')
+  const report = await page.evaluate(async () => {
+    const pages = new Set(['/learn'])
+    const lessons: { path: string; labs: string[] }[] = []
+    for (const path of pages) {
+      const response = await fetch(path)
+      if (!response.ok) throw new Error('Failed to load ' + path)
+      const doc = new DOMParser().parseFromString(
+        await response.text(),
+        'text/html',
+      )
+      const rows = doc.querySelectorAll<HTMLAnchorElement>('.learn-row')
+      if (rows.length) {
+        for (const link of rows) pages.add(link.pathname)
+        continue
+      }
+      if (!doc.querySelector('article.learn-lesson'))
+        throw new Error('Missing lesson ' + path)
+      const labs = Array.from(
+        doc.querySelectorAll<HTMLElement>('article .learn-experiment'),
+        (lab, i) => {
+          const id = lab.dataset.experiment
+          const anchor = i === 0 ? 'experiment' : 'experiment-' + id
+          if (
+            !id ||
+            lab.id !== anchor ||
+            doc.querySelectorAll('#' + anchor).length !== 1 ||
+            !lab.querySelector('.learn-lab-frame')
+          )
+            throw new Error('Invalid experiment at ' + path)
+          return id
+        },
+      )
+      if (doc.querySelectorAll('.learn-figure').length < labs.length)
+        throw new Error('Missing server-rendered figure at ' + path)
+      lessons.push({ path, labs })
+    }
+    return lessons
+  })
+  const missing = report
+    .filter((row) => !row.labs.length)
+    .map((row) => row.path)
+
+  const total = report.reduce((n, row) => n + row.labs.length, 0)
+  await testInfo.attach('learn-coverage.json', {
+    body: JSON.stringify(report, null, 2),
+    contentType: 'application/json',
+  })
+  console.log(
+    `Learn coverage: ${report.length - missing.length}/${report.length} articles, ${total} experiments, ${missing.length} uncovered`,
+  )
+  expect(new Set(missing)).toEqual(new Set(uncovered))
 })

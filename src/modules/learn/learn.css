@@ -1489,3 +1489,52 @@
     filter: drop-shadow(0 0 4px var(--learn-amber));
   }
 }
+
+.learn-experiment + .learn-opening {
+  margin-top: 1.85rem;
+}
+.learn-flight-map {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+.learn-race svg {
+  display: block;
+  width: 100%;
+  font: 500 18px var(--font-mono);
+}
+.learn-rate {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+.learn-stall {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+.learn-rate button {
+  padding-inline: 0;
+}
+.learn-motion-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 1rem;
+  text-align: center;
+  color: var(--color-muted);
+  font-size: clamp(0.72rem, 3cqi, 0.93rem);
+}
+.learn-motion-stats strong {
+  display: block;
+  color: var(--learn-teal);
+  font: 500 clamp(0.7rem, 3cqi, 1rem)/1.8 var(--font-mono);
+}
+.learn-motion-stats span + span {
+  border-inline-start: 1px solid var(--color-border);
+}
+@container (max-width:25rem) {
+  .learn-rate button {
+    font-size: 0.75rem;
+  }
+  .learn-race svg {
+    font-size: 27px;
+  }
+}

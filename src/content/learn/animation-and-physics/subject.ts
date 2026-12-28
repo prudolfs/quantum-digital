@@ -52,6 +52,7 @@ export const animationAndPhysics = {
                 'Use a moving dot and adjustable wave parameters to see how animation frames display a continuously changing value.',
               difficulty: 'introductory',
               status: 'published',
+              experiments: ['frame-timing'],
               body: animationBasics,
             },
             {
@@ -101,7 +102,7 @@ export const animationAndPhysics = {
                 'Steer a wrapped ship with the arrow keys and compare what happens while thrust is held and after it is released.',
               difficulty: 'introductory',
               status: 'published',
-              experiment: 'velocity-launch',
+              experiments: ['velocity-launch', 'ship-thrust'],
               body: velocity,
             },
             {

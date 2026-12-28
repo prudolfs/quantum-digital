@@ -13,6 +13,15 @@ A reader should be able to test the central idea of any lesson without leaving t
 
 Counts come from the published catalog, registered experiments and inline Markdown markers at the start of Phase 22. The [Phase 18 inventory](phase-18.md#lesson-inventory) records early ideas. Use the article examples and this checklist for implementation. A carousel, footer link, scroll reveal, static diagram, code listing or passive playback cannot satisfy coverage.
 
+## 22A review
+
+The pilot brings coverage to **12 of 97 articles** with **13 experiments**. Animation and physics has three experiments across two articles. The remaining 85 articles comprise 27 in Animation and physics, six in Machine learning and 52 in Software engineering.
+
+- [Frame timing](/learn/animation-and-physics/motion-basic-animation-concepts#experiment) — Set 60 fps and scrub to three seconds. Both dots travel 360 px. Drop frames for 400 ms and replay. The elapsed-time dot catches up, while the fixed-step dot loses 24 updates and finishes 48 px behind.
+- [Launch](/learn/animation-and-physics/position-velocity-and-time#experiment) and [ship thrust](/learn/animation-and-physics/position-velocity-and-time#experiment-ship-thrust) — Save a launch path, then run the ship with its default upward burn. The horizontal velocity stays at 60 px/s while the vertical component reaches −90 px/s. Reset the ship and check the saved path.
+
+Run `pnpm build` and then `pnpm exec playwright test e2e/learn.spec.ts --project=desktop-chromium -g "published catalog experiment coverage"` against the current preview. The check walks the published directory, validates the rendered sections and anchors, prints totals and attaches a per-article JSON report. Remove a URL from [the temporary exceptions](../../e2e/learn-uncovered.json) when its first lab lands. A new gap or stale exception fails the check. See [placing experiments](architecture.md#placing-experiments).
+
 ## How to use the checklist
 
 - Each unchecked article needs its first working section. A checked article already has an embedded lab. Retest those labs against the same criteria. Check new rows only after the interaction works in the article.
@@ -26,11 +35,11 @@ Counts come from the published catalog, registered experiments and inline Markdo
 
 | Article | Primary interaction | Follow-up |
 | --- | --- | --- |
-| [ ] [Basic animation concepts](../../src/content/learn/animation-and-physics/motion-basic-animation-concepts.md) | Drop frames during a race and compare distance per tick with distance per second. | Scrub the wave and change frequency while holding amplitude fixed. |
+| [x] [Basic animation concepts](../../src/content/learn/animation-and-physics/motion-basic-animation-concepts.md) | Drop frames during a race and compare distance per tick with distance per second. | Scrub the wave and change frequency while holding amplitude fixed. |
 | [ ] [PixiJS and TypeScript for animation](../../src/content/learn/animation-and-physics/motion-pixijs-and-typescript.md) | Move a parent container and inspect the child’s local and world coordinates. | Switch between pointer and keyboard input and trace what changes on the next tick. |
 | [ ] [Trigonometry for animation](../../src/content/learn/animation-and-physics/motion-trigonometry.md) | Drag a target around the origin and watch the heading cross quadrants. | Stretch the orbit into an ellipse and compare the two component waves. |
 | [ ] [Rendering techniques](../../src/content/learn/animation-and-physics/motion-rendering-techniques.md) | Drag curve handles and gradient stops to match a target stroke. | Zoom into the generated bitmap and sample individual color channels. |
-| [x] [Velocity and acceleration](../../src/content/learn/animation-and-physics/position-velocity-and-time.md) | Save a launch, change one velocity component and replay the paths together. | **Rotate a ship and pulse thrust. Compare heading, velocity and acceleration arrows.** |
+| [x] [Velocity and acceleration](../../src/content/learn/animation-and-physics/position-velocity-and-time.md) | Save a launch, change one velocity component and replay the paths together. | [x] **Rotate a ship and pulse thrust. Compare heading, velocity and acceleration arrows.** |
 | [ ] [Boundaries and friction](../../src/content/learn/animation-and-physics/motion-boundaries-and-friction.md) | Switch between bounce, wrap and clamp during the same launch. | Race friction against proportional drag and measure stopping distance. |
 | [ ] [Dragging and throwing](../../src/content/learn/animation-and-physics/motion-dragging-and-throwing.md) | Fling a ball from an off-center grip and watch the release vector. | Replay the same pointer samples with two velocity estimation windows. |
 
