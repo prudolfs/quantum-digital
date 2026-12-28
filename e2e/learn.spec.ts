@@ -2,33 +2,12 @@ import { expect, test } from '@playwright/test'
 
 const software = '/learn/software-engineering'
 
-test('the module-boundary lesson introduces the change before the lab', async ({
-  page,
+test('retired software engineering lessons and paths return 404', async ({
+  request,
 }) => {
-  await page.goto(`${software}/architecture-and-code-structure`)
-  const main = page.getByRole('main')
-  const sections = main.locator('article h2')
-  await expect(sections.nth(0)).toHaveText('The change we need to make')
-  await expect(sections.nth(1)).toHaveText('One ordering rule, three callers')
-  const action = page.getByRole('button', {
-    name: 'Switch to prerequisite order',
-  })
-  await expect(action.locator('svg')).toHaveCSS('width', '16px')
-  expect(
-    await action.locator('span').evaluate((label) => {
-      const button = label.closest('button')!.getBoundingClientRect()
-      const text = label.getBoundingClientRect()
-      return text.left >= button.left && text.right <= button.right
-    }),
-  ).toBe(true)
-  await action.click()
-  await expect(main.getByRole('status')).toContainText(
-    '3 callers or 1 catalog module',
-  )
-})
-
-test('retired backend lesson and path URLs return 404', async ({ request }) => {
   const retired = [
+    '/architecture-and-code-structure',
+    '/rust-migration',
     '/node-event-loop',
     '/node-and-bun-service-boundaries',
     '/topics/backend-services/node-and-bun',
@@ -39,39 +18,34 @@ test('retired backend lesson and path URLs return 404', async ({ request }) => {
   }
 })
 
-test('retrieval controls update the candidates and handle an empty fixture', async ({
+test('the Applied AI paths connect the book examples and follow-on sequence', async ({
   page,
 }) => {
-  await page.goto(`${software}/ai-evaluation`)
-  const experiment = page.locator('.learn-experiment')
-  const status = experiment.getByRole('status')
-  const retriever = experiment.getByRole('combobox', { name: 'Retriever' })
+  const overview = `${software}/topics/applied-ai`
+  await page.goto(overview)
+  await page.getByRole('link', { name: /^AI Engineering Build/ }).click()
+  await expect(page).toHaveURL(`${overview}/ai-engineering`)
+  await page
+    .getByRole('link', { name: /^Tool authority and durable writes/ })
+    .click()
+  await expect(page).toHaveURL(`${software}/ai-workflows`)
+  await expect(page.locator('article pre').first()).toContainText('save_draft')
 
-  await expect(status).toContainText('50%')
-  await expect(retriever).toBeEnabled()
-  await expect(retriever.locator('svg')).toHaveCSS('width', '16px')
-  expect(
-    await retriever
-      .locator('[data-slot=select-value]')
-      .evaluate((label) => label.clientWidth),
-  ).toBeGreaterThan(30)
+  await page
+    .getByRole('link', { name: 'Durable approvals', exact: true })
+    .click()
+  await expect(page).toHaveURL(`${software}/langchain-durable-approvals`)
+  await expect(page.locator('article pre').first()).toContainText('SqliteSaver')
 
-  await retriever.press('ArrowDown')
-  await page.getByRole('option', { name: 'Title and related terms' }).click()
-  await expect(status).toContainText('100%')
-  const limits = experiment.getByRole('radiogroup', { name: 'Candidate limit' })
-  const one = limits.getByRole('radio', { name: '1', exact: true })
-  await one.click()
-  await expect(one).toBeChecked()
-  await expect(status).toContainText('50%')
-  await one.press('ArrowRight')
+  await page.goto(`${software}/ai-operations`)
+  await page
+    .getByRole('navigation', { name: 'Lesson navigation' })
+    .getByRole('link', { name: 'LangChain and LangGraph' })
+    .click()
+  await expect(page).toHaveURL(`${overview}/langchain-and-langgraph`)
   await expect(
-    limits.getByRole('radio', { name: '2', exact: true }),
-  ).toBeChecked()
-  await expect(status).toContainText('100%')
-  await experiment.getByRole('combobox', { name: 'Query' }).click()
-  await page.getByRole('option', { name: 'Audio synthesis' }).click()
-  await expect(status).toContainText('Unexpected candidate')
+    page.getByRole('heading', { name: 'Retrieval and serving' }),
+  ).toBeVisible()
 })
 
 test('the machine-learning lesson frames the experiment and the slider still works', async ({
@@ -101,12 +75,12 @@ test('lesson explanations remain readable without JavaScript', async ({
     await page.goto(`${software}/ai-evaluation`)
     await expect(
       page.getByRole('heading', {
-        name: 'A missed lesson has several possible causes',
+        name: 'Measure the components and the task',
       }),
     ).toBeVisible()
     await expect(
       page.getByRole('heading', {
-        name: 'Measure the user-facing result as well',
+        name: 'Example · Test the application boundaries',
       }),
     ).toBeVisible()
     await page.goto(`${software}/react-components-and-state`)

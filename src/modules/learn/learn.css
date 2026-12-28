@@ -927,54 +927,12 @@
   stroke-width: 1.5;
 }
 
-.learn-comparison {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-  margin-block: 0.9rem;
-}
-
-.learn-comparison h3 {
-  color: var(--color-ice);
-  font-size: 0.95rem;
-  font-weight: 625;
-}
-
-.learn-comparison p {
-  margin-top: 0.5rem;
-  color: var(--color-muted);
-  font-size: 0.875rem;
-}
-
-.learn-case-list {
-  margin-top: 0.55rem;
-  border-top: 1px solid var(--color-border);
-  color: var(--color-ice);
-  font-size: 0.875rem;
-}
-
-.learn-case-list li {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  padding: 0.65rem 0;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.learn-case-list small {
-  color: var(--learn-teal);
-  font: 0.8125rem var(--font-mono);
-}
-
 .learn-scenario {
   display: grid;
   gap: 1rem;
 }
 
 .learn-scenario .learn-figure-heading,
-.learn-scenario .learn-comparison,
 .learn-scenario .learn-lab-actions,
 .learn-scenario .learn-lab-message {
   margin: 0;
@@ -989,11 +947,6 @@
 .learn-scenario-fields > [data-slot='field'] {
   min-width: 0;
   gap: 0.4rem;
-}
-
-.learn-scenario-question {
-  color: var(--color-ice);
-  line-height: 1.5;
 }
 
 .learn-scenario-result {
@@ -1022,47 +975,6 @@
   text-align: start;
 }
 
-.learn-limit-picker {
-  display: grid;
-  gap: 0.4rem;
-  color: var(--color-ice);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.learn-limit-options {
-  display: flex;
-  gap: 0.4rem;
-}
-
-.learn-limit-options button {
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-white);
-  cursor: pointer;
-}
-
-.learn-limit-options button[data-checked] {
-  border-color: var(--color-action-secondary);
-  background: var(--color-action-secondary);
-  color: #030812;
-}
-
-.learn-comparison .learn-comparison-heading {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.6rem;
-}
-
-.learn-comparison-heading small {
-  color: var(--learn-amber);
-  font: 0.8125rem var(--font-mono);
-}
-
 .learn-scenario-metrics {
   display: flex;
   flex-wrap: wrap;
@@ -1077,16 +989,6 @@
 .learn-scenario-metrics dd {
   color: var(--learn-teal);
   font: 0.9rem/1.6 var(--font-mono);
-}
-
-.learn-case-list [data-needs-edit='true'] {
-  color: var(--learn-amber);
-}
-
-@media (max-width: 520px) {
-  .learn-comparison {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 .learn-capstone-lab {

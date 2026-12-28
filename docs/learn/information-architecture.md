@@ -10,15 +10,13 @@ Start with subject → path → lesson. Add one optional layer of paths when a b
 
 ## Proposed curriculum map
 
-| Subject               | Browse area                     | Paths and lesson placement                                                                                                                                                                                     |
-| --------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Software engineering  | Architecture and code structure | The existing architecture lesson covers module and dependency boundaries.                                                                                                                                      |
-| Software engineering  | Frontend and mobile             | **React** and **React Native** each have a nine-lesson path organized into book sections. React state and identity are prerequisites for the native path.                                                      |
-| Software engineering  | Backend services                | **Node.js and Hono** and **Python and FastAPI** each have a nine-lesson book path. The paths cross-link at concurrency, service boundaries, transactions, streaming and reliability.                           |
-| Software engineering  | Migration and interoperability  | Put the existing Rust port here. Grow a dedicated Rust path if later lessons form a sequence around migration, interoperability and parity.                                                                    |
-| Software engineering  | Applied AI                      | Put the existing AI workflows and evaluation lessons here. Make LangChain discoverable in the path summary and the relevant lesson. Add a dedicated path when there is a sequence around workflows or tooling. |
-| Machine learning      | Neural networks                 | Keep the seven-lesson foundations sequence together and place the training capstone at its end. Add deeper model paths as their lessons arrive.                                                                |
-| Animation and physics | Motion in TypeScript            | Start with the frame-rate lesson. Expand into simulation and graphics as the material grows.                                                                                                                   |
+| Subject               | Browse area          | Paths and lesson placement                                                                                                                                                                     |
+| --------------------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Software engineering  | Frontend and mobile  | **React** and **React Native** each have a nine-lesson path organized into book sections. React state and identity are prerequisites for the native path.                                      |
+| Software engineering  | Backend services     | **Node.js and Hono** and **Python and FastAPI** each have a nine-lesson book path. The paths cross-link at concurrency, service boundaries, transactions, streaming and reliability.           |
+| Software engineering  | Applied AI           | **AI Engineering** builds a documentation assistant. **LangChain and LangGraph** follows with framework implementations of model contracts, retrieval, tool permissions and durable workflows. |
+| Machine learning      | Neural networks      | Keep the seven-lesson foundations sequence together and place the training capstone at its end. Add deeper model paths as their lessons arrive.                                                |
+| Animation and physics | Motion in TypeScript | Start with the frame-rate lesson. Expand into simulation and graphics as the material grows.                                                                                                   |
 
 Show only branches with lessons available in the preview. Subject pages describe what the reader will learn and offer links to the areas and paths they can enter. Path pages show an ordered sequence and any prerequisites or related paths. A short branch can show its first lesson directly.
 

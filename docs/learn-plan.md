@@ -207,9 +207,12 @@ Pause for review of both backend paths before starting Phase 15.
 
 ### Phase 15 — Build out Applied AI
 
-- [ ] **AI Engineering (`ai-engineer`).** Use the book's documentation assistant to connect model selection and routing, context and structured output, hybrid retrieval and grounded answers, tool authority and durable writes, and reliability under deadlines, retries and degraded modes. Rebuild the workflow and evaluation lessons around the book's examples, including fixture-based regression checks, observability, privacy and rollout.
-- [ ] **LangChain and LangGraph (`langchain`).** Build a follow-on sequence in Applied AI that applies the same concepts through chat messages, runnables and output validation, tools and agents, state and checkpointing, durable approvals, retrieval and FastAPI streaming. Finish with testing, evaluation, observability and deployment.
-- [ ] Give shared concepts one primary lesson and cross-link the framework-specific implementation. Verify the main workflow and its failure cases with local data and scripted model responses.
+- [x] **AI Engineering (`ai-engineer`).** Publish the nine-chapter documentation-assistant path on model boundaries, hybrid retrieval, citations, tool authority, delivery, evaluation and operations. Replace the old workflow and evaluation lesson bodies and retire the retrieval lab.
+- [x] **LangChain and LangGraph (`langchain`).** Publish the nine-chapter follow-on path on chat messages, structured output, scoped tools, checkpoints, durable approvals, retrieval, FastAPI streaming, testing and operations.
+- [x] Cross-link the framework-independent lessons and their LangChain implementations. Verify all 18 lesson pages and their sequence in the preview. Run both fixture suites with scripted responses and tracing disabled.
+- [x] Retire the older Architecture and code structure and Rust migration lessons as the software engineering rollout finishes.
+
+Pause for review of the two Applied AI paths before starting Phase 16.
 
 ### Phase 16 — Extend Machine learning from foundations to deep networks
 

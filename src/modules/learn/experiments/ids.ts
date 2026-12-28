@@ -8,6 +8,4 @@ export const learnExperimentIds = [
   'training-run',
   'network-capstone',
   'frame-rate-motion',
-  'catalog-boundary',
-  'retrieval-evaluation',
 ] as const

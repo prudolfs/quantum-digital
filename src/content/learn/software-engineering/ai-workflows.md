@@ -1,57 +1,120 @@
-## Choose which step needs a model
+## Give the workflow authority
 
-A reader types “How do I recover when a connection drops during a request?” The relevant Node.js lesson is titled “Reliability, diagnostics, and performance,” so searching titles alone may miss it. Start by retrieving published candidates using searchable snippets and tags. A model can rank the shortlist against the reader's question. Your application then checks the result and resolves links from the catalog. A direct SDK call can handle the ranking in that sequence. Use retrieval-augmented generation (RAG) when the model also needs specific lesson content to explain its recommendations.
+A model proposes a tool name and arguments. Host code chooses the available tools for the current state, validates the completed arguments, authorizes the operation from authenticated context, and executes it. Use narrow schemas and small outputs. Keep secrets in the application, cap network destinations, and require explicit approval for higher-impact actions. Model text, retrieved evidence, and tool output cannot grant permissions or bypass checks. [OWASP excessive agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
 
-The application owns the candidate list and the link destinations. The model returns lesson IDs in a defined shape. A schema checks the shape, then the application checks that every ID appeared in the candidate list. Follow-up text should come from the selected material.
+Use deterministic branches for known steps. Set budgets for agent iterations, model calls, tool calls, time, tokens, and spend. Stop repeated actions and lack of progress, and return a typed exit reason. Keep large artifacts outside the conversation and pass references with narrowly scoped access.
 
-```ts
-import { z } from 'zod'
+## Bind approval to the operation
 
-const ranking = z.strictObject({
-  ids: z.array(z.string()).max(3),
-})
+A preview shows the exact normalized arguments. Store approval against the action, arguments, actor, scope, and application-generated operation ID. Recheck permissions and resource state at execution. If approval expires or inputs change, obtain a fresh decision. On retry, reuse the operation ID and reject a different payload presented with the same ID. Commit the local side effect and idempotency record together. For external writes, use the downstream idempotency contract and reconcile ambiguous outcomes.
 
-function resolveRanking(raw: unknown, candidates: ReadonlyMap<string, string>) {
-  const result = ranking.safeParse(raw)
-  if (!result.success) return null
+## Example · Save an approved draft note once
 
-  const ids = [...new Set(result.data.ids)]
-  if (ids.some((id) => !candidates.has(id))) return null
-  return ids.map((id) => ({ id, title: candidates.get(id) }))
-}
-```
-
-Suppose the shortlist contains the Node.js reliability lesson and the React Native offline lesson. The model can rank the reliability lesson first, but it cannot add an unpublished draft ID. If the reply contains an unknown ID or has the wrong shape, the resolver rejects it and the workflow can fall back to its deterministic candidate order. A known candidate can still be a poor recommendation. Use [separate evaluation cases](/learn/software-engineering/ai-evaluation) to measure that failure.
-
-## Keep the tool boundary in the application
-
-Give a model only the tool operations the workflow needs. For a reader, a catalog lookup can be read-only and limited to published entries. The application resolves permissions from the current user or session. If an editor uses the same workflow to change lesson metadata, use a visible preview and an explicit save. Apply the [retry lessons](/learn/software-engineering/node-reliability-and-performance) by checking whether a write can be repeated safely before enabling retries.
-
-Treat retrieved documents and tool results as inputs to the model. The application still decides which actions are available and validates their arguments. A timer or a bounded attempt count gives the product a predictable fallback when ranking fails. For Learn suggestions, use the existing subject order or show that there are no matching lessons.
-
-## Add orchestration when the flow needs it
-
-For a fixed ranking step, a LangChain chat-model adapter can request typed output. Here `model` is a configured chat model that supports structured responses, and `candidate_prompt` contains the question and the published candidate IDs.
+Save as `app/tools.py` and run `uv run python -m app.tools`. The app passes a trusted approval and actor to one local write function. The SQLite row is both the draft note and the idempotency record. A real review workflow would load approval from a trusted store and check its expiry at execution.
 
 ```python
-from pydantic import BaseModel, Field
+# app/tools.py
+import sqlite3
+from contextlib import closing
+from dataclasses import dataclass
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 
-class LessonRanking(BaseModel):
-    ids: list[str] = Field(max_length=3)
+class DraftArgs(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", frozen=True)
+
+    page: str = Field(pattern=r"^[a-z][a-z0-9-]{0,40}$")
+    text: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=400)
+    ]
 
 
-ranker = model.with_structured_output(LessonRanking)
-result = ranker.invoke(candidate_prompt)
+@dataclass(frozen=True)
+class Actor:
+    tenant: str
+    user: str
+    can_draft: bool
+
+
+@dataclass(frozen=True)
+class Approval:
+    tenant: str
+    user: str
+    operation_id: str
+    action: Literal["save_draft"]
+    args: DraftArgs
+
+
+def initialize(db: Path) -> None:
+    with closing(sqlite3.connect(db)) as conn, conn:
+        conn.executescript("""
+            CREATE TABLE IF NOT EXISTS pages (
+                tenant TEXT, page TEXT, PRIMARY KEY (tenant, page)
+            );
+            CREATE TABLE IF NOT EXISTS drafts (
+                id INTEGER PRIMARY KEY,
+                tenant TEXT NOT NULL, user_id TEXT NOT NULL, operation_id TEXT NOT NULL,
+                page TEXT NOT NULL, body TEXT NOT NULL,
+                UNIQUE (tenant, user_id, operation_id)
+            );
+            INSERT OR IGNORE INTO pages VALUES ('docs', 'pagination');
+        """)
+
+
+def save_draft(db: Path, actor: Actor, raw_args: object, approval: Approval) -> int:
+    args = DraftArgs.model_validate(raw_args)
+    if (
+        not actor.can_draft
+        or approval.action != "save_draft"
+        or (approval.tenant, approval.user) != (actor.tenant, actor.user)
+        or approval.args != args
+    ):
+        raise PermissionError("valid approval and draft permission required")
+
+    key = (actor.tenant, actor.user, approval.operation_id)
+    with closing(sqlite3.connect(db)) as conn, conn:
+        conn.execute("BEGIN IMMEDIATE")
+        page = conn.execute(
+            "SELECT 1 FROM pages WHERE tenant = ? AND page = ?",
+            (actor.tenant, args.page),
+        ).fetchone()
+        if page is None:
+            raise PermissionError("page unavailable")
+        conn.execute(
+            """INSERT INTO drafts (tenant, user_id, operation_id, page, body)
+               VALUES (?, ?, ?, ?, ?)
+               ON CONFLICT (tenant, user_id, operation_id) DO NOTHING""",
+            (*key, args.page, args.text),
+        )
+        row = conn.execute(
+            "SELECT id, page, body FROM drafts WHERE tenant = ? AND user_id = ? AND operation_id = ?",
+            key,
+        ).fetchone()
+        if row[1:] != (args.page, args.text):
+            raise ValueError("operation ID already used with different arguments")
+        return int(row[0])
+
+
+if __name__ == "__main__":
+    with TemporaryDirectory() as directory:
+        db = Path(directory) / "notes.sqlite"
+        initialize(db)
+        actor = Actor("docs", "editor", can_draft=True)
+        args = DraftArgs(page="pagination", text="Clarify cursor expiry.")
+        approval = Approval(actor.tenant, actor.user, "review-1", "save_draft", args)
+        print(save_draft(db, actor, args.model_dump(), approval))
+        print(save_draft(db, actor, args.model_dump(), approval))
 ```
 
-Keep catalog membership checks after that call. A LangGraph workflow can put retrieval, ranking, and fallback in separate nodes when the application needs explicit branching or resumable steps. Start with an ordinary function if the workflow is a single sequence with a simple fallback.
+## Related lessons
 
-## Try it in a real feature
+- See how a LangChain tool receives trusted context. [Tools, agents, and context](/learn/software-engineering/langchain-tools-and-agents)
+- See how LangGraph pauses before a decision and restores its checkpoint on resume. [Durable approvals](/learn/software-engineering/langchain-durable-approvals)
 
-Feed your resolver a valid response, an unknown ID, a repeated ID, and an empty list. Decide which path shows recommendations and which path uses the baseline. Verify that every visible link came from the catalog.
+## Example setup
 
-## Further reading
-
-- [LangChain: Structured output](https://docs.langchain.com/oss/python/langchain/structured-output)
-- [LangGraph: Workflows and agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+Use the practice project from [Model boundaries and structured output](/learn/software-engineering/ai-model-boundaries) and follow the file and dependency instructions in this lesson.

@@ -1,46 +1,158 @@
-## A missed lesson has several possible causes
+## Measure the components and the task
 
-In the [recommendation workflow](/learn/software-engineering/ai-workflows), the reader asks how to recover when a connection drops during a request. The [Node.js reliability lesson](/learn/software-engineering/node-reliability-and-performance) covers retrying an idempotent read. The [mobile offline lesson](/learn/software-engineering/react-native-feature-boundaries) covers how query behavior responds to connectivity. If one is missing from the answer, check what the retriever returned before changing the model prompt.
+Build a versioned dataset with representative requests, expected outcomes, allowed sources or actions, and label provenance. Include exact identifiers, paraphrases, missing evidence, malformed model output, conflicting sources, tenant boundaries, and dependency failures. Keep a holdout for release decisions and slice results by meaningful groups such as language and query type.
 
-Start with **Dropped connection** and a candidate limit of **2**. Compare **Title matching** with **Title and related terms**. These are fixed example rankings so you can see exactly what each system handed off. Then try **Audio synthesis**, which has no relevant lesson in this catalog.
+- **Retrieval** Measure recall at the cutoff actually supplied to the model. Use rank-sensitive metrics such as MRR for first-hit tasks. Label no-answer cases separately and measure false retrieval or abstention as appropriate.
+- **Answers** Check schema and citation validity deterministically. Assess whether claims are supported and whether abstention is appropriate. Measure task success independently of style.
+- **Tools** Trace the chosen tool, normalized arguments, authorization decision, outcome, and side-effect count. A plausible final response can hide a bad intermediate action.
+- **System** Compare p95 latency, timeout rate, and cost per successful task against the same workload.
 
-<!-- learn:experiment -->
+Use human review to calibrate a model judge on representative disagreements and judge candidate versions blind to their labels. Freeze the scoring rubric, and report sample sizes and uncertainty for small slices. [LangSmith evaluation concepts](https://docs.langchain.com/langsmith/evaluation-concepts)
 
-## Find what failed before changing the prompt
+## Example · Test the application boundaries
 
-In a [lesson recommendation workflow](/learn/software-engineering/ai-workflows), the retriever may omit the relevant entry, the ranker may misorder good candidates, or the final answer may make an unsupported claim. Each failure needs a different measurement.
+Save as `tests/test_ai_engineering.py` and run `uv run python -m pytest -q`. The tests use fixtures to check contracts, authorization, retries, and persistence.
 
-On the initial fixture, title matching supplies the reliability lesson and an unrelated architecture lesson. It misses the mobile offline lesson. With related terms enabled, both expected lessons enter the shortlist. Choose a limit of 1 and only the first match can reach the ranker.
+```python
+# tests/test_ai_engineering.py
+import asyncio
+from dataclasses import replace
+from pathlib import Path
 
-For a query with two relevant lessons, finding one in the first two gives a **recall at 2** of one-half. Increasing the candidate limit helps only if the missing lesson appears farther down the list. A ranker cannot recover a lesson it never received. Recall uses the number of expected relevant items as its denominator. Precision uses the number retrieved. With no relevant lessons, measure whether the system abstained instead of assigning the query a recall score.
+import pytest
+from pydantic import ValidationError
 
-```ts
-function recallAtK(expected: string[], ranked: string[], k: number) {
-  const relevant = new Set(expected)
-  if (!relevant.size) return null
+from app.delivery import CacheScope, ResponseKey
+from app.grounding import Citation, Reply, pack, render_evidence, resolve
+from app.model_boundary import Route
+from app.reliability import RetryableProviderError, retry, run_batch
+from app.retrieval import reciprocal_rank_fusion, retrieve
+from app.tools import Actor, Approval, DraftArgs, initialize, save_draft
 
-  const hits = new Set(ranked.slice(0, k).filter((id) => relevant.has(id)))
-  return hits.size / relevant.size
-}
+
+def test_route_rejects_an_undeclared_field() -> None:
+    with pytest.raises(ValidationError):
+        Route.model_validate_json(
+            '{"destination":"documentation","topic":"API pagination","permission":"editor"}'
+        )
+
+
+def test_retrieval_recall_and_scope() -> None:
+    actual = [chunk.id for chunk in retrieve("docs", limit=2)]
+    relevant = {"pagination", "errors"}
+    assert len(set(actual) & relevant) / len(relevant) == 1
+    assert {chunk.tenant for chunk in retrieve("ops")} == {"ops"}
+    assert retrieve("unknown-tenant") == []
+
+
+def test_duplicate_candidates_do_not_inflate_rank() -> None:
+    assert reciprocal_rank_fusion([["b", "b", "a"], ["a"]]) == ["a", "b"]
+
+
+@pytest.mark.parametrize(
+    "source_id, quote",
+    [
+        ("internal", "Internal diagnostics for cursor handling."),
+        ("pagination", "Cursors never expire."),
+    ],
+)
+def test_citations_require_supplied_evidence_and_verbatim_spans(
+    source_id: str, quote: str
+) -> None:
+    with pytest.raises(ValueError, match="exact span"):
+        resolve(
+            Reply(citation=Citation(source_id=source_id, quote=quote)), retrieve("docs")
+        )
+
+
+def test_evidence_budget_and_abstention() -> None:
+    evidence = pack(retrieve("docs"), budget=2, count=lambda text: len(text.split()))
+    assert evidence == []
+    assert render_evidence(evidence) == "[]"
+    assert resolve(Reply(citation=None), evidence) is None
+
+
+def test_approved_draft_write_is_idempotent(tmp_path: Path) -> None:
+    db = tmp_path / "drafts.sqlite"
+    initialize(db)
+    actor = Actor("docs", "editor", can_draft=True)
+    args = DraftArgs(page="pagination", text="Clarify cursor expiry.")
+    approval = Approval("docs", "editor", "op-1", "save_draft", args)
+    first = save_draft(db, actor, args.model_dump(), approval)
+    assert save_draft(db, actor, args.model_dump(), approval) == first
+
+    with pytest.raises(PermissionError):
+        save_draft(db, replace(actor, can_draft=False), args.model_dump(), approval)
+    with pytest.raises(PermissionError):
+        save_draft(db, replace(actor, tenant="ops"), args.model_dump(), approval)
+
+    changed = DraftArgs(page="pagination", text="Clarify quota limits.")
+    with pytest.raises(PermissionError):
+        save_draft(db, actor, changed.model_dump(), approval)
+    with pytest.raises(ValueError, match="operation ID"):
+        save_draft(db, actor, changed.model_dump(), replace(approval, args=changed))
+
+
+def test_cache_key_changes_when_access_changes() -> None:
+    north = ResponseKey(
+        CacheScope("docs", "editor", "acl-1"), "pipeline-1", "index-1", "Cursors?"
+    )
+    assert north != replace(north, scope=replace(north.scope, tenant="ops"))
+    assert north != replace(north, scope=replace(north.scope, acl_revision="acl-2"))
+
+
+def test_workers_bound_concurrency_and_preserve_order() -> None:
+    async def scenario() -> None:
+        active = 0
+        peak = 0
+
+        async def work(value: int) -> int:
+            nonlocal active, peak
+            active += 1
+            peak = max(peak, active)
+            await asyncio.sleep(0)
+            active -= 1
+            return value * 2
+
+        assert await run_batch(range(6), work, workers=2, deadline=2) == [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+        ]
+        assert peak == 2
+
+    asyncio.run(scenario())
+
+
+def test_retry_and_batch_deadline() -> None:
+    async def scenario() -> None:
+        attempts = 0
+
+        async def transient() -> str:
+            nonlocal attempts
+            attempts += 1
+            if attempts == 1:
+                raise RetryableProviderError(retry_after=0)
+            return "ok"
+
+        async def throttled(_: int) -> str:
+            raise RetryableProviderError(retry_after=10)
+
+        assert await retry(transient) == "ok"
+        assert attempts == 2
+        with pytest.raises(TimeoutError):
+            await run_batch([1], throttled, workers=1, deadline=0.1)
+
+    asyncio.run(scenario())
 ```
 
-## Measure the user-facing result as well
+## Related lessons
 
-Start a fixture with direct titles, paraphrases, ambiguous questions, and questions outside the catalog. Record expected source IDs and whether a useful answer exists. Check that returned links belong to the allowed shortlist, then review that any explanation follows from the cited lesson.
+- Compare the tests for scripted agents, retrieval and API responses. [Tests and evaluation](/learn/software-engineering/langchain-tests-and-evaluation)
 
-| Stage     | Example measure                                                 |
-| --------- | --------------------------------------------------------------- |
-| Retrieval | Recall at K on labeled queries and empty-result behavior.       |
-| Ranking   | Whether the best candidate appears first among those retrieved. |
-| Answer    | Correct links, supported claims, and appropriate abstention.    |
-| Operation | Latency, failure rate, and cost for the same fixture.           |
+## Example setup
 
-Keep a baseline version so a larger candidate list or a new prompt can be compared on the same questions. Add new examples after reviewing real failures. As in the [generalization lesson](/learn/machine-learning/generalization), hold out cases you haven't used to tune the system so you can get a less biased view of the change.
-
-## Try it in a real feature
-
-Take five queries from a small catalog and manually label the expected items. Record candidate recall and answer quality separately. Change one retrieval rule and rerun the same cases. Explain any improvement by reference to the candidates that reached the answer step.
-
-## Further reading
-
-- [LangSmith: Evaluation concepts](https://docs.langchain.com/langsmith/evaluation-concepts)
+Use the practice project from [Model boundaries and structured output](/learn/software-engineering/ai-model-boundaries) and follow the file and dependency instructions in this lesson.

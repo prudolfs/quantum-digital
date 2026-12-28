@@ -6,7 +6,7 @@ Each row maps a complete chapter, including all of its sections and examples, to
 
 ## Existing lesson URLs
 
-Use the lesson slugs below when updating the catalog and internal links. Retired development URLs return 404. The Architecture and code structure and Rust migration lessons will be retired when the software engineering rollout is complete.
+Use the lesson slugs below when updating the catalog and internal links. Retired development URLs return 404. The Architecture and code structure and Rust migration lessons were retired when the software engineering rollout finished in Phase 15.
 
 As each Software engineering or Animation and physics path is replaced, update the subject catalog, internal links and lab registrations together. Keep all existing Machine learning lesson URLs and labs. The first two React chapters are the Phase 12 preview samples.
 

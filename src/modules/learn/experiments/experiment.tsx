@@ -1,7 +1,5 @@
 import { lazy, Suspense, type ComponentType } from 'react'
 import { ClientOnly, lazyRouteComponent } from '@tanstack/react-router'
-import CatalogBoundaryLab from './catalog-boundary-lab'
-import RetrievalEvaluationLab from './retrieval-evaluation-lab'
 import type { learnExperimentIds } from './ids'
 import { PerceptronFigure, sampleScore } from './perceptron-figure'
 
@@ -43,8 +41,6 @@ const experiments = {
   'frame-rate-motion': lazyRouteComponent(
     () => import('./frame-rate-motion-lab'),
   ),
-  'catalog-boundary': CatalogBoundaryLab,
-  'retrieval-evaluation': RetrievalEvaluationLab,
 } satisfies Record<(typeof learnExperimentIds)[number], ComponentType>
 
 export function LessonExperiment({ id }: { id: keyof typeof experiments }) {

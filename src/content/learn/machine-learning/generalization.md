@@ -40,7 +40,7 @@ const finalError = meanLoss(selected, testExamples)
 
 In [Train and test a small neural network](/learn/machine-learning/train-a-small-network), apply this checkpoint workflow to the same network you traced in the forward-pass and backpropagation lessons.
 
-For a related example in an application, see [Evaluate an AI workflow by stage](/learn/software-engineering/ai-evaluation).
+For a related example in an application, see [Evaluation and regression tests](/learn/software-engineering/ai-evaluation).
 
 ## Further reading
 
