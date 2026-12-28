@@ -62,7 +62,7 @@ export function PerceptronFigure({
 
   return (
     <figure className="learn-figure">
-      <figcaption className="learn-figure-heading">
+      <figcaption data-page-reveal className="learn-figure-heading">
         {onChange ? 'Drag the boundary past Sample A' : 'Decision boundary'}
       </figcaption>
       <svg

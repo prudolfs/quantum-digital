@@ -24,7 +24,7 @@ export default function LossLab() {
   return (
     <>
       <figure className="learn-figure">
-        <figcaption className="learn-figure-heading">
+        <figcaption data-page-reveal className="learn-figure-heading">
           Drag the handle to shrink A’s error square. Can the mean reach zero?
         </figcaption>
         <svg

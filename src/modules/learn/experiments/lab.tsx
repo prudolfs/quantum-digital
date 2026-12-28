@@ -48,7 +48,9 @@ export function Chart({
 
   return (
     <figure className="learn-figure">
-      <figcaption className="learn-figure-heading">{title}</figcaption>
+      <figcaption data-page-reveal className="learn-figure-heading">
+        {title}
+      </figcaption>
       <svg
         {...(onScrub ? drag : {})}
         viewBox="0 0 615 287"

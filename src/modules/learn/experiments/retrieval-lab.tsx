@@ -10,10 +10,10 @@ export default function RetrievalLab() {
   const [depth, setDepth] = useState(1)
   return (
     <div className="learn-figure learn-demo">
-      <h3 className="learn-figure-heading">
+      <h3 data-page-reveal className="learn-figure-heading">
         Why did CURSOR_EXPIRED appear after 16 minutes?
       </h3>
-      <p className="learn-lab-message">
+      <p data-page-reveal className="learn-lab-message">
         Select the last source to send from this ranking. How many sources does
         the assistant need to explain both the time limit and the error?
       </p>

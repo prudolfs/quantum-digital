@@ -1,3 +1,4 @@
+import { LearnClosing } from './learn-closing'
 import { Link } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
 import { SubjectCarousel } from './subject-carousel'
@@ -40,31 +41,36 @@ function RowLabel({
 
 export function LibraryPage({ subjects }: Library) {
   return (
-    <div className="learn-page">
-      <header className="learn-library-intro">
-        <h1 className="learn-title learn-library-title">Learn</h1>
-        <p className="learn-lede">
-          Explore engineering concepts through interactive experiments.
-        </p>
-      </header>
-      <SubjectCarousel subjects={subjects} />
-      <section className="learn-topic" aria-labelledby="learn-subjects">
-        <h2 id="learn-subjects">Subjects</h2>
-        <ul className="learn-rows">
-          {subjects.map((subject) => (
-            <li data-page-reveal key={subject.slug}>
-              <Link
-                className="learn-row"
-                to="/learn/$subject"
-                params={{ subject: subject.slug }}
-              >
-                <RowLabel entry={subject} />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
+    <>
+      <div className="learn-page section-shell">
+        <header className="learn-library-intro">
+          <h1 data-page-reveal className="learn-title learn-library-title">
+            Learn
+          </h1>
+          <p className="learn-lede">
+            Explore engineering concepts through interactive experiments.
+          </p>
+        </header>
+        <SubjectCarousel subjects={subjects} />
+        <section className="learn-topic" aria-labelledby="learn-subjects">
+          <h2 id="learn-subjects">Subjects</h2>
+          <ul className="learn-rows">
+            {subjects.map((subject) => (
+              <li data-page-reveal key={subject.slug}>
+                <Link
+                  className="learn-row"
+                  to="/learn/$subject"
+                  params={{ subject: subject.slug }}
+                >
+                  <RowLabel entry={subject} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+      <LearnClosing subject="machine-learning" />
+    </>
   )
 }
 
@@ -100,7 +106,9 @@ function OverviewHeader({
 }) {
   return (
     <header className="learn-subject-header">
-      <h1 className="learn-title learn-subject-title">{title}</h1>
+      <h1 data-page-reveal className="learn-title learn-subject-title">
+        {title}
+      </h1>
       <p className="learn-lede">{summary}</p>
     </header>
   )
@@ -108,11 +116,14 @@ function OverviewHeader({
 
 export function SubjectPage({ slug, title, summary, paths }: Subject) {
   return (
-    <div className="learn-page">
-      <LearnBreadcrumb current={title} />
-      <OverviewHeader title={title} summary={summary} />
-      <PathRows subject={slug} paths={paths} />
-    </div>
+    <>
+      <div className="learn-page section-shell">
+        <LearnBreadcrumb current={title} />
+        <OverviewHeader title={title} summary={summary} />
+        <PathRows subject={slug} paths={paths} />
+      </div>
+      <LearnClosing subject={slug} entry={paths[0]} />
+    </>
   )
 }
 
@@ -125,28 +136,34 @@ export function PathPage({
   sections,
 }: Path) {
   return (
-    <div className="learn-page">
-      <LearnBreadcrumb current={title} subject={subject} paths={ancestors} />
-      <OverviewHeader title={title} summary={summary} />
-      {sections.map((section) => (
-        <section key={section.title ?? ''} className="learn-topic">
-          <h2>{section.title ?? 'Lessons'}</h2>
-          <ol className="learn-rows">
-            {section.lessons.map((lesson) => (
-              <li data-page-reveal key={lesson.slug}>
-                <Link
-                  className="learn-row"
-                  to="/learn/$subject/$lesson"
-                  params={{ subject: subject.slug, lesson: lesson.slug }}
-                >
-                  <RowLabel entry={lesson} />
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))}
-      {paths.length > 0 && <PathRows subject={subject.slug} paths={paths} />}
-    </div>
+    <>
+      <div className="learn-page section-shell">
+        <LearnBreadcrumb current={title} subject={subject} paths={ancestors} />
+        <OverviewHeader title={title} summary={summary} />
+        {sections.map((section) => (
+          <section key={section.title ?? ''} className="learn-topic">
+            <h2>{section.title ?? 'Lessons'}</h2>
+            <ol className="learn-rows">
+              {section.lessons.map((lesson) => (
+                <li data-page-reveal key={lesson.slug}>
+                  <Link
+                    className="learn-row"
+                    to="/learn/$subject/$lesson"
+                    params={{ subject: subject.slug, lesson: lesson.slug }}
+                  >
+                    <RowLabel entry={lesson} />
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+        {paths.length > 0 && <PathRows subject={subject.slug} paths={paths} />}
+      </div>
+      <LearnClosing
+        subject={subject.slug}
+        entry={sections[0]?.lessons[0] ?? paths[0]}
+      />
+    </>
   )
 }

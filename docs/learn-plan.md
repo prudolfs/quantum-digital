@@ -228,7 +228,7 @@ Pause for review of the Python and Deep learning paths before starting Phase 17.
 - [x] **Advanced Animation with PixiJS and TypeScript (`advanced-pixijs-animation`).** Publish all 10 chapters across Spatial simulation and Advanced graphics. Include the advanced scene helper and link back to the relevant foundations for collisions, projection, integration, and easing.
 - [x] Verify all 29 lessons and their order in the preview. Type-check and run the standalone examples, including fixed-input and fixed-step checks and simulated camera and microphone inputs. Use a static velocity figure and short worked explanations to clarify vector components and rendering order.
 
-**Current position.** Phases 1–17 delivered the preview curriculum, navigation and first labs. Phases 18–19 delivered the interaction prototypes and article experiments. Phase 20 delivered the interactive library and directory. Phase 21 is next after review. Earlier checks describe the preview at that time. Going forward, JavaScript-disabled testing covers article readability only.
+**Current position.** Phases 1–17 delivered the preview curriculum, navigation and first labs. Phases 18–19 delivered the interaction prototypes and article experiments. Phase 20 delivered the interactive library and directory. Phase 21 refined lesson navigation, motion and the closing section. Phase 22 is next after review. Earlier checks describe the preview at that time. Going forward, JavaScript-disabled testing covers article readability only.
 
 ### Phase 18 — Prototype interactive visuals and stable loading
 
@@ -288,10 +288,14 @@ Pause for review before Phase 21.
 
 ### Phase 21 — Refine lesson navigation, motion and footer
 
-- [ ] Redesign the sticky desktop rail. Make the path title a clear, compact overview link with natural wrapping. Separate section labels from lesson links through spacing, weight and indentation. Keep the blue current-lesson rule and visible focus.
-- [ ] Open the current section on entry and route changes. Opening a sibling closes the previous one. Allow closing the last open section. Keep scrolling local to the rail. Test long paths, back/forward navigation and the mobile disclosure.
-- [ ] Reuse `PageReveals` and `data-page-reveal` for selected introductions, subject rows, figures and the closing section. Animate the explanation inside a figure as it comes into view. Keep prose visible, sticky containers stationary and reader-chosen state intact on re-entry. Skip decorative motion with reduced motion enabled.
-- [ ] Adapt `ConversationSection` above the site footer on Learn routes. Supply Learn copy and explicit children to replace the default chat link. Invite readers to try a first experiment on the library, start a path on overviews or explore a related challenge after a lesson. Avoid duplicating lesson navigation. Verify every destination stays in Learn.
+- [x] Redesign the sticky desktop rail. Make the path title a clear, compact overview link with natural wrapping. Separate section labels from lesson links through spacing, weight and indentation. Keep the blue current-lesson rule and visible focus.
+- [x] Open the current section on entry and route changes. Opening a sibling closes the previous one. Allow closing the last open section. Keep scrolling local to the rail. Test long paths, back/forward navigation and the mobile disclosure.
+- [x] Reuse `PageReveals` and `data-page-reveal` for selected introductions, subject rows, figures and the closing section. Animate the explanation inside a figure as it comes into view. Keep prose visible, sticky containers stationary and reader-chosen state intact on re-entry. Skip decorative motion with reduced motion enabled.
+- [x] Adapt `ConversationSection` above the site footer on Learn routes. Supply Learn copy and explicit children to replace the default chat link. Invite readers to try a first experiment on the library, start a path on overviews or explore a related challenge after a lesson. Avoid duplicating lesson navigation. Verify every destination stays in Learn.
+
+Checked keyboard toggling and browser history in desktop and mobile Chromium. The two menus use independent disclosure groups. Figure captions reveal once while the controls and article stay in place. Checked all 118 Learn pages and 25 distinct closing destinations, including experiment anchors and overlap with adjacent lessons.
+
+Pause for review before Phase 22.
 
 ### Phase 22 — Review publication readiness
 

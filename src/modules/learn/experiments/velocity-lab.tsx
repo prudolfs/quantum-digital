@@ -43,10 +43,10 @@ export default function VelocityLab() {
   }, [v, clock.time])
   return (
     <div ref={clock.ref} className="learn-figure learn-demo">
-      <h3 className="learn-figure-heading">
+      <h3 data-page-reveal className="learn-figure-heading">
         Can you reach the far wall in four seconds?
       </h3>
-      <p className="learn-lab-message">
+      <p data-page-reveal className="learn-lab-message">
         Drag to aim, then press Play. Save a path and change one component. The
         top and bottom reflect vertical velocity.
       </p>

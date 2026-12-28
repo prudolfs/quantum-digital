@@ -1042,3 +1042,91 @@ test('subject, path and lesson symbols are distinct and wrapped rows share a hei
   expect(icons.size).toBe(117)
   expect(heights.size).toBe(1)
 })
+
+test('lesson disclosures follow history and allow closing every section', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('/learn/machine-learning/generalization')
+  const mobile = page.locator('.learn-mobile-lessons > summary')
+  const menu = page.locator(
+    isMobile ? '.learn-mobile-lessons nav' : '.learn-lesson-rail',
+  )
+  const open = menu.locator('.learn-rail-section[open] > summary')
+  async function checkCurrent(title: string) {
+    await expect(menu.locator('[aria-current="page"]')).toHaveAttribute(
+      'href',
+      new URL(page.url()).pathname,
+    )
+    if (isMobile) {
+      await expect(menu).toBeHidden()
+      await mobile.press('Enter')
+    }
+    await expect(open).toHaveText([title])
+    await expect(menu.locator('[aria-current="page"]')).toBeVisible()
+  }
+  await checkCurrent('How models learn')
+  const first = menu.locator('.learn-rail-section > summary').first()
+  await first.press('Enter')
+  await expect(open).toHaveText(['From a single decision to a network'])
+  await first.press('Space')
+  await expect(open).toHaveCount(0)
+  await first.press('Enter')
+  await menu
+    .getByRole('link', { name: 'How a perceptron makes a decision' })
+    .click()
+  await expect(page).toHaveURL(/perceptron$/)
+  await checkCurrent('From a single decision to a network')
+  await page.goBack()
+  await expect(page).toHaveURL(/generalization$/)
+  await checkCurrent('How models learn')
+  await page.goForward()
+  await expect(page).toHaveURL(/perceptron$/)
+  await checkCurrent('From a single decision to a network')
+})
+
+test('Learn closing invites a reader into a path, lesson and related lab', async ({
+  page,
+}) => {
+  const action = page.locator('#learn-next a')
+  await page.goto('/learn')
+  await expect(action).toHaveAttribute(
+    'href',
+    '/learn/machine-learning/perceptron#experiment',
+  )
+  await page.goto('/learn/machine-learning')
+  for (const path of [
+    'topics/neural-networks',
+    'perceptron',
+    'gradient-descent#experiment',
+  ]) {
+    const href = '/learn/machine-learning/' + path
+    await expect(action).toHaveAttribute('href', href)
+    await action.click()
+    await expect(page).toHaveURL(href)
+  }
+  await expect(page.locator('#experiment')).toBeInViewport()
+  await expect(action).toHaveAttribute(
+    'href',
+    '/learn/machine-learning/perceptron#experiment',
+  )
+})
+
+test('revisiting a figure preserves the reader’s input and respects reduced motion', async ({
+  page,
+}) => {
+  await page.goto('/learn/machine-learning/perceptron#experiment')
+  const lab = page.locator('#experiment')
+  const slider = lab.getByRole('slider')
+  await expect(slider).toBeEnabled()
+  await slider.press('ArrowRight')
+  const value = await slider.inputValue()
+  await page.locator('#learn-next').scrollIntoViewIfNeeded()
+  await expect(lab).not.toBeInViewport()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await lab.scrollIntoViewIfNeeded()
+  await expect(slider).toHaveValue(value)
+  const caption = lab.locator('figcaption[data-page-reveal]')
+  await expect(caption).toHaveCSS('opacity', '1')
+  await expect(caption).toHaveCSS('transform', 'none')
+})

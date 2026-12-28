@@ -28,10 +28,10 @@ export default function StreamLab() {
   const path = trace.map((f, i) => `${24 + i * 6.6},${y(f.queued)}`)
   return (
     <div ref={clock.ref} className="learn-figure learn-demo">
-      <h3 className="learn-figure-heading">
+      <h3 data-page-reveal className="learn-figure-heading">
         Can you keep the queue below 8 KiB?
       </h3>
-      <p className="learn-lab-message">
+      <p data-page-reveal className="learn-lab-message">
         Write 1 KiB chunks for six seconds. At 8 KiB the writer pauses until the
         queue drains. Drag through time. Shaded bands show pauses and the dotted
         curve shows the opposite setting.

@@ -50,7 +50,7 @@ export function NetworkFigure({
 
   return (
     <figure className="learn-figure">
-      <figcaption className="learn-figure-heading">
+      <figcaption data-page-reveal className="learn-figure-heading">
         {caption ?? direction}
       </figcaption>
       <svg
