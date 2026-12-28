@@ -2,6 +2,8 @@
 
 Authentication establishes an identity. Authorization checks whether that identity can act on the specific resource. Use an established identity provider or session library, and enforce authorization in the server’s read and write paths. For OIDC or a signed bearer token, use an established verification library configured with the expected issuer, audience, algorithms, and expiry rules. For cookie sessions, use secure cookie attributes and add CSRF protection for state-changing requests. TLS protects transport. CORS headers and client-side route guards do not enforce server authorization. [OWASP REST security](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)
 
+<!-- learn:experiment node-service-security -->
+
 ## Bound requests and uploads
 
 Place coarse body and connection limits at the edge and enforce application-level limits before parsing. For public or costly endpoints, use rate limits keyed to a trusted identity or proxy-derived address and share counters across replicas. Return `429` with retry guidance when the policy permits it. Use parameterized query values when accessing the database. Keep dependencies supported and separate public error messages from internal logs.

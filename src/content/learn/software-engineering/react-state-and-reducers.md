@@ -8,6 +8,8 @@ Props carry input down the tree. Callback props let children report events to th
 
 Use a reducer when several events must obey the same transition rules. Keep it pure and represent events with a discriminated union. A reducer remains local to its owner unless you expose its state and dispatch. For shared client state across features, Zustand offers a store with selectors. Select stable slices, and scope server-rendered stores per request when they contain request-specific data. Redux Toolkit is the modern Redux API and remains relevant when a team uses its action conventions, middleware, or devtools. Query caches handle fetched data such as freshness and refetching. [Zustand create](https://zustand.docs.pmnd.rs/reference/apis/create) · [Redux Toolkit](https://redux.js.org/introduction/why-rtk-is-redux-today)
 
+<!-- learn:experiment react-state-and-reducers -->
+
 ## Example · Undo and redo as transitions
 
 Increment, undo, then increment again. The new edit starts a new branch and discards redo history. The same reducer can track text snapshots. In a text editor, group edits into deliberate undo steps and cap history size as needed.

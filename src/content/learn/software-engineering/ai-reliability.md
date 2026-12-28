@@ -4,6 +4,8 @@ Reuse async provider clients and their connection pools. Limit workers and queue
 
 Retry classified transient errors on operations that are safe to repeat. Use a request-wide deadline, per-attempt timeouts, capped exponential backoff, and jitter. Honor `Retry-After` within the remaining budget. HTTP permits a delay in seconds or an HTTP date, so normalize the header in the adapter. Keep retries at one layer to avoid multiplying attempts through the SDK, application, and gateway. Propagate cancellation and surface permanent errors such as invalid input or permissions. [HTTP Retry-After](https://www.rfc-editor.org/rfc/rfc9110.html#name-retry-after)
 
+<!-- learn:experiment ai-reliability -->
+
 ## Example · Run a finite batch with a fixed worker pool
 
 Save as `app/reliability.py` and run `uv run python -m app.reliability`. Workers consume one synchronous input iterator in the event loop, with no await between fetching an item and claiming it. The batch deadline includes queued work and retry delays. It fails as a group when a permanent failure escapes a worker. For a live service, use a bounded admission queue and track deadlines per request.

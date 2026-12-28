@@ -10,6 +10,8 @@ A controlled `TextInput` uses `value` and `onChangeText`. Use a visible label, a
 
 TanStack Form tracks field state and submission. TypeScript describes expected data and Zod parses values received at runtime. Parse at submission to obtain the normalized value, and validate again at the server boundary when persisting real data. [TanStack Form validation](https://tanstack.com/form/latest/docs/framework/react/guides/validation) · [Zod](https://zod.dev/)
 
+<!-- learn:experiment react-native-forms-and-state -->
+
 ## Example · Validate a display name
 
 Install `@tanstack/react-form@1` and `zod@4` and save both files. Keeping the schema outside the screen lets [the testing lesson](/learn/software-engineering/react-native-testing-and-diagnostics) exercise it in Vitest without native dependencies. Enter a one-character name and save to see the validation message. Enter a longer name to preview the normalized value.

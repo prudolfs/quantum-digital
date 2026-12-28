@@ -8,6 +8,8 @@ Use a mutation to write data, then update or invalidate affected queries. If you
 
 Open a WebSocket in an Effect or in a shared connection service. Identify the connection by endpoint and subscription inputs, remove listeners and close it during cleanup, and model connecting, connected, and disconnected states. Validate incoming messages before updating the view. For real deployments, reconnect with bounded backoff, deduplicate messages by ID, and resync after gaps. For updates that change query-backed records, patch or invalidate the query cache. The browser WebSocket API has no built-in backpressure, so high-rate feeds need an explicit buffering, batching, or dropping policy. [MDN WebSocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket)
 
+<!-- learn:experiment react-browser-integrations -->
+
 ## Example · Compute a histogram in a worker
 
 A worker runs the computation on a separate thread. Keep rendering in React. Use structured-cloneable messages and consider transferable buffers for large arrays. Terminate workers on teardown. For overlapping jobs, include a request identifier or replace the worker so an old reply cannot overwrite current work. [Vite web workers](https://vite.dev/guide/features.html#web-workers)

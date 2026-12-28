@@ -8,6 +8,8 @@ Treat document contents and tool results as untrusted data, even when they came 
 
 Require claims with citations or an explicit abstention. Resolve identifiers against the authorized passages actually sent to the model. Build links from the source catalog. A matching source ID establishes provenance. A matching quote adds an exact-text check. Assess claim support separately using task-specific checks, human review, or a judge calibrated on human labels. Abstain or ask for clarification when key evidence is missing or conflicting.
 
+<!-- learn:experiment ai-grounded-answers -->
+
 ## Example · Pack evidence and resolve an exact quote
 
 Save as `app/grounding.py` and run `uv run python -m app.grounding`. The fixture counts whitespace-delimited words to demonstrate the budget. Supply your deployed model's counter for real requests. The output is extractive, returning an exact verified span with its trusted link.

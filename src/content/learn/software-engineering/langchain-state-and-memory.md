@@ -8,6 +8,8 @@ A checkpointer saves execution state under a thread ID. Authenticate callers and
 
 A persistent history can be larger than the model’s context window. Select recent turns, relevant retrieved facts, and useful summaries before invoking the model. Preserve relationships between tool calls and responses when trimming messages. Keep provenance for recalled facts. Externalize large files and use references in graph state. [Short-term memory](https://docs.langchain.com/oss/python/langchain/short-term-memory) · [Context engineering](https://docs.langchain.com/oss/python/langchain/context-engineering)
 
+<!-- learn:experiment langchain-state-and-memory -->
+
 ## Example · Separate thread history from user preferences
 
 Save as `app/memory.py` and run `uv run python -m app.memory`. The two invocations on thread A accumulate human messages. Thread B starts a new conversation and reads the same preference because the user namespace is the same. The graph uses a deterministic node to make both counts easy to verify.

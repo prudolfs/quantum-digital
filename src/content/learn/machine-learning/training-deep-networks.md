@@ -4,6 +4,8 @@ The gradient flowing to an early layer depends on a product of Jacobians. In a c
 
 Useful measurements include activation RMS, the fraction of ReLUs at zero, gradient RMS, and the size of updates relative to the parameters. Record them for early, middle, and late layers on a small batch. Monitor both for NaNs and for signals that shrink by orders of magnitude.
 
+<!-- learn:experiment training-deep-networks -->
+
 ## Initialization, normalization, and shortcuts
 
 ReLU with fan-in-aware initialization often preserves activation and gradient scale better than a long chain of sigmoid layers. Normalization changes how signals travel through a layer. Batch normalization estimates statistics across a mini-batch during training and usually uses running estimates during inference. Layer normalization computes statistics over designated features of each sample and uses the same normalization rule in both modes. [He initialization](https://arxiv.org/abs/1502.01852) · [Batch normalization](https://arxiv.org/abs/1502.03167) · [Layer normalization](https://arxiv.org/abs/1607.06450)

@@ -21,6 +21,7 @@ export const neuralNetworksWithPython = {
         'The foundations capstone follows one update by hand. Here you will use the same operations on batches of 8×8 handwritten digits and check how well the classifier handles examples it has never seen.',
       difficulty: 'intermediate',
       status: 'published',
+      experiments: ['recognizing-handwritten-digits'],
       body: recognizeDigits,
     },
     {
@@ -32,6 +33,7 @@ export const neuralNetworksWithPython = {
         'Follow the shapes of the activations, weights, and errors through a batch. Then check each parameter of a tiny model against a numerical gradient.',
       difficulty: 'intermediate',
       status: 'published',
+      experiments: ['digit-classifier-backpropagation'],
       body: batchBackpropagation,
     },
     {
@@ -43,6 +45,7 @@ export const neuralNetworksWithPython = {
         'Use the same digit data to study what changes when the loss and regularization change. Choose a checkpoint on validation data before looking at the test split.',
       difficulty: 'intermediate',
       status: 'published',
+      experiments: ['improving-learning'],
       body: improveLearning,
     },
   ],
@@ -66,6 +69,7 @@ export const deepLearning = {
             'Build two approximations to the same target from sampled points. Use their errors to separate the ability to represent a function from the problem of finding the weights by training.',
           difficulty: 'intermediate',
           status: 'published',
+          experiments: ['universal-approximation'],
           body: universalApproximation,
         },
         {
@@ -77,6 +81,7 @@ export const deepLearning = {
             'Send the same gradient probe backward through three untrained networks. Compare what reaches the input as the number of layers grows.',
           difficulty: 'intermediate',
           status: 'published',
+          experiments: ['training-deep-networks'],
           body: trainDeepNetworks,
         },
       ],
@@ -93,6 +98,7 @@ export const deepLearning = {
             'Use the same digit splits as the dense model. Follow image channels through convolution and pooling, then evaluate the trained classifier on held-out digits.',
           difficulty: 'intermediate',
           status: 'published',
+          experiments: ['convolutional-networks'],
           body: convolutionalNetworks,
         },
       ],

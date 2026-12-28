@@ -14,7 +14,7 @@ import {
   arrow,
   rad,
   type Point,
-} from './stage'
+} from '../stage'
 
 export const Depth = lab({
   title: 'Does twice the depth mean half the radius?',

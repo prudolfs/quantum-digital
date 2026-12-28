@@ -8,6 +8,8 @@ Type annotations describe contracts for static tools and libraries. Plain Python
 
 `uv add` updates dependencies and the lockfile. `uv sync` installs the locked project environment. `uv run` makes sure the environment is ready and runs a command. A project’s `requires-python` declares compatible interpreters, while `.python-version` chooses the local version. Use `uv sync --locked` for repeatable CI installs and `uv run --locked` to catch stale locks before a command runs. `--frozen` skips the freshness check, which can be useful for specific container cache layers. [uv project synchronization](https://docs.astral.sh/uv/concepts/projects/sync/)
 
+<!-- learn:experiment python-python-and-uv -->
+
 ## Example · Validate configuration at startup
 
 Save as `app/settings.py`. Run `uv run python -m app.settings`. Add `APP_REQUEST_TIMEOUT=1.5` to a local `.env` and try an invalid timeout. Pydantic Settings reads environment variables before dotenv values under its default source order. Production credentials belong in the deployment’s secret store. `SecretStr` masks display output and still leaves the actual value available to application code. [Pydantic Settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/)

@@ -4,6 +4,8 @@ Cursor pagination returns the next position with the current results. Let the se
 
 For a gallery, start with image dimensions to reserve space, use `srcSet` and `sizes` to serve suitable resolutions, and add `loading="lazy"` to offscreen images. Keep the primary visible image eager. Use an observer when you need custom prefetch distance or visibility behavior that native lazy loading cannot express.
 
+<!-- learn:experiment react-browser-patterns -->
+
 ## Example · Load the next page once
 
 Scroll inside the topic list or use **Load more**. The first request for the second page fails deliberately so you can practice recovering without losing the items already shown.

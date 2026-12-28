@@ -4,6 +4,8 @@ Use `FileResponse` for a file already on disk. It handles file metadata and rang
 
 WebSockets support bidirectional messages on a persistent connection. Authenticate the handshake where needed, check origins for browser clients, and limit message sizes and connection counts. Keep one writer per client and bound the queue for slow readers. In a multi-worker service, use a shared event source or pub/sub layer for broadcasts across processes. For reconnects, define whether the client should replay events by ID or reload a snapshot. [FastAPI WebSockets](https://fastapi.tiangolo.com/advanced/websockets/) · [Uvicorn protocol settings](https://uvicorn.dev/settings/)
 
+<!-- learn:experiment python-streaming-and-realtime -->
+
 ## Example · Download a file, stream progress, and broadcast messages
 
 Create a scratch report with `printf 'topic,complete\nFastAPI,true\n' > app/report.csv`. Save the code as `app/realtime.py` and run `uv run uvicorn app.realtime:app --port 8001 --ws websockets-sansio --ws-max-size 4096`. Use `curl -N http://127.0.0.1:8001/progress` or connect two WebSocket clients to `ws://127.0.0.1:8001/ws`. An SSE browser client should close on the `done` event after this finite export. The broadcast is local to this process and skips updates for a client whose queue is full.

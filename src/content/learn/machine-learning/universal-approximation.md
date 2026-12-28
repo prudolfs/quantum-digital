@@ -4,6 +4,8 @@ For any continuous scalar function on the unit cube and any positive error toler
 
 In one dimension, choose a threshold $t$ and a positive sharpness $k$. The unit $\sigma(k(x-t))$ rises near $t$. Subtract two such units with different thresholds to create a bump over an interval. Scale each bump by the target value in that interval and sum. Sharp transitions between nearby plateaus can still approximate a smooth curve because adjacent target values are close. Pad the outer intervals beyond the measurement domain to avoid half-height values at the endpoints.
 
+<!-- learn:experiment universal-approximation -->
+
 ## Extend the construction
 
 With several inputs, $\sigma(k(w^{\mathsf T}x-t))$ transitions across a hyperplane. Two parallel planes give a slab. In a constructive multilayer example, combine coordinate-wise interval indicators to localize activity to boxes. A second layer can approximate an AND of these indicators. A linear readout combines boxes and can give each output coordinate its own weights. The single-hidden-layer theorem is stronger than this particular box construction. A grid with $m$ intervals per input uses $m^d$ boxes in $d$ dimensions.

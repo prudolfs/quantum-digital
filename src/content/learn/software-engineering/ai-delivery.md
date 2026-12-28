@@ -17,6 +17,8 @@ Streaming can improve time to first useful output. Measure that separately from 
 
 If dense retrieval fails, an evaluated lexical-only path may still answer exact-identifier questions. If retrieval is down entirely, return unavailable or an authorized cached result with its age. If a streamed call breaks after emitting partial output, report the interruption before asking the client to retry. Check capabilities and quality before enabling a fallback model. Preserve distinct states for completed, partial, stale, unavailable, and insufficient evidence so clients can act on them.
 
+<!-- learn:experiment ai-delivery -->
+
 ## Example · Identify a scoped cache entry
 
 Save as `app/delivery.py`. The key covers the fixed documentation flow in this lab. In production, the authorization service supplies the current ACL revision and the response version changes whenever an effective pipeline dependency changes.

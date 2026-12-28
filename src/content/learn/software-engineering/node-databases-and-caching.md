@@ -4,6 +4,8 @@ Bind values through query parameters. If an identifier must vary, choose it from
 
 An ORM or query builder can help with migrations and typed queries. Inspect the SQL it generates and the number of requests it sends. In Node 26, `node:sqlite` is a release candidate and its `Database` API is synchronous. It is convenient for local exercises and bounded work. For a busy server, consider an asynchronous database driver or isolate sustained synchronous work from the request loop. [Node.js SQLite](https://nodejs.org/api/sqlite.html)
 
+<!-- learn:experiment node-databases-and-caching -->
+
 ## Example · Keep related writes atomic
 
 Save as `src/catalog-db.ts` and run `node src/catalog-db.ts`. The two inserts commit together. Try a duplicate slug in the batch and observe that the database rejects and rolls back both inserts. The type assertion bridges the gap between Node 26’s `Database` export and the current Node types, which still name it `DatabaseSync`.

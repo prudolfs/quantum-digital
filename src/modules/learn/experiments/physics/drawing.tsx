@@ -14,7 +14,7 @@ import {
   clamp,
   rad,
   type Point,
-} from './stage'
+} from '../stage'
 export const Curve = lab({
   title: 'Where does the curve go halfway through the command?',
   hint: 'Drag the control point and scrub the parameter. The blue segment joins two interpolated points. Its moving dot traces the quadratic curve.',

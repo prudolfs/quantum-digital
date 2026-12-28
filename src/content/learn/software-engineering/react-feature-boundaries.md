@@ -8,6 +8,8 @@ Query controls the way a user finds them. Prefer roles and accessible names, use
 
 Colocate route screens, feature components, tests, and query options so changes to a workflow stay easy to trace. Put transport and schema code at the data boundary. Keep app-wide providers and routing in composition files. Extract shared pieces when they have several real consumers. TypeScript models valid component props and actions, and Zod checks data that arrives at runtime. Start with a small feature layout and split large modules when the responsibilities become distinct.
 
+<!-- learn:experiment react-feature-boundaries -->
+
 ## Example · Test history and async search
 
 Copy the **Counter history** example from [the state and reducers lesson](/learn/software-engineering/react-state-and-reducers) to `src/History.tsx` and the search example from [the effects lesson](/learn/software-engineering/react-effects-and-server-state) to `src/Search.tsx`. Save the tests as `src/study.test.tsx`. The `@vitest-environment` annotation gives this file a DOM. [Vitest environments](https://vitest.dev/config/environment)

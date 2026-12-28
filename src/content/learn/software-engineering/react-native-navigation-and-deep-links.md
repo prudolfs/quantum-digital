@@ -8,6 +8,8 @@ Use `Link` for a visible destination and imperative router methods after events 
 
 A custom scheme can open the installed app. Verified iOS Universal Links and Android App Links use HTTPS and require app configuration plus a domain association. Test cold launch, warm navigation, unknown IDs, and the website fallback. Avoid putting private data in URLs. Use `Stack.Protected` for navigation that depends on a restored session, and put authorization checks on the server for every protected resource or action. [Expo linking overview](https://docs.expo.dev/linking/overview/) · [Protected routes](https://docs.expo.dev/router/advanced/protected/)
 
+<!-- learn:experiment react-native-navigation-and-deep-links -->
+
 ## Example · Open a topic by ID
 
 Install `zod@4`. Copy both routes, restart Expo if needed to generate route types, and open a topic. On web, visit `/topics/unknown` to check the fallback. The SDK 58 default template already enables typed routes.

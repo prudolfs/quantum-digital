@@ -10,6 +10,8 @@ Resource-oriented HTTP APIs fit predictable operations and can use standard HTTP
 
 Middleware can observe a route before and after `await next()`. Use it for request IDs, latency, limits, and headers. Log a route or path and the outcome. Keep credentials, cookies, query secrets, and request bodies out of routine logs. CORS controls which browser origins may read responses. Permission checks still belong to the service. [Hono validation](https://hono.dev/docs/guides/validation) · [Hono CORS](https://hono.dev/docs/middleware/builtin/cors)
 
+<!-- learn:experiment node-hono-api -->
+
 ## Example · Validate and page a catalog
 
 Save both files. Run `node src/serve.ts` and go to `http://127.0.0.1:3000/items?limit=2`. Follow `nextCursor` with `?after=2&limit=2`. The catalog is in memory, and each server start gets a new copy. [Hono body limits](https://hono.dev/docs/middleware/builtin/body-limit)

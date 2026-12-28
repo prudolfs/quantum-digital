@@ -10,6 +10,8 @@ If training loss keeps falling while validation loss rises, the network may be f
 
 An L2 penalty $\lambda \sum_l \lVert W_l\rVert_F^2/2$ adds $\lambda W_l$ to the weight gradient. L1 adds a penalty proportional to absolute magnitude and can encourage sparse weights. Inverted dropout randomly zeros activations during training and scales the survivors by $1/(1-p)$, so evaluation can use the full network unchanged. Use the validation set to choose the penalty or dropout probability. [PyTorch dropout](https://docs.pytorch.org/docs/2.16/generated/torch.nn.functional.dropout.html)
 
+<!-- learn:experiment improving-learning -->
+
 ## Initialization and optimization
 
 The [digit classifier](/learn/machine-learning/digit-classifier-backpropagation) scales the initial weight standard deviation by the number of inputs to a unit. Glorot initialization also considers outgoing fan size. For ReLU, He initialization uses a weight variance of $2/\mathrm{fan\_in}$ under its assumptions. ReLU is cheap and avoids sigmoid saturation on its positive half. Leaky ReLU leaves a small slope on its negative half. Sigmoid remains useful for binary probabilities and gates. [Glorot and Bengio](https://proceedings.mlr.press/v9/glorot10a.html) · [He initialization](https://arxiv.org/abs/1502.01852)

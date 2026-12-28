@@ -6,6 +6,8 @@ Use `expo-image-picker` for choosing or capturing media through system UI and `e
 
 For a map, keep the position and selection in app state and render them with a native map component. Request foreground location first. Continuous or background location needs its own permissions and a development build. Stop location subscriptions when the feature no longer needs them. For external pages, use the browser or a system browser sheet when possible. Embed a WebView only when in-app content warrants it, restrict destinations, and validate any messages received by the native app. [Expo Location](https://docs.expo.dev/versions/latest/sdk/location/) · [Native maps in Expo](https://docs.expo.dev/versions/latest/sdk/map-view/)
 
+<!-- learn:experiment react-native-camera-and-device-apis -->
+
 ## Example · Scan and copy a QR code
 
 Use `npx expo install expo-camera expo-clipboard`. Replace `src/app/index.tsx` and try this on a device with a camera. The demo displays the first scan, unmounts the camera, and lets the user copy the result. [Expo Clipboard](https://docs.expo.dev/versions/latest/sdk/clipboard/)

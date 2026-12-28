@@ -14,6 +14,8 @@ Use `View`, `Text`, `Pressable`, and `TextInput` in place of HTML elements. Flex
 
 NativeWind maps supported utility classes onto native styles. Use complete class strings in branches so Tailwind discovers them. Use `StyleSheet` or a style prop for values measured at runtime or APIs that accept only React Native styles. Theme components with `dark:` variants and test system appearance on both platforms. [NativeWind v5 setup](https://www.nativewind.dev/v5/getting-started/installation)
 
+<!-- learn:experiment react-native-expo-and-native-layout -->
+
 ## Example · A responsive counter
 
 Copy to `src/app/index.tsx`. Change the window size and check that the buttons adapt. Press Increase twice quickly to observe updates based on the previous state.

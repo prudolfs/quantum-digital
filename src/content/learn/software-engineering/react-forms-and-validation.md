@@ -12,6 +12,8 @@ For a small form, React also supports a function as the `action` prop. Pair it w
 
 A portal renders DOM under a different parent while preserving React context and event propagation through the React tree. For a modal, a portal alone leaves focus management and dismissal to your code. Native `dialog.showModal()` supplies modal behavior. Give the dialog a name, make dismissal available from the keyboard, and return focus to the trigger. [React portals](https://react.dev/reference/react-dom/createPortal) · [HTML dialog](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog)
 
+<!-- learn:experiment react-forms-and-validation -->
+
 ## Example · Validate a profile form
 
 Enter a one-character name and submit to see the validation error. Enter a longer name to preview the saved value. The example uses a local simulated save.

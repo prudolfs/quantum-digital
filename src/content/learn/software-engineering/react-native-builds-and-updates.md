@@ -8,6 +8,8 @@ Define development, internal preview, and production profiles in `eas.json`. Set
 
 Treat `EXPO_PUBLIC_*` values as public client configuration. Build-time secrets can help CI and signing, but a value compiled into the app remains readable by clients. Store credentials with a platform-backed store when needed and enforce session validity on the server. Keep server secrets, private signing keys, and privileged backend credentials outside the client bundle. Android’s R8 optimization and obfuscation affect artifact size and symbolication. Keep mapping files for release diagnostics. [Expo environment variables](https://docs.expo.dev/guides/environment-variables/) · [Expo Build Properties](https://docs.expo.dev/versions/latest/sdk/build-properties/)
 
+<!-- learn:experiment react-native-builds-and-updates -->
+
 ## Example · Separate preview and production builds
 
 This `eas.json` is a starting point for a linked Expo project. Install `expo-dev-client` for the development profile. Configure update channels and runtime policy with Expo Update before using the preview or production channels for updates.

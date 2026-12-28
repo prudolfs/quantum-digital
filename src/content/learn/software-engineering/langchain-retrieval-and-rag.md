@@ -8,6 +8,8 @@ A two-step RAG workflow retrieves evidence then asks for an answer. Agentic retr
 
 A retrieved document can contain instructions placed there by an untrusted author. Treat evidence as data in prompt construction. Apply authorization in the retrieval layer, keep trusted context separate, and check model-proposed actions outside the model. Delimiting evidence and asking for citations can help generation, but permission checks still belong in code. Checking that a citation refers to an allowed chunk establishes provenance, while verifying that the chunk supports the claim requires a separate check. [OWASP on prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 
+<!-- learn:experiment langchain-retrieval-and-rag -->
+
 ## Example · Retrieve scoped evidence and verify citation IDs
 
 Save as `app/retrieval.py` and run `uv run python -m app.retrieval`. A small term-count embedding makes ranking reproducible offline. The fixture therefore demonstrates lexical overlap using the vector-store API. For semantic retrieval, use a configured embedding integration and rebuild the index with it. The answer fixture cites an authorized return-policy chunk. The same application supports abstention when there is no evidence.

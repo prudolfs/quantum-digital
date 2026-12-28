@@ -6,6 +6,8 @@ Padding sets how the kernel sees edges. Stride sets the spacing between outputs.
 
 The example transforms a tensor of shape `(batch, 1, 8, 8)` into `(batch, 16, 8, 8)`, then `(batch, 32, 4, 4)` after the first pool and second convolution. A second pool leaves `32` channels of `2×2` activations. Flattening feeds `128` values into a linear classifier with `10` outputs.
 
+<!-- learn:experiment convolutional-networks -->
+
 ## Training and evaluation in PyTorch
 
 A mini-batch loop clears old gradients, computes logits and a loss, runs backpropagation, and updates the parameters. Use `model.eval()` for evaluation behavior and `torch.inference_mode()` to avoid building an autograd graph. Both matter in a network with dropout or batch normalization. Make any shifts or rotations on training images only, with ranges that preserve the label. Compare both models on the same splits to study architectural effects. Repeatedly choosing models based on the test score turns it into another validation set. [PyTorch autograd mechanics](https://docs.pytorch.org/docs/2.16/notes/autograd.html)

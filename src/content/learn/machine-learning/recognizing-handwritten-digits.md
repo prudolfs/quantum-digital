@@ -14,6 +14,8 @@ A loss measures the difference between predictions and known labels. With one-ho
 
 Train on the training set and use validation to monitor progress. Compare accuracy with a majority-class baseline estimated from training labels. Keep the test split for final evaluation after choosing the model and its training settings.
 
+<!-- learn:experiment recognizing-handwritten-digits -->
+
 ## Example · Train a small digit classifier
 
 Save as `train_digits.py` and run `python train_digits.py`. It uses the two helpers listed in the [setup instructions](/learn/machine-learning/recognizing-handwritten-digits#run-the-examples). Watch validation accuracy over `25` epochs. Try changing the learning rate or hidden width and compare the validation curves.

@@ -82,9 +82,11 @@ Stream, velocity, frame timing and ship thrust each create an independent clock 
 
 ### Physics scenes
 
-The [physics stage](../../src/modules/learn/experiments/physics/stage.tsx) shares the range, reset and playback controls. A scene declares its question, controls, optional gesture handling and a function that computes the diagram and measurements from those inputs and simulated time. The native SVG stage uses a 560 × 300 coordinate system. Three.js vectors and rotations drive the projected cube, lighting normals and camera ray tests. Small deterministic scenes keep the first frame available in server HTML. Camera and audio labs use synthetic signals without device access.
+The [shared SVG stage](../../src/modules/learn/experiments/stage.tsx) for physics and machine learning shares the range, reset and playback controls. A scene declares its question, controls, optional gesture handling and a function that computes the diagram and measurements from those inputs and simulated time. The native SVG stage uses a 560 × 300 coordinate system. Three.js vectors and rotations drive the projected cube, lighting normals and camera ray tests. Small deterministic scenes keep the first frame available in server HTML. Camera and audio labs use synthetic signals without device access.
 
-On client navigation the lesson loader prepares the destination’s experiment modules before committing its content. Direct loads retain server-rendered figures while individual modules hydrate. The coverage test and five physics path tests in [the Learn suite](../../e2e/learn.spec.ts) check the published routes and controls.
+The [learning models](../../src/modules/learn/experiments/ml-models.ts) keep datasets, initialization and sampling deterministic. The [software scenarios](../../src/modules/learn/experiments/software/scenario.tsx) compute a diagram and a live result from ranges, choices, text and action history. Reserve enough space for each result at narrow widths. Keep simulated service calls, model responses and device events local and reproducible.
+
+On client navigation the lesson loader prepares the destination’s experiment modules before committing its content. Direct loads retain server-rendered figures while individual modules hydrate. The catalog coverage test and subject path tests in [the Learn suite](../../e2e/learn.spec.ts) check the published routes and controls.
 
 ## Animation and physics examples
 

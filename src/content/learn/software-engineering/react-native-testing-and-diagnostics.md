@@ -10,6 +10,8 @@ Give actions accessible names, controls their roles and states, and validation m
 
 Use React Native DevTools from Expo’s terminal for supported Hermes debugging and React profiling. For native crashes, use Xcode or Android Studio logs and collect symbolicated production reports. Error boundaries handle errors surfaced during rendering. Handle event and asynchronous failures at their own boundaries and give the user a retry path. Keep release metadata with crash reports and avoid logging credentials or private payloads. Organize route files under `src/app`, feature logic in colocated modules, and native integrations behind typed adapters. [React Native DevTools](https://reactnative.dev/docs/react-native-devtools)
 
+<!-- learn:experiment react-native-testing-and-diagnostics -->
+
 ## Example · Test profile validation with Vitest
 
 Save the shared schema from [the forms lesson](/learn/software-engineering/react-native-forms-and-state), then add the configuration and test below. The config assigns `*.unit.ts` files to Vitest so they stay separate from the native screen tests.

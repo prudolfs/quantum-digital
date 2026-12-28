@@ -1538,13 +1538,13 @@
     font-size: 27px;
   }
 }
-.physics-lab .learn-launch {
+.learn-stage .learn-launch {
   border: 1px solid var(--color-border);
   overflow: hidden;
   background-size: 5% 9.333%;
   background-position: center;
 }
-.physics-lab svg text {
+.learn-stage svg text {
   font: 500 19px var(--font-mono);
   paint-order: stroke;
   stroke: var(--learn-technical);
@@ -1552,20 +1552,20 @@
   pointer-events: none;
   user-select: none;
 }
-.physics-lab .learn-motion-stats {
+.learn-stage .learn-motion-stats {
   margin-bottom: 0.7rem;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.physics-lab .learn-motion-stats strong {
+.learn-stage .learn-motion-stats strong {
   white-space: nowrap;
 }
-.physics-choices {
+.learn-lab-choices {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
   margin-block: 0.6rem;
 }
-.physics-choices button {
+.learn-lab-choices button {
   flex: 1;
 }
 .physics-reset {
@@ -1574,10 +1574,80 @@
   margin-top: 0.5rem;
 }
 @container (max-width:25rem) {
-  .physics-lab svg text {
+  .learn-stage svg text {
     font-size: 24px;
   }
-  .physics-lab .learn-motion-stats strong {
+  .learn-stage .learn-motion-stats strong {
     font-size: clamp(0.62rem, 3.8cqi, 0.8rem);
+  }
+}
+
+.software-result {
+  display: flex;
+  align-items: center;
+  border-inline-start: 2px solid var(--learn-teal);
+  padding: 0.5rem 0.85rem;
+  background: color-mix(in srgb, var(--learn-teal) 6%, transparent);
+  margin-block: 0.9rem;
+  min-height: calc(3lh + 1rem);
+  line-height: 1.45;
+  font-size: 0.94rem;
+  color: var(--color-white);
+  overflow-wrap: anywhere;
+}
+.software-field {
+  display: grid;
+  gap: 0.45rem;
+  margin-block: 0.6rem;
+  font-weight: 550;
+  font-size: 0.9rem;
+}
+.software-field input {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+}
+.software-switch {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) 3fr;
+  gap: 0.7rem;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: 550;
+}
+.software-switch button {
+  min-width: 5rem;
+}
+.software-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.6rem;
+}
+.software-actions button:last-child {
+  margin-left: auto;
+}
+.software-lab .learn-launch {
+  margin-top: 1rem;
+}
+@container (max-width:32rem) {
+  .software-result {
+    min-height: calc(5lh + 1rem);
+  }
+  .software-switch {
+    display: block;
+    margin-top: 0.75rem;
+  }
+  .software-switch button {
+    font-size: 0.8rem;
+    padding-inline: 0.5rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .software-lab svg rect {
+    transition:
+      width 0.16s ease,
+      fill 0.16s ease,
+      opacity 0.16s ease;
   }
 }

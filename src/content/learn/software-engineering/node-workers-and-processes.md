@@ -4,6 +4,8 @@ Worker threads run JavaScript in separate isolates, with their own event loops, 
 
 A child process runs an external program or isolates a separate Node process. Use `execFile` with an executable and argument array for small bounded output, or `spawn` for streams. Validate arguments and control timeouts and output size. Node’s `child_process.fork()` starts another Node process with IPC. Cluster uses separate processes that can accept connections through a shared server handle. Behind a load balancer, independent replicas often fit deployment and restart tooling more directly. Per-process caches and in-memory sessions stay local to each process. [Node.js child processes](https://nodejs.org/api/child_process.html) · [Node.js cluster](https://nodejs.org/api/cluster.html)
 
+<!-- learn:experiment node-workers-and-processes -->
+
 ## Example · Move a calculation to a worker
 
 Save as `src/parallel.ts` and run `node src/parallel.ts`. It partitions a bounded calculation between workers and runs the current Node executable as a separate child process to print its version. The worker messages use a simple numeric result and the child runs without a shell.

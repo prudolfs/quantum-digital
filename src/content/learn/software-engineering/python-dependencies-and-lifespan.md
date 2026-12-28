@@ -4,6 +4,8 @@ Use lifespan for resources that live as long as each application process, such a
 
 Use middleware for cross-cutting work such as timing and correlation IDs. Time the entire stream separately if the duration of a streaming body matters. Error handlers cover application failures, and expected HTTP errors can retain their status. Centralize mappings from domain exceptions to public responses as the service grows. Log enough context to diagnose the request and leave credentials and raw payloads out of routine logs. [FastAPI error handling](https://fastapi.tiangolo.com/tutorial/handling-errors/)
 
+<!-- learn:experiment python-dependencies-and-lifespan -->
+
 ## Example · Assemble the service
 
 Save as `app/service.py`. It reuses `app/settings.py` from the [project setup](/learn/software-engineering/python-python-and-uv) and the [catalog router](/learn/software-engineering/fastapi-service-boundaries). Run `uv run uvicorn app.service:app --log-level info`. Check `/readyz` and `/status`. Use the response request ID to match a request to its log line.

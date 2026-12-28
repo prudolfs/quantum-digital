@@ -36,6 +36,25 @@ All **29 Animation and physics articles** have a primary experiment. Ten have a 
 
 The checklist records all 29 follow-up decisions. All eight priority follow-ups are interactive. Ten questions have their own section and nine share the original scene. The remaining ten are optional. The wave comparison already appears in Trigonometry. Input handling, pixel sampling, depth bounce and inverse transforms remain exercises in the article text or code. Spring chains, many-body tests, node gardens, spatial grids and flocking would each introduce a new simulation beyond the central question.
 
+## 22C review
+
+All **97 articles** have an interactive section. The catalog check found 39 experiments in Animation and physics, 14 in Machine learning and 54 in Software engineering. The [temporary exception list](../../e2e/learn-uncovered.json) is empty. Phase 22D covers permanent enforcement and the final interaction and loading checks.
+
+The eight existing neural network labs retain their worked examples. The six new Machine learning labs use small fixed datasets, synthetic glyphs and seeded weights so that changing one input leaves the other conditions intact. The 52 new Software engineering labs use local data. Requests, device events, provider calls and writes are simulated. Reset restores the opening state.
+
+| Path | New labs | Try it |
+| --- | ---: | --- |
+| Neural networks with Python | 3 | [Check a gradient](/learn/machine-learning/digit-classifier-backpropagation#experiment). Shrink the step and watch the numerical estimate approach the analytic value. |
+| Deep learning | 3 | [Slide a filter](/learn/machine-learning/convolutional-networks#experiment). Move inside the highlighted pooling block and compare the selected activation with its maximum. |
+| React | 9 | [Reverse the rows](/learn/software-engineering/react-components-and-state#experiment). Switch to index keys and see where the draft lands. |
+| React Native | 9 | [Recycle a row](/learn/software-engineering/react-native-virtualized-list-state#experiment). Move past row 6 and back. Switch to By ID to recover its draft. |
+| Node.js and Hono | 8 | [Resize the pool](/learn/software-engineering/node-workers-and-processes#experiment). Compare six equal jobs on two and three workers. |
+| Python and FastAPI | 9 | [Fail startup](/learn/software-engineering/python-dependencies-and-lifespan#experiment). Compare cleanup after the client fails and after both resources open. |
+| AI Engineering | 8 | [Set a deadline](/learn/software-engineering/ai-reliability#experiment). Compare the time spent waiting between attempts with the time left for the last call. |
+| LangChain and LangGraph | 9 | [Resume an interrupted graph](/learn/software-engineering/langchain-durable-approvals#experiment). Approve twice and count the writes. |
+
+The production preview was checked in Chromium at 320 and 1280 pixels. The Learn browser tests exercise inputs, visible changes and reset on desktop and emulated mobile. The narrow viewport check also compares figure heights and overflow after changing controls. Physical device review remains open.
+
 ## How to use the checklist
 
 - Each unchecked article needs its first working section. A checked article already has an embedded lab. Retest those labs against the same criteria. Check new rows only after the interaction works in the article.
@@ -118,17 +137,17 @@ The checklist records all 29 follow-up decisions. All eight priority follow-ups 
 
 | Article | Primary interaction |
 | --- | --- |
-| [ ] [Recognizing handwritten digits](../../src/content/learn/machine-learning/recognizing-handwritten-digits.md) | Mask strokes on a digit and inspect the ten scores from a small fixed model. |
-| [ ] [Backpropagation](../../src/content/learn/machine-learning/digit-classifier-backpropagation.md) | Select a weight and vary the finite difference step to check the analytic gradient. |
-| [ ] [Improving how networks learn](../../src/content/learn/machine-learning/improving-learning.md) | Compare L2 penalties on identical training splits and inspect the validation gap. |
+| [x] [Recognizing handwritten digits](../../src/content/learn/machine-learning/recognizing-handwritten-digits.md) | Mask strokes on a digit and inspect the ten scores from a small fixed model. |
+| [x] [Backpropagation](../../src/content/learn/machine-learning/digit-classifier-backpropagation.md) | Select a weight and vary the finite difference step to check the analytic gradient. |
+| [x] [Improving how networks learn](../../src/content/learn/machine-learning/improving-learning.md) | Compare L2 penalties on identical training splits and inspect the validation gap. |
 
 ### Deep learning
 
 | Article | Primary interaction |
 | --- | --- |
-| [ ] [Universal approximation](../../src/content/learn/machine-learning/universal-approximation.md) | Add pairs of sigmoid steps and drag their edges to reduce approximation error. |
-| [ ] [Why deep networks are hard to train](../../src/content/learn/machine-learning/training-deep-networks.md) | Change depth and initialization and compare layer gradient magnitudes on a log scale. |
-| [ ] [Convolutional networks and modern deep learning](../../src/content/learn/machine-learning/convolutional-networks.md) | Slide a kernel over a digit and follow one activation into a pooling window. |
+| [x] [Universal approximation](../../src/content/learn/machine-learning/universal-approximation.md) | Add pairs of sigmoid steps and drag their edges to reduce approximation error. |
+| [x] [Why deep networks are hard to train](../../src/content/learn/machine-learning/training-deep-networks.md) | Change depth and initialization and compare layer gradient magnitudes on a log scale. |
+| [x] [Convolutional networks and modern deep learning](../../src/content/learn/machine-learning/convolutional-networks.md) | Slide a kernel over a digit and follow one activation into a pooling window. |
 
 ## Software engineering
 
@@ -136,82 +155,82 @@ The checklist records all 29 follow-up decisions. All eight priority follow-ups 
 
 | Article | Primary interaction |
 | --- | --- |
-| [ ] [Components, rendering, and identity](../../src/content/learn/software-engineering/react-components-and-state.md) | Change a component key and inspect which local state survives reconciliation. |
-| [ ] [State, reducers, and shared data](../../src/content/learn/software-engineering/react-state-and-reducers.md) | Queue updates and step through the reducer’s successive state snapshots. |
-| [ ] [Forms and validation](../../src/content/learn/software-engineering/react-forms-and-validation.md) | Edit, blur and submit a field and inspect touched state and validation messages. |
-| [ ] [Effects, refs, and server state](../../src/content/learn/software-engineering/react-effects-and-server-state.md) | Reverse two network responses and toggle cleanup to expose stale results. |
-| [ ] [Scheduling, profiling, and virtualization](../../src/content/learn/software-engineering/react-rendering-performance.md) | Change row count and overscan and compare mounted rows with render counts. |
-| [ ] [Typed routing, SSR, and TanStack Start](../../src/content/learn/software-engineering/react-routing-and-ssr.md) | Change loader data between server render and hydration and locate the first mismatch. |
-| [ ] [Testing and project structure](../../src/content/learn/software-engineering/react-feature-boundaries.md) | Swap a feature dependency for a fake and rerun a focused behavior test. |
-| [ ] [GraphQL, WebSockets, and workers](../../src/content/learn/software-engineering/react-browser-integrations.md) | Remount a live feed and count duplicate subscriptions with and without cleanup. |
-| [ ] [Infinite scrolling, galleries, and timers](../../src/content/learn/software-engineering/react-browser-patterns.md) | Scroll a gallery across the loading threshold and trace repeated page requests. |
+| [x] [Components, rendering, and identity](../../src/content/learn/software-engineering/react-components-and-state.md) | Change a component key and inspect which local state survives reconciliation. |
+| [x] [State, reducers, and shared data](../../src/content/learn/software-engineering/react-state-and-reducers.md) | Queue updates and step through the reducer’s successive state snapshots. |
+| [x] [Forms and validation](../../src/content/learn/software-engineering/react-forms-and-validation.md) | Edit, blur and submit a field and inspect touched state and validation messages. |
+| [x] [Effects, refs, and server state](../../src/content/learn/software-engineering/react-effects-and-server-state.md) | Reverse two network responses and toggle cleanup to expose stale results. |
+| [x] [Scheduling, profiling, and virtualization](../../src/content/learn/software-engineering/react-rendering-performance.md) | Change row count and overscan and compare mounted rows with render counts. |
+| [x] [Typed routing, SSR, and TanStack Start](../../src/content/learn/software-engineering/react-routing-and-ssr.md) | Change loader data between server render and hydration and locate the first mismatch. |
+| [x] [Testing and project structure](../../src/content/learn/software-engineering/react-feature-boundaries.md) | Swap a feature dependency for a fake and rerun a focused behavior test. |
+| [x] [GraphQL, WebSockets, and workers](../../src/content/learn/software-engineering/react-browser-integrations.md) | Remount a live feed and count duplicate subscriptions with and without cleanup. |
+| [x] [Infinite scrolling, galleries, and timers](../../src/content/learn/software-engineering/react-browser-patterns.md) | Scroll a gallery across the loading threshold and trace repeated page requests. |
 
 ### React Native
 
 | Article | Primary interaction |
 | --- | --- |
-| [ ] [Expo, native components, and layout](../../src/content/learn/software-engineering/react-native-expo-and-native-layout.md) | Rotate a virtual phone and vary insets to see where content clips. |
-| [ ] [Navigation and deep links](../../src/content/learn/software-engineering/react-native-navigation-and-deep-links.md) | Open the same deep link from a cold start and an existing stack, then go back. |
-| [ ] [Forms and state](../../src/content/learn/software-engineering/react-native-forms-and-state.md) | Navigate away mid-edit and compare local state with a saved draft. |
-| [ ] [Queries, persistence, and offline behavior](../../src/content/learn/software-engineering/react-native-feature-boundaries.md) | Edit offline, reconnect and reconcile queued changes against cached results. |
-| [ ] [Lists, images, gestures, and animation](../../src/content/learn/software-engineering/react-native-virtualized-list-state.md) | Scroll an edited row out of the render window and track its state on remount. |
-| [ ] [Camera, media, location, and clipboard](../../src/content/learn/software-engineering/react-native-camera-and-device-apis.md) | Change camera permission and app focus and inspect when capture is available. |
-| [ ] [Notifications, real-time updates, and background tasks](../../src/content/learn/software-engineering/react-native-notifications-and-background.md) | Deliver a notification in different app states and follow the resulting events. |
-| [ ] [Testing, accessibility, and diagnostics](../../src/content/learn/software-engineering/react-native-testing-and-diagnostics.md) | Delay a simulated response and compare a timed assertion with a visible-state check. |
-| [ ] [Builds, updates, and web delivery](../../src/content/learn/software-engineering/react-native-builds-and-updates.md) | Select a runtime and update channel and see which builds can receive a release. |
+| [x] [Expo, native components, and layout](../../src/content/learn/software-engineering/react-native-expo-and-native-layout.md) | Rotate a virtual phone and vary insets to see where content clips. |
+| [x] [Navigation and deep links](../../src/content/learn/software-engineering/react-native-navigation-and-deep-links.md) | Open the same deep link from a cold start and an existing stack, then go back. |
+| [x] [Forms and state](../../src/content/learn/software-engineering/react-native-forms-and-state.md) | Navigate away mid-edit and compare local state with a saved draft. |
+| [x] [Queries, persistence, and offline behavior](../../src/content/learn/software-engineering/react-native-feature-boundaries.md) | Edit offline, reconnect and reconcile queued changes against cached results. |
+| [x] [Lists, images, gestures, and animation](../../src/content/learn/software-engineering/react-native-virtualized-list-state.md) | Scroll an edited row out of the render window and track its state on remount. |
+| [x] [Camera, media, location, and clipboard](../../src/content/learn/software-engineering/react-native-camera-and-device-apis.md) | Change camera permission and app focus and inspect when capture is available. |
+| [x] [Notifications, real-time updates, and background tasks](../../src/content/learn/software-engineering/react-native-notifications-and-background.md) | Deliver a notification in different app states and follow the resulting events. |
+| [x] [Testing, accessibility, and diagnostics](../../src/content/learn/software-engineering/react-native-testing-and-diagnostics.md) | Delay a simulated response and compare a timed assertion with a visible-state check. |
+| [x] [Builds, updates, and web delivery](../../src/content/learn/software-engineering/react-native-builds-and-updates.md) | Select a runtime and update channel and see which builds can receive a release. |
 
 ### Node.js and Hono
 
 | Article | Primary interaction |
 | --- | --- |
-| [ ] [The runtime, modules, and configuration](../../src/content/learn/software-engineering/node-runtime-and-modules.md) | Queue a timer and a microtask and step through the execution order. |
+| [x] [The runtime, modules, and configuration](../../src/content/learn/software-engineering/node-runtime-and-modules.md) | Queue a timer and a microtask and step through the execution order. |
 | [x] [Async work, files, and streams](../../src/content/learn/software-engineering/node-streams-and-backpressure.md) | Change write and read rates and compare queue growth with backpressure disabled. |
-| [ ] [Build an HTTP API with Hono](../../src/content/learn/software-engineering/node-hono-api.md) | Reorder Hono middleware and trace the request and response through each layer. |
-| [ ] [Validation, authentication, and security](../../src/content/learn/software-engineering/node-service-security.md) | Switch caller identity and resource ownership and inspect the allow or deny decision. |
-| [ ] [Databases and caching](../../src/content/learn/software-engineering/node-databases-and-caching.md) | Delay invalidation during a write and identify stale cache reads on a timeline. |
-| [ ] [Workers, subprocesses, and scaling](../../src/content/learn/software-engineering/node-workers-and-processes.md) | Resize a worker pool during a burst and compare queue wait with execution time. |
-| [ ] [Server-Sent Events and WebSockets](../../src/content/learn/software-engineering/node-realtime.md) | Disconnect a subscriber and replay events from its last received identifier. |
-| [ ] [Reliability, diagnostics, and performance](../../src/content/learn/software-engineering/node-reliability-and-performance.md) | Inject a slow request into a latency distribution and compare median and tail values. |
-| [ ] [Tests, graceful shutdown, and deployment](../../src/content/learn/software-engineering/node-testing-and-deployment.md) | Send a shutdown signal during active requests and observe which finish before timeout. |
+| [x] [Build an HTTP API with Hono](../../src/content/learn/software-engineering/node-hono-api.md) | Reorder Hono middleware and trace the request and response through each layer. |
+| [x] [Validation, authentication, and security](../../src/content/learn/software-engineering/node-service-security.md) | Switch caller identity and resource ownership and inspect the allow or deny decision. |
+| [x] [Databases and caching](../../src/content/learn/software-engineering/node-databases-and-caching.md) | Delay invalidation during a write and identify stale cache reads on a timeline. |
+| [x] [Workers, subprocesses, and scaling](../../src/content/learn/software-engineering/node-workers-and-processes.md) | Resize a worker pool during a burst and compare queue wait with execution time. |
+| [x] [Server-Sent Events and WebSockets](../../src/content/learn/software-engineering/node-realtime.md) | Disconnect a subscriber and replay events from its last received identifier. |
+| [x] [Reliability, diagnostics, and performance](../../src/content/learn/software-engineering/node-reliability-and-performance.md) | Inject a slow request into a latency distribution and compare median and tail values. |
+| [x] [Tests, graceful shutdown, and deployment](../../src/content/learn/software-engineering/node-testing-and-deployment.md) | Send a shutdown signal during active requests and observe which finish before timeout. |
 
 ### Python and FastAPI
 
 | Article | Primary interaction |
 | --- | --- |
-| [ ] [Python, uv, and configuration](../../src/content/learn/software-engineering/python-python-and-uv.md) | Change a version constraint and inspect the affected nodes in a sample lock graph. |
-| [ ] [Async Python and concurrency](../../src/content/learn/software-engineering/python-async-and-concurrency.md) | Delay one coroutine and step through the runnable and suspended tasks. |
-| [ ] [Build and validate a FastAPI API](../../src/content/learn/software-engineering/fastapi-service-boundaries.md) | Edit a request body and trace validation errors to the failing field. |
-| [ ] [Dependencies, middleware, and lifespan](../../src/content/learn/software-engineering/python-dependencies-and-lifespan.md) | Fail a dependency during startup and inspect the order of resource cleanup. |
-| [ ] [Database transactions and caching](../../src/content/learn/software-engineering/python-database-and-caching.md) | Shrink the connection pool and trace waiting transactions through commit and rollback. |
-| [ ] [Authentication and service boundaries](../../src/content/learn/software-engineering/python-service-security.md) | Change the caller’s scopes and trace which dependency permits the request. |
-| [ ] [Files, Server-Sent Events, and WebSockets](../../src/content/learn/software-engineering/python-streaming-and-realtime.md) | Slow one subscriber and inspect its buffer alongside a healthy client. |
-| [ ] [Test applications and dependencies](../../src/content/learn/software-engineering/python-testing.md) | Run the same test twice with a dependency override and check what leaks without teardown. |
-| [ ] [Reliability, diagnostics, and deployment](../../src/content/learn/software-engineering/python-deployment.md) | Drain a worker under load and compare readiness with requests still in flight. |
+| [x] [Python, uv, and configuration](../../src/content/learn/software-engineering/python-python-and-uv.md) | Change a version constraint and inspect the affected nodes in a sample lock graph. |
+| [x] [Async Python and concurrency](../../src/content/learn/software-engineering/python-async-and-concurrency.md) | Delay one coroutine and step through the runnable and suspended tasks. |
+| [x] [Build and validate a FastAPI API](../../src/content/learn/software-engineering/fastapi-service-boundaries.md) | Edit a request body and trace validation errors to the failing field. |
+| [x] [Dependencies, middleware, and lifespan](../../src/content/learn/software-engineering/python-dependencies-and-lifespan.md) | Fail a dependency during startup and inspect the order of resource cleanup. |
+| [x] [Database transactions and caching](../../src/content/learn/software-engineering/python-database-and-caching.md) | Shrink the connection pool and trace waiting transactions through commit and rollback. |
+| [x] [Authentication and service boundaries](../../src/content/learn/software-engineering/python-service-security.md) | Change the caller’s scopes and trace which dependency permits the request. |
+| [x] [Files, Server-Sent Events, and WebSockets](../../src/content/learn/software-engineering/python-streaming-and-realtime.md) | Slow one subscriber and inspect its buffer alongside a healthy client. |
+| [x] [Test applications and dependencies](../../src/content/learn/software-engineering/python-testing.md) | Run the same test twice with a dependency override and check what leaks without teardown. |
+| [x] [Reliability, diagnostics, and deployment](../../src/content/learn/software-engineering/python-deployment.md) | Drain a worker under load and compare readiness with requests still in flight. |
 
 ### AI Engineering
 
 | Article | Primary interaction |
 | --- | --- |
-| [ ] [Model boundaries and structured output](../../src/content/learn/software-engineering/ai-model-boundaries.md) | Edit a sample model response and inspect the structured output validation result. |
-| [ ] [Model selection, routing, and adaptation](../../src/content/learn/software-engineering/ai-system-design.md) | Move a routing threshold and compare latency and accuracy across a fixed request set. |
+| [x] [Model boundaries and structured output](../../src/content/learn/software-engineering/ai-model-boundaries.md) | Edit a sample model response and inspect the structured output validation result. |
+| [x] [Model selection, routing, and adaptation](../../src/content/learn/software-engineering/ai-system-design.md) | Move a routing threshold and compare latency and accuracy across a fixed request set. |
 | [x] [Indexing and hybrid retrieval](../../src/content/learn/software-engineering/ai-hybrid-retrieval.md) | Change retrieval depth and inspect which evidence explains the expired cursor. |
-| [ ] [Evidence, token budgets, and citations](../../src/content/learn/software-engineering/ai-grounded-answers.md) | Trim the context budget and highlight which claims lose citation support. |
-| [ ] [Tool authority and durable writes](../../src/content/learn/software-engineering/ai-workflows.md) | Grant or reject a proposed action and trace the durable write on retry. |
-| [ ] [Concurrency, deadlines, and retries](../../src/content/learn/software-engineering/ai-reliability.md) | Delay a dependency and step through retry attempts against a shared deadline. |
-| [ ] [Caching, streaming, and degraded modes](../../src/content/learn/software-engineering/ai-delivery.md) | Simulate a cache miss and an unavailable provider and compare fallback response timelines. |
-| [ ] [Evaluation and regression tests](../../src/content/learn/software-engineering/ai-evaluation.md) | Change an evaluation threshold and inspect the examples that become regressions. |
-| [ ] [Observability, privacy, and rollout](../../src/content/learn/software-engineering/ai-operations.md) | Raise canary traffic and inspect error rates and redacted trace fields before rollback. |
+| [x] [Evidence, token budgets, and citations](../../src/content/learn/software-engineering/ai-grounded-answers.md) | Trim the context budget and highlight which claims lose citation support. |
+| [x] [Tool authority and durable writes](../../src/content/learn/software-engineering/ai-workflows.md) | Grant or reject a proposed action and trace the durable write on retry. |
+| [x] [Concurrency, deadlines, and retries](../../src/content/learn/software-engineering/ai-reliability.md) | Delay a dependency and step through retry attempts against a shared deadline. |
+| [x] [Caching, streaming, and degraded modes](../../src/content/learn/software-engineering/ai-delivery.md) | Simulate a cache miss and an unavailable provider and compare fallback response timelines. |
+| [x] [Evaluation and regression tests](../../src/content/learn/software-engineering/ai-evaluation.md) | Change an evaluation threshold and inspect the examples that become regressions. |
+| [x] [Observability, privacy, and rollout](../../src/content/learn/software-engineering/ai-operations.md) | Raise canary traffic and inspect error rates and redacted trace fields before rollback. |
 
 ### LangChain and LangGraph
 
 | Article | Primary interaction |
 | --- | --- |
-| [ ] [The ecosystem, chat models, and messages](../../src/content/learn/software-engineering/langchain-models-and-messages.md) | Insert a tool response and inspect message roles and corresponding call IDs. |
-| [ ] [Runnables and structured output](../../src/content/learn/software-engineering/langchain-runnables-and-output.md) | Break a field in a fixture and trace where the runnable pipeline rejects it. |
-| [ ] [Tools, agents, and context](../../src/content/learn/software-engineering/langchain-tools-and-agents.md) | Change tool arguments and step through validation, execution and the returned observation. |
-| [ ] [Graph state, checkpoints, and memory](../../src/content/learn/software-engineering/langchain-state-and-memory.md) | Switch thread IDs and inspect which checkpoint and messages are restored. |
-| [ ] [Durable approvals](../../src/content/learn/software-engineering/langchain-durable-approvals.md) | Interrupt a graph before a write, resume twice and count committed actions. |
-| [ ] [Retrieval and grounded generation](../../src/content/learn/software-engineering/langchain-retrieval-and-rag.md) | Choose a query and compare retrieved passages with the citations in a sample answer. |
-| [ ] [Streaming an agent through FastAPI](../../src/content/learn/software-engineering/langchain-streaming-and-serving.md) | Delay a graph node and watch which events reach a FastAPI stream before cancellation. |
-| [ ] [Tests and evaluation](../../src/content/learn/software-engineering/langchain-tests-and-evaluation.md) | Change an expected tool call in a fixture and inspect the failing assertion. |
-| [ ] [Observability and deployment](../../src/content/learn/software-engineering/langchain-observability-and-deployment.md) | Inject latency into a nested span and locate the bottleneck in a deployment trace. |
+| [x] [The ecosystem, chat models, and messages](../../src/content/learn/software-engineering/langchain-models-and-messages.md) | Insert a tool response and inspect message roles and corresponding call IDs. |
+| [x] [Runnables and structured output](../../src/content/learn/software-engineering/langchain-runnables-and-output.md) | Break a field in a fixture and trace where the runnable pipeline rejects it. |
+| [x] [Tools, agents, and context](../../src/content/learn/software-engineering/langchain-tools-and-agents.md) | Change tool arguments and step through validation, execution and the returned observation. |
+| [x] [Graph state, checkpoints, and memory](../../src/content/learn/software-engineering/langchain-state-and-memory.md) | Switch thread IDs and inspect which checkpoint and messages are restored. |
+| [x] [Durable approvals](../../src/content/learn/software-engineering/langchain-durable-approvals.md) | Interrupt a graph before a write, resume twice and count committed actions. |
+| [x] [Retrieval and grounded generation](../../src/content/learn/software-engineering/langchain-retrieval-and-rag.md) | Choose a query and compare retrieved passages with the citations in a sample answer. |
+| [x] [Streaming an agent through FastAPI](../../src/content/learn/software-engineering/langchain-streaming-and-serving.md) | Delay a graph node and watch which events reach a FastAPI stream before cancellation. |
+| [x] [Tests and evaluation](../../src/content/learn/software-engineering/langchain-tests-and-evaluation.md) | Change an expected tool call in a fixture and inspect the failing assertion. |
+| [x] [Observability and deployment](../../src/content/learn/software-engineering/langchain-observability-and-deployment.md) | Inject latency into a nested span and locate the bottleneck in a deployment trace. |

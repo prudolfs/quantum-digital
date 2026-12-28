@@ -323,9 +323,13 @@ Pause for review before 22C.
 
 #### 22C — Machine learning and software engineering
 
-- [ ] Review the eight existing neural network labs. Add the three Python and three deep learning labs. Compare outcomes on the same samples.
-- [ ] Cover React and React Native (18 new labs), Node.js and Python (17 new, one existing), then AI Engineering and LangChain (17 new, one existing). Use the article’s own example to make state, timing and trade-offs visible.
-- [ ] Review each completed path on desktop and phone. Check that a reader can discover the challenge, change the outcome, explain it and repeat it without a walkthrough.
+- [x] Review the eight existing neural network labs. Add the three Python and three deep learning labs. Compare outcomes on the same samples.
+- [x] Cover React and React Native (18 new labs), Node.js and Python (17 new, one existing), then AI Engineering and LangChain (17 new, one existing). Use the article’s own example to make state, timing and trade-offs visible.
+- [x] Review each completed path on desktop and phone. Check that a reader can discover the challenge, change the outcome, explain it and repeat it without a walkthrough.
+
+[Review the 22C experiments](learn/phase-22.md#22c-review). Six new Machine learning labs and 52 new Software engineering labs bring Learn to **107 experiments across all 97 articles**. The catalog check found zero uncovered articles.
+
+Pause for review before 22D.
 
 #### 22D — Enforce complete coverage before review
 

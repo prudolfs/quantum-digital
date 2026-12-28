@@ -6,6 +6,8 @@ Stream message chunks when users benefit from partial text. Use graph updates fo
 
 Build the agent and model client once per worker. Apply a deadline that includes time spent waiting for a concurrency slot and running tools. Bound inbound concurrency at the server or gateway as well as bounding active runs. Async cancellation can stop host-controlled work. External operations may still finish after a client disconnects, so use idempotency and track their outcome separately. Bind persistent thread IDs to authenticated owners if the app exposes a conversational endpoint. [LangGraph persistence](https://docs.langchain.com/oss/python/langgraph/persistence)
 
+<!-- learn:experiment langchain-streaming-and-serving -->
+
 ## Example · Serve a public inventory fixture
 
 Save as `app/service.py`. It imports `app/catalog_agent.py` from the [tools and agents example](/learn/software-engineering/langchain-tools-and-agents). Run `uv run uvicorn app.service:app --limit-concurrency 20`, then use `/docs` or the command below. Both endpoints accept an SKU. The server always selects the public demo tenant, and the fixture needs no credentials.

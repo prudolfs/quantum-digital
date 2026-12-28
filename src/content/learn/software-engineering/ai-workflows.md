@@ -8,6 +8,8 @@ Use deterministic branches for known steps. Set budgets for agent iterations, mo
 
 A preview shows the exact normalized arguments. Store approval against the action, arguments, actor, scope, and application-generated operation ID. Recheck permissions and resource state at execution. If approval expires or inputs change, obtain a fresh decision. On retry, reuse the operation ID and reject a different payload presented with the same ID. Commit the local side effect and idempotency record together. For external writes, use the downstream idempotency contract and reconcile ambiguous outcomes.
 
+<!-- learn:experiment ai-workflows -->
+
 ## Example · Save an approved draft note once
 
 Save as `app/tools.py` and run `uv run python -m app.tools`. The app passes a trusted approval and actor to one local write function. The SQLite row is both the draft note and the idempotency record. A real review workflow would load approval from a trusted store and check its expiry at execution.

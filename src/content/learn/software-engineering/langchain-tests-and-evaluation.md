@@ -4,6 +4,8 @@ Test parsers, argument validation, tool authorization, and state updates determi
 
 An evaluation dataset records inputs, expected outcomes or relevant evidence, and which constraints matter. Measure retrieval recall, citation support, task completion, bad tool calls, timeouts, cost, and latency separately. Include cases with missing evidence, ambiguous instructions, tenant boundaries, and backend failures. Compare to a fixed baseline. Calibrate model-based judges against human review and version the dataset and scoring rules. [LangSmith agent evaluation](https://docs.langchain.com/langsmith/evaluate-llm-application)
 
+<!-- learn:experiment langchain-tests-and-evaluation -->
+
 ## Example · Check retrieval, permissions, and the API
 
 Save as `tests/test_workflows.py`. It uses the [catalog agent](/learn/software-engineering/langchain-tools-and-agents), [approval workflow](/learn/software-engineering/langchain-durable-approvals), [retrieval pipeline](/learn/software-engineering/langchain-retrieval-and-rag), and [streaming service](/learn/software-engineering/langchain-streaming-and-serving). Run `uv run python -m pytest -q`. The mini retrieval benchmark measures recall at two. Its tiny dataset is useful for this fixture’s regressions, and a production dataset should cover more varied queries and sources.

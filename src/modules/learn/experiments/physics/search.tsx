@@ -8,7 +8,7 @@ import {
   trace,
   series,
   dot,
-} from './stage'
+} from '../stage'
 
 const cols = 14,
   rows = 7,

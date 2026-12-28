@@ -41,6 +41,7 @@ export const frontendAndMobile = {
                 'How does React decide what to update and which state to keep? Follow a render through to the DOM, then try the same list reorder with two different key strategies.',
               difficulty: 'introductory',
               status: 'published',
+              experiments: ['react-components-and-state'],
               body: reactFoundations,
             },
             {
@@ -52,6 +53,7 @@ export const frontendAndMobile = {
                 'Where should state live when several events change it or several components need it? Use an undoable counter and a shared inbox to compare two approaches.',
               difficulty: 'introductory',
               status: 'published',
+              experiments: ['react-state-and-reducers'],
               body: reactState,
             },
             {
@@ -63,6 +65,7 @@ export const frontendAndMobile = {
                 'Try a profile form with invalid input, then correct it and watch what changes while the save is pending.',
               difficulty: 'introductory',
               status: 'published',
+              experiments: ['react-forms-and-validation'],
               body: reactForms,
             },
           ],
@@ -79,6 +82,7 @@ export const frontendAndMobile = {
                 'Follow a search from the input through a debounce, an abortable request and the query cache.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['react-effects-and-server-state'],
               body: reactEffects,
             },
             {
@@ -90,6 +94,7 @@ export const frontendAndMobile = {
                 'Compare filtering a large catalog with rendering its visible rows. Look at each cost separately in the profiler.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['react-rendering-performance'],
               body: reactPerformance,
             },
           ],
@@ -106,6 +111,7 @@ export const frontendAndMobile = {
                 'Change a filter, reload a detail URL and visit an unknown topic to see what the router owns.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['react-routing-and-ssr'],
               body: reactRouting,
             },
             {
@@ -117,6 +123,7 @@ export const frontendAndMobile = {
                 'Use the undoable counter and asynchronous search examples to try a reducer test and an interaction test.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['react-feature-boundaries'],
               body: reactTesting,
             },
           ],
@@ -133,6 +140,7 @@ export const frontendAndMobile = {
                 'Move a histogram calculation into a worker and see how a component sends requests and handles replies.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['react-browser-integrations'],
               body: reactIntegrations,
             },
             {
@@ -144,6 +152,7 @@ export const frontendAndMobile = {
                 'Work through a list that fetches as you scroll and a timer that can pause and resume.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['react-browser-patterns'],
               body: reactBrowserPatterns,
             },
           ],
@@ -168,6 +177,7 @@ export const frontendAndMobile = {
                 'Build a counter that adapts when the window changes size. The setup in this lesson supports the rest of the path.',
               difficulty: 'introductory',
               status: 'published',
+              experiments: ['react-native-expo-and-native-layout'],
               body: nativeFoundations,
             },
             {
@@ -179,6 +189,7 @@ export const frontendAndMobile = {
                 'Follow a link into a topic screen and see where an external route parameter gets validated.',
               difficulty: 'introductory',
               status: 'published',
+              experiments: ['react-native-navigation-and-deep-links'],
               body: nativeNavigation,
             },
             {
@@ -190,6 +201,7 @@ export const frontendAndMobile = {
                 'Enter a short display name to see a validation error, then try a valid name and inspect the normalized value.',
               difficulty: 'introductory',
               status: 'published',
+              experiments: ['react-native-forms-and-state'],
               body: nativeForms,
             },
           ],
@@ -206,6 +218,7 @@ export const frontendAndMobile = {
                 'Try pull-to-refresh on a device and compare it with the web refresh control.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['react-native-feature-boundaries'],
               body: nativeQueries,
             },
             {
@@ -217,6 +230,7 @@ export const frontendAndMobile = {
                 'Drag the marker, then use the button alternative. Compare what each input does when reduced motion is enabled.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['react-native-virtualized-list-state'],
               body: nativeMotion,
             },
           ],
@@ -233,6 +247,7 @@ export const frontendAndMobile = {
                 'Use a device camera to scan a QR code, then copy the result after the camera closes.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['react-native-camera-and-device-apis'],
               body: nativeDeviceApis,
             },
             {
@@ -244,6 +259,7 @@ export const frontendAndMobile = {
                 'Schedule a local reminder and see how permission and foreground presentation affect delivery.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['react-native-notifications-and-background'],
               body: nativeNotifications,
             },
           ],
@@ -260,6 +276,7 @@ export const frontendAndMobile = {
                 'Reuse the profile schema and counter to check a validation rule and a screen interaction.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['react-native-testing-and-diagnostics'],
               body: nativeTesting,
             },
             {
@@ -271,6 +288,7 @@ export const frontendAndMobile = {
                 'Read a build profile and trace which environment, runtime and delivery channel it selects.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['react-native-builds-and-updates'],
               body: nativeDelivery,
             },
           ],

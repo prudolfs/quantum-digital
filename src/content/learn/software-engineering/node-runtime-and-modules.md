@@ -2,6 +2,8 @@
 
 Node.js runs JavaScript with V8 and uses libuv for its event loop and platform I/O support. It provides APIs for files, sockets, and processes, alongside Web APIs such as `fetch`, `AbortController`, and `URL`. Browser APIs such as the DOM are supplied by the browser. Node usually runs JS callbacks on one event-loop thread per isolate. The OS handles much network I/O, and libuv’s worker pool handles work such as many file operations and some DNS and cryptographic APIs. [Node.js event loop](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick)
 
+<!-- learn:experiment node-runtime-and-modules -->
+
 ## Modules and dependencies
 
 Use ESM imports and exports in projects with `"type": "module"`. CommonJS uses `require` and `module.exports`. On current Node, `require` can load a synchronous ESM graph. Use dynamic `import()` for a graph with top-level `await`. Extensions such as `.cjs` and `.mjs` make the choice explicit when a package mixes module formats. Prefer `node:` specifiers for built-ins. Resolve files relative to the application or the module deliberately. `process.cwd()` follows the shell, while `new URL('./file', import.meta.url)` follows the module. [Node.js modules](https://nodejs.org/api/modules.html) · [Node.js ESM](https://nodejs.org/api/esm.html)

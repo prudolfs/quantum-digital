@@ -10,6 +10,8 @@ Request provider-enforced structured output when available. Check the provider's
 
 The Claude Messages API, for example, accepts a JSON Schema in `output_config.format`. Its Python SDK exposes `messages.parse()` for Pydantic models. Check the stop reason and keep local validation for constraints the API leaves to the caller, such as string lengths. [Claude structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
 
+<!-- learn:experiment ai-model-boundaries -->
+
 ## Example · Validate a routing response
 
 Save as `app/model_boundary.py` and run `uv run python -m app.model_boundary`. An SDK adapter can implement `RouteModel` by translating its provider's terminal statuses into the fixture response types.

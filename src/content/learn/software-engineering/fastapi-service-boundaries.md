@@ -4,6 +4,8 @@ ASGI defines the interface between an application and a server handling protocol
 
 Use Pydantic v2’s `model_validate`, `model_validate_json`, and `model_dump` for validation and serialization. A field validator checks or normalizes a particular input. A model validator can enforce rules across fields. Response models define public fields and validate returned data. Use a separate input, internal, and output shape where their fields differ. Limit the response to the data the client needs. [Pydantic models](https://docs.pydantic.dev/latest/concepts/models/) · [FastAPI response models](https://fastapi.tiangolo.com/tutorial/response-model/)
 
+<!-- learn:experiment fastapi-service-boundaries -->
+
 ## Example · A catalog with CRUD and cursor pagination
 
 Save as `app/catalog.py`, run `uv run uvicorn app.catalog:app`, then open `http://127.0.0.1:8000/docs`. The catalog is per application instance and resets on restart. Its item IDs increase in creation order, including after a deletion. When using an `after` cursor, keep the same filter as on the previous page. `PUT` replaces the public fields of an existing item. The [service example](/learn/software-engineering/python-dependencies-and-lifespan) imports the router and creates its store during startup.

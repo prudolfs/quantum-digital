@@ -17,6 +17,8 @@ uv run --locked uvicorn app.service:app --host 127.0.0.1 --port 8000 \
   --limit-concurrency 100 --timeout-graceful-shutdown 10
 ```
 
+<!-- learn:experiment python-deployment -->
+
 ## Example · Build a locked, non-root image
 
 Use the scratch project’s `pyproject.toml`, `uv.lock`, and `app/` directory. Put `.env`, `.venv`, test artifacts, and secrets in `.dockerignore` as appropriate. The dependency stage uses the lock and the runtime image uses the same Python base and virtual-environment path. Give the deployed process a termination grace period longer than its drain budget. [uv Docker guide](https://docs.astral.sh/uv/guides/integration/docker/) · [Official Python image](https://hub.docker.com/_/python)

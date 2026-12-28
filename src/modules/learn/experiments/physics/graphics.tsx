@@ -11,7 +11,7 @@ import {
   line,
   rad,
   type Point,
-} from './stage'
+} from '../stage'
 
 export const Matrix = lab({
   title: 'Do rotation and scaling commute?',

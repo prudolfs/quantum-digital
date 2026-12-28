@@ -10,6 +10,8 @@ A ref stores a DOM node or mutable handle across renders. Updating it leaves the
 
 A custom Hook can share logic while each call keeps its own state. For a one-off request inside an Effect, handle response errors, cancel the request on cleanup, and guard against older results being applied after a new input. For shared remote state, TanStack Query owns the cache, error and pending states, invalidation, and background updates. Include every input affecting the response in the query key, and pass Query’s signal to the transport. In Query v5, `staleTime` defines how long data is fresh and `gcTime` controls retention after the last observer leaves. [TanStack Query cancellation](https://tanstack.com/query/latest/docs/framework/react/guides/query-cancellation)
 
+<!-- learn:experiment react-effects-and-server-state -->
+
 ## Example · Debounce and cache a search
 
 Type `react` or `router`. The timer delays starting a search. Requests are keyed by term, and the local fixture honors cancellation. Changing `staleTime` lets you compare fresh cache hits with revalidation.

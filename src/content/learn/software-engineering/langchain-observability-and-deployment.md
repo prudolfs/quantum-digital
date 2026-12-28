@@ -2,6 +2,8 @@
 
 Trace retrieval, model calls, tools, checkpoints, and stop reasons. Track per-step latency, token usage, tool counts, timeouts, and queues. Use stable IDs to correlate traces with request metrics, and record versions for the prompt, model, tools, retriever, and index. Allowlist trace inputs and outputs. A parent span’s redaction does not automatically sanitize child spans, errors, or metadata. Keep raw user messages and credentials out of production traces unless a specific approved workflow requires them. [LangSmith trace data controls](https://docs.langchain.com/langsmith/mask-inputs-outputs)
 
+<!-- learn:experiment langchain-observability-and-deployment -->
+
 ## Example · Allowlist a trace payload
 
 Save as `app/telemetry.py` and run `uv run python -m app.telemetry`. The local run explicitly disables uploading. The example prints the transformed payload to make the distinction between the caller’s result and the trace payload visible. In a configured LangSmith environment, apply the allowlist to each relevant span before enabling tracing. [LangSmith custom instrumentation](https://docs.langchain.com/langsmith/annotate-code)

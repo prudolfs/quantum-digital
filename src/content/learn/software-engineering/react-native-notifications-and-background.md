@@ -8,6 +8,8 @@ Use a WebSocket when an active screen needs frequent low-latency updates. Close 
 
 Use `expo-background-task` with `expo-task-manager` for deferrable work such as cache maintenance. Define the task at module scope and load its definition early so the OS can invoke it when no screen is mounted. Register work only when needed. The OS chooses when it runs, and the interval is a lower bound. Keep tasks restartable and bounded. For an exact countdown inside the app, compute from a deadline rather than counting interval callbacks. For a user reminder outside the app, use a notification rather than relying on a background JS timer. [Expo Background Task](https://docs.expo.dev/versions/latest/sdk/background-task/)
 
+<!-- learn:experiment react-native-notifications-and-background -->
+
 ## Example · Schedule a local reminder
 
 Use `npx expo install expo-notifications` and run on iOS or Android. Replace `src/app/index.tsx`. Choose Schedule reminder and grant permission. The example uses a five-second trigger and handles foreground presentation.

@@ -8,6 +8,8 @@ Use processes for sustained Python CPU work when avoiding contention on a GIL-en
 
 Use a `TaskGroup` for sibling work whose lifetimes should end together. A failure other than cancellation cancels unfinished siblings and propagates an exception group when the group exits. Use `asyncio.timeout` for an overall deadline. Let cancellation propagate after cleanup in `finally`. Cancelling a coroutine waiting for a worker thread does not forcibly stop that thread. Bound downstream concurrency with a semaphore or pool, and avoid creating an unbounded collection of waiting tasks. Set individual connect, read, write, and pool timeouts on HTTP clients. [Python task cancellation and timeouts](https://docs.python.org/3/library/asyncio-task.html) · [HTTPX2 timeouts](https://pydantic.dev/docs/httpx2/advanced/timeouts/)
 
+<!-- learn:experiment python-async-and-concurrency -->
+
 ## Example · Fetch two independent resources
 
 Save as `app/fanout.py` and run `uv run python -m app.fanout`. A mock HTTP transport makes the example run without a network. Try shortening the total deadline so the slower request is cancelled.

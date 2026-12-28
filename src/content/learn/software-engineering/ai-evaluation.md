@@ -9,6 +9,8 @@ Build a versioned dataset with representative requests, expected outcomes, allow
 
 Use human review to calibrate a model judge on representative disagreements and judge candidate versions blind to their labels. Freeze the scoring rubric, and report sample sizes and uncertainty for small slices. [LangSmith evaluation concepts](https://docs.langchain.com/langsmith/evaluation-concepts)
 
+<!-- learn:experiment ai-evaluation -->
+
 ## Example · Test the application boundaries
 
 Save as `tests/test_ai_engineering.py` and run `uv run python -m pytest -q`. The tests use fixtures to check contracts, authorization, retries, and persistence.

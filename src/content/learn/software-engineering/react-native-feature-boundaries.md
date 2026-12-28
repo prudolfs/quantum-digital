@@ -8,6 +8,8 @@ AsyncStorage is asynchronous and unencrypted. Use it for small preferences or a 
 
 Restore stored preferences before writing defaults and validate persisted values as they are read. A persisted query cache can keep previously fetched screens useful on restart. An offline write needs more than a cached read: keep a durable outbox, give writes stable IDs for retries, and define ownership and conflict rules with the server. Scope or clear account data when the session changes.
 
+<!-- learn:experiment react-native-feature-boundaries -->
+
 ## Example · Refresh a cached native list
 
 Install `@tanstack/react-query@5` and use `npx expo install @react-native-community/netinfo`. Replace `src/app/index.tsx`. Pull down on a device or use Refresh on web. A local fixture keeps the demo independent of a backend. The query’s offline signals still apply.

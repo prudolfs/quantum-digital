@@ -12,7 +12,7 @@ import {
   line,
   label,
   type Point,
-} from './stage'
+} from '../stage'
 
 // Unit mass with acceleration -4x. Expand the midpoint and RK4 stages
 // for this linear oscillator to keep the four update rules comparable.

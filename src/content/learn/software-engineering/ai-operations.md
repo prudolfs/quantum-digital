@@ -10,6 +10,8 @@ Run the offline suite on changes to models, prompts, schemas, retrieval, and too
 
 Define what happens when dependencies fail. A circuit breaker can protect capacity while recovery is underway. Use the evaluated degraded path and surface outcome states to callers. When investigating a regression, connect the release version to the failing stage and add a sanitized case to the evaluation set.
 
+<!-- learn:experiment ai-operations -->
+
 ## Related lessons
 
 - See a framework-specific trace payload that allowlists fields. [Observability and deployment](/learn/software-engineering/langchain-observability-and-deployment)

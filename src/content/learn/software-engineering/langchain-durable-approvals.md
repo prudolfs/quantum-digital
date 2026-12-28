@@ -4,6 +4,8 @@ An interrupt saves a workflow checkpoint and returns an approval request. Resume
 
 For an agent that already calls tools, `HumanInTheLoopMiddleware` can pause specified tool calls for approve, edit, or reject decisions. Use a checkpointer and keep the order of decisions aligned with the pending actions. If the application owns a fixed review sequence, a small graph can express the gate directly. [Agent approval middleware](https://docs.langchain.com/oss/python/langchain/human-in-the-loop)
 
+<!-- learn:experiment langchain-durable-approvals -->
+
 ## Example · Resume a review after reopening its checkpoint
 
 Save as `app/approval.py` and run `uv run python -m app.approval`. The workflow records a decision on a fictional release-note draft. It opens a fresh graph and checkpointer before resuming the same thread from SQLite. Set the decision to `"reject"` to see the other outcome. Use a server-grade checkpointer for a distributed deployment. [SQLite checkpointer](https://pypi.org/project/langgraph-checkpoint-sqlite/)

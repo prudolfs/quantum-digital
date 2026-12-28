@@ -14,7 +14,7 @@ import {
   rad,
   clamp,
   type Point,
-} from './stage'
+} from '../stage'
 
 export const Spring = lab({
   title: 'Which response can pass its target?',

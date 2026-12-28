@@ -12,6 +12,8 @@ V8 compiles JavaScript and manages heap allocations and garbage collection. Its 
 
 Collect structured logs, metrics, and traces with stable request context. Useful service signals include timeouts, retry counts, queue depth, pool wait, cache hit rate, and response size. Start with a modular service if one deployment and one database cover the job. For distributed writes, a transactional outbox records the event beside the data change. A relay publishes it, and consumers deduplicate by a stable event identity. A saga coordinates multi-step updates with compensations where compensation is possible.
 
+<!-- learn:experiment node-reliability-and-performance -->
+
 ## Example · Retry an idempotent read
 
 Save as `src/retry.ts` and run `node src/retry.ts`. The fixture fails twice and then succeeds. The retry function recognizes an explicitly transient error or an attempt deadline. In an HTTP integration, pass the signal to the transport and map selected upstream responses to the transient error. A caller can cancel both the active attempt and the waiting time between attempts.

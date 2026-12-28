@@ -10,6 +10,8 @@ An update schedules rendering. React calls components to compute the next tree, 
 
 Within a parent, React matches elements by type, key, and position. Stable data IDs let sibling items retain their identity when reordered. An index key can attach one item’s local state or DOM input to another after insertion or reordering. A changed key deliberately resets a subtree. Keys are local to the sibling group. [Preserving and resetting state](https://react.dev/learn/preserving-and-resetting-state)
 
+<!-- learn:experiment react-components-and-state -->
+
 ## Example · Keep drafts attached to their rows
 
 Type in a note and reverse the list. The note follows its topic. Then switch to position keys and repeat the experiment.

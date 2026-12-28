@@ -8,6 +8,8 @@ Use `RunnableConfig` to pass tags, metadata, or concurrency limits. A default ba
 
 Pydantic validates field types and constraints. A plausible value can still be factually wrong or omit important information. Business checks might compare a proposed label to allowed workflow states or check citations against retrieved sources. A text parser validates the model’s actual response after generation. A model that supports structured output can enforce or request a schema using `with_structured_output`. For an agent, use `response_format` and read `structured_response`. When choosing explicitly, `ProviderStrategy` uses compatible provider-native schema handling and `ToolStrategy` uses a tool call. [LangChain structured output](https://docs.langchain.com/oss/python/langchain/structured-output)
 
+<!-- learn:experiment langchain-runnables-and-output -->
+
 ## Example · Extract a support ticket
 
 Save as `app/extract.py` and run `uv run python -m app.extract`. The fixture emits a single JSON message. Replace `priority` in the fixture with `"urgent"` to see the schema reject the result. For a live model that supports structured output, use `prompt | model.with_structured_output(Ticket)` with a prompt tailored to that schema and inspect any parsing or provider errors at the boundary.

@@ -12,6 +12,8 @@ TanStack Start adds streaming SSR, server functions, and deployment integration 
 
 Use `beforeLoad` to redirect when the UI requires a signed-in user. Enforce permissions at the server endpoint or server function that reads or writes protected data. The example contains public fixture data. [Authenticated routes](https://tanstack.com/router/latest/docs/framework/react/guide/authenticated-routes) · [Server functions](https://tanstack.com/start/latest/docs/framework/react/guide/server-functions)
 
+<!-- learn:experiment react-routing-and-ssr -->
+
 ## Example · Browse a typed topic directory
 
 Open a topic, change filters, and use the back button. Reload a detail URL and try an unknown topic ID. The small route tree is declared in code so the example fits in one file. [Code-based routing](https://tanstack.com/router/latest/docs/framework/react/routing/code-based-routing) · [Validated search params](https://tanstack.com/router/latest/docs/framework/react/guide/search-params)

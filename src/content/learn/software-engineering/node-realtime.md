@@ -4,6 +4,8 @@ Polling repeats HTTP requests. Long polling holds a request until an update or t
 
 Protect subscriptions with identity, authorization, and an origin policy appropriate to browser clients. Bound payload sizes, per-connection queues, and open connections. Use heartbeats and remove subscriptions on disconnect. On several replicas, broadcast through a shared event source or pub/sub system. Once SSE headers have been sent, report a stream failure with an event or close the stream. At shutdown, end streams and close upgraded sockets separately.
 
+<!-- learn:experiment node-realtime -->
+
 ## Example · Stream progress and broadcast text
 
 Install `ws` and `@types/ws`. Use the `upgradeWebSocket` helper built into `@hono/node-server`. The old `@hono/node-ws` package is deprecated. Run `node src/realtime.ts`. Inspect the event stream with `curl -N http://127.0.0.1:3001/progress`. For WebSockets, open two local clients and send a short string to `ws://127.0.0.1:3001/ws`. Node 26 has a global WebSocket client. The server below keeps the demo on loopback by default and broadcasts only within one process. [Hono Node WebSocket adapter](https://hono.dev/docs/getting-started/nodejs#websocket)

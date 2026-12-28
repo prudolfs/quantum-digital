@@ -10,6 +10,8 @@ The chain rule gives the hidden error by multiplying the downstream error by the
 
 Backpropagation reuses stored activations from one forward pass and propagates one vector of sensitivities per layer. A finite-difference gradient needs two evaluations per parameter for central differences. Use that approach on a tiny case to check your implementation. Frameworks generalize this reverse pass to a computation graph and add contributions wherever a value has several downstream uses. [PyTorch autograd mechanics](https://docs.pytorch.org/docs/2.16/notes/autograd.html)
 
+<!-- learn:experiment digit-classifier-backpropagation -->
+
 ## Example · Check backpropagation with finite differences
 
 Save as `network.py` and run `python network.py`. It checks every weight and bias of a tiny network, then serves as the shared implementation for [training the digit classifier](/learn/machine-learning/recognizing-handwritten-digits) and [improving its predictions](/learn/machine-learning/improving-learning). Initialization uses an explicit random generator and fan-aware weights. [NumPy random generator](https://numpy.org/doc/stable/reference/random/generator.html)

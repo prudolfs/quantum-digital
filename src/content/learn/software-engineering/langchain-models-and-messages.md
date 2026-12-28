@@ -8,6 +8,8 @@ A single model call is sufficient for a one-step operation. A fixed sequence of 
 
 A chat model receives messages. System messages establish instructions, human messages carry input, AI messages contain model output, and tool messages associate results with model tool-call IDs. AI messages can contain structured content blocks, tool requests, and usage metadata. Use `.text` for text and inspect `.content_blocks` or `.tool_calls` when you need more. Standardized blocks help normalize providers without guaranteeing identical model capabilities. [Messages](https://docs.langchain.com/oss/python/langchain/messages)
 
+<!-- learn:experiment langchain-models-and-messages -->
+
 ## Example · Invoke and stream a chat model
 
 Save as `app/messages_demo.py` and run `uv run python -m app.messages_demo`. It uses one scripted response per call. Stream consumers can print text chunks while leaving tool and other content blocks available for separate handling.

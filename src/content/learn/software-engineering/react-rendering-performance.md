@@ -10,6 +10,8 @@ Wrap a non-urgent state update in a transition. Keep the updates controlling a t
 
 Declare `lazy(() => import('./Details'))` outside the component and render it under `Suspense` to split code. Place boundaries where partial content makes sense. A Suspense fallback is activated by a supported source such as a lazy component, a cached promise read with `use`, or a framework integration. An ordinary Effect fetch needs explicit loading UI. An error boundary handles render errors and failed lazy imports. [React Suspense](https://react.dev/reference/react/Suspense)
 
+<!-- learn:experiment react-rendering-performance -->
+
 ## Example · Filter and virtualize a large catalog
 
 TanStack Table computes the row model. TanStack Virtual mounts a window of rows. Search for `worker` and scroll the results. For a real comparison, inspect the DOM row count and measure typing before and after virtualization. For a conventional small table, prefer semantic table markup. [TanStack Table](https://tanstack.com/table/v8/docs/introduction) · [TanStack Virtual](https://tanstack.com/virtual/latest/docs/framework/react/react-virtual)

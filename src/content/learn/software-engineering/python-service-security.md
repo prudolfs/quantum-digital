@@ -4,6 +4,8 @@ Authentication verifies a caller’s credential. Authorization checks whether th
 
 Use the platform’s identity provider or an established library to validate signed tokens. Configure the expected issuer, audience, algorithms, and expiration checks. Keep credentials and personal information out of routine logs. Bound body sizes, request rates, and concurrent work. Validate uploads and use server-generated storage keys. For database reads and writes, bind user input as data. [OWASP file uploads](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)
 
+<!-- learn:experiment python-service-security -->
+
 ## Example · Enforce separate read and write permissions
 
 Save as `app/auth.py`. This lab uses two opaque credentials supplied by settings. It deliberately omits token issuance and user accounts. For a local test, export two different random values as `APP_DEMO_READ_TOKEN` and `APP_DEMO_WRITE_TOKEN`, then run `uv run uvicorn app.auth:app`. In `/docs`, authorize with the read token and check that the write operation returns `403`. The app rejects both operations when no token is configured. [FastAPI HTTP bearer API](https://fastapi.tiangolo.com/reference/security/#fastapi.security.HTTPBearer)

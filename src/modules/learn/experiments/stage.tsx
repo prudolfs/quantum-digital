@@ -6,8 +6,8 @@ import {
   type PointerEvent,
 } from 'react'
 import { Button } from '@/components/ui/button'
-import { LabRange, LabReset } from '../lab'
-import { Playback, usePlayback } from '../playback'
+import { LabRange, LabReset } from './lab'
+import { Playback, usePlayback } from './playback'
 
 export const mint = 'var(--learn-teal)',
   gold = 'var(--learn-amber)',
@@ -135,7 +135,7 @@ type Config = {
   changeChoice?: (next: number[], index: number) => number[]
   keyboard?: (v: number[], key: string) => number[] | undefined
 }
-export function lab(config: Config) {
+export function lab(config: Config, kind = 'physics') {
   const { controls, choices, duration, title, hint, draw, drag, launch } =
     config
   const defaults = [
@@ -207,7 +207,10 @@ export function lab(config: Config) {
       clock.seek(config.start ?? 0)
     }
     return (
-      <div ref={clock.ref} className="learn-figure learn-demo physics-lab">
+      <div
+        ref={clock.ref}
+        className={`learn-figure learn-demo learn-stage ${kind}-lab`}
+      >
         <h3 data-page-reveal className="learn-figure-heading">
           {title}
         </h3>
@@ -246,7 +249,7 @@ export function lab(config: Config) {
           ))}
         </div>
         {choices && (
-          <div className="physics-choices">
+          <div className="learn-lab-choices">
             {choices.map((name, i) => (
               <Button
                 key={name}

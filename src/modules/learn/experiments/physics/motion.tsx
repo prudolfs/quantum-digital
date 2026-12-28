@@ -14,7 +14,7 @@ import {
   label,
   rad,
   clamp,
-} from './stage'
+} from '../stage'
 
 export const Parent = lab({
   title: 'Which coordinates stay fixed when the parent moves?',

@@ -2,6 +2,8 @@
 
 Test the Hono API through requests to its application factory. Use separate socket tests for binding, upgrades, timeout behavior, and closing connections. Use temporary files and disposable databases for I/O tests. Test validation failures, empty pages, cursor transitions, and draining readiness alongside successful requests. Node’s test runner works with the TypeScript files used here. [Hono testing](https://hono.dev/docs/guides/testing) · [Node.js test runner](https://nodejs.org/api/test.html)
 
+<!-- learn:experiment node-testing-and-deployment -->
+
 ## Example · Check API behavior
 
 Copy [the Hono application factory](/learn/software-engineering/node-hono-api) and save this test. Run `node --test test/api.test.ts`.

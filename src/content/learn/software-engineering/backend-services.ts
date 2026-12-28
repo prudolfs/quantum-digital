@@ -41,6 +41,7 @@ export const backendServices = {
                 'Set a port and a deployment mode, then see how the startup parser handles an invalid value.',
               difficulty: 'introductory',
               status: 'published',
+              experiments: ['node-runtime-and-modules'],
               body: nodeRuntime,
             },
             {
@@ -69,6 +70,7 @@ export const backendServices = {
                 'Follow a request through a schema, a route and a response. Try a valid cursor and an invalid item together with the catalog tests.',
               difficulty: 'introductory',
               status: 'published',
+              experiments: ['node-hono-api'],
               body: nodeHttp,
             },
             {
@@ -80,6 +82,7 @@ export const backendServices = {
                 'Trace the difference between identifying the caller and deciding what that caller can do. Run a local hash round trip with dummy input.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['node-service-security'],
               body: nodeSecurity,
             },
             {
@@ -91,6 +94,7 @@ export const backendServices = {
                 'Commit two catalog rows together, then introduce a duplicate slug and observe which rows survive.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['node-databases-and-caching'],
               body: nodeDatabase,
             },
           ],
@@ -107,6 +111,7 @@ export const backendServices = {
                 'Split a calculation between workers and compare how a subprocess reports its result.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['node-workers-and-processes'],
               body: nodeConcurrency,
             },
             {
@@ -118,6 +123,7 @@ export const backendServices = {
                 'Watch progress arrive over SSE, then connect two WebSocket clients and observe the broadcast.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['node-realtime'],
               body: nodeRealtime,
             },
           ],
@@ -134,6 +140,7 @@ export const backendServices = {
                 'Follow a fixture that fails twice before returning a result. Compare the attempt timeout with cancellation of the whole operation.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['node-reliability-and-performance'],
               body: nodeReliability,
             },
             {
@@ -145,6 +152,7 @@ export const backendServices = {
                 'Run the catalog tests against the application factory, then swap in the draining server entry point.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['node-testing-and-deployment'],
               body: nodeTesting,
             },
           ],
@@ -169,6 +177,7 @@ export const backendServices = {
                 'Try a valid request timeout and an invalid one, then see which settings source wins.',
               difficulty: 'introductory',
               status: 'published',
+              experiments: ['python-python-and-uv'],
               body: pythonEnvironment,
             },
             {
@@ -180,6 +189,7 @@ export const backendServices = {
                 'Fan out to two local fixtures and shorten the deadline to see which work gets cancelled.',
               difficulty: 'introductory',
               status: 'published',
+              experiments: ['python-async-and-concurrency'],
               body: pythonConcurrency,
             },
           ],
@@ -196,6 +206,7 @@ export const backendServices = {
                 'Create and update items, follow the cursor, and see how an invalid body is reported.',
               difficulty: 'introductory',
               status: 'published',
+              experiments: ['fastapi-service-boundaries'],
               body: pythonHttp,
             },
             {
@@ -207,6 +218,7 @@ export const backendServices = {
                 'Bring up the catalog service and use a request ID to correlate the response with its log entry.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['python-dependencies-and-lifespan'],
               body: pythonLifespan,
             },
             {
@@ -218,6 +230,7 @@ export const backendServices = {
                 'Try a batch containing a duplicate key and check that none of its changes reach the SQLite database.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['python-database-and-caching'],
               body: pythonDatabase,
             },
           ],
@@ -234,6 +247,7 @@ export const backendServices = {
                 'Send the same write request with no token, a read-only token and a write token.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['python-service-security'],
               body: pythonSecurity,
             },
             {
@@ -245,6 +259,7 @@ export const backendServices = {
                 'Download a fixture, follow a progress stream and watch a message reach another connected client.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['python-streaming-and-realtime'],
               body: pythonRealtime,
             },
           ],
@@ -261,6 +276,7 @@ export const backendServices = {
                 'Follow the supplied tests through request validation, item updates and dependency overrides.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['python-testing'],
               body: pythonTesting,
             },
             {
@@ -272,6 +288,7 @@ export const backendServices = {
                 'Separate request timing from CPU cost, then inspect how a locked service image starts and stops.',
               difficulty: 'intermediate',
               status: 'published',
+              experiments: ['python-deployment'],
               body: pythonDeployment,
             },
           ],

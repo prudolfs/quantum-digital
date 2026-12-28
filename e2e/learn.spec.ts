@@ -1393,3 +1393,105 @@ test('client navigation commits both figures together after a delayed module', a
   await time.press('End')
   expect(await top()).toBeCloseTo(before, 0)
 })
+
+for (const path of [
+  'machine-learning/topics/neural-networks-with-python',
+  'machine-learning/topics/deep-learning',
+  'software-engineering/topics/frontend-and-mobile/react',
+  'software-engineering/topics/frontend-and-mobile/react-native',
+  'software-engineering/topics/backend-services/node-and-hono',
+  'software-engineering/topics/backend-services/python-and-fastapi',
+  'software-engineering/topics/applied-ai/ai-engineering',
+  'software-engineering/topics/applied-ai/langchain-and-langgraph',
+]) {
+  test(
+    'interactive examples respond and reset in ' + path,
+    async ({ page }) => {
+      test.setTimeout(60000)
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto('/learn/' + path)
+      const links = await page
+        .locator('.learn-row')
+        .evaluateAll((rows) =>
+          rows.map((row) => (row as HTMLAnchorElement).pathname),
+        )
+      expect(links.length).toBeGreaterThan(0)
+      const inputs: Record<string, string> = {
+        'fastapi-service-boundaries': '{"name":"Pen","stock":3}',
+        'ai-model-boundaries':
+          '{"destination":"documentation","topic":"cursor"}',
+        'langchain-runnables-and-output':
+          '{"category":"other","priority":3,"summary":"Review"}',
+        'langchain-tools-and-agents': 'A-200',
+      }
+      for (const href of links) {
+        const id = href.split('/').pop()!
+        if (
+          ['node-streams-and-backpressure', 'ai-hybrid-retrieval'].includes(id)
+        )
+          continue
+        await page.goto(href)
+        const lab = page.locator('#experiment .learn-stage')
+        const reset = lab.getByRole('button', { name: 'Reset experiment' })
+        await expect(reset).toBeEnabled()
+        await page.evaluate(() => document.fonts.ready)
+        const state = () =>
+          lab.evaluate(
+            (el) =>
+              el.querySelector('.learn-launch')!.innerHTML +
+              (el.querySelector('.software-result')?.textContent ?? ''),
+          )
+        const measure = () =>
+          lab.evaluate((el) => [
+            el.clientHeight,
+            el.scrollWidth - el.clientWidth,
+          ])
+        const [height] = await measure()
+        const initial = await state()
+        const action = lab
+          .locator('.software-actions button:not([aria-label])')
+          .first()
+        const slider = lab.getByRole('slider').first()
+        if (id === 'react-components-and-state')
+          await lab.getByRole('button', { name: 'Reverse' }).click()
+        else if (id === 'react-native-virtualized-list-state') {
+          await slider.press('End')
+          await slider.press('Home')
+          await expect(lab.getByRole('status')).toContainText('empty draft')
+          await lab.getByRole('button', { name: 'By ID' }).click()
+          await expect(lab.getByRole('status')).toContainText('has its draft')
+        } else if (inputs[id]) await lab.getByRole('textbox').fill(inputs[id])
+        else if (await action.count()) await action.click()
+        else if (await slider.count()) {
+          await slider.press('Home')
+          if ((await state()) === initial) await slider.press('End')
+        } else await lab.locator('button[aria-pressed=false]').first().click()
+        expect(await state(), href).not.toBe(initial)
+        expect(await measure(), href).toEqual([height, 0])
+        await reset.click()
+        expect(await state(), href).toBe(initial)
+      }
+    },
+  )
+}
+
+test('activation and propagation examples update their readings', async ({
+  page,
+}) => {
+  for (const id of [
+    'activation-functions',
+    'forward-propagation',
+    'backpropagation',
+  ]) {
+    await page.goto('/learn/machine-learning/' + id)
+    const lab = page.locator('#experiment')
+    const slider = lab.getByRole('slider')
+    await expect(slider).toBeEnabled()
+    const readings = lab.getByRole('status')
+    const initial = await readings.allTextContents()
+    await slider.press('End')
+    await expect.poll(() => readings.allTextContents()).not.toEqual(initial)
+    await lab.getByRole('button', { name: /reset/i }).click()
+    await expect.poll(() => readings.allTextContents()).toEqual(initial)
+  }
+})

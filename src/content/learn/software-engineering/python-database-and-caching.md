@@ -8,6 +8,8 @@ Pool size multiplies by process count and replica count. Track time spent waitin
 
 Cache-aside reads from the cache, loads on a miss, and stores the result with a TTL. Include tenant, authorization scope, and query shape in a cache key if they affect the result. Invalidate after a committed write and decide what to do if invalidation fails. A shared cache such as Redis coordinates data across processes. Local caches have low latency but each worker sees its own values. For hot keys, coalesce concurrent misses or stagger expirations. Distinguish stale data that is acceptable for a display from state that must come from the authoritative store.
 
+<!-- learn:experiment python-database-and-caching -->
+
 ## Example · Roll back a batch on a constraint violation
 
 Save as `app/transactions.py` and run `uv run python -m app.transactions`. It uses SQLAlchemy 2.x and a disposable SQLite database. The second batch includes a repeated slug. Both rows in that batch roll back. Use a synchronous driver in a synchronous route or move to an async driver and `AsyncSession` for async request handlers.

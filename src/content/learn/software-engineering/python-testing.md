@@ -4,6 +4,8 @@ Use pytest for pure functions and model validation, in-process ASGI tests for ro
 
 Override a dependency with a fake or a test-scoped resource. Scope overrides to one application instance or restore them in teardown. A disposable database is useful for migrations or driver behavior that a fake cannot exercise. Keep routine tests offline and use dedicated network integration tests for transport behavior. [pytest fixtures](https://docs.pytest.org/en/stable/how-to/fixtures.html)
 
+<!-- learn:experiment python-testing -->
+
 ## Example · Test CRUD, validation, and dependency overrides
 
 Save as `tests/test_catalog.py` and run `uv run python -m pytest -q`. This form of invocation places the scratch project on the import path. The tests use the [application factory](/learn/software-engineering/python-dependencies-and-lifespan) and the [catalog](/learn/software-engineering/fastapi-service-boundaries). The settings fixture constructs trusted test settings without reading local environment variables or a dotenv file.

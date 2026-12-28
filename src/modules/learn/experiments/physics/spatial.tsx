@@ -12,7 +12,7 @@ import {
   line,
   arrow,
   type Point,
-} from './stage'
+} from '../stage'
 
 function separatingAxis(a: Point[], b: Point[]) {
   return [a, b].some((poly) =>
