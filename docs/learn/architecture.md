@@ -56,7 +56,7 @@ Each subject has an ordered `subject.ts` file next to its Markdown lessons. It d
 
 ### Placing experiments
 
-Register each ID in [ids.ts](../../src/modules/learn/experiments/ids.ts) and its module in [experiment.tsx](../../src/modules/learn/experiments/experiment.tsx). List the IDs in reading order in the lesson metadata. For example, [Velocity and acceleration](../../src/content/learn/animation-and-physics/position-velocity-and-time.md) declares `experiments: ['velocity-launch', 'ship-thrust']`. Put each marker on its own line between prose blocks, adjacent to the question it answers.
+Every published lesson requires at least one experiment. Drafts may omit the field. Register each ID in [ids.ts](../../src/modules/learn/experiments/ids.ts) and its module in [experiment.tsx](../../src/modules/learn/experiments/experiment.tsx). List the IDs in reading order in the lesson metadata. For example, [Velocity and acceleration](../../src/content/learn/animation-and-physics/position-velocity-and-time.md) declares `experiments: ['velocity-launch', 'ship-thrust']`. Put each marker on its own line between prose blocks, adjacent to the question it answers.
 
 ```md
 Predict the path of a launch.
@@ -86,7 +86,7 @@ The [shared SVG stage](../../src/modules/learn/experiments/stage.tsx) for physic
 
 The [learning models](../../src/modules/learn/experiments/ml-models.ts) keep datasets, initialization and sampling deterministic. The [software scenarios](../../src/modules/learn/experiments/software/scenario.tsx) compute a diagram and a live result from ranges, choices, text and action history. Reserve enough space for each result at narrow widths. Keep simulated service calls, model responses and device events local and reproducible.
 
-On client navigation the lesson loader prepares the destination’s experiment modules before committing its content. Direct loads retain server-rendered figures while individual modules hydrate. The catalog coverage test and subject path tests in [the Learn suite](../../e2e/learn.spec.ts) check the published routes and controls.
+On client navigation the lesson loader prepares the destination’s experiment modules before committing its content. Direct loads retain server-rendered figures while individual modules hydrate. For Three.js projections, the lab boundary waits until the frame is within 480 CSS pixels of the viewport before requesting the module. This also handles a direct link to a figure further down the page. If the opening SVG or IntersectionObserver is unavailable, the module loads immediately. The catalog coverage test in [the Learn suite](../../e2e/learn.spec.ts) walks the published directory and checks server output, registered IDs and unique anchors. It visits every experiment link and verifies a rendered figure and an enabled control. When adding a lab, include an interaction test that changes a meaningful input, observes the consequence and resets it. For stacked labs, also verify that changing or resetting one leaves the others intact after scrolling away and returning.
 
 ## Animation and physics examples
 

@@ -20,7 +20,7 @@ The pilot brings coverage to **12 of 97 articles** with **13 experiments**. Anim
 - [Frame timing](/learn/animation-and-physics/motion-basic-animation-concepts#experiment) — Set 60 fps and scrub to three seconds. Both dots travel 360 px. Drop frames for 400 ms and replay. The elapsed-time dot catches up, while the fixed-step dot loses 24 updates and finishes 48 px behind.
 - [Launch](/learn/animation-and-physics/position-velocity-and-time#experiment) and [ship thrust](/learn/animation-and-physics/position-velocity-and-time#experiment-ship-thrust) — Save a launch path, then run the ship with its default upward burn. The horizontal velocity stays at 60 px/s while the vertical component reaches −90 px/s. Reset the ship and check the saved path.
 
-Run `pnpm build` and then `pnpm exec playwright test e2e/learn.spec.ts --project=desktop-chromium -g "published catalog experiment coverage"` against the current preview. The check walks the published directory, validates the rendered sections and anchors, prints totals and attaches a per-article JSON report. Remove a URL from [the temporary exceptions](../../e2e/learn-uncovered.json) when its first lab lands. A new gap or stale exception fails the check. See [placing experiments](architecture.md#placing-experiments).
+Run `pnpm build` and then `pnpm exec playwright test e2e/learn.spec.ts --project=desktop-chromium -g "published catalog experiment coverage"` against the current preview. The check walks the published directory, validates the rendered sections and anchors, prints totals and attaches a per-article JSON report. Any uncovered published article fails the check. See [placing experiments](architecture.md#placing-experiments).
 
 ## 22B review
 
@@ -38,7 +38,7 @@ The checklist records all 29 follow-up decisions. All eight priority follow-ups 
 
 ## 22C review
 
-All **97 articles** have an interactive section. The catalog check found 39 experiments in Animation and physics, 14 in Machine learning and 54 in Software engineering. The [temporary exception list](../../e2e/learn-uncovered.json) is empty. Phase 22D covers permanent enforcement and the final interaction and loading checks.
+All **97 articles** have an interactive section. The catalog check found 39 experiments in Animation and physics, 14 in Machine learning and 54 in Software engineering. The last temporary exceptions were cleared in 22C.
 
 The eight existing neural network labs retain their worked examples. The six new Machine learning labs use small fixed datasets, synthetic glyphs and seeded weights so that changing one input leaves the other conditions intact. The 52 new Software engineering labs use local data. Requests, device events, provider calls and writes are simulated. Reset restores the opening state.
 
@@ -54,6 +54,23 @@ The eight existing neural network labs retain their worked examples. The six new
 | LangChain and LangGraph | 9 | [Resume an interrupted graph](/learn/software-engineering/langchain-durable-approvals#experiment). Approve twice and count the writes. |
 
 The production preview was checked in Chromium at 320 and 1280 pixels. The Learn browser tests exercise inputs, visible changes and reset on desktop and emulated mobile. The narrow viewport check also compares figure heights and overflow after changing controls. Physical device review remains open.
+
+## 22D review
+
+| Subject | Published articles | Experiments | Articles with two labs | Uncovered |
+| --- | ---: | ---: | ---: | ---: |
+| Animation and physics | 29 | 39 | 10 | 0 |
+| Machine learning | 14 | 14 | 0 | 0 |
+| Software engineering | 54 | 54 | 0 | 0 |
+| **Total** | **97** | **107** | **10** | **0** |
+
+The catalog rejects published lessons with missing, empty or unknown experiment IDs. Drafts can still be written before their lab is ready. The browser check has no exception list. It follows all 107 experiment links and checks the target, figure and controls. The path tests change inputs and verify results and resets. All ten pairs retain independent settings after leaving the viewport and returning.
+
+- [Projection](/learn/animation-and-physics/motion-3d-basics#experiment) ships its opening SVG with the article. Direct loads defer the Three.js projection module until the figure approaches the viewport. In-app navigation prepares the figures before showing the destination.
+- [Convolution](/learn/machine-learning/convolutional-networks#experiment) exercises touch input and reset in both themes. Keyboard checks cover the path controls. Reduced motion keeps the figures available. Playback suspends when offscreen or when the tab is hidden.
+- Delayed and failed imports cover the perceptron, velocity, ship, frame timing, convolution, worker pool and projection examples. The tests compare the following paragraph’s position and exercise local retry beside a working lab. With scripting disabled, the checks cover article text in each subject.
+
+Run `pnpm build` and `pnpm exec playwright test e2e/learn.spec.ts --workers=3` against the current production preview. The desktop coverage test attaches `learn-coverage.json`. Mobile checks use Chromium device emulation. Physical device review and public discovery remain pending.
 
 ## How to use the checklist
 

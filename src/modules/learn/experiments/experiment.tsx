@@ -219,6 +219,16 @@ export async function prepareExperiment(id: keyof typeof experiments) {
   prepared.set(id, module.default)
 }
 
+// On direct loads keep the server SVG in place while the Three.js chunk waits.
+// Client navigation already prepares the destination before it is committed.
+const projections = new Set<keyof typeof experiments>([
+  'motion-depth',
+  'motion-wire',
+  'motion-culling',
+  'motion-light',
+  'motion-camera',
+])
+
 // Only the lab suspends. Capture its rendered size before replacing a failed
 // module so a reader below the experiment keeps the same scroll position.
 class LabBoundary extends Component<
@@ -226,10 +236,44 @@ class LabBoundary extends Component<
   { failed: boolean }
 > {
   state = { failed: false }
+  release?: () => void
+  observer?: IntersectionObserver
+  nearViewport =
+    typeof IntersectionObserver !== 'undefined' &&
+    projections.has(this.props.id) &&
+    !prepared.has(this.props.id)
+      ? new Promise<void>((resolve) => {
+          this.release = resolve
+        })
+      : undefined
   Experiment: ComponentType =
     prepared.get(this.props.id) ??
-    lazy<ComponentType>(experiments[this.props.id])
+    lazy<ComponentType>(async () => {
+      if (this.nearViewport) await this.nearViewport
+      return experiments[this.props.id]()
+    })
   frame = createRef<HTMLDivElement>()
+  componentDidMount() {
+    const frame = this.frame.current
+    const release = this.release
+    if (!release || !frame) return
+    if (!frame.querySelector('svg')) {
+      release()
+      return
+    }
+    this.observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        this.observer?.disconnect()
+        release()
+      },
+      { rootMargin: '480px 0px' },
+    )
+    this.observer.observe(frame)
+  }
+  componentWillUnmount() {
+    this.observer?.disconnect()
+  }
   static getDerivedStateFromError() {
     return { failed: true }
   }

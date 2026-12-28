@@ -5,6 +5,7 @@ import { expect, test, vi } from 'vitest'
 vi.mock('@/content/learn/machine-learning/subject', () => {
   const lesson = {
     title: 'A lesson',
+    experiments: ['velocity-launch'],
     summary: 'A summary',
     introduction: 'An introduction',
     difficulty: 'introductory',
@@ -106,7 +107,11 @@ test('only published lessons and their ancestors appear in the catalog', () => {
   ).toEqual([['one'], ['two']])
 })
 
-function parse(markers: string[], experiments: string[]) {
+function parse(
+  markers: string[],
+  experiments?: string[],
+  status = 'published',
+) {
   const source = [
     'Intro',
     ...markers.flatMap((marker) => [
@@ -120,11 +125,17 @@ function parse(markers: string[], experiments: string[]) {
     summary: 'Summary',
     introduction: 'Intro',
     difficulty: 'introductory',
-    status: 'published',
+    status,
     experiments,
     body: splitLesson(renderHtml(source, { extensions: [placements] })),
   })
 }
+
+test('only drafts may omit an experiment', () => {
+  expect(() => parse([])).toThrow(/requires an experiment/)
+  expect(() => parse([], [])).toThrow(/requires an experiment/)
+  expect(parse([], undefined, 'draft').body[0].lab).toBeNull()
+})
 
 test('existing placements and unnamed first anchors survive multiple experiments', () => {
   expect(parse([], ['velocity-launch']).body[0].lab?.anchor).toBe('experiment')

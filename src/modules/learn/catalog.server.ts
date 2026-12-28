@@ -23,6 +23,14 @@ export const lessonSchema = z
       .min(1),
   })
   .transform(({ experiments, body, ...lesson }, ctx) => {
+    if (lesson.status === 'published' && !experiments.length) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['experiments'],
+        message: 'Published lesson requires an experiment: ' + lesson.slug,
+      })
+      return z.NEVER
+    }
     const markers = body.flatMap(({ marker }) =>
       marker === null ? [] : [marker],
     )

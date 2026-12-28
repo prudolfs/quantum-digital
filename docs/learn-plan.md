@@ -228,7 +228,7 @@ Pause for review of the Python and Deep learning paths before starting Phase 17.
 - [x] **Advanced Animation with PixiJS and TypeScript (`advanced-pixijs-animation`).** Publish all 10 chapters across Spatial simulation and Advanced graphics. Include the advanced scene helper and link back to the relevant foundations for collisions, projection, integration, and easing.
 - [x] Verify all 29 lessons and their order in the preview. Type-check and run the standalone examples, including fixed-input and fixed-step checks and simulated camera and microphone inputs. Use a static velocity figure and short worked explanations to clarify vector components and rendering order.
 
-**Current position.** Phases 1–17 delivered the preview curriculum, navigation and first labs. Phases 18–19 delivered the interaction prototypes and article experiments. Phase 20 delivered the interactive library and directory. Phase 21 refined lesson navigation, motion and the closing section. Phase 22 expands interactive coverage to every lesson before publication review in Phase 23. Earlier checks describe the preview at that time. Going forward, JavaScript-disabled testing covers article readability only.
+**Current position.** Phases 1–17 delivered the preview curriculum, navigation and first labs. Phases 18–19 delivered the interaction prototypes and article experiments. Phase 20 delivered the interactive library and directory. Phase 21 refined lesson navigation, motion and the closing section. Phase 22 completed interactive coverage for every lesson. Phase 23 is the publication review. Earlier checks describe the preview at that time. Going forward, JavaScript-disabled testing covers article readability only.
 
 ### Phase 18 — Prototype interactive visuals and stable loading
 
@@ -333,9 +333,13 @@ Pause for review before 22D.
 
 #### 22D — Enforce complete coverage before review
 
-- [ ] Require a registered, rendered interactive section for every published article, including future additions. Test a meaningful input, observable result and reset for each lab. Check every anchor and confirm that stacked labs preserve independent state on scroll and re-entry.
-- [ ] Verify keyboard, touch, both themes, reduced motion and offscreen playback suspension. Server-render the opening state or reserve matching space, load heavier renderers near the viewport and test slow loads and failures for reading-position shifts. Keep article text readable without JavaScript.
-- [ ] Confirm zero uncovered articles and record actual section totals by subject. Run the Learn suite and production build. Pause for review before Phase 23.
+- [x] Require a registered, rendered interactive section for every published article, including future additions. Test a meaningful input, observable result and reset for each lab. Check every anchor and confirm that stacked labs preserve independent state on scroll and re-entry.
+- [x] Verify keyboard, touch, both themes, reduced motion and offscreen playback suspension. Server-render the opening state or reserve matching space, load heavier renderers near the viewport and test slow loads and failures for reading-position shifts. Keep article text readable without JavaScript.
+- [x] Confirm zero uncovered articles and record actual section totals by subject. Run the Learn suite and production build. Pause for review before Phase 23.
+
+[Review the 22D results](learn/phase-22.md#22d-review). All 97 articles have working labs. The 107 anchors include 39 Animation and physics experiments, 14 Machine learning experiments and 54 Software engineering experiments. The production build and 214 unit tests passed. The Learn suite passed 127 checks with five project-specific skips in desktop and emulated mobile Chromium.
+
+Pause for review before Phase 23.
 
 ### Phase 23 — Review publication readiness
 

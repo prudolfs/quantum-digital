@@ -1,4 +1,4 @@
-import uncovered from './learn-uncovered.json' with { type: 'json' }
+import { learnExperimentIds } from '../src/modules/learn/experiments/ids'
 import { expect, test } from '@playwright/test'
 
 const software = '/learn/software-engineering'
@@ -76,6 +76,17 @@ test.describe('server-rendered article text', () => {
     page,
   }) => {
     const article = page.getByRole('article')
+    await page.goto('/learn/machine-learning/convolutional-networks')
+    await expect(
+      article.getByRole('heading', {
+        name: 'Convolution, channels, and pooling',
+      }),
+    ).toBeVisible()
+    await expect(
+      article.getByRole('heading', {
+        name: 'Training and evaluation in PyTorch',
+      }),
+    ).toBeVisible()
     await page.goto(`${software}/ai-evaluation`)
     await expect(
       article.getByRole('heading', {
@@ -458,6 +469,8 @@ test('the neural-network path ends with a complete training and test experiment'
     .getByRole('button', { name: 'Previous trace step' })
     .press('Enter')
   await expect(calculation).toContainText('-0.03189')
+  await trace.getByRole('button', { name: 'Reset experiment' }).click()
+  await expect(calculation).toContainText('0.55746')
 
   const trial = page.getByRole('region', {
     name: 'Choose a checkpoint, then test it',
@@ -589,12 +602,19 @@ test('compare a burst and inspect the evidence sent to the assistant', async ({
   await expect(lab).toContainText('0 KiB queued')
   await lab.getByRole('button', { name: 'Backpressure on' }).click()
   await expect(lab).toContainText('24 KiB queued')
+  await lab.getByRole('button', { name: 'Reset experiment' }).click()
+  await expect(time).toHaveValue('0')
+  await expect(
+    lab.getByRole('button', { name: 'Backpressure on' }),
+  ).toBeVisible()
   await page.goto(`${software}/ai-hybrid-retrieval`)
   await expect(lab.getByRole('status')).toContainText('unexplained')
   const depth = lab.getByRole('slider')
   await expect(depth).toBeEnabled()
   await depth.press('ArrowRight')
   await expect(lab.getByRole('status')).toContainText('expired')
+  await lab.getByRole('button', { name: 'Reset experiment' }).click()
+  await expect(lab.getByRole('status')).toContainText('unexplained')
 })
 
 test('drag a boundary and compare validation runs', async ({ page }) => {
@@ -615,10 +635,17 @@ test('drag a boundary and compare validation runs', async ({ page }) => {
   await page.goto('/learn/machine-learning/generalization')
   const epoch = lab.getByRole('slider', { name: 'Epoch' })
   await expect(epoch).toBeEnabled()
+  const opening = await lab.getByRole('status').innerText()
   await epoch.press('ArrowRight')
   const before = await lab.getByRole('status').innerText()
   await lab.getByRole('slider', { name: 'Comparison rate' }).press('End')
-  await expect(lab.getByRole('status')).not.toHaveText(before)
+  await expect(lab.getByRole('status')).not.toHaveText(before, {
+    useInnerText: true,
+  })
+  await lab.getByRole('button', { name: 'Reset experiment' }).click()
+  await expect(lab.getByRole('status')).toHaveText(opening, {
+    useInnerText: true,
+  })
 })
 
 test('save a velocity path, reflect off the wall and replay', async ({
@@ -663,6 +690,27 @@ const learningScenes = [
     anchor: 'experiment-ship-thrust',
   },
   {
+    name: 'ML',
+    path: '/learn/machine-learning/convolutional-networks',
+    chunk: 'ml-labs',
+    reset: 'Reset experiment',
+    anchor: 'experiment',
+  },
+  {
+    name: 'backend',
+    path: '/learn/software-engineering/node-workers-and-processes',
+    chunk: 'backend',
+    reset: 'Reset experiment',
+    anchor: 'experiment',
+  },
+  {
+    name: 'projection',
+    path: '/learn/animation-and-physics/motion-3d-basics',
+    chunk: 'projection',
+    reset: 'Reset experiment',
+    anchor: 'experiment',
+  },
+  {
     name: 'race',
     path: '/learn/animation-and-physics/motion-basic-animation-concepts',
     chunk: 'frame-timing-lab',
@@ -694,6 +742,7 @@ for (const scene of learningScenes) {
           (element) => element.getBoundingClientRect().top + window.scrollY,
         )
       await page.goto(scene.path, { waitUntil: 'commit' })
+      if (scene.name === 'projection') await lab.scrollIntoViewIfNeeded()
       await requested
       await expect(lab.getByRole('img')).toBeVisible()
       await page.evaluate(() => document.fonts.ready)
@@ -1236,6 +1285,8 @@ test('published catalog experiment coverage', async ({
   isMobile,
 }, testInfo) => {
   test.skip(isMobile, 'The published catalog is shared across devices')
+  test.setTimeout(150_000)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/learn')
   const report = await page.evaluate(async () => {
     const pages = new Set(['/learn'])
@@ -1269,6 +1320,7 @@ test('published catalog experiment coverage', async ({
           return id
         },
       )
+      // A streamed Suspense segment can arrive outside its final parent.
       if (doc.querySelectorAll('.learn-figure').length < labs.length)
         throw new Error('Missing server-rendered figure at ' + path)
       lessons.push({ path, labs })
@@ -1287,7 +1339,33 @@ test('published catalog experiment coverage', async ({
   console.log(
     `Learn coverage: ${report.length - missing.length}/${report.length} articles, ${total} experiments, ${missing.length} uncovered`,
   )
-  expect(new Set(missing)).toEqual(new Set(uncovered))
+  expect(missing).toEqual([])
+  expect(report.length).toBeGreaterThan(0)
+  const registered = new Set<string>(learnExperimentIds)
+  for (const { path, labs } of report) {
+    for (const [index, id] of labs.entries()) {
+      expect(registered.has(id), path + '#' + id).toBe(true)
+      const anchor = index ? 'experiment-' + id : 'experiment'
+      await page.goto(path + '#' + anchor)
+      const lab = page.locator('#' + anchor)
+      await expect(lab).toHaveAttribute('data-experiment', id)
+      await expect(lab).toBeInViewport()
+      await expect(lab.locator('.learn-figure').first()).toBeVisible()
+      await expect(
+        lab.locator('input:enabled,button:enabled').first(),
+      ).toBeVisible()
+    }
+  }
+  for (const subject of new Set(report.map((row) => row.path.split('/')[2]))) {
+    const articles = report.filter((row) => row.path.split('/')[2] === subject)
+    console.log(
+      subject,
+      articles.length,
+      'articles',
+      articles.flatMap((row) => row.labs).length,
+      'experiments',
+    )
+  }
 })
 
 for (const [path, count] of [
@@ -1302,6 +1380,10 @@ for (const [path, count] of [
     async ({ page, isMobile }) => {
       test.setTimeout(60_000)
       await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.addInitScript(
+        (theme) => localStorage.setItem('qd-theme', theme),
+        isMobile ? 'dark' : 'light',
+      )
       if (isMobile) await page.setViewportSize({ width: 320, height: 780 })
       await page.goto('/learn/animation-and-physics/topics/' + path)
       const links = await page
@@ -1314,7 +1396,34 @@ for (const [path, count] of [
         await page.goto(href)
         await expect(page.locator('#experiment')).toBeVisible()
         await page.evaluate(() => document.fonts.ready)
+        const sections = await page.locator('.learn-experiment').all()
+        if (sections.length > 1) {
+          const values: string[] = []
+          for (const section of sections) {
+            await section.scrollIntoViewIfNeeded()
+            const input = section.getByRole('slider').first()
+            await expect(input).toBeEnabled()
+            const start = await input.inputValue()
+            await input.press('End')
+            if ((await input.inputValue()) === start) await input.press('Home')
+            expect(await input.inputValue(), href).not.toBe(start)
+            values.push(await input.inputValue())
+          }
+          await page.locator('#learn-next').scrollIntoViewIfNeeded()
+          for (const [i, section] of sections.entries()) {
+            await expect(section).not.toBeInViewport()
+            await section.scrollIntoViewIfNeeded()
+            await expect(section.getByRole('slider').first()).toHaveValue(
+              values[i],
+            )
+            await section
+              .getByRole('button', { name: 'Reset experiment' })
+              .click()
+            await page.locator('#learn-next').scrollIntoViewIfNeeded()
+          }
+        }
         for (const lab of await page.locator('.physics-lab').all()) {
+          await lab.scrollIntoViewIfNeeded()
           const slider = lab.getByRole('slider').first()
           await expect(slider).toBeEnabled()
           const scene = lab.locator('.learn-launch')
@@ -1370,7 +1479,10 @@ test('client navigation commits both figures together after a delayed module', a
     await gate
     await route.continue()
   })
-  await page.goto('/learn/animation-and-physics/topics/spatial-simulation')
+  // A click before the directory has hydrated follows the native document link.
+  await page.goto('/learn/animation-and-physics/topics/spatial-simulation', {
+    waitUntil: 'networkidle',
+  })
   const requested = page.waitForRequest('**/integration-*.js')
   const link = page.locator(
     '.learn-row[href$="/advanced-numerical-integration"]',
@@ -1493,5 +1605,52 @@ test('activation and propagation examples update their readings', async ({
     await expect.poll(() => readings.allTextContents()).not.toEqual(initial)
     await lab.getByRole('button', { name: /reset/i }).click()
     await expect.poll(() => readings.allTextContents()).toEqual(initial)
+  }
+})
+
+test('the projection module waits for the server figure to approach the viewport', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 440 })
+  const requests: string[] = []
+  page.on('request', (request) => {
+    if (/\/projection-.*\.js/.test(request.url())) requests.push(request.url())
+  })
+  await page.goto('/learn/animation-and-physics/motion-3d-basics')
+  const lab = page.locator('#experiment')
+  await expect(lab.getByRole('img')).toBeVisible()
+  await expect(lab).not.toBeInViewport()
+  await page.waitForLoadState('networkidle')
+  expect(requests).toHaveLength(0)
+  await lab.scrollIntoViewIfNeeded()
+  const depth = lab.getByRole('slider').first()
+  await expect(depth).toBeEnabled()
+  expect(requests).toHaveLength(1)
+  await depth.press('End')
+  await expect(depth).toHaveValue('600')
+})
+
+test('touch changes the convolution window and resets it in both themes', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'touch device')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const theme of ['light', 'dark']) {
+    await page.goto('/learn')
+    await page.evaluate((t) => localStorage.setItem('qd-theme', t), theme)
+    await page.goto('/learn/machine-learning/convolutional-networks#experiment')
+    expect(
+      await page.evaluate(
+        () => document.documentElement.dataset.theme ?? 'dark',
+      ),
+    ).toBe(theme)
+    const lab = page.locator('#experiment')
+    const column = lab.getByRole('slider', { name: 'Column' })
+    await expect(column).toBeEnabled()
+    await lab.getByRole('img').tap({ position: { x: 22, y: 40 } })
+    await expect(column).toHaveValue('0')
+    await lab.getByRole('button', { name: 'Reset experiment' }).tap()
+    await expect(column).toHaveValue('1')
   }
 })
