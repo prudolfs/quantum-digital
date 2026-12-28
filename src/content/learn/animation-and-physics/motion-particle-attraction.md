@@ -1,10 +1,8 @@
-*Source chapter starts on p. 305.*
-
 ## Pairwise gravity and orbits
 
 A particle needs a position, velocity, and optionally mass and radius. Newtonian attraction has magnitude `G * massA * massB / distance²` along the line between the bodies. Divide by the receiving body’s mass to obtain acceleration. The source mass remains in that acceleration. Calculate each pair once and accumulate both contributions from the same state snapshot before integrating.
 
-The acceleration grows rapidly at short distances. You can soften the force by replacing the vector scaling denominator `distance³` with `(distance² + softening²) ** 1.5`. Give orbiting bodies tangential velocity. For a small body orbiting a dominant mass without softening, `sqrt(G * mass / distance)` is the circular-orbit speed. In a full simulation, collisions may bounce via [Chapter 11](/learn/animation-and-physics/motion-billiard-ball-physics), merge bodies, or pass through if particles represent a visual effect.
+The acceleration grows rapidly at short distances. You can soften the force by replacing the vector scaling denominator `distance³` with `(distance² + softening²) ** 1.5`. Give orbiting bodies tangential velocity. For a small body orbiting a dominant mass without softening, `sqrt(G * mass / distance)` is the circular-orbit speed. In a full simulation, collisions may bounce via [billiard ball physics](/learn/animation-and-physics/motion-billiard-ball-physics), merge bodies, or pass through if particles represent a visual effect.
 
 ## Node gardens
 

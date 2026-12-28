@@ -1,8 +1,8 @@
 ## Learn a practice decision
 
-A practice app needs to choose between another review exercise and moving to the next topic. Each example has two numbers from 0 to 1: the score on the practice exercise and the learner's reported confidence. The label is `1` for moving on and `0` for more review.
+A practice app needs to choose between another review exercise and moving to the next topic. Each example has two numbers from `0` to `1`: the score on the practice exercise and the learner's reported confidence. The label is `1` for moving on and `0` for more review.
 
-This is a synthetic dataset. We assigned label `1` when accuracy plus confidence exceeded 1. The training code sees the individual examples and their labels. The rule is deliberately simple so you can check what the model learns and spot cases where its answer differs.
+This is a synthetic dataset. We assigned label `1` when accuracy plus confidence exceeded `1`. The training code sees the individual examples and their labels. The rule is deliberately simple so you can check what the model learns and spot cases where its answer differs.
 
 The first training example is `(0.65, 0.45) → 1`. Step through the prediction, loss and gradient. Before applying the update, predict whether the first weight will increase or decrease. Then choose a checkpoint by comparing training and validation loss. Reveal its held-out result once you have made a choice.
 
@@ -12,7 +12,7 @@ The first training example is `(0.65, 0.45) → 1`. Step through the prediction,
 
 Use the same [two-hidden-unit network](/learn/machine-learning/forward-propagation) as before. Each hidden unit combines both input values, adds a bias, and applies a [sigmoid](/learn/machine-learning/activation-functions). The output unit does the same with the two hidden values.
 
-For the first example, the hidden sums are `0.07` and `0.20`, giving hidden activations of `0.51749` and `0.54983`. The output is `0.55746`. At a cutoff of `0.5`, this already gives the correct class. The [squared error](/learn/machine-learning/loss-functions) still measures the gap from the target of 1, so the loss is `0.19584`.
+For the first example, the hidden sums are `0.07` and `0.20`, giving hidden activations of `0.51749` and `0.54983`. The output is `0.55746`. At a cutoff of `0.5`, this already gives the correct class. The [squared error](/learn/machine-learning/loss-functions) still measures the gap from the target of `1`, so the loss is `0.19584`.
 
 Follow the [gradient backward](/learn/machine-learning/backpropagation). The derivative with respect to the output sum is `−0.21835`. The output weight from the first hidden unit is `0.9`. Multiply by that weight and by the hidden sigmoid's derivative to get `−0.04907` at the first hidden sum. Multiply by the accuracy input, `0.65`, to reach the first weight's gradient of `−0.03189`.
 
@@ -22,7 +22,7 @@ With a learning rate of `0.5`, the [gradient descent step](/learn/machine-learni
 
 One epoch is one pass through the twelve training examples in their listed order. Each example gets its own update. The six validation examples measure how the checkpoints are doing on inputs that never update their weights. The six test examples are held back until after you choose a checkpoint. Start with [generalization](/learn/machine-learning/generalization) if you want to compare this with a run whose validation loss eventually rises.
 
-At epoch 200 the training loss is `0.00990`, and the validation loss is `0.05610`, the lowest among the displayed checkpoints. The held-out mean loss is `0.06297` and the model gets five of six decisions right. The missed example is `(0.47, 0.54) → 1`. It sits just over the labeling boundary, but the model's score is below the classification cutoff. Six synthetic examples illustrate the workflow. They give very little evidence about performance on real readers.
+At epoch `200` the training loss is `0.00990`, and the validation loss is `0.05610`, the lowest among the displayed checkpoints. The held-out mean loss is `0.06297` and the model gets five of six decisions right. The missed example is `(0.47, 0.54) → 1`. It sits just over the labeling boundary, but the model's score is below the classification cutoff. Six synthetic examples illustrate the workflow. They give very little evidence about performance on real readers.
 
 The [perceptron lesson](/learn/machine-learning/perceptron) could express this dataset's rule directly with a line. The hidden layer here gives us a small network whose gradient we can trace end to end.
 

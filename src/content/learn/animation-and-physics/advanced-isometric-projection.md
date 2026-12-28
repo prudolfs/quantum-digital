@@ -1,14 +1,12 @@
-*Source chapter starts on p. 99.*
-
 ## Project and pick tiles
 
-A true isometric projection foreshortens all three axes equally. Many games use a dimetric projection with a 2:1 ground diamond because it fits a regular pixel grid. Use world coordinates `(col, row, height)`, with positive height pointing up. Here a unit height raises the image by 28 pixels. Two ground coordinates can be recovered uniquely from a screen point once the height is known. Picking in this example assumes the ground plane.
+A true isometric projection foreshortens all three axes equally. Many games use a dimetric projection with a `2:1` ground diamond because it fits a regular pixel grid. Use world coordinates `(col, row, height)`, with positive height pointing up. Here a unit height raises the image by `28` pixels. Two ground coordinates can be recovered uniquely from a screen point once the height is known. Picking in this example assumes the ground plane.
 
 ## Depth, movement, and tile maps
 
 Keep floor and actors in separate containers. Draw compact surface objects by the depth of their feet, here `col + row`. Tall or wide objects that overlap in complex ways can require per-footprint ordering, sliced art, or a depth buffer. Anchor sprite art at its ground contact point and load it with `Assets.load()` when replacing the generated shapes with textures. World positions and tile occupancy drive movement and collision. Changing the art leaves the simulation intact. [PixiJS assets guide](https://pixijs.com/8.x/guides/components/assets)
 
-Store the tile map as rows of terrain IDs. Use one lookup for walkability and another for the view. For continuous motion, move in world coordinates, check the swept footprint or small substeps, then reproject the final world position. [Chapter 4](/learn/animation-and-physics/advanced-pathfinding) computes a route around blocked tiles.
+Store the tile map as rows of terrain IDs. Use one lookup for walkability and another for the view. For continuous motion, move in world coordinates, check the swept footprint or small substeps, then reproject the final world position. [The pathfinding example](/learn/animation-and-physics/advanced-pathfinding) computes a route around blocked tiles.
 
 ## Example · Pick and sort a tile map
 

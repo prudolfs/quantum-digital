@@ -1,10 +1,8 @@
-*Source chapter starts on p. 155.*
-
 ## A* on a grid
 
 Each cell is a node. Movement rules determine its edges. A* chooses the frontier node with the smallest `f = g + h`. The cost `g` measures the route already taken. The heuristic `h` estimates the remaining distance. Store predecessors and replace them whenever a cheaper route reaches a node. Reconstruct the path by walking those pointers backward from the goal.
 
-For four directions, Manhattan distance times the cheapest possible step works. For eight directions with costs 1 and √2, octile distance works. If every diagonal costs 1, use Chebyshev distance. An admissible heuristic never overestimates. With `h = 0`, A* becomes Dijkstra’s algorithm. A small visualizer can scan the frontier for its minimum. A larger search benefits from a priority queue.
+For four directions, Manhattan distance times the cheapest possible step works. For eight directions with costs `1` and `√2`, octile distance works. If every diagonal costs `1`, use Chebyshev distance. An admissible heuristic never overestimates. With `h = 0`, A* becomes Dijkstra’s algorithm. A small visualizer can scan the frontier for its minimum. A larger search benefits from a priority queue.
 
 ## Corners and terrain
 

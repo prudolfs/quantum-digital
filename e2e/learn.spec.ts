@@ -133,29 +133,31 @@ test('the hero showcases every subject and links to the selected overview', asyn
     })),
   )
   expect(entries.length).toBeGreaterThan(1)
-  const next = carousel.getByRole('button', { name: 'Next subject' })
-  await expect(next).toBeEnabled()
+  const dot = (title: string) =>
+    carousel.getByRole('button', { name: 'Show ' + title, exact: true })
+  const first = dot(entries[0].title)
+  await expect(first).toBeEnabled()
   await page.evaluate(() => document.fonts.ready)
-  const controlPosition = () =>
-    next.evaluate(
-      (button) => button.getBoundingClientRect().top + window.scrollY,
+  const position = () =>
+    directory.evaluate(
+      (element) => element.getBoundingClientRect().top + scrollY,
     )
-  const initialPosition = await controlPosition()
+  const initialPosition = await position()
   for (const { title, summary, href } of entries) {
+    await dot(title).click()
+    await expect(dot(title)).toHaveAttribute('aria-current', 'true')
     await expect(carousel.getByRole('heading', { name: title })).toBeVisible()
     await expect(
       carousel.locator('[data-active=true]').getByText(summary),
     ).toBeVisible()
-    expect(await controlPosition()).toBeCloseTo(initialPosition)
+    expect(await position()).toBeCloseTo(initialPosition)
     await expect(
-      carousel.getByRole('link', { name: `Explore ${title}` }),
+      carousel.getByRole('link', { name: 'Explore ' + title }),
     ).toHaveAttribute('href', href!)
-    await next.press('Enter')
   }
-  await expect(
-    carousel.getByRole('heading', { name: entries[0].title }),
-  ).toBeVisible()
-  await carousel.getByRole('button', { name: 'Previous subject' }).click()
+  await dot(entries.at(-1)!.title).press('ArrowRight')
+  await expect(first).toBeFocused()
+  await first.press('ArrowLeft')
   const last = entries.at(-1)!
   await carousel.getByRole('link', { name: `Explore ${last.title}` }).click()
   await expect(
@@ -800,4 +802,243 @@ test('the loss and gradient labs reproduce their worked examples and reset', asy
   await expect(lab.getByRole('status')).toContainText('Loss 10.890')
   await reset.click()
   await expect(rate).toHaveValue('0.2')
+})
+
+test('subject rotation pauses on focus, hover and visibility changes until it is safe to advance', async ({
+  page,
+  isMobile,
+}) => {
+  await page.clock.install()
+  await page.goto('/learn')
+  const carousel = page.getByRole('region', { name: 'Explore Learn subjects' })
+  const selected = carousel.locator('button[aria-current=true]')
+  const pause = carousel.getByRole('button', { name: 'Pause rotation' })
+  await expect(pause).toBeEnabled()
+  const advance = async (name: string) => {
+    await page.clock.fastForward(8500)
+    await expect(selected).toHaveAccessibleName('Show ' + name)
+  }
+  await expect(carousel.locator('[aria-live="off"]')).toHaveCount(1)
+  await advance('Software engineering')
+  expect(await page.evaluate(() => window.scrollY)).toBe(0)
+  await expect(page.locator('body')).toBeFocused()
+  if (!isMobile) {
+    await carousel.hover()
+    await advance('Software engineering')
+    await page.mouse.move(1, 1)
+  }
+  await pause.focus()
+  await advance('Software engineering')
+  await pause.press('Enter')
+  await carousel.getByRole('button', { name: 'Resume rotation' }).blur()
+  await advance('Software engineering')
+  await carousel.getByRole('button', { name: 'Resume rotation' }).press('Enter')
+  await advance('Animation and physics')
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', {
+      value: true,
+      configurable: true,
+    })
+    document.dispatchEvent(new Event('visibilitychange'))
+  })
+  await advance('Animation and physics')
+  await page.evaluate(() => {
+    Reflect.deleteProperty(document, 'hidden')
+    document.dispatchEvent(new Event('visibilitychange'))
+  })
+  await advance('Machine learning')
+  await carousel.getByRole('slider').press('End')
+  await carousel.getByRole('slider').blur()
+  await advance('Machine learning')
+  await expect(
+    carousel.getByRole('button', { name: 'Resume rotation' }),
+  ).toBeVisible()
+})
+
+test('the compact scenes respond to the keyboard, reset and respect reduced motion', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.clock.install()
+  await page.goto('/learn')
+  const carousel = page.locator('.learn-carousel')
+  await expect(carousel.getByRole('slider')).toBeEnabled()
+  await page.clock.fastForward(10000)
+  await expect(carousel.getByRole('button', { name: /rotation/ })).toHaveCount(
+    0,
+  )
+  for (const [title, initial, key, result] of [
+    ['Machine learning', 'Class 1', 'End', 'Class 0'],
+    ['Software engineering', '2 pauses', 'Home', '0 pauses'],
+    ['Animation and physics', '100 px off', 'Home', 'Hit!'],
+  ]) {
+    await carousel.getByRole('button', { name: 'Show ' + title }).click()
+    const output = carousel.locator('[data-active=true] output')
+    await expect(output).toHaveText(initial)
+    const slider = carousel.locator('[data-active=true]').getByRole('slider')
+    await expect(slider).toBeVisible()
+    await slider.focus()
+    await expect(slider).toBeFocused()
+    await slider.press(key)
+    if (title === 'Animation and physics') {
+      for (let i = 0; i < 13; i++) await slider.press('ArrowRight')
+    }
+    await expect(output).toHaveText(result)
+    await carousel.getByRole('button', { name: 'Reset experiment' }).click()
+    await expect(output).toHaveText(initial)
+  }
+})
+
+test('touch swipes change subjects while dragging a scene stays on the subject', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'touch device')
+  await page.goto('/learn')
+  const carousel = page.locator('.learn-carousel')
+  await expect(carousel.getByRole('slider')).toBeEnabled()
+  const cdp = await page.context().newCDPSession(page)
+  async function gesture(selector: string, vertical = false) {
+    const target = carousel.locator('[data-active=true] ' + selector)
+    await target.scrollIntoViewIfNeeded()
+    const rect = await target.boundingBox()
+    if (!rect) throw new Error('Missing swipe target')
+    for (let i = 0; i < 9; i++) {
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: i ? 'touchMove' : 'touchStart',
+        touchPoints: [
+          {
+            x: rect.x + rect.width * (vertical ? 0.5 : 0.2 + 0.075 * i),
+            y: rect.y + rect.height * 0.5 - (vertical ? i * 14 : 0),
+          },
+        ],
+      })
+    }
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchEnd',
+      touchPoints: [],
+    })
+  }
+  await gesture('svg.learn-drag')
+  await expect(
+    carousel.getByRole('slider', { name: 'Threshold' }),
+  ).not.toHaveValue('0.5')
+  await gesture('.learn-carousel-copy p')
+  await expect(
+    carousel.getByRole('heading', { name: 'Animation and physics' }),
+  ).toBeVisible()
+  await gesture('.learn-carousel-copy p', true)
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0)
+  await expect(
+    carousel.getByRole('heading', { name: 'Animation and physics' }),
+  ).toBeVisible()
+})
+
+test('the directory keeps its gutters and the offscreen carousel waits for the reader', async ({
+  page,
+  isMobile,
+}) => {
+  await page.setViewportSize({ width: isMobile ? 320 : 1280, height: 480 })
+  await page.clock.install()
+  await page.goto('/learn')
+  const carousel = page.locator('.learn-carousel')
+  const directory = page.getByRole('region', { name: 'Subjects', exact: true })
+  const first = directory.getByRole('link').first()
+  await expect(carousel.locator('[aria-live="off"]')).toHaveCount(1)
+  await first.focus()
+  await expect(first).toBeFocused()
+  await first.blur()
+  await page.evaluate(() =>
+    window.scrollTo({
+      top: document.documentElement.scrollHeight,
+      behavior: 'instant',
+    }),
+  )
+  await expect(carousel).not.toBeInViewport()
+  await expect(carousel.locator('[aria-live="polite"]')).toHaveCount(1)
+  await page.clock.fastForward(10000)
+  await expect(
+    carousel.getByRole('heading', { name: 'Machine learning' }),
+  ).toBeVisible()
+  const frame = await carousel.boundingBox()
+  const rows = await directory.getByRole('link').evaluateAll((links) =>
+    links.map((link) => {
+      const { x, width, height } = link.getBoundingClientRect()
+      return { x, width, height }
+    }),
+  )
+  for (const row of rows) {
+    expect(row.x).toBe(frame!.x)
+    expect(row.width).toBe(frame!.width)
+    expect(row.height).toBeGreaterThanOrEqual(44)
+  }
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  await expect(carousel.locator('[aria-live="off"]')).toHaveCount(1)
+  await page.clock.fastForward(8500)
+  await expect(
+    carousel.getByRole('heading', { name: 'Software engineering' }),
+  ).toBeVisible()
+})
+
+test('scene traces keep looping after selection and pause under the pointer', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'mouse hover')
+  await page.goto('/learn')
+  const carousel = page.locator('.learn-carousel')
+  for (const [name, selector] of [
+    ['Machine learning', '.learn-boundary'],
+    ['Software engineering', '.learn-queue-bar'],
+    ['Animation and physics', '.learn-flight'],
+  ]) {
+    const dot = carousel.getByRole('button', { name: 'Show ' + name })
+    await dot.click()
+    const trace = carousel.locator('[data-active=true] ' + selector).first()
+    await expect(trace).toHaveCSS('animation-iteration-count', 'infinite')
+    await expect(trace).toHaveCSS('animation-play-state', 'running')
+    await carousel.locator('[data-active=true] .learn-scene').hover()
+    await expect(trace).toHaveCSS('animation-play-state', 'paused')
+    await page.mouse.move(1, 1)
+    await expect(trace).toHaveCSS('animation-play-state', 'running')
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(carousel.locator('.learn-flight')).toHaveCSS(
+    'animation-name',
+    'none',
+  )
+})
+
+test('subject, path and lesson symbols are distinct and wrapped rows share a height', async ({
+  page,
+  isMobile,
+}) => {
+  await page.setViewportSize({ width: isMobile ? 320 : 1280, height: 800 })
+  const icons = new Set<string>()
+  const heights = new Set<number>()
+  const directories = new Set(['/learn'])
+  for (const path of directories) {
+    await page.goto(path)
+    await page.evaluate(() => document.fonts.ready)
+    const rows = page.locator('.learn-rows li[data-page-reveal]')
+    await expect(rows.first()).toBeVisible()
+    for (const entry of await rows.evaluateAll((items) =>
+      items.map((item) => ({
+        href: item.querySelector('a')!.pathname,
+        icon: item.querySelector('.learn-row-icon[aria-hidden="true"]')
+          ?.innerHTML,
+        height: item.clientHeight,
+        overflow: item.scrollWidth > item.clientWidth,
+      })),
+    )) {
+      expect(entry.icon).toBeTruthy()
+      expect(entry.overflow).toBe(false)
+      if (entry.href.split('/').length === 3 || entry.href.includes('/topics/'))
+        directories.add(entry.href)
+      icons.add(entry.icon!)
+      heights.add(entry.height)
+    }
+  }
+  expect(icons.size).toBe(117)
+  expect(heights.size).toBe(1)
 })

@@ -1,5 +1,3 @@
-*Source chapter starts on p. 421.*
-
 ## Vertices, edges, and faces
 
 A point is one 3D position. Index a shared vertex array to define an edge with two points or a triangle with three. Keep mesh coordinates local to the object. Each frame, rotate and translate the local vertices into camera space, project them, then use Canvas paths for the lines and faces. A wireframe reveals how the geometry connects. Filled triangles make surfaces visible.
@@ -10,7 +8,7 @@ A cube has eight vertices and six quad faces. Split each quad into two triangles
 
 Apply motion to the object’s transform. This preserves the local vertex coordinates and avoids accumulating rounding drift on the mesh. Transform and project each shared vertex once per frame. Sort filled triangles by average camera-space depth for a first approximation of visibility.
 
-A triangle crossing the near plane should be clipped in camera space. For each crossing edge, interpolate the intersection at the near depth and keep the portion in front. The demo keeps the whole mesh well beyond the near plane, so all its vertices can be projected directly. [Chapter 17](/learn/animation-and-physics/motion-culling-and-lighting) adds face orientation and shading.
+A triangle crossing the near plane should be clipped in camera space. For each crossing edge, interpolate the intersection at the near depth and keep the portion in front. The demo keeps the whole mesh well beyond the near plane, so all its vertices can be projected directly. [The culling and lighting lesson](/learn/animation-and-physics/motion-culling-and-lighting) adds face orientation and shading.
 
 ## Example · Spin a cube and inspect its wireframe
 

@@ -100,8 +100,10 @@ export function PerceptronFigure({
         />
         {onChange && (
           <g
+            className="learn-aim-handle"
             transform={`translate(${x((left[0] + right[0]) / 2)} ${y((left[1] + right[1]) / 2)})`}
           >
+            <circle className="learn-aim-handle" r="36" fill="transparent" />
             <circle r="14" fill="var(--learn-violet)" />
             <path
               d="M-3 -5v10 M3 -5v10"

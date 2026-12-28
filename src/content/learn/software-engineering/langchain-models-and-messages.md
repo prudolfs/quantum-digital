@@ -58,6 +58,6 @@ uv add --dev pytest ruff
 mkdir -p app tests
 ```
 
-Save each Python block to the file indicated at the top. Run commands from the scratch project directory. Chapter 7 imports the agent from Chapter 3. Chapter 8 tests code from Chapters 3, 5, 6, and 7.
+Save each Python block to the file indicated at the top. Run commands from the scratch project directory. The [streaming service](/learn/software-engineering/langchain-streaming-and-serving) imports the [catalog agent](/learn/software-engineering/langchain-tools-and-agents). The [test suite](/learn/software-engineering/langchain-tests-and-evaluation) covers both, along with approvals and retrieval.
 
 For a live experiment, install the chosen provider’s integration, configure its credentials outside source, and pass a supported `provider:model` to `init_chat_model`. Check the integration’s capabilities for tools, schemas, and streaming. Keep tracing disabled for local example runs if it is enabled in your environment. [LangChain model integrations](https://docs.langchain.com/oss/python/langchain/models)

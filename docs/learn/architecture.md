@@ -66,7 +66,7 @@ The stream and velocity labs share a playback clock. Only advance simulated time
 
 The 29 animation lessons show complete TypeScript examples for separate Vite practice projects. The [foundation scene helper](../../src/content/learn/animation-and-physics/motion-pixijs-and-typescript.md#shared-pixijs-scene) sets up the canvas, stage, and pointer input. The [advanced setup](../../src/content/learn/animation-and-physics/advanced-collision-detection.md#run-the-examples) adds an explicit renderer choice for the shader lesson. The foundational 3D chapters use Canvas 2D with their own projection and drawing code.
 
-Learn renders the examples as highlighted code. The figure on the Animation and physics carousel uses the same velocity components as the book's velocity lesson. The velocity lesson also includes a short interactive launch scene. See the [Phase 18 review](phase-18.md).
+Learn renders the examples as highlighted code. The Animation and physics slide shares the lesson’s trajectory calculation. Its horizontal velocity is fixed so the reader can aim using one control. The velocity lesson also includes a short interactive launch scene. See the [Phase 18 review](phase-18.md).
 
 ## First review
 

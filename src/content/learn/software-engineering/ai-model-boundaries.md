@@ -76,7 +76,7 @@ if __name__ == "__main__":
 
 ## Run the examples
 
-Create a scratch project with Python 3.15 and Pydantic 2. The examples were checked with Python 3.15.3 and Pydantic 2.14.4. Save each Python block to the path in its first line and run commands from the scratch project directory. Chapter 4 imports the fixture from Chapter 3. Save all the examples before running the Chapter 8 test suite. [uv project guide](https://docs.astral.sh/uv/guides/projects/)
+Create a scratch project with Python 3.15 and Pydantic 2. The examples were checked with Python 3.15.3 and Pydantic 2.14.4. Save each Python block to the path in its first line and run commands from the scratch project directory. The [grounded answer example](/learn/software-engineering/ai-grounded-answers) imports the [retrieval fixture](/learn/software-engineering/ai-hybrid-retrieval). Save all the examples before running the [evaluation suite](/learn/software-engineering/ai-evaluation). [uv project guide](https://docs.astral.sh/uv/guides/projects/)
 
 ```sh
 uv python install 3.15

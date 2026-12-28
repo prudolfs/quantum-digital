@@ -33,7 +33,11 @@ Use Inter for headings, body and controls. Start with a fluid 32–48px lesson t
 
 Put a carousel at the top of `/learn` with one slide per available top-level subject. Give each slide the subject name, a short description of what readers can learn or try, and an “Explore [subject]” link to its overview. Give each slide a working experiment with one direct manipulation and a keyboard equivalent.
 
-Auto-advance within a stable frame. Use labeled subject dots, pause/resume, keyboard and swipe. Pause on hover, focus or loss of visibility. After manual interaction, wait for explicit resume. Respect reduced motion. Keep the full directory below the hero aligned to its gutters, with original subject symbols and consistent text and action columns.
+Auto-advance every eight seconds within a stable frame. Preserve each scene’s settings across slide changes. Use labeled subject dots, pause/resume, keyboard and swipe. Pause on hover, focus or loss of visibility. After manual interaction, wait for explicit resume. Respect reduced motion. Keep the full directory below the hero aligned to its gutters, with original subject symbols and consistent text and action columns.
+
+Keep the carousel open above and below. Let the active scene’s dotted trajectory, boundary or queue highlights loop between transitions. Freeze the trace under the pointer and resume it on exit, even if the reader chose a slide manually. Keep plotted values tied to the inputs. Disable these loops for reduced motion.
+
+Render icons in the shared `RowLabel` at every directory depth. Use the SVG symbols in `subject-symbol.tsx` for subjects and paths and the Lucide icons in `lesson-icons.ts` for lessons. Set equal row heights with enough space for wrapped summaries. At phone widths put the icon, heading and arrow on one line where possible, then give the summary the full row. Use a single separator between rows. Mark the list items with `data-page-reveal` so keyboard focus and reduced motion use the site’s existing behavior.
 
 ### Subject and lesson
 
@@ -92,11 +96,17 @@ Place the labeled threshold control after the plot, show its current value, and 
 
 Reuse the project's Base UI shadcn primitives and variants for controls. Use the existing `Button` for reset and `Field` primitives where they help associate labels and values. Start with a native range control for the single threshold. Use an ordinary figure and caption for the plot, and preserve the explanation if the interactive renderer fails.
 
+## Article emphasis and references
+
+Use inline code for literal inputs, measured values and short program expressions. Use MathML for typeset equations. Reserve bold for introduced terms and control names. Ordinary prose, printed version names and list numbers need no added emphasis. Keep syntax highlighting within fenced examples.
+
+Write each lesson so it can be read directly. Link prerequisites by name and point to the relevant setup or worked example. Keep printed page numbers and chapter mappings in the [integration map](book-integration.md). Preserve public credits and link to public resources where they add useful detail.
+
 ## Code and motion lessons
 
 Use live parameter changes, animated transitions, and play, pause or step controls when they help readers see cause and effect. A short written observation or initial figure can introduce the experiment. The dynamic experience runs in JavaScript.
 
-In the motion hero, let readers drag a velocity vector and inspect the resulting trajectory. Start with the lesson’s 60 and 80 pixels per second components. Render the initial vector on the server and keep the same scene and control dimensions when interaction starts.
+In the motion hero, let readers drag a velocity vector and inspect the resulting trajectory. Fix horizontal velocity at 120 px/s so the four-second path spans the board. Start vertical velocity at 80 px/s and let the reader aim for the ring. The full lesson starts at 60 and 80 px/s and exposes both components. Render the initial vector on the server and keep the same scene and control dimensions when interaction starts.
 
 Code examples use Markdown fences with Night Owl and Night Owl Light highlighting tied to the site's theme toggle. Keep syntax colors subordinate to the example. For a live physics experiment, use the same surface, place controls and readings in regular HTML next to the scene, and give the reader a concrete prompt such as “Does doubling acceleration double the distance traveled in the same time from rest?” A paused, labeled opening frame also serves as the static example. See [Learn architecture](architecture.md) for renderer choices.
 

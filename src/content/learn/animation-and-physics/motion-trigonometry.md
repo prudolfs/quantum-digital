@@ -1,12 +1,10 @@
-*Source chapter starts on p. 51.*
-
 ## Angles and screen coordinates
 
-A full circle is `2 * Math.PI` radians or 360 degrees. Multiply degrees by `Math.PI / 180` to get radians. Multiply radians by `180 / Math.PI` to get degrees. JavaScript’s trig functions and PixiJS’s `rotation` both use radians. PixiJS also offers `angle` in degrees.
+A full circle is `2 * Math.PI` radians or `360` degrees. Multiply degrees by `Math.PI / 180` to get radians. Multiply radians by `180 / Math.PI` to get degrees. JavaScript’s trig functions and PixiJS’s `rotation` both use radians. PixiJS also offers `angle` in degrees.
 
 In the default screen coordinates, angle zero points right and positive angles turn visually clockwise. For a right triangle, sine is opposite over hypotenuse, cosine is adjacent over hypotenuse, and tangent is opposite over adjacent. A direction and distance become a displacement through `dx = distance * Math.cos(angle)` and `dy = distance * Math.sin(angle)`.
 
-Use `Math.atan2(dy, dx)` to recover an angle across all four quadrants. `Math.asin` and `Math.acos` return principal angles for ratios between −1 and 1. Clamp a calculated ratio to that interval if floating-point error can push it outside. `Math.hypot(dx, dy)` gives the Pythagorean distance. Compare squared distances when you only need to know which distance is shorter.
+Use `Math.atan2(dy, dx)` to recover an angle across all four quadrants. `Math.asin` and `Math.acos` return principal angles for ratios between `−1` and `1`. Clamp a calculated ratio to that interval if floating-point error can push it outside. `Math.hypot(dx, dy)` gives the Pythagorean distance. Compare squared distances when you only need to know which distance is shorter.
 
 ## Waves and orbits
 

@@ -1,5 +1,3 @@
-*Source chapter starts on p. 13.*
-
 ## Modules, state, and the scene graph
 
 A TypeScript module exports the types and functions other files need. Use a function to create a scene or a ball view and represent motion with a type such as `{ x: number; y: number; vx: number; vy: number }`. A step function can compute the next object from the old state and elapsed seconds. The call site applies that state to the display object.
@@ -36,7 +34,7 @@ export async function createScene(width = 640, height = 360) {
 
 ## Frame callbacks and input
 
-Use a `for` loop to update a collection during one frame. Use `app.ticker.add(callback)` to run a callback on successive frames, and remove that same callback when it finishes. Convert `deltaMS` to seconds for motion. PixiJS can clamp or scale this delta. [Chapter 19](/learn/animation-and-physics/motion-tips-and-tricks) shows when to use a fixed simulation step or an absolute clock.
+Use a `for` loop to update a collection during one frame. Use `app.ticker.add(callback)` to run a callback on successive frames, and remove that same callback when it finishes. Convert `deltaMS` to seconds for motion. PixiJS can clamp or scale this delta. [The timing example](/learn/animation-and-physics/motion-tips-and-tricks) shows when to use a fixed simulation step or an absolute clock.
 
 Make a display object interactive with `eventMode = 'static'`. A pointer event can bubble from its target up through the scene graph. Use `event.target` for the object that was hit and `event.currentTarget` for the listener’s object. The DOM handles keyboard events. Use `event.code` for physical control placement and `event.key` for the character or logical key. Clear held keys on blur and remove listeners when tearing down a scene in a long-lived application.
 

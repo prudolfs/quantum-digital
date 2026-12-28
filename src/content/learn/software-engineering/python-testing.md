@@ -6,7 +6,7 @@ Override a dependency with a fake or a test-scoped resource. Scope overrides to 
 
 ## Example · Test CRUD, validation, and dependency overrides
 
-Save as `tests/test_catalog.py` and run `uv run python -m pytest -q`. This form of invocation places the scratch project on the import path. The tests use Chapter 4’s application factory and the catalog from Chapter 3. The settings fixture constructs trusted test settings without reading local environment variables or a dotenv file.
+Save as `tests/test_catalog.py` and run `uv run python -m pytest -q`. This form of invocation places the scratch project on the import path. The tests use the [application factory](/learn/software-engineering/python-dependencies-and-lifespan) and the [catalog](/learn/software-engineering/fastapi-service-boundaries). The settings fixture constructs trusted test settings without reading local environment variables or a dotenv file.
 
 ```python
 # tests/test_catalog.py

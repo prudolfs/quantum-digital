@@ -73,7 +73,7 @@ For the native rendering and layout model, see [Expo, native components, and lay
 
 ## Run the examples
 
-Create a scratch project using the Vite React and TypeScript template. Install the packages for the chapters you want to run. [Vite guide](https://vite.dev/guide/) · [Tailwind CSS Vite setup](https://tailwindcss.com/docs/installation/using-vite)
+Create a scratch project using the Vite React and TypeScript template. Install the packages for the lessons you want to run. [Vite guide](https://vite.dev/guide/) · [Tailwind CSS Vite setup](https://tailwindcss.com/docs/installation/using-vite)
 
 ```sh
 npm create vite@latest react-lab -- --template react-ts
@@ -86,7 +86,7 @@ npm install @tanstack/react-table@8 @tanstack/react-virtual@3
 npm run dev
 ```
 
-Replace the following three files. For most lessons, copy the example to `src/App.tsx` and add any companion file named in the chapter. The testing lesson gives its own test instructions. Each demo uses local fixture data.
+Replace the following three files. For most lessons, copy the example to `src/App.tsx` and add any companion file named in the lesson. The testing lesson gives its own test instructions. Each demo uses local fixture data.
 
 ```ts
 // vite.config.ts

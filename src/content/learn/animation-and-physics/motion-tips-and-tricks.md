@@ -1,10 +1,8 @@
-*Source chapter starts on p. 487.*
-
 ## Random motion and distribution
 
 For a Brownian-style random walk, add small independent displacements on each axis at every step. Choose a distribution with mean zero so there is no preferred direction. At variable time steps, scale the displacement amplitude by `sqrt(dt)` to keep its variance proportional to elapsed time. To show trails, keep a short history of positions or render the old frame with partial opacity before adding new marks.
 
-Sample x and y independently for a uniform rectangle. For a uniform disk, choose a uniform angle and use radius `R * sqrt(u)` for a uniform random number `u` in `[0, 1)`. The square root accounts for the greater area of outer rings. Using radius `R * u` gives a center-biased sample. For a scalar bias, `u ** power` clusters toward 0 for powers greater than 1 and toward 1 for powers between 0 and 1.
+Sample x and y independently for a uniform rectangle. For a uniform disk, choose a uniform angle and use radius `R * sqrt(u)` for a uniform random number `u` in `[0, 1)`. The square root accounts for the greater area of outer rings. Using radius `R * u` gives a center-biased sample. For a scalar bias, `u ** power` clusters toward `0` for powers greater than `1` and toward `1` for powers between `0` and `1`.
 
 ## Frames, timers, and clocks
 
@@ -14,7 +12,7 @@ A fixed physics step gives collision and spring calculations a consistent time i
 
 ## Equal-mass collisions and sound effects
 
-Elastic equal-mass collisions exchange the velocities along the normal, keeping each body’s tangential component. A shortcut adds `dot(vB - vA, n) * n` to A’s velocity and subtracts it from B’s if they are approaching. Use the same penetration correction as in [Chapter 11](/learn/animation-and-physics/motion-billiard-ball-physics).
+Elastic equal-mass collisions exchange the velocities along the normal, keeping each body’s tangential component. A shortcut adds `dot(vB - vA, n) * n` to A’s velocity and subtracts it from B’s if they are approaching. Use the same penetration correction as in [billiard ball physics](/learn/animation-and-physics/motion-billiard-ball-physics).
 
 Trigger sound from a collision event or a transition into contact. An overlap checked on every frame can repeat the sound while the bodies are still touching. Browsers generally require a user gesture before starting audio. For a sampled effect, fetch an audio file you can use, decode it once with `AudioContext.decodeAudioData`, and create a fresh buffer-source node for each playback. Use the simulation event to choose when to trigger it and the Web Audio clock to schedule its envelope.
 

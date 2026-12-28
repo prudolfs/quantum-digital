@@ -1,5 +1,3 @@
-*Source chapter starts on p. 311.*
-
 ## Store paths as commands
 
 Start a subpath with `moveTo`, then build it with lines, quadratic curves, or cubic Bézier curves. A quadratic has one control point and a cubic has two. A discriminated union can store the command name and its coordinates for replay, undo, or serialization. Dispatch on the command name and emit it into a PixiJS `GraphicsContext`. Share a context when several views use identical geometry. For freehand drawing, collect pointer samples into a polyline and use curve interpolation to smooth it.

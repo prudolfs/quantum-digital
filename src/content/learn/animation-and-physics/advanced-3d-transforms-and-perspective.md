@@ -1,5 +1,3 @@
-*Source chapter starts on p. 275.*
-
 ## Position, rotation, and the camera
 
 Keep points in model space. Rotate each point about the origin, translate the model into camera space, and then project to screen coordinates. For hierarchies, compose transforms from child to parent before the camera transform. Rotations around different axes generally produce different results when their order changes. The example applies yaw before pitch.
@@ -14,7 +12,7 @@ Given a screen coordinate, the matching camera ray has direction `((sx - cx)/f, 
 
 ## Example · Project a rotating cube
 
-Move the pointer to rotate. Click to switch the vertical field of view between 45° and 70°.
+Move the pointer to rotate. Click to switch the vertical field of view between `45°` and `70°`.
 
 ```ts
 // src/main.ts

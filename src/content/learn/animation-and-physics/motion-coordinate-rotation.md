@@ -1,5 +1,3 @@
-*Source chapter starts on p. 249.*
-
 ## Rotate a point or its coordinate frame
 
 For a point relative to a pivot, a rotation by angle `a` gives `x′ = x cos(a) - y sin(a)` and `y′ = x sin(a) + y cos(a)`. Translate the pivot to the origin first and restore it afterward. Precompute sine and cosine when rotating multiple points by the same angle. The inverse rotation uses `-a`.

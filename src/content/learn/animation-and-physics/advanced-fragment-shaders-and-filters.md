@@ -1,5 +1,3 @@
-*Source chapter starts on p. 359.*
-
 ## From a pixel kernel to a fragment shader
 
 A fragment shader runs for each fragment of the geometry being drawn. Scalars, vectors, and matrices hold per-fragment data. Uniforms supply values shared across one draw, such as a center, radius, or animation time. A texture sampler reads the input image. Nearest sampling preserves hard texel edges. Linear sampling interpolates neighbors for smoother warps.

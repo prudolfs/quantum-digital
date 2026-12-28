@@ -1,5 +1,3 @@
-*Source chapter starts on p. 451.*
-
 ## Winding and face normals
 
 List a face’s vertices in a consistent order around its outward side. Compute two edges, `B - A` and `C - A`, and cross them to get an outward normal. Reversing the vertex order reverses the normal. Skip degenerate triangles whose normal has zero length.

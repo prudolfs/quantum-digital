@@ -6,7 +6,7 @@ Use middleware for cross-cutting work such as timing and correlation IDs. Time t
 
 ## Example · Assemble the service
 
-Save as `app/service.py`. It reuses `app/settings.py` from Chapter 1 and the catalog router from Chapter 3. Run `uv run uvicorn app.service:app --log-level info`. Check `/readyz` and `/status`. Use the response request ID to match a request to its log line.
+Save as `app/service.py`. It reuses `app/settings.py` from the [project setup](/learn/software-engineering/python-python-and-uv) and the [catalog router](/learn/software-engineering/fastapi-service-boundaries). Run `uv run uvicorn app.service:app --log-level info`. Check `/readyz` and `/status`. Use the response request ID to match a request to its log line.
 
 ```python
 # app/service.py

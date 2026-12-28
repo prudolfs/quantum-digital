@@ -1,10 +1,8 @@
-*Source chapter starts on p. 275.*
-
 ## Mass, momentum, and elasticity
 
-Momentum is the vector `mass * velocity`. In an isolated collision, total momentum before and after the impact is equal. A perfectly elastic impact also preserves kinetic energy, `0.5 * mass * speed²`. A restitution coefficient from 0 to 1 controls the relative normal speed after the collision.
+Momentum is the vector `mass * velocity`. In an isolated collision, total momentum before and after the impact is equal. A perfectly elastic impact also preserves kinetic energy, `0.5 * mass * speed²`. A restitution coefficient from `0` to `1` controls the relative normal speed after the collision.
 
-For equal masses on a line and restitution 1, the bodies exchange velocities. In two dimensions, work along the line between the centers. The normal components exchange for equal masses, while each ball keeps its tangential component.
+For equal masses on a line and restitution `1`, the bodies exchange velocities. In two dimensions, work along the line between the centers. The normal components exchange for equal masses, while each ball keeps its tangential component.
 
 ## Resolve a pair
 
@@ -93,7 +91,7 @@ app.ticker.add(({ deltaMS }) => {
 })
 ```
 
-Set the masses equal and line up the shots to isolate the one-dimensional exchange. Then compare a glancing impact with restitution 1 and 0.6.
+Set the masses equal and line up the shots to isolate the one-dimensional exchange. Then compare a glancing impact with restitution `1` and `0.6`.
 
 ## Example setup
 

@@ -1,5 +1,3 @@
-*Source chapter starts on p. 197.*
-
 ## Turn audio into a control signal
 
 Request a microphone from a button handler and connect its stream to a Web Audio `AnalyserNode`. For time-domain data, root mean square (RMS) measures recent signal level. Smooth it with a time-dependent coefficient such as `1 - exp(-dt / timeConstant)`. For an activity event, use separate thresholds to switch on and off. Convert the level into lift, scale, or another control after calibrating to the ambient noise. [MDN AnalyserNode](https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode)

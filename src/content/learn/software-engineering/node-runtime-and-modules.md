@@ -40,7 +40,7 @@ Put `PORT=3100` in a scratch `.env` file and run `node --env-file=.env src/confi
 
 ## Run the examples
 
-Install Node.js 26. The examples were checked with Node.js 26.15.1 and Hono 5.0.6. Create a scratch project and set its module type to ESM. Install the packages you need for the chapters you want to run. The web examples bind to loopback by default. [Node.js TypeScript support](https://nodejs.org/api/typescript.html)
+Install Node.js 26. The examples were checked with Node.js 26.15.1 and Hono 5.0.6. Create a scratch project and set its module type to ESM. Install the packages you need for the lessons you want to run. The web examples bind to loopback by default. [Node.js TypeScript support](https://nodejs.org/api/typescript.html)
 
 ```sh
 mkdir node-lab
@@ -70,4 +70,4 @@ Save the following as `tsconfig.json`. Copy the example files to their indicated
 }
 ```
 
-[Chapter 3](/learn/software-engineering/node-hono-api) starts the service. [Chapter 9](/learn/software-engineering/node-testing-and-deployment) adds its tests and replaces its server entry point with a draining version. Chapters 5 and 7 list their optional Redis and WebSocket dependencies separately.
+[The Hono application](/learn/software-engineering/node-hono-api) starts the service. [The deployment lesson](/learn/software-engineering/node-testing-and-deployment) adds its tests and replaces its server entry point with a draining version. The [caching](/learn/software-engineering/node-databases-and-caching) and [real-time](/learn/software-engineering/node-realtime) lessons list their optional Redis and WebSocket dependencies separately.

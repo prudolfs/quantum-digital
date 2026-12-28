@@ -12,7 +12,7 @@ Use React Native DevTools from Expo’s terminal for supported Hermes debugging 
 
 ## Example · Test profile validation with Vitest
 
-Save the shared schema from [Chapter 3](/learn/software-engineering/react-native-forms-and-state), then add the configuration and test below. The config assigns `*.unit.ts` files to Vitest so they stay separate from the native screen tests.
+Save the shared schema from [the forms lesson](/learn/software-engineering/react-native-forms-and-state), then add the configuration and test below. The config assigns `*.unit.ts` files to Vitest so they stay separate from the native screen tests.
 
 ```sh
 npm install -D vitest
@@ -49,7 +49,7 @@ test('rejects values that are not text', () => {
 
 ## Example · Test native counter controls
 
-For this test, save [Chapter 1’s counter](/learn/software-engineering/react-native-expo-and-native-layout) as `src/app/index.tsx`. Set `"jest": { "preset": "jest-expo" }` in `package.json` and place the test outside the route tree.
+For this test, save [the Expo counter](/learn/software-engineering/react-native-expo-and-native-layout) as `src/app/index.tsx`. Set `"jest": { "preset": "jest-expo" }` in `package.json` and place the test outside the route tree.
 
 ```sh
 npx expo install jest-expo jest @types/jest @testing-library/react-native --dev

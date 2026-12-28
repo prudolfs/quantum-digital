@@ -1,5 +1,3 @@
-*Source chapter starts on p. 323.*
-
 ## From joint angles to endpoints
 
 A segment starts at its joint and ends at `start + length * (cos(angle), sin(angle))`. The next segment starts at that endpoint. If angles are relative to parent segments, accumulate them along the chain to get each segment’s world orientation. Changing a parent then moves all joints downstream.

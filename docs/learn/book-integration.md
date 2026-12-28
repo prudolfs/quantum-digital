@@ -4,6 +4,10 @@ Phase 12 inventories 89 chapters across nine books in `../interview-prep/books`.
 
 Each row maps a complete chapter, including all of its sections and examples, to one lesson. Book parts become sections within the named Learn paths. Use the chapter order within each part and keep each chapter's heading order within its lesson. When a chapter needs multiple lesson pages, record the section split here and keep the mapped slug as its entry point. Lesson URLs use `/learn/<subject>/<slug>`, independent of browse path.
 
+## Source coverage review
+
+The Phase 20 comparison covered the 89 mapped chapter files and the setup sections of all nine project READMEs. The lesson bodies already included the explanations, examples, exercises and public links. Learn supplies its own titles, navigation and named prerequisite links. The six adapted Python neural network lessons retain their public attribution. The printed page columns below record where each animation chapter begins.
+
 ## Existing lesson URLs
 
 Use the lesson slugs below when updating the catalog and internal links. Retired development URLs return 404. The Architecture and code structure and Rust migration lessons were retired when the software engineering rollout finished in Phase 15.
@@ -263,47 +267,47 @@ Start with TypeScript and the browser. Introduce trigonometry before 2D motion a
 
 ### Animation basics (Motion in TypeScript)
 
-| Chapter                                | Lesson slug                       |
-| -------------------------------------- | --------------------------------- |
-| 1. Basic animation concepts            | `motion-basic-animation-concepts` |
-| 2. PixiJS and TypeScript for animation | `motion-pixijs-and-typescript`    |
-| 3. Trigonometry for animation          | `motion-trigonometry`             |
-| 4. Rendering techniques                | `motion-rendering-techniques`     |
+| Chapter                                | Lesson slug                       | Printed page |
+| -------------------------------------- | --------------------------------- | ------------ |
+| 1. Basic animation concepts            | `motion-basic-animation-concepts` | 3            |
+| 2. PixiJS and TypeScript for animation | `motion-pixijs-and-typescript`    | 13           |
+| 3. Trigonometry for animation          | `motion-trigonometry`             | 51           |
+| 4. Rendering techniques                | `motion-rendering-techniques`     | 83           |
 
 ### Basic motion (Motion in TypeScript)
 
-| Chapter                      | Lesson slug                      |
-| ---------------------------- | -------------------------------- |
-| 5. Velocity and acceleration | `position-velocity-and-time`     |
-| 6. Boundaries and friction   | `motion-boundaries-and-friction` |
-| 7. Dragging and throwing     | `motion-dragging-and-throwing`   |
+| Chapter                      | Lesson slug                      | Printed page |
+| ---------------------------- | -------------------------------- | ------------ |
+| 5. Velocity and acceleration | `position-velocity-and-time`     | 121          |
+| 6. Boundaries and friction   | `motion-boundaries-and-friction` | 147          |
+| 7. Dragging and throwing     | `motion-dragging-and-throwing`   | 173          |
 
 ### Advanced motion (Simulation)
 
-| Chapter                                    | Lesson slug                    |
-| ------------------------------------------ | ------------------------------ |
-| 8. Easing and springing                    | `motion-easing-and-springing`  |
-| 9. Collision detection                     | `motion-collision-detection`   |
-| 10. Coordinate rotation and angled bounces | `motion-coordinate-rotation`   |
-| 11. Billiard ball physics                  | `motion-billiard-ball-physics` |
-| 12. Particle attraction and gravity        | `motion-particle-attraction`   |
-| 13. Forward kinematics and walk cycles     | `motion-forward-kinematics`    |
-| 14. Inverse kinematics                     | `motion-inverse-kinematics`    |
+| Chapter                                    | Lesson slug                    | Printed page |
+| ------------------------------------------ | ------------------------------ | ------------ |
+| 8. Easing and springing                    | `motion-easing-and-springing`  | 189          |
+| 9. Collision detection                     | `motion-collision-detection`   | 223          |
+| 10. Coordinate rotation and angled bounces | `motion-coordinate-rotation`   | 249          |
+| 11. Billiard ball physics                  | `motion-billiard-ball-physics` | 275          |
+| 12. Particle attraction and gravity        | `motion-particle-attraction`   | 305          |
+| 13. Forward kinematics and walk cycles     | `motion-forward-kinematics`    | 323          |
+| 14. Inverse kinematics                     | `motion-inverse-kinematics`    | 349          |
 
 ### 3D animation (Graphics)
 
-| Chapter                              | Lesson slug                   |
-| ------------------------------------ | ----------------------------- |
-| 15. 3D basics                        | `motion-3d-basics`            |
-| 16. 3D lines and fills               | `motion-3d-lines-and-fills`   |
-| 17. Backface culling and 3D lighting | `motion-culling-and-lighting` |
+| Chapter                              | Lesson slug                   | Printed page |
+| ------------------------------------ | ----------------------------- | ------------ |
+| 15. 3D basics                        | `motion-3d-basics`            | 375          |
+| 16. 3D lines and fills               | `motion-3d-lines-and-fills`   | 421          |
+| 17. Backface culling and 3D lighting | `motion-culling-and-lighting` | 451          |
 
 ### Additional techniques (Graphics)
 
-| Chapter             | Lesson slug              |
-| ------------------- | ------------------------ |
-| 18. Matrix math     | `motion-matrix-math`     |
-| 19. Tips and tricks | `motion-tips-and-tricks` |
+| Chapter             | Lesson slug              | Printed page |
+| ------------------- | ------------------------ | ------------ |
+| 18. Matrix math     | `motion-matrix-math`     | 473          |
+| 19. Tips and tricks | `motion-tips-and-tricks` | 487          |
 
 ## `advanced-pixijs-animation`
 
@@ -313,30 +317,30 @@ Read foundation trigonometry, collision and coordinate rotation before spatial s
 
 ### Spatial simulation (Spatial simulation)
 
-| Chapter                         | Lesson slug                     |
-| ------------------------------- | ------------------------------- |
-| 1. Advanced collision detection | `advanced-collision-detection`  |
-| 2. Steering behaviors           | `advanced-steering-behaviors`   |
-| 3. Isometric projection         | `advanced-isometric-projection` |
-| 4. Pathfinding                  | `advanced-pathfinding`          |
+| Chapter                         | Lesson slug                     | Printed page |
+| ------------------------------- | ------------------------------- | ------------ |
+| 1. Advanced collision detection | `advanced-collision-detection`  | 1            |
+| 2. Steering behaviors           | `advanced-steering-behaviors`   | 49           |
+| 3. Isometric projection         | `advanced-isometric-projection` | 99           |
+| 4. Pathfinding                  | `advanced-pathfinding`          | 155          |
 
 ### Input and physics (Spatial simulation)
 
-| Chapter                        | Lesson slug                      |
-| ------------------------------ | -------------------------------- |
-| 5. Camera and microphone input | `advanced-camera-and-microphone` |
-| 6. Numerical integration       | `advanced-numerical-integration` |
+| Chapter                        | Lesson slug                      | Printed page |
+| ------------------------------ | -------------------------------- | ------------ |
+| 5. Camera and microphone input | `advanced-camera-and-microphone` | 197          |
+| 6. Numerical integration       | `advanced-numerical-integration` | 237          |
 
 ### Projection and rendering (Advanced graphics)
 
-| Chapter                              | Lesson slug                              |
-| ------------------------------------ | ---------------------------------------- |
-| 7. 3D transforms and perspective     | `advanced-3d-transforms-and-perspective` |
-| 8. Drawing paths and textured meshes | `advanced-drawing-paths-and-meshes`      |
-| 9. Fragment shaders and filters      | `advanced-fragment-shaders-and-filters`  |
+| Chapter                              | Lesson slug                              | Printed page |
+| ------------------------------------ | ---------------------------------------- | ------------ |
+| 7. 3D transforms and perspective     | `advanced-3d-transforms-and-perspective` | 275          |
+| 8. Drawing paths and textured meshes | `advanced-drawing-paths-and-meshes`      | 311          |
+| 9. Fragment shaders and filters      | `advanced-fragment-shaders-and-filters`  | 359          |
 
 ### Tweening (Advanced graphics)
 
-| Chapter                  | Lesson slug                     |
-| ------------------------ | ------------------------------- |
-| 10. Tweens and timelines | `advanced-tweens-and-timelines` |
+| Chapter                  | Lesson slug                     | Printed page |
+| ------------------------ | ------------------------------- | ------------ |
+| 10. Tweens and timelines | `advanced-tweens-and-timelines` | 399          |

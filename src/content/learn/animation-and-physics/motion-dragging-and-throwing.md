@@ -1,5 +1,3 @@
-*Source chapter starts on p. 173.*
-
 ## From press to release
 
 Make the object interactive and start a drag on `pointerdown`. Store the pointer ID and pointer-to-center offset. Use stage `globalpointermove` so holding the pointer off the object still moves it. Convert coordinates to the object’s parent space before applying the offset. You can also give the user visual feedback by changing the cursor or the view’s alpha.

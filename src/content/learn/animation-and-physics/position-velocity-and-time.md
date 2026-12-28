@@ -1,8 +1,6 @@
-*Source chapter starts on p. 121.*
-
 ## Position, velocity, and acceleration
 
-Position is measured in pixels, velocity in pixels per second, and acceleration in pixels per second squared. On a single axis, the sign gives the direction. On two axes, store each component and add vector quantities component by component. A velocity of `{ x: 60, y: 80 }` has speed `Math.hypot(60, 80)`, or 100 pixels per second.
+Position is measured in pixels, velocity in pixels per second, and acceleration in pixels per second squared. On a single axis, the sign gives the direction. On two axes, store each component and add vector quantities component by component. A velocity of `{ x: 60, y: 80 }` has speed `Math.hypot(60, 80)`, or `100` pixels per second.
 
 To aim a velocity toward a point, take `atan2(target.y - y, target.x - x)` and multiply its cosine and sine by your chosen speed. This makes a constant-speed follower. Stop at the target when the remaining distance is shorter than one step. The same projection turns thrust into horizontal and vertical acceleration. Angular velocity in the strict sense is the rate of change of the orientation, in radians per second.
 
@@ -67,7 +65,7 @@ app.ticker.add(({ deltaMS }) => {
 })
 ```
 
-Try adding 90 pixels per second squared to `vy` as a downward acceleration. The ship will need to point upward and thrust to climb.
+Try adding `90` pixels per second squared to `vy` as a downward acceleration. The ship will need to point upward and thrust to climb.
 
 ## Resolve the velocity into two components
 

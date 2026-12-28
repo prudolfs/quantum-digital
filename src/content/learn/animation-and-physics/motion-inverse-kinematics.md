@@ -1,5 +1,3 @@
-*Source chapter starts on p. 349.*
-
 ## Aim, drag, and reach
 
 For a single segment anchored at its base, point it toward the target using `atan2`. For a free segment being dragged by its tip, place the tip at the target, then move the base one segment length back along that direction. Apply the same operation from tip to base to drag a free chain of many segments. The base will move as required.

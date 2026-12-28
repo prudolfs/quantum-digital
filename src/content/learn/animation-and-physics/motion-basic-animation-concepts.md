@@ -1,10 +1,8 @@
-*Source chapter starts on p. 3.*
-
 ## Frames, motion, and state
 
 Animation shows successive images quickly enough for the viewer to perceive movement. A flipbook stores those images in advance. A sprite sheet does the same for an individual character. In both cases the player chooses which stored image to show according to the elapsed time.
 
-A procedural animation computes the next image from rules. For example, a dot moving at 120 pixels per second travels 2 pixels in a 1/60-second update and 4 pixels in a 1/30-second update. PixiJS draws the current scene after the update. A synchronous loop that moves the dot a hundred times in one callback still presents only its final position for that frame.
+A procedural animation computes the next image from rules. For example, a dot moving at `120` pixels per second travels `2` pixels in a `1/60`-second update and `4` pixels in a `1/30`-second update. PixiJS draws the current scene after the update. A synchronous loop that moves the dot a hundred times in one callback still presents only its final position for that frame.
 
 ## Predictable and interactive animation
 
@@ -63,7 +61,7 @@ npm install pixi.js@8
 npm run dev
 ```
 
-Save the shared helper from [Chapter 2](/learn/animation-and-physics/motion-pixijs-and-typescript#shared-pixijs-scene) as `src/scene.ts`. For each chapter, replace `src/main.ts` with its complete example. The Canvas chapters work with the same project and need no helper. Each example draws its own shapes or generates its own assets.
+Save the shared helper from [the PixiJS setup](/learn/animation-and-physics/motion-pixijs-and-typescript#shared-pixijs-scene) as `src/scene.ts`. For each lesson, replace `src/main.ts` with its complete example. The Canvas examples work with the same project and need no helper. Each example draws its own shapes or generates its own assets.
 
 Most motion examples use logical pixels, seconds, and radians. Canvas and PixiJS place the origin at the top left by default, with positive y pointing downward. Simulation functions take plain TypeScript data. Rendering and input handlers move that data into and out of PixiJS or Canvas.
 

@@ -1,5 +1,3 @@
-*Source chapter starts on p. 49.*
-
 ## Desired velocity and steering
 
 Keep position and velocity in plain records. A behavior proposes a desired velocity. Subtract the current velocity and divide by a response time to get the acceleration needed to reach it. Clamp the acceleration and speed, then integrate them on the ticker. A sprite can face its direction of travel using `atan2(vy, vx)`.

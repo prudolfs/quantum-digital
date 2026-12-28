@@ -45,7 +45,7 @@ try {
 
 Cache-aside reads from the cache before going to the source of truth. Use a TTL and invalidate after committed writes. Namespace keys by tenant and any input that changes the response. Define how you handle stale data, cache outages, expired-key bursts, and double fetches on a miss. Redis also supports data structures and coordination patterns. Memcached is a simpler ephemeral key-value cache. Keep a shared Redis client for the service and close it during shutdown. [Node Redis client guide](https://redis.io/docs/latest/develop/clients/nodejs/)
 
-Install `redis` and use a local development Redis server. Set `REDIS_URL` if it is listening elsewhere. Run `node src/redis-cache.ts` twice within 30 seconds to see the miss and hit.
+Install `redis` and use a local development Redis server. Set `REDIS_URL` if it is listening elsewhere. Run `node src/redis-cache.ts` twice within `30` seconds to see the miss and hit.
 
 ```ts
 // src/redis-cache.ts

@@ -41,7 +41,7 @@ if __name__ == "__main__":
 
 ## Run the examples
 
-Install uv and create a scratch project. These examples were checked with Python 3.15.3, FastAPI 0.169.1, and Pydantic 2.14.4. The FastAPI version constraint includes the built-in SSE API used in Chapter 7. [uv project guide](https://docs.astral.sh/uv/guides/projects/)
+Install uv and create a scratch project. These examples were checked with Python 3.15.3, FastAPI 0.169.1, and Pydantic 2.14.4. The FastAPI version constraint includes the built-in SSE API used in the [streaming example](/learn/software-engineering/python-streaming-and-realtime). [uv project guide](https://docs.astral.sh/uv/guides/projects/)
 
 ```sh
 uv python install 3.15
@@ -52,6 +52,6 @@ uv add --dev pytest ruff
 mkdir -p app tests
 ```
 
-Copy each code block to the file indicated at the top. Start with `app/settings.py` from Chapter 1 and `app/catalog.py` from Chapter 3. Chapter 4 composes them into the service that Chapter 8 tests and Chapter 9 deploys. The concurrency, database, authentication, and streaming examples also have independent entry points.
+Copy each code block to the file indicated at the top. Start with `app/settings.py` below and `app/catalog.py` from the [catalog example](/learn/software-engineering/fastapi-service-boundaries). The [service example](/learn/software-engineering/python-dependencies-and-lifespan) combines them into the application used for [testing](/learn/software-engineering/python-testing) and [deployment](/learn/software-engineering/python-deployment). The concurrency, database, authentication, and streaming examples also have independent entry points.
 
 Use `uv run` from the project directory. Keep `pyproject.toml`, `uv.lock`, and `.python-version` in version control. The lockfile records the resolved dependencies and the Python pin selects the local interpreter. Use `uv sync --locked` in CI to catch manifest changes that need a new lockfile. [uv locking and syncing](https://docs.astral.sh/uv/concepts/projects/sync/)

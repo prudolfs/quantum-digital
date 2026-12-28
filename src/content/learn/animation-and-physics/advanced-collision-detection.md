@@ -1,10 +1,8 @@
-*Source chapter starts on p. 1.*
-
 ## Narrow phase for irregular shapes
 
 An axis-aligned bounding box gives a quick rejection test. Once two boxes overlap, choose a narrow phase that suits the geometry. Circles use squared center distance, convex polygons can use the separating axis theorem, and irregular silhouettes can use alpha masks.
 
-A Canvas 2D image read gives interleaved RGBA bytes. For a sprite with holes or soft edges, keep the alpha channel and choose a threshold from 1 to 255. A threshold of 1 accepts any coverage. Higher thresholds make faint antialiased edges less likely to register. Precompute masks for static artwork. The example uses integer translations, upright sprites, and a top-left anchor. With arbitrary transforms, map the same world-space sample through each sprite’s inverse transform, then account for anchor, texture frame, and any atlas trimming. For a changing vector silhouette, rasterize it into a new mask when its geometry changes. [PixiJS scene graph](https://pixijs.com/8.x/guides/concepts/scene-graph)
+A Canvas 2D image read gives interleaved RGBA bytes. For a sprite with holes or soft edges, keep the alpha channel and choose a threshold from `1` to `255`. A threshold of `1` accepts any coverage. Higher thresholds make faint antialiased edges less likely to register. Precompute masks for static artwork. The example uses integer translations, upright sprites, and a top-left anchor. With arbitrary transforms, map the same world-space sample through each sprite’s inverse transform, then account for anchor, texture frame, and any atlas trimming. For a changing vector silhouette, rasterize it into a new mask when its geometry changes. [PixiJS scene graph](https://pixijs.com/8.x/guides/concepts/scene-graph)
 
 ## Broad phase for many objects
 
@@ -112,7 +110,7 @@ draw(320, 180)
 
 ## Run the examples
 
-Create a project with Vite’s vanilla TypeScript template. Each chapter contains one complete `src/main.ts` example and uses the same scene helper. [Vite guide](https://vite.dev/guide/)
+Create a project with Vite’s vanilla TypeScript template. Each lesson contains one complete `src/main.ts` example and uses the same scene helper. [Vite guide](https://vite.dev/guide/)
 
 ```sh
 npm create vite@latest advanced-animation-lab -- --template vanilla-ts
@@ -122,7 +120,7 @@ npm install pixi.js@8
 npm run dev
 ```
 
-Save this as `src/scene.ts`. Copy the example you want to run into `src/main.ts`. The examples generate their own artwork. Chapter 5 requests device permissions on localhost or HTTPS. Chapter 9 selects WebGL for its GLSL filter. [PixiJS application guide](https://pixijs.com/8.x/guides/components/application)
+Save this as `src/scene.ts`. Copy the example you want to run into `src/main.ts`. The examples generate their own artwork. The [camera and microphone demo](/learn/animation-and-physics/advanced-camera-and-microphone) requests device permissions on localhost or HTTPS. The [filter demo](/learn/animation-and-physics/advanced-fragment-shaders-and-filters) selects WebGL for GLSL. [PixiJS application guide](https://pixijs.com/8.x/guides/components/application)
 
 ```ts
 // src/scene.ts

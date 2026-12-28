@@ -228,7 +228,7 @@ Pause for review of the Python and Deep learning paths before starting Phase 17.
 - [x] **Advanced Animation with PixiJS and TypeScript (`advanced-pixijs-animation`).** Publish all 10 chapters across Spatial simulation and Advanced graphics. Include the advanced scene helper and link back to the relevant foundations for collisions, projection, integration, and easing.
 - [x] Verify all 29 lessons and their order in the preview. Type-check and run the standalone examples, including fixed-input and fixed-step checks and simulated camera and microphone inputs. Use a static velocity figure and short worked explanations to clarify vector components and rendering order.
 
-**Current position.** Phases 1–17 delivered the preview curriculum, navigation and first labs. Phases 18–19 delivered the interaction prototypes and article experiments. Phase 20 is next after review. Earlier checks describe the preview at that time. Going forward, JavaScript-disabled testing covers article readability only.
+**Current position.** Phases 1–17 delivered the preview curriculum, navigation and first labs. Phases 18–19 delivered the interaction prototypes and article experiments. Phase 20 delivered the interactive library and directory. Phase 21 is next after review. Earlier checks describe the preview at that time. Going forward, JavaScript-disabled testing covers article readability only.
 
 ### Phase 18 — Prototype interactive visuals and stable loading
 
@@ -267,14 +267,24 @@ Pause for review of the Python and Deep learning paths before starting Phase 17.
 
 Checked the production preview in Chromium at 320 and 1280 pixels in light and dark themes with reduced motion and emulated touch at the narrow width. The desktop and mobile Learn tests cover delayed and failed SVG and canvas module requests, reading position, navigation, playback suspension and worked examples. Physical device review remains part of publication readiness.
 
-Pause for review before Phase 20.
-
 ### Phase 20 — Polish the Learn hero and directory
 
-- [ ] Replace the catalog sketch, threshold preview and velocity diagram with compact working versions of the three experiments. Give each slide one inviting gesture and a clear subject link. Keep a stable footprint across slides at each breakpoint, including long titles.
-- [ ] Auto-advance the carousel without scrolling the document or moving focus. Replace previous/next arrows with subject-labeled dots, an active indicator and a pause/resume control. Support keyboard and swipe without stealing scene drags or vertical scrolling. Pause on hover, focus, offscreen and hidden tabs. Stop after manual selection or experimentation until resumed. Disable autoplay with reduced motion.
-- [ ] Align the directory and overview rows to the same content edges as the hero and page headings. Draw a distinct symbol for each subject using the queue, boundary and vector motifs. Align icon, title, summary and trailing action across wrapped rows. Check full-row focus, touch targets and narrow-screen gutters.
-- [ ] Update carousel tests for timed rotation, pause rules, dot selection, touch, subject links and stable directory position across every slide.
+- [x] Replace the catalog sketch, threshold preview and velocity diagram with compact working versions of the three experiments. Give each slide one inviting gesture and a clear subject link. Keep a stable footprint across slides at each breakpoint, including long titles.
+- [x] Auto-advance the carousel without scrolling the document or moving focus. Replace previous/next arrows with subject-labeled dots, an active indicator and a pause/resume control. Support keyboard and swipe without stealing scene drags or vertical scrolling. Pause on hover, focus, offscreen and hidden tabs. Stop after manual selection or experimentation until resumed. Disable autoplay with reduced motion.
+- [x] Align the directory and overview rows to the same content edges as the hero and page headings. Draw a distinct symbol for each subject using the queue, boundary and vector motifs. Align icon, title, summary and trailing action across wrapped rows. Check full-row focus, touch targets and narrow-screen gutters.
+- [x] Update carousel tests for timed rotation, pause rules, dot selection, touch, subject links and stable directory position across every slide.
+
+**Review at `/learn`.** Leave the pointer outside the hero for eight seconds to see rotation. Move the threshold past 0.57, reduce the write rate to avoid a pause, or aim for the ring by changing vertical velocity. Use the dots to revisit an experiment with its settings intact. Press Play to resume rotation.
+
+#### Library and article polish
+
+- [x] Remove both carousel rules and retain separators only between list items. Loop the active scene’s trace independently of slide rotation. Pause the trace while the pointer is over the scene, suspend it offscreen or in a hidden tab, and respect reduced motion.
+- [x] Give the three subjects, 17 paths and 97 lessons distinct SVG symbols. Use the site’s Motion reveals for list items and let mobile descriptions use the full row. Checked matching row heights and horizontal overflow across the library, subjects and paths at ten viewport widths from 320 to 1280 pixels.
+- [x] Review all 97 lessons and compare the 89 mapped chapters and shared setup material with the [integration map](learn/book-integration.md). Keep printed page references in that map. Replace chapter-number instructions with named lesson links, retain public resources and credits, and standardize worked values and inline expressions.
+
+The directory stayed at the same document position across all three slides at 320, 390, 761, 1024 and 1440 pixels in the initial review. Checked both themes and emulated mobile gestures in Chromium. Physical device review remains in Phase 22.
+
+Pause for review before Phase 21.
 
 ### Phase 21 — Refine lesson navigation, motion and footer
 

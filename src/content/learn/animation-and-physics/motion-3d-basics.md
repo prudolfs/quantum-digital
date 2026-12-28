@@ -1,8 +1,6 @@
-*Source chapter starts on p. 375.*
-
 ## Perspective and depth
 
-Use a camera at the origin looking along positive z. World x points right and y points down. For a point in front of the camera, `scale = focalLength / z` yields screen coordinates `centerX + x * scale` and `centerY + y * scale`. The book’s form `focalLength / (focalLength + z)` uses a world origin one focal length ahead of the camera. In either form, the denominator is camera-space depth. A small positive near plane keeps a division by zero or enormous scaling out of the renderer.
+Use a camera at the origin looking along positive z. World x points right and y points down. For a point in front of the camera, `scale = focalLength / z` yields screen coordinates `centerX + x * scale` and `centerY + y * scale`. The equivalent expression `focalLength / (focalLength + z)` uses a world origin one focal length ahead of the camera. In either form, the denominator is camera-space depth. A small positive near plane keeps a division by zero or enormous scaling out of the renderer.
 
 Scale an object’s apparent size as well as its position. Sort separate objects by descending depth to draw farther items first. This painter’s approach handles separated billboards, and can fail for objects with intersecting depth ranges.
 

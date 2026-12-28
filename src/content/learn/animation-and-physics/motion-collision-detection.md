@@ -1,5 +1,3 @@
-*Source chapter starts on p. 223.*
-
 ## Bounds, points, and shapes
 
 Start by choosing a collision shape appropriate to the motion. PixiJS’s `getBounds()` gives a world-space axis-aligned bounding box, which can include empty space around a rotated sprite. For two boxes in the same coordinate system, compare interval overlap separately on x and y. To test a point, compare its coordinates with the same intervals.

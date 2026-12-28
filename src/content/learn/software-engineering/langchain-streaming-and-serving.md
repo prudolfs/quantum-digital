@@ -8,7 +8,7 @@ Build the agent and model client once per worker. Apply a deadline that includes
 
 ## Example · Serve a public inventory fixture
 
-Save as `app/service.py`. It imports `app/catalog_agent.py` from Chapter 3. Run `uv run uvicorn app.service:app --limit-concurrency 20`, then use `/docs` or the command below. Both endpoints accept an SKU. The server always selects the public demo tenant, and the fixture needs no credentials.
+Save as `app/service.py`. It imports `app/catalog_agent.py` from the [tools and agents example](/learn/software-engineering/langchain-tools-and-agents). Run `uv run uvicorn app.service:app --limit-concurrency 20`, then use `/docs` or the command below. Both endpoints accept an SKU. The server always selects the public demo tenant, and the fixture needs no credentials.
 
 ```sh
 curl -N http://127.0.0.1:8000/stock/events \

@@ -1,5 +1,3 @@
-*Source chapter starts on p. 473.*
-
 ## Matrices for animation
 
 A matrix is a grid of numbers. To add matrices of the same dimensions, add corresponding entries. For multiplication, take dot products of rows from the left matrix with columns from the right one. The inner dimensions must agree, and switching the order can change the result.

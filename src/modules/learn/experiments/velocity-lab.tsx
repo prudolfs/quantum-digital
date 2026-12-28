@@ -2,18 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { LabRange } from './lab'
 import { Playback, usePlayback } from './playback'
-import { position, type Velocity } from './simulation'
+import { position, trajectory, type Velocity } from './simulation'
 import { useDrag } from './use-drag'
 
 const initial = { x: 60, y: 80 }
 const duration = 4
-function trajectory(v: Velocity) {
-  const end = position(v, duration)
-  const hit = v.y ? 132 / Math.abs(v.y) : duration
-  const wall = { x: 48 + v.x * hit, y: v.y > 0 ? 292 : 28 }
-  return `M48 160 ${hit < duration ? `L${wall.x} ${wall.y}` : ''}L${end.x} ${end.y}`
-}
-
 export default function VelocityLab() {
   const clock = usePlayback(duration)
   const [v, setV] = useState(initial)

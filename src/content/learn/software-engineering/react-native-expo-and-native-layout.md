@@ -1,6 +1,6 @@
 ## Choose the Expo workflow
 
-Expo supplies the SDK, Metro tooling, router, and build workflow used in this book. Expo Go contains a fixed set of native modules and works for a quick preview. A development build contains your app’s own native dependencies and configuration. It is the right environment for checking custom modules, native config plugins, or production-like linking. Changing JS can reload in Metro. Changes that alter the native binary need a rebuild. [Expo development builds](https://docs.expo.dev/develop/development-builds/introduction/)
+Expo supplies the SDK, Metro tooling, router, and build workflow used throughout this path. Expo Go contains a fixed set of native modules and works for a quick preview. A development build contains your app’s own native dependencies and configuration. It is the right environment for checking custom modules, native config plugins, or production-like linking. Changing JS can reload in Metro. Changes that alter the native binary need a rebuild. [Expo development builds](https://docs.expo.dev/develop/development-builds/introduction/)
 
 Continuous Native Generation uses app config and config plugins to generate iOS and Android projects. Keep generated directories reproducible if you use Prebuild. If you maintain native projects by hand, apply native changes directly and avoid regenerating over them. A config plugin changes native project configuration. For a new device API, write an Expo module in Swift and Kotlin or integrate a compatible library. [Continuous Native Generation](https://docs.expo.dev/workflow/continuous-native-generation/) · [Expo Modules API](https://docs.expo.dev/modules/overview/)
 
@@ -65,7 +65,7 @@ npx expo install react-native-reanimated react-native-worklets react-native-safe
 
 The override pins the Lightning CSS compiler used by the NativeWind engine. The newer 1.33 compiler fails to deserialize native styles with this engine release. [NativeWind troubleshooting](https://www.nativewind.dev/v5/getting-started/troubleshooting)
 
-Add the following files. The shared screen components provide consistent layout and colors. Each chapter lists any extra dependencies and the files to copy. Most chapter examples replace `src/app/index.tsx` one at a time.
+Add the following files. The shared screen components provide consistent layout and colors. Each lesson lists any extra dependencies and the files to copy. Most examples replace `src/app/index.tsx` one at a time.
 
 ```js
 // metro.config.js

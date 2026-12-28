@@ -6,7 +6,7 @@ An evaluation dataset records inputs, expected outcomes or relevant evidence, an
 
 ## Example · Check retrieval, permissions, and the API
 
-Save as `tests/test_workflows.py`. It reuses Chapters 3, 5, 6, and 7. Run `uv run python -m pytest -q`. The mini retrieval benchmark measures recall at two. Its tiny dataset is useful for this fixture’s regressions, and a production dataset should cover more varied queries and sources.
+Save as `tests/test_workflows.py`. It uses the [catalog agent](/learn/software-engineering/langchain-tools-and-agents), [approval workflow](/learn/software-engineering/langchain-durable-approvals), [retrieval pipeline](/learn/software-engineering/langchain-retrieval-and-rag), and [streaming service](/learn/software-engineering/langchain-streaming-and-serving). Run `uv run python -m pytest -q`. The mini retrieval benchmark measures recall at two. Its tiny dataset is useful for this fixture’s regressions, and a production dataset should cover more varied queries and sources.
 
 ```python
 # tests/test_workflows.py

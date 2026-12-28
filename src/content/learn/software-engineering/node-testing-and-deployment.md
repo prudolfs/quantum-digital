@@ -4,7 +4,7 @@ Test the Hono API through requests to its application factory. Use separate sock
 
 ## Example · Check API behavior
 
-Copy [Chapter 3’s application factory](/learn/software-engineering/node-hono-api) and save this test. Run `node --test test/api.test.ts`.
+Copy [the Hono application factory](/learn/software-engineering/node-hono-api) and save this test. Run `node --test test/api.test.ts`.
 
 ```ts
 // test/api.test.ts
@@ -97,7 +97,7 @@ When a process hits an uncaught exception, let the supervisor replace it. `uncau
 
 ## Build a small container
 
-This Dockerfile expects the package files and the chapter’s `src` directory. Run type checking and tests in CI. Copy production dependencies from a build stage, run as a non-root user, and keep local credentials and `.env` files out of the build context. Bind to all interfaces inside the container and control access through the published port and deployment networking. Pin a patch tag or image digest when deployments require exact repeatability. [Official Node image](https://github.com/nodejs/docker-node) · [Docker multi-stage builds](https://docs.docker.com/build/building/multi-stage/)
+This Dockerfile expects the package files and the project’s `src` directory. Run type checking and tests in CI. Copy production dependencies from a build stage, run as a non-root user, and keep local credentials and `.env` files out of the build context. Bind to all interfaces inside the container and control access through the published port and deployment networking. Pin a patch tag or image digest when deployments require exact repeatability. [Official Node image](https://github.com/nodejs/docker-node) · [Docker multi-stage builds](https://docs.docker.com/build/building/multi-stage/)
 
 ```dockerfile
 FROM node:26-bookworm-slim AS dependencies

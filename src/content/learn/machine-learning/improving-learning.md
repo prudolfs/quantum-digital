@@ -12,13 +12,13 @@ An L2 penalty $\lambda \sum_l \lVert W_l\rVert_F^2/2$ adds $\lambda W_l$ to the 
 
 ## Initialization and optimization
 
-The original chapter scales weight standard deviation by incoming fan size. Glorot initialization also considers outgoing fan size. For ReLU, He initialization uses a weight variance of $2/\mathrm{fan\_in}$ under its assumptions. ReLU is cheap and avoids sigmoid saturation on its positive half. Leaky ReLU leaves a small slope on its negative half. Sigmoid remains useful for binary probabilities and gates. [Glorot and Bengio](https://proceedings.mlr.press/v9/glorot10a.html) · [He initialization](https://arxiv.org/abs/1502.01852)
+The [digit classifier](/learn/machine-learning/digit-classifier-backpropagation) scales the initial weight standard deviation by the number of inputs to a unit. Glorot initialization also considers outgoing fan size. For ReLU, He initialization uses a weight variance of $2/\mathrm{fan\_in}$ under its assumptions. ReLU is cheap and avoids sigmoid saturation on its positive half. Leaky ReLU leaves a small slope on its negative half. Sigmoid remains useful for binary probabilities and gates. [Glorot and Bengio](https://proceedings.mlr.press/v9/glorot10a.html) · [He initialization](https://arxiv.org/abs/1502.01852)
 
 Start with a learning rate that makes training loss fall on a small run. Tune weight decay, batch size, and width using a fixed validation split, then repeat important comparisons with more than one seed. Momentum averages recent gradient directions. Adam adapts updates using running first and second moments. AdamW applies decay separately from the adaptive gradient update. For plain SGD, the L2 update used here multiplies the old weights by $1-\eta\lambda$ before subtracting the data-gradient step. [Decoupled weight decay](https://arxiv.org/abs/1711.05101) · [PyTorch AdamW](https://docs.pytorch.org/docs/2.16/generated/torch.optim.AdamW.html)
 
 ## Example · Compare L2 penalties on limited data
 
-Save as `regularize_digits.py` and run `python regularize_digits.py`. Each run sees the same 12 examples per class, initialization, and mini-batch order. Compare final training and validation loss. Choose a checkpoint by validation loss, then evaluate the selected checkpoint on the test split.
+Save as `regularize_digits.py` and run `python regularize_digits.py`. Each run sees the same `12` examples per class, initialization, and mini-batch order. Compare final training and validation loss. Choose a checkpoint by validation loss, then evaluate the selected checkpoint on the test split.
 
 In the tested run, the strongest penalty narrows the gap between training and validation loss while increasing both losses. Validation selects the unpenalized model for this short training schedule.
 

@@ -1,5 +1,3 @@
-*Source chapter starts on p. 189.*
-
 ## Move a fraction of the remaining distance
 
 With proportional easing, `error = target - value` and `value += error * fraction`. Use `fraction = 1 - Math.exp(-rate * dt)` for a response that has the same timing at different update rates. For a fixed target, snap to it when the error falls below a small tolerance. For a moving target, keep updating each frame. This kind of easing has no fixed completion time unless you set a tolerance or deadline.

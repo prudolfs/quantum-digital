@@ -1,8 +1,6 @@
-*Source chapter starts on p. 399.*
-
 ## Sample an eased value
 
-A tween maps elapsed time to a value between explicit endpoints. Normalize time to the interval from 0 to 1, apply an easing function, then interpolate. Ease-in starts slowly. Ease-out finishes slowly. Ease-in-out combines those effects. Some easing functions intentionally go beyond the endpoints. Clamp time before easing so those curves can still overshoot. For angles, decide whether to take the shortest arc or animate the full authored rotation.
+A tween maps elapsed time to a value between explicit endpoints. Normalize time to the interval from `0` to `1`, apply an easing function, then interpolate. Ease-in starts slowly. Ease-out finishes slowly. Ease-in-out combines those effects. Some easing functions intentionally go beyond the endpoints. Clamp time before easing so those curves can still overshoot. For angles, decide whether to take the shortest arc or animate the full authored rotation.
 
 ## Compose tracks and sequences
 

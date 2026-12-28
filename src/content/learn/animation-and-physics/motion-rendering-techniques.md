@@ -1,8 +1,6 @@
-*Source chapter starts on p. 83.*
-
 ## Colors and pixels
 
-Write packed RGB as `0xRRGGBB` or pass a supported CSS color string. Set `alpha` separately on a view or paint. To pack byte channels, use `(r << 16) | (g << 8) | b`. To unpack them, use `(rgb >>> 16) & 255`, `(rgb >>> 8) & 255`, and `rgb & 255`. TypeScript represents these values as `number`. Bitwise operations coerce numbers to 32-bit integers, so for a packed value with a high alpha byte use `>>> 0` if you need the unsigned interpretation. Canvas `ImageData` uses consecutive R, G, B, A bytes for each pixel.
+Write packed RGB as `0xRRGGBB` or pass a supported CSS color string. Set `alpha` separately on a view or paint. To pack byte channels, use `(r << 16) | (g << 8) | b`. To unpack them, use `(rgb >>> 16) & 255`, `(rgb >>> 8) & 255`, and `rgb & 255`. TypeScript represents these values as `number`. Bitwise operations coerce numbers to `32`-bit integers, so for a packed value with a high alpha byte use `>>> 0` if you need the unsigned interpretation. Canvas `ImageData` uses consecutive R, G, B, A bytes for each pixel.
 
 Set `sprite.tint` for multiplicative coloring. A white texture gives you the full tint color, while black areas stay black. For channel mixing, brightness, and saturation, use a `ColorMatrixFilter`. A `BlurFilter` is useful for soft focus. Reuse an existing filter and animate its strength. Filters render to intermediate textures, so limit their target area and avoid applying them to every particle.
 
@@ -10,7 +8,7 @@ Set `sprite.tint` for multiplicative coloring. A white texture gives you the ful
 
 Build a shape or path with `Graphics`, then apply `fill` or `stroke`. Use `moveTo` and `lineTo` for polylines, `quadraticCurveTo` for one control point, and `bezierCurveTo` for two. Use `closePath` for polygons. A quadratic curve usually misses its control point. If it must pass through point M at `t = 0.5`, set the control point to `2 * M - (start + end) / 2` on each axis. Join curves with aligned tangents at the point where they meet for a smooth transition.
 
-A `FillGradient` supplies linear or radial color stops at offsets from 0 to 1. Its default coordinates are normalized to the shape. Give colors an alpha component when a gradient should fade. Create static geometry once. Call `clear()` and rebuild only when the geometry itself changes.
+A `FillGradient` supplies linear or radial color stops at offsets from `0` to `1`. Its default coordinates are normalized to the shape. Give colors an alpha component when a gradient should fade. Create static geometry once. Call `clear()` and rebuild only when the geometry itself changes.
 
 ## Textures and assets
 

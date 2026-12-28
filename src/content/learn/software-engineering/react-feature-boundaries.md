@@ -10,7 +10,7 @@ Colocate route screens, feature components, tests, and query options so changes 
 
 ## Example · Test history and async search
 
-Copy the **Counter history** example from [Chapter 2](/learn/software-engineering/react-state-and-reducers) to `src/History.tsx` and the search example from [Chapter 4](/learn/software-engineering/react-effects-and-server-state) to `src/Search.tsx`. Save the tests as `src/study.test.tsx`. The `@vitest-environment` annotation gives this file a DOM. [Vitest environments](https://vitest.dev/config/environment)
+Copy the **Counter history** example from [the state and reducers lesson](/learn/software-engineering/react-state-and-reducers) to `src/History.tsx` and the search example from [the effects lesson](/learn/software-engineering/react-effects-and-server-state) to `src/Search.tsx`. Save the tests as `src/study.test.tsx`. The `@vitest-environment` annotation gives this file a DOM. [Vitest environments](https://vitest.dev/config/environment)
 
 ```sh
 npm install -D vitest jsdom @testing-library/react @testing-library/user-event @testing-library/jest-dom

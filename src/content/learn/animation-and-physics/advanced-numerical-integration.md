@@ -1,10 +1,8 @@
-*Source chapter starts on p. 237.*
-
 ## Integrate a changing force
 
 A state holds position and velocity. An acceleration function can depend on position, velocity, and time. The derivative of the state is `(velocity, acceleration)`. Explicit Euler uses that derivative at the start of the step. On an undamped spring it steadily adds energy. Semi-implicit Euler updates velocity first and then moves using the new velocity. Its energy behavior is often better at a suitable step size.
 
-Midpoint RK2 samples the derivative at a trial half-step. Classical RK4 uses four samples with weights 1, 2, 2, 1 divided by 6. Each sample must recompute the force from its trial state and time. Strong forces, collisions, and other abrupt changes may still require smaller steps or explicit collision handling.
+Midpoint RK2 samples the derivative at a trial half-step. Classical RK4 uses four samples with weights `1`, `2`, `2`, `1` divided by `6`. Each sample must recompute the force from its trial state and time. Strong forces, collisions, and other abrupt changes may still require smaller steps or explicit collision handling.
 
 ## Verlet points and constraints
 

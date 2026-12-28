@@ -38,3 +38,11 @@ export function position(v: Velocity, time: number) {
   const y = 160 + v.y * time
   return { x: 48 + v.x * time, y: y > 292 ? 584 - y : y < 28 ? 56 - y : y }
 }
+
+export function trajectory(v: Velocity) {
+  const duration = 4
+  const end = position(v, duration)
+  const hit = v.y ? 132 / Math.abs(v.y) : duration
+  const wall = { x: 48 + v.x * hit, y: v.y > 0 ? 292 : 28 }
+  return `M48 160 ${hit < duration ? `L${wall.x} ${wall.y}` : ''}L${end.x} ${end.y}`
+}

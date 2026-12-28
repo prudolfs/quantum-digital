@@ -6,7 +6,7 @@ Set concurrency limits alongside pool limits and request deadlines. A queue need
 
 Measure traffic, error rates, latency percentiles, event-loop lag, and database pool wait. Use traces to identify time outside your process. On Python 3.15, `profiling.tracing` is the deterministic profiler underlying `cProfile`, and `profiling.sampling` can sample a running process where platform permissions permit. Use `tracemalloc` for Python allocation snapshots and inspect process RSS separately for native memory. [Python tracing profiler](https://docs.python.org/3/library/profiling.tracing.html) · [Python sampling profiler](https://docs.python.org/3/library/profiling.sampling.html) · [OpenTelemetry Python](https://opentelemetry.io/docs/languages/python/)
 
-Run `uv run python -m profiling.tracing -o fanout.prof -m app.fanout` to profile the short program from Chapter 2. Open it with `uv run python -m pstats fanout.prof` and sort by cumulative time. Most elapsed time in that fixture comes from sleeping, so this is a demonstration of the tool.
+Run `uv run python -m profiling.tracing -o fanout.prof -m app.fanout` to profile the short program from [async and concurrency](/learn/software-engineering/python-async-and-concurrency). Open it with `uv run python -m pstats fanout.prof` and sort by cumulative time. Most elapsed time in that fixture comes from sleeping, so this is a demonstration of the tool.
 
 ## Run and drain workers
 

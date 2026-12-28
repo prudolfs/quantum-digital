@@ -12,7 +12,7 @@ TanStack Form tracks field state and submission. TypeScript describes expected d
 
 ## Example · Validate a display name
 
-Install `@tanstack/react-form@1` and `zod@4` and save both files. Keeping the schema outside the screen lets [Chapter 8](/learn/software-engineering/react-native-testing-and-diagnostics) exercise it in Vitest without native dependencies. Enter a one-character name and save to see the validation message. Enter a longer name to preview the normalized value.
+Install `@tanstack/react-form@1` and `zod@4` and save both files. Keeping the schema outside the screen lets [the testing lesson](/learn/software-engineering/react-native-testing-and-diagnostics) exercise it in Vitest without native dependencies. Enter a one-character name and save to see the validation message. Enter a longer name to preview the normalized value.
 
 ```ts
 // src/features/profile/schema.ts

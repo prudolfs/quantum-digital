@@ -12,7 +12,7 @@ Backpropagation reuses stored activations from one forward pass and propagates o
 
 ## Example · Check backpropagation with finite differences
 
-Save as `network.py` and run `python network.py`. It checks every weight and bias of a tiny network, then serves as the shared implementation for Chapters 1 and 3. Initialization uses an explicit random generator and fan-aware weights. [NumPy random generator](https://numpy.org/doc/stable/reference/random/generator.html)
+Save as `network.py` and run `python network.py`. It checks every weight and bias of a tiny network, then serves as the shared implementation for [training the digit classifier](/learn/machine-learning/recognizing-handwritten-digits) and [improving its predictions](/learn/machine-learning/improving-learning). Initialization uses an explicit random generator and fan-aware weights. [NumPy random generator](https://numpy.org/doc/stable/reference/random/generator.html)
 
 ```python
 # network.py
