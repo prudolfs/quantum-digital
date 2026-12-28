@@ -1,6 +1,6 @@
 # Machine learning path
 
-Eight lessons are available in the direct-access preview at `/learn/machine-learning`. The [capstone](../../../src/content/learn/machine-learning/train-a-small-network.md) follows one network and dataset from its first prediction to held-out evaluation. See the [Learn plan](../../learn-plan.md).
+Fourteen lessons are available in the direct-access preview at `/learn/machine-learning`. Start with Neural networks and its [capstone](../../../src/content/learn/machine-learning/train-a-small-network.md), which follows one small network from its first prediction to held-out evaluation. Continue with Neural networks with Python and Deep learning. See the [Learn plan](../../learn-plan.md).
 
 Use arithmetic and a two-feature plot at the start. Introduce a slope when the reader needs to choose an update, and the chain rule when one parameter affects the loss through several operations. Keep those explanations with the lesson that uses them.
 
@@ -14,9 +14,9 @@ Use arithmetic and a two-feature plot at the start. Introduce a slope when the r
 | Michael Nielsen’s _Neural Networks and Deep Learning_                                                   | Editorial inspiration for introducing a small network before moving to general notation. Keep the book credit as a bibliographic reference.                                                                                                                                                                                                                                                                                      |
 | Cornell’s perceptron notes, Google’s Machine Learning Crash Course and PyTorch’s autograd tutorial      | External references for the linear decision rule, training and evaluation, and reverse-mode differentiation. Cite the relevant source in each lesson’s further reading. [Cornell](https://www.cs.cornell.edu/courses/cs4780/2017sp/lectures/lecturenote03.html) · [Google](https://developers.google.com/machine-learning/crash-course) · [PyTorch](https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html) |
 
-Keep original prose, diagrams, exercises and their code in this repository. Use working notes as editorial input. Label borrowed ideas and external reading where they inform a lesson, and link to source material by title.
+The eight foundations lessons use original examples and labs. The two follow-on paths preserve the condensed Python book's explanations, equations, and examples, with links back to the foundations where the concepts overlap. See the [book integration map](../book-integration.md).
 
-## Lesson order and visuals
+## Foundations lesson order and visuals
 
 | Topic                               | Lesson and slug                                                        | Learner outcome                                                                                                                                 | Visual or exercise                                                                                                                                                                                                                                                                                 |
 | ----------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -31,7 +31,14 @@ Keep original prose, diagrams, exercises and their code in this repository. Use 
 
 Give each interactive lesson a labeled default figure and a short written observation. Use matching values in the explanation, code and experiment so the reader can check the same calculation in each format.
 
-## Gaps and boundaries between lessons
+## Follow-on paths
+
+- **Neural networks with Python** uses 8×8 handwritten digits to put the foundations into practice. Train a dense classifier, check batch backpropagation with finite differences, and use validation loss to compare regularization strengths. The first lesson includes the practice environment and shared dataset helper. [Recognizing handwritten digits](../../../src/content/learn/machine-learning/recognizing-handwritten-digits.md)
+- **Deep learning** follows the Python path with approximation, gradient scale through depth, and a PyTorch convolutional classifier evaluated on the same digit splits. [Universal approximation](../../../src/content/learn/machine-learning/universal-approximation.md)
+
+In the reference CPU run, the finite-difference check reported a maximum absolute gradient error of `4.68e-12`. The dense example reached 91.9% validation accuracy at epoch 25. The 12-epoch CNN reached 95.0% validation accuracy and 96.4% on the held-out split.
+
+## Boundaries between lessons
 
 - **End-to-end capstone.** The practice dataset has twelve training, six validation and six held-out examples. Each epoch applies one update per training example. The capstone uses the forward-pass and backpropagation lessons’ starting network and the same first input and target.
 - **From hand-picked weights to a trained model.** The current lesson holds weights fixed. Introduce bias in the activation lesson, then explain that adding a bias of `−threshold` expresses the same decision at a zero cutoff. In the training sequence, use a smooth activation such as sigmoid when taking derivatives. Explain the hard class cutoff separately.

@@ -6,18 +6,23 @@ import gradientDescent from './gradient-descent.md?lesson'
 import lossFunctions from './loss-functions.md?lesson'
 import networkCapstone from './train-a-small-network.md?lesson'
 import perceptron from './perceptron.md?lesson'
+import {
+  deepLearning,
+  neuralNetworksWithPython,
+} from './python-and-deep-learning'
 
 export const machineLearning = {
   slug: 'machine-learning',
   title: 'Machine learning',
   summary:
-    'Build up from a single decision to a network that can learn from examples.',
+    'Trace a small network by hand, train a Python digit classifier, and see what changes with depth and convolution.',
   paths: [
     {
       slug: 'neural-networks',
       title: 'Neural networks',
       summary:
         'Follow a prediction, trace how its error changes the weights and check what the model learns.',
+      nextPath: 'neural-networks-with-python',
       sections: [
         {
           title: 'From a single decision to a network',
@@ -128,5 +133,7 @@ export const machineLearning = {
         },
       ],
     },
+    neuralNetworksWithPython,
+    deepLearning,
   ],
 }

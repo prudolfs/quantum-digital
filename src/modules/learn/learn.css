@@ -647,6 +647,14 @@
 .learn-markdown h2:not(:first-child) {
   margin-top: 2.25rem;
 }
+.learn-equation {
+  overflow-x: auto;
+}
+
+.learn-markdown math {
+  font-size: 1.05em;
+}
+
 .learn-markdown pre {
   padding: 1rem;
   border: 1px solid var(--color-border);

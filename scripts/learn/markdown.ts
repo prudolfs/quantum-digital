@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import { renderHtml } from '@tanstack/markdown/html'
 import { createHighlighter } from 'shiki'
 import { normalizePath, type Plugin } from 'vite'
+import { learnMath } from './math'
 
 export function learnMarkdown(): Plugin {
   const suffix = '?lesson'
@@ -31,6 +32,7 @@ export function learnMarkdown(): Plugin {
         renderHtml(part, {
           allowHtml: false,
           extensions: [
+            learnMath,
             {
               name: 'learn-highlight',
               renderHtml(node) {

@@ -216,9 +216,11 @@ Pause for review of the two Applied AI paths before starting Phase 16.
 
 ### Phase 16 — Extend Machine learning from foundations to deep networks
 
-- [ ] **Neural Networks and Deep Learning with Python (`neural-networks-and-deep-learning-python`).** Keep the existing Neural networks foundations, worked capstone and labs as the entry point. Add a Python digit-classifier path that builds on them with mini-batches, batch backpropagation, validation curves and held-out evaluation. Link back to the existing explanations where the book revisits the same concepts.
-- [ ] Add follow-up lessons on improving training, universal approximation, why gradients become hard to propagate through depth, and how convolution changes image models. Use the classifier to connect the math, code and training observations across the sequence.
-- [ ] Run the Python examples and check the equations, tensor shapes and reported measurements. Review the progression from individual network operations to training and evaluating the classifier.
+- [x] **Neural Networks and Deep Learning with Python (`neural-networks-and-deep-learning-python`).** Keep the existing Neural networks foundations, worked capstone and labs as the entry point. Add a three-chapter Python digit-classifier path with shared setup, batch backpropagation, regularization and held-out evaluation. Link back to the foundations where the book revisits those concepts.
+- [x] Add a three-chapter Deep learning path covering universal approximation, gradient scale through depth, and convolutional networks. Keep the source examples and render the book's equations in the initial HTML.
+- [x] Run all six Python examples on CPU and verify finite-difference gradients, dataset and tensor shapes, and training and evaluation results. Check the capstone handoff, the six new lessons in order, and all 39 equations at a narrow width with JavaScript disabled.
+
+Pause for review of the Python and Deep learning paths before starting Phase 17.
 
 ### Phase 17 — Expand Animation and physics
 

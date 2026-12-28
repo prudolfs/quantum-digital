@@ -484,8 +484,62 @@ test('the neural-network path ends with a complete training and test experiment'
   await expect(picker).toBeEnabled()
   await expect(picker).toContainText('Epoch 0')
   await expect(
-    sequence.getByRole('link', { name: 'Neural networks overview' }),
-  ).toBeVisible()
+    sequence.getByRole('link', { name: 'Neural networks with Python' }),
+  ).toHaveAttribute('href', `${subject}/topics/neural-networks-with-python`)
+})
+
+test('the Python and deep-learning paths render the book equations and link in chapter order', async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL })
+  const subject = '/learn/machine-learning'
+  try {
+    await page.goto(`${subject}/topics/neural-networks-with-python`)
+    await page
+      .getByRole('link', { name: /^Recognizing handwritten digits/ })
+      .click()
+    await expect(
+      page.locator('article math[display="block"] mfrac'),
+    ).toBeVisible()
+    await expect(
+      page.getByRole('link', { name: 'setup instructions' }),
+    ).toHaveAttribute(
+      'href',
+      `${subject}/recognizing-handwritten-digits#run-the-examples`,
+    )
+    await expect(page.locator('#run-the-examples')).toBeVisible()
+
+    const sequence = page.getByRole('navigation', { name: 'Lesson navigation' })
+    await sequence.getByRole('link', { name: 'Backpropagation' }).click()
+    await expect(page).toHaveURL(`${subject}/digit-classifier-backpropagation`)
+    await expect(
+      page.locator('article math').filter({ hasText: 'δ' }).first(),
+    ).toBeVisible()
+    await expect(
+      page.getByRole('link', { name: 'Follow the gradient backward' }),
+    ).toHaveAttribute('href', `${subject}/backpropagation`)
+    await sequence
+      .getByRole('link', { name: 'Improving how networks learn' })
+      .click()
+    await sequence
+      .getByRole('link', { name: 'Deep learning', exact: true })
+      .click()
+    await expect(page).toHaveURL(`${subject}/topics/deep-learning`)
+    await page.getByRole('link', { name: /^Universal approximation/ }).click()
+    await sequence
+      .getByRole('link', { name: 'Why deep networks are hard to train' })
+      .click()
+    await sequence
+      .getByRole('link', {
+        name: 'Convolutional networks and modern deep learning',
+      })
+      .click()
+    await expect(page).toHaveURL(`${subject}/convolutional-networks`)
+    await expect(page.locator('article pre').first()).toContainText('nn.Conv2d')
+  } finally {
+    await page.close()
+  }
 })
 
 test('the motion subject compares frame-based and elapsed-time updates in Pixi', async ({
