@@ -1,62 +1,82 @@
-## One object, two clocks
+*Source chapter starts on p. 121.*
 
-Suppose a marker starts at position 0, moving right at 20 units per second. Its velocity increases by 20 units per second every second. If we give it two seconds, how far should it travel? Would drawing twice as many frames change the answer?
+## Position, velocity, and acceleration
 
-Position says where the marker is. Velocity says how fast its position is changing. Acceleration says how fast its velocity is changing. The missing input is the time between updates, often written as `dt`.
+Position is measured in pixels, velocity in pixels per second, and acceleration in pixels per second squared. On a single axis, the sign gives the direction. On two axes, store each component and add vector quantities component by component. A velocity of `{ x: 60, y: 80 }` has speed `Math.hypot(60, 80)`, or 100 pixels per second.
 
-## Change the frame rate and predict the outcome
+To aim a velocity toward a point, take `atan2(target.y - y, target.x - x)` and multiply its cosine and sine by your chosen speed. This makes a constant-speed follower. Stop at the target when the remaining distance is shorter than one step. The same projection turns thrust into horizontal and vertical acceleration. Angular velocity in the strict sense is the rate of change of the orientation, in radians per second.
 
-Start at **60 FPS** and play both tracks. They should agree. Then switch to **30 FPS** or **120 FPS**. Each run still lasts two simulated seconds. Before you play it, predict which marker will go farther at the higher rate. You can also step one simulated frame at a time. Set acceleration to zero to isolate the effect of velocity.
+Update velocity with `v += a * dt`, then position with `p += v * dt`. This is semi-implicit Euler integration. Gravity near the ground is a constant downward acceleration, so add it to `ay` even when the object’s current velocity points up. With constant acceleration, `p += oldV * dt + 0.5 * a * dt * dt` gives the exact displacement over that step.
 
-<!-- learn:experiment -->
+## Example · Steer a ship with thrust
 
-## Where the frame-based update goes wrong
-
-Both tracks call the same update. The frame-based track assumes every frame is `1 / 60` seconds. Over two seconds at 30 FPS it receives only 60 frames. Its update therefore advances the model by one second, and the marker travels 30 units. At 120 FPS, it receives 240 frames and advances the model by four seconds, traveling 240 units. The displayed velocity is the value inside each model, in units per second of that model's time.
-
-The elapsed-time track uses the selected rate to get each frame's duration. After two seconds, its position is 80 units and its velocity is 60 units per second at all three rates. With the default acceleration, those 80 units come from two terms:
-
-- The starting velocity contributes `20 × 2 = 40` units.
-- The acceleration contributes `½ × 20 × 2² = 40` units.
-
-The simulated frame rates belong to the exercise. Your browser can paint the snapshots at whatever rate your display supports.
-
-## Put the units into TypeScript
-
-For constant acceleration during a step, use the velocity at the beginning of that step. The extra position term accounts for the velocity changing during the interval.
+Use Left and Right to turn and Up to accelerate. The ship keeps its velocity when you release Up. The ship is drawn facing right, in the same direction as a zero-radian heading.
 
 ```ts
-type Motion = { position: number; velocity: number }
+// src/main.ts
+import { Graphics } from 'pixi.js'
+import { createScene } from './scene'
 
-function advance(state: Motion, acceleration: number, dt: number): Motion {
+type Ship = { x: number; y: number; vx: number; vy: number; angle: number }
+type Controls = { turn: number; thrust: boolean }
+
+function wrap(value: number, span: number) {
+  return ((value % span) + span) % span
+}
+
+function stepShip(ship: Ship, controls: Controls, dt: number, width: number, height: number): Ship {
+  const angle = ship.angle + controls.turn * 3 * dt
+  const thrust = controls.thrust ? 180 : 0
+  const vx = ship.vx + Math.cos(angle) * thrust * dt
+  const vy = ship.vy + Math.sin(angle) * thrust * dt
   return {
-    position:
-      state.position + state.velocity * dt + 0.5 * acceleration * dt ** 2,
-    velocity: state.velocity + acceleration * dt,
+    x: wrap(ship.x + vx * dt, width),
+    y: wrap(ship.y + vy * dt, height),
+    vx,
+    vy,
+    angle,
   }
 }
 
-function run(fps: number, frameBased: boolean, acceleration = 20) {
-  let state: Motion = { position: 0, velocity: 20 }
-  const dt = frameBased ? 1 / 60 : 1 / fps
+const app = await createScene()
+const shipView = new Graphics().poly([18, 0, -13, -11, -7, 0, -13, 11]).fill(0xffffff)
+const exhaust = new Graphics().poly([-9, -4, -23, 0, -9, 4]).fill(0xff9f43)
+app.stage.addChild(exhaust, shipView)
 
-  for (let frame = 0; frame < 2 * fps; frame++) {
-    state = advance(state, acceleration, dt)
-  }
-  return state
-}
+const keys = new Set<string>()
+const controlKeys = ['ArrowLeft', 'ArrowRight', 'ArrowUp']
+window.addEventListener('keydown', (event) => {
+  if (!controlKeys.includes(event.code)) return
+  event.preventDefault()
+  keys.add(event.code)
+})
+window.addEventListener('keyup', (event) => keys.delete(event.code))
+window.addEventListener('blur', () => keys.clear())
 
-console.log(run(30, true)) // position ≈ 30, velocity ≈ 40
-console.log(run(30, false)) // position ≈ 80, velocity ≈ 60
-console.log(run(120, true)) // position ≈ 240, velocity ≈ 100
+let ship: Ship = { x: 320, y: 180, vx: 0, vy: 0, angle: 0 }
+app.ticker.add(({ deltaMS }) => {
+  const thrust = keys.has('ArrowUp')
+  const turn = Number(keys.has('ArrowRight')) - Number(keys.has('ArrowLeft'))
+  ship = stepShip(ship, { turn, thrust }, deltaMS / 1000, app.screen.width, app.screen.height)
+  shipView.position.set(ship.x, ship.y)
+  exhaust.position.copyFrom(shipView.position)
+  exhaust.rotation = shipView.rotation = ship.angle
+  exhaust.visible = thrust
+})
 ```
 
-Multiplying velocity by seconds gives displacement. The acceleration term also gives displacement because seconds squared cancel its units. If you have timestamps from a real animation, subtract the previous timestamp from the current one and convert milliseconds to seconds before calling `advance`.
+Try adding 90 pixels per second squared to `vy` as a downward acceleration. The ship will need to point upward and thrust to climb.
 
-This motion has an exact update because acceleration is constant. A spring or collision can change acceleration during a step. Those motions introduce a new question about how often to advance the simulation, even when the display paints at a different rate.
+## Resolve the velocity into two components
 
-## Further reading
+For the vector in this lesson, positive x points right and positive y points down. Its speed is the length of the diagonal formed by its horizontal and vertical components.
 
-- Keith Peters, _Foundation ActionScript 3.0 Animation: Making Things Move!_
-- [MDN: requestAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame)
-- [PixiJS: Application](https://pixijs.com/8.x/guides/components/application)
+| Component | Direction | Magnitude |
+| --- | --- | --- |
+| Horizontal | Right | 60 px/s |
+| Vertical | Down | 80 px/s |
+| Resultant | Down and right | 100 px/s |
+
+## Example setup
+
+Use the [foundation practice project](/learn/animation-and-physics/motion-basic-animation-concepts#run-the-examples) and the [shared PixiJS scene helper](/learn/animation-and-physics/motion-pixijs-and-typescript#shared-pixijs-scene). Replace `src/main.ts` with this example.

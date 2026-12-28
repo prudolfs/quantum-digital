@@ -307,18 +307,18 @@ Start with TypeScript and the browser. Introduce trigonometry before 2D motion a
 
 ## `advanced-pixijs-animation`
 
-**Placement** Animation and physics / Spatial simulation and Graphics
+**Placement** Animation and physics / Spatial simulation and Advanced graphics
 
 Read foundation trigonometry, collision and coordinate rotation before spatial simulation. Read the foundation 3D and matrix lessons before perspective, meshes and shaders. Link tweening back to easing and springing.
 
 ### Spatial simulation (Spatial simulation)
 
-| Chapter                         | Lesson slug                             |
-| ------------------------------- | --------------------------------------- |
-| 1. Advanced collision detection | `advanced-advanced-collision-detection` |
-| 2. Steering behaviors           | `advanced-steering-behaviors`           |
-| 3. Isometric projection         | `advanced-isometric-projection`         |
-| 4. Pathfinding                  | `advanced-pathfinding`                  |
+| Chapter                         | Lesson slug                     |
+| ------------------------------- | ------------------------------- |
+| 1. Advanced collision detection | `advanced-collision-detection`  |
+| 2. Steering behaviors           | `advanced-steering-behaviors`   |
+| 3. Isometric projection         | `advanced-isometric-projection` |
+| 4. Pathfinding                  | `advanced-pathfinding`          |
 
 ### Input and physics (Spatial simulation)
 
@@ -327,7 +327,7 @@ Read foundation trigonometry, collision and coordinate rotation before spatial s
 | 5. Camera and microphone input | `advanced-camera-and-microphone` |
 | 6. Numerical integration       | `advanced-numerical-integration` |
 
-### Projection and rendering (Graphics)
+### Projection and rendering (Advanced graphics)
 
 | Chapter                              | Lesson slug                              |
 | ------------------------------------ | ---------------------------------------- |
@@ -335,7 +335,7 @@ Read foundation trigonometry, collision and coordinate rotation before spatial s
 | 8. Drawing paths and textured meshes | `advanced-drawing-paths-and-meshes`      |
 | 9. Fragment shaders and filters      | `advanced-fragment-shaders-and-filters`  |
 
-### Tweening (Graphics)
+### Tweening (Advanced graphics)
 
 | Chapter                  | Lesson slug                     |
 | ------------------------ | ------------------------------- |

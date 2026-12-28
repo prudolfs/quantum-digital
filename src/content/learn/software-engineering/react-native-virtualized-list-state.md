@@ -62,7 +62,7 @@ export default function MotionScreen() {
 
 ## Related lessons
 
-Compare native list windows with [React rendering performance](/learn/software-engineering/react-rendering-performance). For the underlying motion update, see [Make motion independent of frame rate](/learn/animation-and-physics/position-velocity-and-time).
+Compare native list windows with [React rendering performance](/learn/software-engineering/react-rendering-performance). For the underlying motion update, see [Velocity and acceleration](/learn/animation-and-physics/position-velocity-and-time).
 
 ## Example setup
 

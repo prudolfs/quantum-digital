@@ -17,8 +17,6 @@ import type {
   loadLearnPath,
   loadLearnSubject,
 } from './catalog'
-import { buildMotionRun } from './experiments/motion-model'
-import { MotionTracks } from './experiments/motion-tracks'
 import { PerceptronFigure } from './experiments/perceptron-figure'
 import { LearnBreadcrumb, LearnPathLink } from './navigation'
 
@@ -35,15 +33,18 @@ const subjectIcons: Record<string, LucideIcon> = {
 function SubjectVisual({ subject }: { subject: string }) {
   if (subject === 'machine-learning') return <PerceptronFigure />
   if (subject === 'animation-and-physics') {
-    const sample = buildMotionRun(30, 20)[60]
     return (
       <figure className="learn-figure learn-motion-hero">
         <figcaption className="learn-figure-heading">
-          After two seconds at 30 FPS
+          Velocity in two dimensions
         </figcaption>
-        <MotionTracks sample={sample} />
+        <div className="learn-velocity-diagram" aria-hidden="true">
+          <span>60</span>
+          <span>80</span>
+        </div>
         <p className="learn-lab-message">
-          Frame-based update: 30 units. Elapsed-time update: 80 units.
+          60 pixels per second right and 80 down give a speed of 100 pixels per
+          second.
         </p>
       </figure>
     )

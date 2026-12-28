@@ -38,9 +38,6 @@ const experiments = {
   'network-capstone': lazyRouteComponent(
     () => import('./network-capstone-lab'),
   ),
-  'frame-rate-motion': lazyRouteComponent(
-    () => import('./frame-rate-motion-lab'),
-  ),
 } satisfies Record<(typeof learnExperimentIds)[number], ComponentType>
 
 export function LessonExperiment({ id }: { id: keyof typeof experiments }) {

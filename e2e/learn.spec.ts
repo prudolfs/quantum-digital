@@ -103,7 +103,9 @@ test('lesson explanations remain readable without JavaScript', async ({
     ).toBeVisible()
     await page.goto('/learn/animation-and-physics/position-velocity-and-time')
     await expect(
-      page.getByRole('heading', { name: 'Put the units into TypeScript' }),
+      page.getByRole('heading', {
+        name: 'Position, velocity, and acceleration',
+      }),
     ).toBeVisible()
   } finally {
     await page.close()
@@ -542,63 +544,44 @@ test('the Python and deep-learning paths render the book equations and link in c
   }
 })
 
-test('the motion subject compares frame-based and elapsed-time updates in Pixi', async ({
+test('the animation book paths link motion foundations to the advanced examples', async ({
   page,
 }) => {
   const subject = '/learn/animation-and-physics'
+  const topics = `${subject}/topics`
   await page.goto('/learn')
   await page
     .getByRole('region', { name: 'Subjects', exact: true })
     .getByRole('link', { name: /^Animation and physics/ })
     .click()
   await expect(page).toHaveURL(subject)
+
   await page.getByRole('link', { name: /^Motion in TypeScript/ }).click()
-  await page
-    .getByRole('link', { name: /^Make motion independent of frame rate/ })
-    .click()
+  await expect(page).toHaveURL(`${topics}/motion-in-typescript`)
+  await page.getByRole('link', { name: /^Velocity and acceleration/ }).click()
   await expect(page).toHaveURL(`${subject}/position-velocity-and-time`)
+  await expect(page.locator('article pre').first()).toContainText('stepShip')
 
-  const lab = page.getByRole('region', { name: 'Lesson experiment' })
-  await expect(lab.locator('[data-renderer=pixi] canvas')).toBeVisible()
-  const rate = lab.getByRole('combobox', { name: 'Simulated frame rate' })
-  await rate.press('ArrowDown')
-  await page.getByRole('option', { name: '30 FPS' }).click()
-  const step = lab.getByRole('button', { name: 'Step one frame' })
-  await step.press('Enter')
-  await expect(lab.getByRole('status')).toContainText(
-    'Frame 1. Frame-based position 0.34 units. Elapsed-time position 0.68 units.',
-  )
-  await lab.getByRole('button', { name: 'Play motion' }).click()
-  await expect(lab.getByRole('button', { name: 'Replay motion' })).toBeEnabled()
-  await expect(lab.getByRole('row', { name: /Frame-based/ })).toContainText(
-    '30.00 units',
-  )
-  await expect(lab.getByRole('row', { name: /Elapsed time/ })).toContainText(
-    '80.00 units',
-  )
+  const sequence = page.getByRole('navigation', { name: 'Lesson navigation' })
+  for (const [lesson, title, path] of [
+    ['motion-dragging-and-throwing', 'Simulation', 'simulation'],
+    ['motion-inverse-kinematics', 'Graphics', 'graphics'],
+    ['motion-tips-and-tricks', 'Spatial simulation', 'spatial-simulation'],
+    [
+      'advanced-numerical-integration',
+      'Advanced graphics',
+      'advanced-graphics',
+    ],
+  ]) {
+    await page.goto(`${subject}/${lesson}`)
+    await sequence.getByRole('link', { name: title, exact: true }).click()
+    await expect(page).toHaveURL(`${topics}/${path}`)
+  }
 
-  await rate.click()
-  await page.getByRole('option', { name: '120 FPS' }).click()
-  await expect(lab.getByRole('status')).toContainText('Frame 0.')
-  await lab.getByRole('button', { name: 'Play motion' }).click()
-  await expect(lab.getByRole('button', { name: 'Replay motion' })).toBeEnabled()
-  await expect(lab.getByRole('row', { name: /Frame-based/ })).toContainText(
-    '240.00 units',
-  )
-  await expect(lab.getByRole('row', { name: /Elapsed time/ })).toContainText(
-    '80.00 units',
-  )
-  await lab.getByRole('button', { name: 'Reset motion' }).click()
-  await expect(lab.getByRole('status')).toContainText('Frame 0.')
-
-  await lab.getByRole('combobox', { name: 'Acceleration' }).click()
-  await page.getByRole('option', { name: '0 units/s²', exact: true }).click()
-  await step.press('Enter')
-  const elapsed = lab.getByRole('row', { name: /Elapsed time/ })
-  await expect(
-    elapsed.getByRole('cell', { name: '0.17 units', exact: true }),
-  ).toBeVisible()
-  await expect(
-    elapsed.getByRole('cell', { name: '20.00 units/s', exact: true }),
-  ).toBeVisible()
+  await page
+    .getByRole('link', { name: /^Fragment shaders and filters/ })
+    .click()
+  await expect(page.locator('article pre').first()).toContainText('Filter.from')
+  await sequence.getByRole('link', { name: 'Tweens and timelines' }).click()
+  await expect(page).toHaveURL(`${subject}/advanced-tweens-and-timelines`)
 })

@@ -56,11 +56,11 @@ Each subject has an ordered `subject.ts` file next to its Markdown lessons. It d
 
 The catalog checks the metadata shape, duplicate slugs, and experiment IDs. A draft can remain under `docs/` during editing or be listed with status `draft`. Catalog views and routes expose lessons with status `published`, which means available in the direct-access preview during this rollout. A Learn-owned registry maps each validated experiment ID to its React component at the author’s marker, or below the introduction when the marker is omitted. The machine-learning labs share chart and range-control primitives. Forward and backward propagation also share the same model and network diagram. New labs server-render the initial figure and values, then enable the controls after hydration. Fenced snippets remain text. [TanStack Markdown syntax profile](https://tanstack.com/markdown/latest/docs/core-concepts/syntax-profile)
 
-## Animation and physics experiments
+## Animation and physics examples
 
-The [motion pilot](../../src/content/learn/animation-and-physics/position-velocity-and-time.md) uses plain TypeScript for position, velocity and elapsed time. The experiment precomputes two trajectories at the selected simulated frame rate. Play maps the browser's elapsed time to those frames, and Step advances exactly one simulated frame. React owns the controls and numeric readouts.
+The 29 animation lessons show complete TypeScript examples for separate Vite practice projects. The [foundation scene helper](../../src/content/learn/animation-and-physics/motion-pixijs-and-typescript.md#shared-pixijs-scene) sets up the canvas, stage, and pointer input. The [advanced setup](../../src/content/learn/animation-and-physics/advanced-collision-detection.md#run-the-examples) adds an explicit renderer choice for the shader lesson. The foundational 3D chapters use Canvas 2D with their own projection and drawing code.
 
-The pilot initializes a [PixiJS application](https://pixijs.com/8.x/guides/components/application) with the Canvas2D renderer and Pixi's CSP compatibility module after hydration. It draws two sets of markers on demand, with the HTML tracks available while Pixi loads or if the canvas is unavailable. Playback starts paused and pauses when the page is hidden or the lab leaves the viewport. The lab releases the canvas and its observers on unmount. Consider [`@pixi/react`](https://react.pixijs.io/getting-started/) when a later scene benefits from declarative scene composition.
+Learn renders the examples as highlighted code. The figure on the Animation and physics carousel uses the same velocity components as the book's velocity lesson. The visual phases will choose which examples to turn into in-page experiments.
 
 ## First review
 

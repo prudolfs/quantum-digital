@@ -173,7 +173,7 @@ Pause for review before starting the TypeScript motion path in Phase 11.
 - [x] Build an experiment comparing frame-based and elapsed-time updates at different frame rates. Show the TypeScript update and pilot PixiJS for the rendering.
 - [x] Review the lesson and the experiment before choosing follow-ups on bounce, friction or springs.
 
-Pause for review of [Make motion independent of frame rate](../src/content/learn/animation-and-physics/position-velocity-and-time.md) before starting Phase 12.
+Pause for review of the motion pilot before starting Phase 12.
 
 ### Phase 12 — Map book chapters to Learn lessons
 
@@ -224,9 +224,11 @@ Pause for review of the Python and Deep learning paths before starting Phase 17.
 
 ### Phase 17 — Expand Animation and physics
 
-- [ ] **Foundation Animation with PixiJS and TypeScript (`foundation-pixijs-animation`).** Rebuild Motion in TypeScript from the book's examples, starting with time, rendering, vectors and trigonometry, then boundaries and friction, dragging and throwing, and easing and springs. Follow with collision response, coordinate rotation, particle forces, forward and inverse kinematics, and 3D projection, matrices, culling and lighting.
-- [ ] **Advanced Animation with PixiJS and TypeScript (`advanced-pixijs-animation`).** Add follow-on paths for spatial simulation and graphics. Cover advanced collisions, steering, isometric projection and pathfinding, then input and numerical integration, perspective transforms, paths and textured meshes, shaders and filters, and tweens and timelines. Use the foundation lessons as prerequisites where they introduce the required math.
-- [ ] Check the TypeScript examples with fixed inputs and time steps. Review the sequence in the preview and use concise figures where they help explain coordinates, forces or rendering order.
+- [x] **Foundation Animation with PixiJS and TypeScript (`foundation-pixijs-animation`).** Publish all 19 chapters across Motion in TypeScript, Simulation, and Graphics with the shared PixiJS setup. Replace the frame-rate pilot with the book material on velocity and acceleration.
+- [x] **Advanced Animation with PixiJS and TypeScript (`advanced-pixijs-animation`).** Publish all 10 chapters across Spatial simulation and Advanced graphics. Include the advanced scene helper and link back to the relevant foundations for collisions, projection, integration, and easing.
+- [x] Verify all 29 lessons and their order in the preview. Type-check and run the standalone examples, including fixed-input and fixed-step checks and simulated camera and microphone inputs. Use a static velocity figure and short worked explanations to clarify vector components and rendering order.
+
+Pause for review of the five Animation and physics paths before starting Phase 18.
 
 ### Phase 18 — Brainstorm and prototype lesson visuals
 
@@ -236,7 +238,7 @@ Pause for review of the Python and Deep learning paths before starting Phase 17.
 
 ### Phase 19 — Implement and polish selected visuals
 
-- [ ] Start with the strongest prototypes and reuse existing Learn experiment controls, charts and the PixiJS motion setup where they fit. Match the labels, values, units and initial state to the lesson's worked example.
+- [ ] Start with the strongest prototypes and reuse existing Learn experiment controls, charts and the book’s PixiJS scene helpers where they fit. Match the labels, values, units and initial state to the lesson's worked example.
 - [ ] Refine pacing, annotations and controls with a preview review. Give animated labs pause, step and reset controls where useful. Provide readable initial figures and written observations in the server-rendered lesson.
 - [ ] Verify keyboard use, focus, reduced motion, narrow layouts, both themes and reading without JavaScript. Check loading and playback on representative devices, and confirm rendering pauses offscreen and releases resources on navigation.
 - [ ] Review the replacement curriculum against the chapter mapping and in the preview. Check that each chapter's explanations, examples and exercises are represented, and record the reason for any substantive omission. Verify lesson order, prerequisite links, mapped URLs, longer path navigation and the handoff from each explanation to its visual.

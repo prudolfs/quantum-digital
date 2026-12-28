@@ -7,5 +7,4 @@ export const learnExperimentIds = [
   'backward-pass',
   'training-run',
   'network-capstone',
-  'frame-rate-motion',
 ] as const
