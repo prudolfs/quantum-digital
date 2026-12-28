@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useHydrated } from '@tanstack/react-router'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Chart, LabRange } from './lab'
+import { Chart, LabRange, LabReset } from './lab'
 import {
   forward,
   gradientTrace,
@@ -34,7 +34,13 @@ export default function BackpropLab() {
 
   return (
     <>
-      <NetworkFigure values={values} stage={stage} backward />
+      <NetworkFigure
+        onLayer={setStage}
+        caption="Trace the gradient from prediction to input"
+        values={values}
+        stage={stage}
+        backward
+      />
       <div className="learn-controls">
         <div className="learn-lab-actions">
           <Button
@@ -60,6 +66,12 @@ export default function BackpropLab() {
           >
             <ArrowRight aria-hidden="true" />
           </Button>
+          <LabReset
+            onReset={() => {
+              setStage(0)
+              setEpsilon(0.01)
+            }}
+          />
         </div>
         <p className="learn-lab-message" role="status">
           {messages[stage]}
@@ -67,7 +79,15 @@ export default function BackpropLab() {
       </div>
       <div className="learn-gradient-check">
         <Chart
-          title="Check the gradient numerically"
+          title="Drag a probe. How close can the two slopes get?"
+          onScrub={(w) =>
+            setEpsilon(
+              Math.max(
+                0.01,
+                Math.round(Math.abs(w - initialWeight) * 100) / 100,
+              ),
+            )
+          }
           description={`Loss near weight ${initialWeight}. The probe weights are ${probe.lowerWeight.toFixed(2)} and ${probe.upperWeight.toFixed(2)}. Changing their distance changes the slope estimate.`}
           xLabel="First weight"
           yLabel="Squared loss"

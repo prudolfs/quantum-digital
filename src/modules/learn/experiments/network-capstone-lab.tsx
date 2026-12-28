@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useHydrated } from '@tanstack/react-router'
 import { ArrowLeft, ArrowRight, Check, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Chart } from './lab'
+import { Chart, LabReset } from './lab'
 import { LabSelect } from './lab-select'
 import { initialWeight } from './network'
 import { NetworkFigure } from './network-figure'
@@ -88,6 +88,7 @@ function TrainingTrace() {
         >
           <ArrowRight aria-hidden="true" />
         </Button>
+        <LabReset onReset={() => setStep(0)} />
       </div>
       <p className="learn-scenario-result" role="status">
         {current.description}
@@ -111,7 +112,21 @@ function CheckpointTrial() {
     >
       <h2 id="learn-checkpoint-choice">Choose a checkpoint, then test it</h2>
       <Chart
-        title="Loss over 200 epochs"
+        title="Select a checkpoint on the loss curves"
+        onScrub={
+          chosen
+            ? undefined
+            : (n) =>
+                setEpoch(
+                  String(
+                    checkpoints.reduce((best, p) =>
+                      Math.abs(n - p.epoch) < Math.abs(n - best.epoch)
+                        ? p
+                        : best,
+                    ).epoch,
+                  ),
+                )
+        }
         description={`Epoch ${point.epoch}. Training loss ${number(point.trainingLoss)}. Validation loss ${number(point.validationLoss)}.`}
         xLabel="Epoch"
         yLabel="Mean squared error"
@@ -204,6 +219,12 @@ function CheckpointTrial() {
               {chosen ? 'Restart checkpoint choice' : 'Reveal held-out test'}
             </span>
           </Button>
+          <LabReset
+            onReset={() => {
+              setChosen(false)
+              setEpoch('0')
+            }}
+          />
         </div>
       </div>
       {test && (

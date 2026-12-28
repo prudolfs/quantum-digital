@@ -1,3 +1,4 @@
+import { useDrag } from './use-drag'
 import { useId } from 'react'
 import type { evaluateNetwork } from './network'
 
@@ -22,12 +23,18 @@ export function NetworkFigure({
   stage,
   backward = false,
   caption,
+  onLayer,
 }: {
   values: ReturnType<typeof evaluateNetwork>
   stage: number
   backward?: boolean
   caption?: string
+  onLayer?: (layer: number) => void
 }) {
+  const drag = useDrag((x) => {
+    const layer = x < 190 ? 0 : x < 430 ? 1 : 2
+    onLayer?.(backward ? 2 - layer : layer)
+  })
   const title = useId()
   const arrow = useId()
   const numbers = [
@@ -46,7 +53,12 @@ export function NetworkFigure({
       <figcaption className="learn-figure-heading">
         {caption ?? direction}
       </figcaption>
-      <svg viewBox="0 0 620 254" role="img" aria-labelledby={title}>
+      <svg
+        {...(onLayer ? drag : {})}
+        viewBox="0 0 620 254"
+        role="img"
+        aria-labelledby={title}
+      >
         <title id={title}>{description}</title>
         <defs>
           <marker

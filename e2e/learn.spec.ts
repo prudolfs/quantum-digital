@@ -636,3 +636,168 @@ test('save a velocity path, reflect off the wall and replay', async ({
   await expect(lab).toContainText('100.0 px/s')
   await expect(time).toHaveValue('0')
 })
+
+const learningScenes = [
+  {
+    name: 'SVG',
+    path: '/learn/machine-learning/perceptron',
+    chunk: 'perceptron-controls',
+    reset: 'Reset threshold',
+  },
+  {
+    name: 'canvas',
+    path: '/learn/animation-and-physics/position-velocity-and-time',
+    chunk: 'velocity-lab',
+    reset: 'Reset experiment',
+  },
+]
+for (const scene of learningScenes) {
+  for (const fail of [false, true]) {
+    test(`${scene.name} keeps the next paragraph anchored when its module ${fail ? 'fails' : 'arrives late'}`, async ({
+      page,
+    }) => {
+      let release!: () => void
+      const gate = new Promise<void>((resolve) => {
+        release = resolve
+      })
+      const requested = page.waitForRequest(`**/${scene.chunk}-*.js`)
+      await page.route(`**/${scene.chunk}-*.js`, async (route) => {
+        await gate
+        if (fail) await route.abort()
+        else await route.continue()
+      })
+      const lab = page.locator('.learn-experiment')
+      const paragraph = page
+        .locator('.learn-experiment + .learn-markdown p')
+        .first()
+      const position = () =>
+        paragraph.evaluate(
+          (element) => element.getBoundingClientRect().top + window.scrollY,
+        )
+      await page.goto(scene.path, { waitUntil: 'commit' })
+      await requested
+      await expect(lab.getByRole('img')).toBeVisible()
+      await page.evaluate(() => document.fonts.ready)
+      const start = await position()
+      release()
+      if (fail) {
+        await expect(lab.getByRole('alert')).toContainText('keep reading')
+        await expect(paragraph).toBeVisible()
+      } else {
+        const control = lab.getByRole('slider').first()
+        await expect(control).toBeEnabled()
+        await page.evaluate(
+          () =>
+            new Promise<void>((resolve) =>
+              requestAnimationFrame(() =>
+                requestAnimationFrame(() => resolve()),
+              ),
+            ),
+        )
+        expect(await position()).toBeCloseTo(start, 0)
+        await control.press('End')
+        if (scene.name === 'canvas')
+          await lab.getByRole('button', { name: 'Step 0.1 seconds' }).click()
+        expect(await position()).toBeCloseTo(start, 0)
+        await lab
+          .getByRole('button', { name: scene.reset, exact: true })
+          .click()
+      }
+      expect(await position()).toBeCloseTo(start, 0)
+    })
+  }
+}
+
+test('deep links reveal the lab and history restores the reading position', async ({
+  page,
+}) => {
+  const url = '/learn/machine-learning/perceptron'
+  await page.goto(url + '#experiment')
+  const lab = page.locator('#experiment')
+  await expect(lab.getByRole('slider')).toBeEnabled()
+  await expect(lab).toBeInViewport()
+  await page.goto(url)
+  const next = page.locator('.learn-lesson-end a').last()
+  await next.scrollIntoViewIfNeeded()
+  await expect(next).toBeInViewport()
+  const top = await next.evaluate((el) => el.getBoundingClientRect().top)
+  await next.click()
+  await expect(page).toHaveURL(/activation-functions$/)
+  await page.goBack()
+  await expect(lab.getByRole('slider')).toBeEnabled()
+  await expect
+    .poll(() => next.evaluate((el) => el.getBoundingClientRect().top))
+    .toBeCloseTo(top, 0)
+})
+
+test('stream playback suspends outside the viewport and while hidden', async ({
+  page,
+}) => {
+  await page.goto(software + '/node-streams-and-backpressure#experiment')
+  const lab = page.locator('#experiment')
+  const time = lab.getByRole('slider', { name: 'Time (s)' })
+  const rate = lab.getByRole('slider', { name: 'Read (KiB/s)' })
+  await expect(rate).toBeEnabled()
+  await rate.press('End')
+  await lab.getByRole('button', { name: 'Play', exact: true }).click()
+  await expect.poll(() => time.inputValue()).not.toBe('0')
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  await expect(lab).not.toBeInViewport()
+  const frame = () =>
+    page.evaluate(
+      () =>
+        new Promise<void>((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+        ),
+    )
+  await frame()
+  await frame()
+  const paused = await time.inputValue()
+  await frame()
+  await expect(time).toHaveValue(paused)
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', {
+      configurable: true,
+      value: true,
+    })
+    document.dispatchEvent(new Event('visibilitychange'))
+  })
+  await lab.scrollIntoViewIfNeeded()
+  await frame()
+  await frame()
+  await expect(time).toHaveValue(paused)
+  await page.evaluate(() => {
+    Reflect.deleteProperty(document, 'hidden')
+    document.dispatchEvent(new Event('visibilitychange'))
+  })
+  await expect(time).not.toHaveValue(paused)
+  await expect(rate).toHaveValue('10')
+})
+
+test('the loss and gradient labs reproduce their worked examples and reset', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.addInitScript(() => localStorage.setItem('qd-theme', 'light'))
+  const lab = page.locator('#experiment')
+  await page.goto('/learn/machine-learning/loss-functions#experiment')
+  const prediction = lab.getByRole('slider')
+  await expect(prediction).toBeEnabled()
+  await prediction.press('End')
+  await expect(lab.getByRole('status')).toContainText('0.0417')
+  await lab.getByRole('button', { name: 'Reset experiment' }).click()
+  await expect(prediction).toHaveValue('0.56')
+  await page.goto('/learn/machine-learning/gradient-descent#experiment')
+  const step = lab.getByRole('button', { name: 'Take a step' })
+  await step.click()
+  await expect(lab.getByRole('status')).toContainText('Loss 3.240')
+  const reset = lab.getByRole('button', { name: 'Reset gradient descent' })
+  await reset.click()
+  const rate = lab.getByRole('slider', { name: 'Learning rate' })
+  await rate.press('End')
+  await rate.press('ArrowLeft')
+  await step.click()
+  await expect(lab.getByRole('status')).toContainText('Loss 10.890')
+  await reset.click()
+  await expect(rate).toHaveValue('0.2')
+})

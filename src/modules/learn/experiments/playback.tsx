@@ -6,15 +6,23 @@ import { LabRange } from './lab'
 
 export function usePlayback(duration: number) {
   const [time, setTime] = useState(0)
-  const [playing, setPlaying] = useState(false)
+  const [requested, setPlaying] = useState(false)
+  const playing = requested && time < duration
   const ref = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) =>
-      setVisible(entry.isIntersecting),
-    )
+    let inView = false
+    const update = () => setVisible(inView && !document.hidden)
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting
+      update()
+    })
+    document.addEventListener('visibilitychange', update)
     if (ref.current) observer.observe(ref.current)
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', update)
+    }
   }, [])
   useEffect(() => {
     if (!playing || !visible) return
@@ -33,7 +41,6 @@ export function usePlayback(duration: number) {
     setPlaying(false)
     setTime(t)
   }
-  if (playing && time >= duration) setPlaying(false)
   return {
     time,
     playing,

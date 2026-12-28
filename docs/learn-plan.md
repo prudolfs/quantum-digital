@@ -228,7 +228,7 @@ Pause for review of the Python and Deep learning paths before starting Phase 17.
 - [x] **Advanced Animation with PixiJS and TypeScript (`advanced-pixijs-animation`).** Publish all 10 chapters across Spatial simulation and Advanced graphics. Include the advanced scene helper and link back to the relevant foundations for collisions, projection, integration, and easing.
 - [x] Verify all 29 lessons and their order in the preview. Type-check and run the standalone examples, including fixed-input and fixed-step checks and simulated camera and microphone inputs. Use a static velocity figure and short worked explanations to clarify vector components and rendering order.
 
-**Current position.** Phases 1–17 delivered the preview curriculum, navigation and first labs. Phases 18–19 are the active design and implementation work. Earlier checks describe the preview at that time. Going forward, JavaScript-disabled testing covers article readability only.
+**Current position.** Phases 1–17 delivered the preview curriculum, navigation and first labs. Phases 18–19 delivered the interaction prototypes and article experiments. Phase 20 is next after review. Earlier checks describe the preview at that time. Going forward, JavaScript-disabled testing covers article readability only.
 
 ### Phase 18 — Prototype interactive visuals and stable loading
 
@@ -242,14 +242,32 @@ Pause for review of the Python and Deep learning paths before starting Phase 17.
 
 [Review the five experiments, loading measurements and lesson inventory](learn/phase-18.md). Native controls cover the prototype keyboard interactions. See the [shortcut decision](learn/architecture.md#experiment-keyboard-controls) before adding custom bindings.
 
-Pause here for review before Phase 19.
-
 ### Phase 19 — Build the article experiments
 
-- [ ] Integrate selected prototypes alongside the relevant explanation. Audit existing labs for the same level of interaction. Give each a concrete starting challenge, direct manipulation, precise keyboard controls, live values with units, and reset. Add pause, single-step, scrub, replay and baseline comparison where they help readers investigate.
-- [ ] Let readers explore extreme inputs and recover in one action. Keep labels and readouts anchored as values change. Use text and shape alongside color. Match the lesson’s numbers and test the model against worked examples.
-- [ ] Pause rendering offscreen and in hidden tabs. Preserve the reader’s inputs on return. Release timers, listeners and GPU resources on navigation. Check coarse pointers, keyboard focus, both themes and reduced motion on narrow and wide layouts.
-- [ ] Extend `e2e/learn.spec.ts` with delayed-load checks for both SVG and canvas. Measure the document position of text below the lab through hydration, first draw, interaction, reset and failed asset loading. Check deep links and restored scroll positions. Keep the article readable if the lab fails.
+- [x] Integrate selected prototypes alongside the relevant explanation. Audit existing labs for the same level of interaction. Give each a concrete starting challenge, direct manipulation, precise keyboard controls, live values with units, and reset. Add pause, single-step, scrub, replay and baseline comparison where they help readers investigate.
+- [x] Let readers explore extreme inputs and recover in one action. Keep labels and readouts anchored as values change. Use text and shape alongside color. Match the lesson’s numbers and test the model against worked examples.
+- [x] Pause rendering offscreen and in hidden tabs. Preserve the reader’s inputs on return. Release timers, listeners and GPU resources on navigation. Check coarse pointers, keyboard focus, both themes and reduced motion on narrow and wide layouts.
+- [x] Extend `e2e/learn.spec.ts` with delayed-load checks for both SVG and canvas. Measure the document position of text below the lab through hydration, first draw, interaction, reset and failed asset loading. Check deep links and restored scroll positions. Keep the article readable if the lab fails.
+
+**Review the experiments.** Append `#experiment` to any of the 11 lab lesson URLs. The [Phase 18 inventory](learn/phase-18.md) remains a list of ideas for the wider curriculum.
+
+| Lesson                                               | Try this                                                               |
+| ---------------------------------------------------- | ---------------------------------------------------------------------- |
+| `machine-learning/perceptron`                        | Drag the boundary through Sample A, then test the tie at 0.57.         |
+| `machine-learning/activation-functions`              | Drag across zero and compare the three outputs.                        |
+| `machine-learning/forward-propagation`               | Select the hidden layer, then change the first input.                  |
+| `machine-learning/loss-functions`                    | Shrink A’s square to zero and explain the remaining mean error.        |
+| `machine-learning/gradient-descent`                  | Choose a starting weight and compare rates of 0.20 and 1.05.           |
+| `machine-learning/backpropagation`                   | Trace the layers in reverse and pull the numerical probes apart.       |
+| `machine-learning/generalization`                    | Scrub both validation curves. The square marks the comparison run.     |
+| `machine-learning/train-a-small-network`             | Step through the update and choose a checkpoint on the plot.           |
+| `software-engineering/node-streams-and-backpressure` | Drag through time and compare the solid and dotted queue traces.       |
+| `software-engineering/ai-hybrid-retrieval`           | Select a source to send it and every higher-ranked source.             |
+| `animation-and-physics/position-velocity-and-time`   | Save a launch and race the saved position after changing the velocity. |
+
+Checked the production preview in Chromium at 320 and 1280 pixels in light and dark themes with reduced motion and emulated touch at the narrow width. The desktop and mobile Learn tests cover delayed and failed SVG and canvas module requests, reading position, navigation, playback suspension and worked examples. Physical device review remains part of publication readiness.
+
+Pause for review before Phase 20.
 
 ### Phase 20 — Polish the Learn hero and directory
 

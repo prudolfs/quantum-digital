@@ -1,4 +1,3 @@
-import { Suspense } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react'
 import { ActionIcon } from '@/components/action-icon'
@@ -117,12 +116,7 @@ export function LessonPage({
             />
           )}
           {lesson.experiment && (
-            <Suspense>
-              <LessonExperiment
-                key={lesson.experiment}
-                id={lesson.experiment}
-              />
-            </Suspense>
+            <LessonExperiment key={lesson.experiment} id={lesson.experiment} />
           )}
           <div
             className="learn-markdown"

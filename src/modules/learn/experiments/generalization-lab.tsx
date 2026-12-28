@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useHydrated } from '@tanstack/react-router'
 import { Check, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Chart, LabRange } from './lab'
+import { Chart, LabRange, LabReset } from './lab'
 import { trainingRun } from './optimization'
 
 const run = trainingRun()
@@ -19,7 +19,8 @@ export default function GeneralizationLab() {
   return (
     <>
       <Chart
-        title="Training loss and validation loss"
+        title="Scrub both runs to find the best checkpoint"
+        onScrub={chosen ? undefined : (value) => setEpoch(Math.round(value))}
         description={`At epoch ${epoch}, training loss is ${selected.train.toFixed(4)} and validation loss is ${selected.validation.toFixed(4)}.`}
         xLabel="Epoch"
         yLabel="Mean squared error"
@@ -33,7 +34,7 @@ export default function GeneralizationLab() {
             </li>
             <li>
               <span className="learn-key learn-key-dashed" />
-              Validation
+              Validation at 0.30
             </li>
             <li>
               <span className="learn-key" />
@@ -60,11 +61,12 @@ export default function GeneralizationLab() {
                 comparison.map(({ epoch: n, validation }) => [n, validation]),
               )}
             />
-            <circle
-              className="learn-sample-dot"
-              cx={x(epoch)}
-              cy={y(comparison[epoch].validation)}
-              r={6}
+            <rect
+              fill="var(--learn-violet)"
+              x={x(epoch) - 6}
+              y={y(comparison[epoch].validation) - 6}
+              width={12}
+              height={12}
             />
             <line
               className="learn-boundary"
@@ -91,9 +93,19 @@ export default function GeneralizationLab() {
       <div className="learn-controls">
         <p className="learn-lab-message">
           Both runs start at zero. Change the comparison rate and find which run
-          reaches its lowest validation loss first. The original uses 0.30.
+          reaches its lowest validation loss first. Choose a checkpoint on the
+          original run at 0.30. The square marks the comparison.
         </p>
         <LabRange
+          action={
+            <LabReset
+              onReset={() => {
+                setEpoch(0)
+                setRate(0.1)
+                setChosen(false)
+              }}
+            />
+          }
           label="Comparison rate"
           min={0.05}
           max={0.65}
@@ -133,7 +145,9 @@ export default function GeneralizationLab() {
           <span>Training {selected.train.toFixed(4)}</span>
           <span>Validation {selected.validation.toFixed(4)}</span>
           <span>Comparison {comparison[epoch].validation.toFixed(4)}</span>
-          {chosen && <span>Held-out test {selected.test.toFixed(4)}</span>}
+          <span>
+            Held-out test {chosen ? selected.test.toFixed(4) : 'hidden'}
+          </span>
         </p>
       </div>
     </>

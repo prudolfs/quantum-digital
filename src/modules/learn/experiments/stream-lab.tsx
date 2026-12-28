@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useDrag } from './use-drag'
+import { useMemo, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { LabRange } from './lab'
 import { Playback, usePlayback } from './playback'
@@ -9,24 +10,34 @@ export default function StreamLab() {
   const [producer, setProducer] = useState(8)
   const [consumer, setConsumer] = useState(3)
   const [respect, setRespect] = useState(true)
-  const trace = streamTrace(producer, consumer, respect)
+  const drag = useDrag((px) =>
+    clock.seek(Math.min(8, Math.max(0, Math.round((px - 24) / 6.6) / 10))),
+  )
+  const { trace, baseline, max } = useMemo(() => {
+    const free = streamTrace(producer, consumer, false)
+    const bounded = streamTrace(producer, consumer, true)
+    return {
+      trace: respect ? bounded : free,
+      baseline: respect ? free : bounded,
+      max: Math.max(12, ...free.map((f) => f.queued)),
+    }
+  }, [consumer, producer, respect])
   const tick = Math.floor(clock.time * 10 + 1e-8)
   const frame = trace[tick]
-  const max = Math.max(
-    12,
-    ...streamTrace(producer, consumer, false).map((f) => f.queued),
-  )
   const y = (n: number) => 200 - (160 * n) / max
   const path = trace.map((f, i) => `${24 + i * 6.6},${y(f.queued)}`)
   return (
     <div ref={clock.ref} className="learn-figure learn-demo">
-      <h3 className="learn-figure-heading">How much data is waiting?</h3>
+      <h3 className="learn-figure-heading">
+        Can you keep the queue below 8 KiB?
+      </h3>
       <p className="learn-lab-message">
         Write 1 KiB chunks for six seconds. At 8 KiB the writer pauses until the
-        queue drains. Shaded bands show pauses. Toggle backpressure to compare
-        the same instant.
+        queue drains. Drag through time. Shaded bands show pauses and the dotted
+        curve shows the opposite setting.
       </p>
       <svg
+        {...drag}
         viewBox="0 0 576 254"
         role="img"
         aria-label="Queue size over eight seconds. Amber bands mark paused writes."
@@ -62,6 +73,15 @@ export default function StreamLab() {
         <text x="24" y={y(8) - 9} className="learn-chart-label">
           8 KiB
         </text>
+        <polyline
+          points={baseline
+            .map((f, i) => `${24 + i * 6.6},${y(f.queued)}`)
+            .join(' ')}
+          stroke="var(--color-muted)"
+          strokeDasharray="2 6"
+          strokeWidth="2.5"
+          fill="none"
+        />
         <polyline
           points={path.join(' ')}
           stroke="var(--learn-teal)"

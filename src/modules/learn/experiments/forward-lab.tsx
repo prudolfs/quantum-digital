@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useHydrated } from '@tanstack/react-router'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { LabRange } from './lab'
+import { LabRange, LabReset } from './lab'
 import { firstInput, forward } from './network'
 import { NetworkFigure } from './network-figure'
 
@@ -21,9 +21,22 @@ export default function ForwardLab() {
 
   return (
     <>
-      <NetworkFigure values={values} stage={stage} />
+      <NetworkFigure
+        onLayer={setStage}
+        caption="Select a layer. How does the first input affect it?"
+        values={values}
+        stage={stage}
+      />
       <div className="learn-controls">
         <LabRange
+          action={
+            <LabReset
+              onReset={() => {
+                setInput(firstInput)
+                setStage(0)
+              }}
+            />
+          }
           label="First input"
           value={input}
           min={0}
@@ -31,7 +44,6 @@ export default function ForwardLab() {
           step={0.05}
           onChange={(next) => {
             setInput(next)
-            setStage(0)
           }}
         />
         <div className="learn-lab-actions">

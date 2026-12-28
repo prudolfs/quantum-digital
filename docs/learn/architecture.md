@@ -56,6 +56,12 @@ Each subject has an ordered `subject.ts` file next to its Markdown lessons. It d
 
 The catalog checks the metadata shape, duplicate slugs, and experiment IDs. A draft can remain under `docs/` during editing or be listed with status `draft`. Catalog views and routes expose lessons with status `published`, which means available in the direct-access preview during this rollout. A Learn-owned registry maps each validated experiment ID to its React component at the author’s marker, or below the introduction when the marker is omitted. The machine-learning labs share chart and range-control primitives. Forward and backward propagation also share the same model and network diagram. New labs server-render the initial figure and values, then enable the controls after hydration. Fenced snippets remain text. [TanStack Markdown syntax profile](https://tanstack.com/markdown/latest/docs/core-concepts/syntax-profile)
 
+## Experiment loading and playback
+
+Link to a lab with `#experiment`. Keep the article outside the lab’s Suspense and error boundaries. The server renders the controls and first figure together. A failed interactive import keeps the measured frame height and offers an explicit reload inside the lab. Keep the module local to the experiment so a failed import never triggers an automatic route reload.
+
+The stream and velocity labs share a playback clock. Only advance simulated time while playback is requested, the lab intersects the viewport and the document is visible. Stop the frame loop on cleanup and start with a fresh timestamp on return. The launch uses a 2D canvas trail over the same model as its SVG path. No persistent WebGL resources are allocated.
+
 ## Animation and physics examples
 
 The 29 animation lessons show complete TypeScript examples for separate Vite practice projects. The [foundation scene helper](../../src/content/learn/animation-and-physics/motion-pixijs-and-typescript.md#shared-pixijs-scene) sets up the canvas, stage, and pointer input. The [advanced setup](../../src/content/learn/animation-and-physics/advanced-collision-detection.md#run-the-examples) adds an explicit renderer choice for the shader lesson. The foundational 3D chapters use Canvas 2D with their own projection and drawing code.

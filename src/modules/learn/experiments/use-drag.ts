@@ -1,6 +1,9 @@
 import type { PointerEvent } from 'react'
 
-export function useDrag(move: (x: number, y: number) => void) {
+export function useDrag(
+  move: (x: number, y: number) => void,
+  axis: 'x' | 'xy' = 'x',
+) {
   function update(event: PointerEvent<SVGSVGElement>) {
     const matrix = event.currentTarget.getScreenCTM()
     if (!matrix) return
@@ -10,7 +13,7 @@ export function useDrag(move: (x: number, y: number) => void) {
     move(point.x, point.y)
   }
   return {
-    className: 'learn-drag',
+    className: axis === 'x' ? 'learn-drag learn-drag-horizontal' : 'learn-drag',
     onPointerDown(event: PointerEvent<SVGSVGElement>) {
       if (!event.isPrimary || event.button !== 0) return
       event.currentTarget.setPointerCapture(event.pointerId)

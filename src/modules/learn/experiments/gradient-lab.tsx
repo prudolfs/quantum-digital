@@ -26,7 +26,10 @@ export default function GradientLab() {
   return (
     <>
       <Chart
-        title="Loss as the weight changes"
+        title="Drag to set a starting weight. Can you reach 2 in one step?"
+        onScrub={(w) =>
+          setWeights([Math.max(-2, Math.min(6, Math.round(w * 10) / 10))])
+        }
         description={`Quadratic loss is lowest at weight 2. Current weight ${current.toFixed(3)}, current loss ${quadraticLoss(current).toFixed(3)}.`}
         xLabel="Weight"
         yLabel="Loss"
@@ -54,6 +57,7 @@ export default function GradientLab() {
                 weights.map((weight) => [weight, quadraticLoss(weight)]),
               )}
             />
+
             <circle
               className="learn-sample-ring"
               cx={x(current)}
@@ -70,6 +74,14 @@ export default function GradientLab() {
         )}
       </Chart>
       <div className="learn-controls">
+        <LabRange
+          label="Starting weight"
+          min={-2}
+          max={6}
+          step={0.1}
+          value={weights[0]}
+          onChange={(w) => setWeights([w])}
+        />
         <LabRange
           label="Learning rate"
           value={rate}

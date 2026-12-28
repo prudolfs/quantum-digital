@@ -24,11 +24,13 @@ export default function VelocityLab() {
     clock.seek(0)
     setV(next)
   }
-  const drag = useDrag((x, y) =>
-    change({
-      x: Math.min(120, Math.max(0, Math.round((x - 48) / 1.5))),
-      y: Math.min(90, Math.max(-90, Math.round((y - 160) / 1.5))),
-    }),
+  const drag = useDrag(
+    (x, y) =>
+      change({
+        x: Math.min(120, Math.max(0, Math.round((x - 48) / 1.5))),
+        y: Math.min(90, Math.max(-90, Math.round((y - 160) / 1.5))),
+      }),
+    'xy',
   )
   useEffect(() => {
     const ctx = canvas.current?.getContext('2d')
@@ -87,6 +89,16 @@ export default function VelocityLab() {
             strokeWidth="3"
             fill="none"
           />
+          {ghost && (
+            <circle
+              cx={position(ghost, clock.time).x}
+              cy={position(ghost, clock.time).y}
+              r={13}
+              fill="none"
+              stroke="var(--learn-violet)"
+              strokeWidth={3}
+            />
+          )}
           {[1, 2, 3, 4].map((t) => {
             const p = position(v, t)
             return (

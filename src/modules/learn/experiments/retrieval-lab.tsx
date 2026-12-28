@@ -1,5 +1,6 @@
+import { Check, Plus } from 'lucide-react'
 import { useState } from 'react'
-import { LabRange } from './lab'
+import { LabRange, LabReset } from './lab'
 const evidence = [
   ['Pagination', 'Page cursors expire after 15 minutes.'],
   ['Errors', 'CURSOR_EXPIRED means the cursor is too old.'],
@@ -13,20 +14,32 @@ export default function RetrievalLab() {
         Why did CURSOR_EXPIRED appear after 16 minutes?
       </h3>
       <p className="learn-lab-message">
-        Explore the fused ranking from the example below. How many sources does
+        Select the last source to send from this ranking. How many sources does
         the assistant need to explain both the time limit and the error?
       </p>
       <ol className="learn-evidence">
         {evidence.map(([label, excerpt], index) => (
           <li key={label} data-included={index < depth}>
-            <strong>
-              {index + 1} · {label}
-            </strong>{' '}
-            {excerpt}
+            <button
+              type="button"
+              aria-pressed={depth === index + 1}
+              onClick={() => setDepth(index + 1)}
+            >
+              <strong>
+                {index < depth ? (
+                  <Check aria-hidden="true" />
+                ) : (
+                  <Plus aria-hidden="true" />
+                )}
+                {index + 1} · {label}
+              </strong>{' '}
+              {excerpt}
+            </button>
           </li>
         ))}
       </ol>
       <LabRange
+        action={<LabReset onReset={() => setDepth(1)} />}
         label="Sources sent"
         min={1}
         max={3}

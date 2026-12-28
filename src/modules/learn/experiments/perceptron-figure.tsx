@@ -40,7 +40,7 @@ export function PerceptronFigure({
   const drag = useDrag((px, py) => {
     const value = ((px - x(0)) / 555) * weightX + ((y(0) - py) / 242) * weightY
     onChange?.(Math.min(75, Math.max(30, Math.round(value))) / 100)
-  })
+  }, 'xy')
   const descriptionId = useId()
   const xTop = (threshold * 100 - weightY) / weightX
   const xBottom = (threshold * 100) / weightX

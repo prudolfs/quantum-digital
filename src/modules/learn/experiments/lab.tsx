@@ -1,3 +1,6 @@
+import { RotateCcw } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { useDrag } from './use-drag'
 import { useId, type CSSProperties, type ReactNode } from 'react'
 import { useHydrated } from '@tanstack/react-router'
 
@@ -17,6 +20,7 @@ export function Chart({
   xRange,
   yRange,
   legend,
+  onScrub,
   children,
 }: {
   title: string
@@ -26,8 +30,13 @@ export function Chart({
   xRange: Range
   yRange: Range
   legend?: ReactNode
+  onScrub?: (value: number) => void
   children: (scale: ChartScale) => ReactNode
 }) {
+  const drag = useDrag((px) => {
+    const fraction = Math.min(1, Math.max(0, (px - 64) / 516))
+    onScrub?.(xRange[0] + fraction * (xRange[1] - xRange[0]))
+  })
   const titleId = useId()
   const x = (value: number) =>
     64 + (516 * (value - xRange[0])) / (xRange[1] - xRange[0])
@@ -40,7 +49,12 @@ export function Chart({
   return (
     <figure className="learn-figure">
       <figcaption className="learn-figure-heading">{title}</figcaption>
-      <svg viewBox="0 0 615 287" role="img" aria-labelledby={titleId}>
+      <svg
+        {...(onScrub ? drag : {})}
+        viewBox="0 0 615 287"
+        role="img"
+        aria-labelledby={titleId}
+      >
         <title id={titleId}>{description}</title>
         {ticks.map((tick) => {
           const positionX = 64 + 516 * tick
@@ -76,6 +90,23 @@ export function Chart({
       </svg>
       {legend && <ul className="learn-legend">{legend}</ul>}
     </figure>
+  )
+}
+
+export function LabReset({ onReset }: { onReset: () => void }) {
+  const hydrated = useHydrated()
+  return (
+    <Button
+      type="button"
+      disabled={!hydrated}
+      variant="outline"
+      size="icon"
+      title="Reset experiment"
+      aria-label="Reset experiment"
+      onClick={onReset}
+    >
+      <RotateCcw aria-hidden="true" />
+    </Button>
   )
 }
 

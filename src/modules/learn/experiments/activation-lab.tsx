@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Chart, LabRange } from './lab'
+import { Chart, LabRange, LabReset } from './lab'
 import { sigmoid } from './network'
 
 const samples = Array.from({ length: 81 }, (_, index) => -2 + index / 20)
@@ -13,7 +13,8 @@ export default function ActivationLab() {
   return (
     <>
       <Chart
-        title="Three ways to turn a score into an output"
+        title="Drag across zero. Which output jumps?"
+        onScrub={(value) => setInput(Math.round(value * 20) / 20)}
         description={`At input ${input}, hard step gives ${step}, ReLU gives ${relu}, and sigmoid gives ${smooth.toFixed(3)}.`}
         xLabel="Weighted sum + bias"
         yLabel="Output"
@@ -69,11 +70,12 @@ export default function ActivationLab() {
               cy={y(step)}
               r={5}
             />
-            <circle
-              className="learn-sample-dot"
-              cx={x(input)}
-              cy={y(relu)}
-              r={3.5}
+            <rect
+              className="learn-point-one"
+              x={x(input) - 5}
+              y={y(relu) - 5}
+              width={10}
+              height={10}
             />
             <circle
               className="learn-sample-ring"
@@ -86,6 +88,7 @@ export default function ActivationLab() {
       </Chart>
       <div className="learn-controls">
         <LabRange
+          action={<LabReset onReset={() => setInput(-0.5)} />}
           label="Activation input"
           value={input}
           min={-2}
