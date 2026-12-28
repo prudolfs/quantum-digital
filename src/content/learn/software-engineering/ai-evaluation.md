@@ -1,8 +1,8 @@
 ## A missed lesson has several possible causes
 
-In the [recommendation workflow](/learn/software-engineering/ai-workflows), the reader asks about a lost acknowledgement. We expect two useful matches: the import-retry lesson and the mobile bookmark lesson. If one is missing from the answer, check what the retriever returned before changing the model prompt.
+In the [recommendation workflow](/learn/software-engineering/ai-workflows), the reader asks how to recover when a connection drops during a request. The import-retry lesson covers a write whose response was lost. The [mobile offline lesson](/learn/software-engineering/react-native-feature-boundaries) covers how query behavior responds to connectivity. If one is missing from the answer, check what the retriever returned before changing the model prompt.
 
-Start with **Lost acknowledgement** and a candidate limit of **2**. Compare **Title matching** with **Title and related terms**. These are fixed example rankings so you can see exactly what each system handed off. Then try **Audio synthesis**, which has no relevant lesson in this catalog.
+Start with **Dropped connection** and a candidate limit of **2**. Compare **Title matching** with **Title and related terms**. These are fixed example rankings so you can see exactly what each system handed off. Then try **Audio synthesis**, which has no relevant lesson in this catalog.
 
 <!-- learn:experiment -->
 
@@ -10,7 +10,7 @@ Start with **Lost acknowledgement** and a candidate limit of **2**. Compare **Ti
 
 In a [lesson recommendation workflow](/learn/software-engineering/ai-workflows), the retriever may omit the relevant entry, the ranker may misorder good candidates, or the final answer may make an unsupported claim. Each failure needs a different measurement.
 
-On the initial fixture, title matching supplies the import lesson and an unrelated architecture lesson. It misses the mobile bookmark lesson. With related terms enabled, both expected lessons enter the shortlist. Choose a limit of 1 and only the first match can reach the ranker.
+On the initial fixture, title matching supplies the import lesson and an unrelated architecture lesson. It misses the mobile offline lesson. With related terms enabled, both expected lessons enter the shortlist. Choose a limit of 1 and only the first match can reach the ranker.
 
 For a query with two relevant lessons, finding one in the first two gives a **recall at 2** of one-half. Increasing the candidate limit helps only if the missing lesson appears farther down the list. A ranker cannot recover a lesson it never received. Recall uses the number of expected relevant items as its denominator. Precision uses the number retrieved. With no relevant lessons, measure whether the system abstained instead of assigning the query a recall score.
 

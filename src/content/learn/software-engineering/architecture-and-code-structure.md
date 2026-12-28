@@ -49,7 +49,7 @@ Try a second change. The editor adds a draft lesson to the sequence and wants to
 
 Robotics Lab groups runnable applications and reusable capabilities in a workspace. QD Editor applies the same dependency discipline within an app: the scene editor imports a frame picker through the asset feature's entry point. Learn follows the second pattern inside its TanStack Start app.
 
-Draw import arrows from the route and rail toward the catalog. Keep the catalog independent of those callers so it can also serve a sitemap or a [mobile reader](/learn/software-engineering/react-native-feature-boundaries). Review cycles by asking which feature ought to own the shared rule.
+Draw import arrows from the route and rail toward the catalog. Keep the catalog independent of those callers so it can also serve a sitemap or a [mobile reader with its own query cache](/learn/software-engineering/react-native-feature-boundaries). Review cycles by asking which feature ought to own the shared rule.
 
 ## Try it in a real feature
 

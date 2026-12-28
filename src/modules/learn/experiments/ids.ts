@@ -10,7 +10,6 @@ export const learnExperimentIds = [
   'frame-rate-motion',
   'catalog-boundary',
   'node-event-loop',
-  'virtualized-list-state',
   'stream-backpressure',
   'import-retry',
   'retrieval-evaluation',

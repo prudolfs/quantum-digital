@@ -1,6 +1,6 @@
 ## The browser timed out. Did the import happen?
 
-The editor adds two lessons and uploads them together. The server may finish writing before the browser receives a response. If the editor tries again, the server sees the same request twice. This is the server-side version of the [offline bookmark](/learn/software-engineering/react-native-feature-boundaries) problem.
+The editor adds two lessons and uploads them together. The server may finish writing before the browser receives a response. If the editor tries again, the server sees the same request twice. The [mobile offline lesson](/learn/software-engineering/react-native-feature-boundaries) covers the client side of unreliable connectivity.
 
 **Send import** to commit two rows and lose the reply. **Retry import** with the same ID and watch the row count. Then reset, choose **Return the saved receipt**, and run the same sequence again.
 

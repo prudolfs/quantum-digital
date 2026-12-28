@@ -127,7 +127,7 @@ test('lesson explanations remain readable without JavaScript', async ({
     ).toBeVisible()
     await page.goto(`${software}/react-native-virtualized-list-state`)
     await expect(
-      page.getByRole('heading', { name: 'The owner determines what survives' }),
+      page.getByRole('heading', { name: 'Render the visible work' }),
     ).toBeVisible()
     await page.goto(`${software}/node-streams-and-backpressure`)
     await expect(
@@ -195,7 +195,9 @@ test('subject and nested path pages lead to existing lesson URLs', async ({
   await page.goto(software)
   await page.getByRole('link', { name: /^Frontend and mobile/ }).click()
   await expect(page).toHaveURL(`${software}/topics/frontend-and-mobile`)
-  await page.getByRole('link', { name: /^React Decide/ }).click()
+  await page
+    .getByRole('link', { name: /^React Build React web features/ })
+    .click()
   await expect(page).toHaveURL(`${software}/topics/frontend-and-mobile/react`)
   await page
     .getByRole('link', { name: /^Components, rendering, and identity/ })
@@ -248,15 +250,23 @@ test('mobile breadcrumbs and the local lesson menu work without JavaScript', asy
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(320)
     await disclosure.press('Enter')
-    await page.locator('.learn-mobile-lessons summary').press('Enter')
+    await page.locator('.learn-mobile-lessons > summary').press('Enter')
     const sequence = page.getByRole('navigation', {
       name: 'Lessons in React',
       exact: true,
     })
     await expect(
-      sequence.getByRole('link', { name: 'React feature boundaries' }),
+      sequence.getByRole('link', { name: 'Testing and project structure' }),
     ).toHaveAttribute('aria-current', 'page')
-    await expect(sequence.getByRole('link')).toHaveCount(3)
+    await expect(sequence.locator('a')).toHaveCount(9)
+    await sequence
+      .getByText('React fundamentals', { exact: true })
+      .press('Enter')
+    await expect(
+      sequence.getByRole('link', {
+        name: 'Components, rendering, and identity',
+      }),
+    ).toBeVisible()
     await breadcrumb.getByRole('link', { name: 'React', exact: true }).click()
     await expect(
       page.getByRole('heading', { level: 1, name: 'React', exact: true }),
@@ -400,44 +410,33 @@ test('the Node.js trace distinguishes I/O wait from event-loop blocking', async 
   await expect(page).toHaveURL(`${software}/node-streams-and-backpressure`)
 })
 
-test('React Native drafts depend on the owner when a virtualized row unmounts', async ({
+test('the React Native book links its examples to the React foundations', async ({
   page,
 }) => {
   await page.goto(`${software}/topics/frontend-and-mobile/react-native`)
+  await expect(
+    page.getByRole('heading', { name: 'Device capabilities' }),
+  ).toBeVisible()
   await page
-    .getByRole('link', { name: /^State lifetime in React Native lists/ })
-    .click()
-  const lab = page.getByRole('region', { name: 'Lesson experiment' })
-  const note = lab.getByRole('textbox', { name: 'Draft for Activation' })
-  const away = lab.getByRole('button', { name: 'Jump to later lessons' })
-  const back = lab.getByRole('button', { name: 'Back to Activation' })
-  const status = lab.getByRole('status')
-
-  await note.fill('Keep this until I return')
-  await away.press('Enter')
-  await expect(note).toHaveCount(0)
-  await expect(status).toContainText('has unmounted')
-  await back.press('Enter')
-  await expect(note).toHaveValue('')
-
-  await lab.getByRole('combobox', { name: 'Draft owner' }).click()
-  await page.getByRole('option', { name: 'In the screen' }).click()
-  await note.fill('Retained by the screen')
-  await lab
-    .getByRole('region', { name: 'Scrollable lesson notes' })
-    .evaluate((region) => {
-      region.scrollTop = region.scrollHeight
-    })
-  await expect(note).toHaveCount(0)
-  await expect(status).toContainText('Drafts are stored in the screen')
-  await back.press('Enter')
-  await expect(note).toHaveValue('Retained by the screen')
-
-  await page
-    .getByRole('navigation', { name: 'Lesson navigation' })
-    .getByRole('link', { name: 'React Native feature boundaries' })
+    .getByRole('link', { name: /^Queries, persistence, and offline behavior/ })
     .click()
   await expect(page).toHaveURL(`${software}/react-native-feature-boundaries`)
+  await expect(page.locator('article pre').first()).toContainText('AppState')
+  await page
+    .getByRole('navigation', { name: 'Lesson navigation' })
+    .getByRole('link', { name: 'Lists, images, gestures, and animation' })
+    .click()
+  await expect(page).toHaveURL(
+    `${software}/react-native-virtualized-list-state`,
+  )
+  await expect(page.locator('article pre').first()).toContainText(
+    'usePanGesture',
+  )
+  await page.getByRole('link', { name: 'React rendering performance' }).click()
+  await expect(page).toHaveURL(`${software}/react-rendering-performance`)
+  await expect(page.locator('article pre').first()).toContainText(
+    'useVirtualizer',
+  )
 })
 
 test('the streams lab shows queue growth and resumes production after drain', async ({

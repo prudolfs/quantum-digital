@@ -11,7 +11,7 @@ import {
 } from './retrieval-fixture'
 
 const queryItems = [
-  { value: '0', label: 'Lost acknowledgement' },
+  { value: '0', label: 'Dropped connection' },
   { value: '1', label: 'Neural-network prediction' },
   { value: '2', label: 'Find the FastAPI lesson' },
   { value: '3', label: 'Audio synthesis' },

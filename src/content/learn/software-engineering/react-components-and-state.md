@@ -65,15 +65,73 @@ export default function App() {
 }
 ```
 
-## Run the example
+To start the second run, turn on **Use position keys**, then enter a fresh note before reversing the list. Changing the key on the list resets the previous drafts.
 
-Create a Vite React and TypeScript project, paste the example into `src/App.tsx`, then open the URL printed by Vite.
+## Related lessons
+
+For the native rendering and layout model, see [Expo, native components, and layout](/learn/software-engineering/react-native-expo-and-native-layout).
+
+## Run the examples
+
+Create a scratch project using the Vite React and TypeScript template. Install the packages for the chapters you want to run. [Vite guide](https://vite.dev/guide/) · [Tailwind CSS Vite setup](https://tailwindcss.com/docs/installation/using-vite)
 
 ```sh
 npm create vite@latest react-lab -- --template react-ts
 cd react-lab
 npm install
+npm install -D tailwindcss@4 @tailwindcss/vite@4
+npm install zustand@5 zod@4
+npm install @tanstack/react-router@1 @tanstack/react-query@5 @tanstack/react-form@1
+npm install @tanstack/react-table@8 @tanstack/react-virtual@3
 npm run dev
 ```
 
-The example works with the template's default CSS. To start the second run, turn on **Use position keys**, then enter a fresh note before reversing the list. Changing the key on the list resets the previous drafts.
+Replace the following three files. For most lessons, copy the example to `src/App.tsx` and add any companion file named in the chapter. The testing lesson gives its own test instructions. Each demo uses local fixture data.
+
+```ts
+// vite.config.ts
+import tailwindcss from '@tailwindcss/vite'
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
+
+export default defineConfig({ plugins: [react(), tailwindcss()] })
+```
+
+```tsx
+// src/main.tsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import App from './App'
+import './index.css'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <main className="mx-auto grid max-w-2xl gap-5 px-5 py-10 sm:px-8 sm:py-14">
+      <App />
+    </main>
+  </StrictMode>,
+)
+```
+
+```css
+/* src/index.css */
+@import "tailwindcss";
+
+@layer base {
+  body { @apply bg-[#eef4fa] text-[#182b43] antialiased; }
+  h1 { @apply text-3xl font-semibold tracking-tight; }
+  h2 { @apply text-lg font-semibold; }
+  a { @apply text-[#234c82] underline underline-offset-4; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-[#86510d]; }
+}
+
+@layer components {
+  .panel { @apply grid gap-3 border border-[#becdde] bg-white p-4; }
+  .field { @apply grid gap-1 text-sm font-medium; }
+  .control { @apply min-w-0 rounded-sm border border-[#8299b3] bg-white px-3 py-2; }
+  .button { @apply w-fit rounded-sm border border-[#8299b3] bg-white px-3 py-2 font-medium hover:bg-[#e1ebf7] disabled:opacity-50; }
+  .primary { @apply border-[#234c82] bg-[#234c82] text-white hover:bg-[#193a64]; }
+}
+```
+
+Keep full Tailwind utility names in the source when selecting a style based on state. For runtime values such as a virtual row’s measured offset, use an inline style. [Tailwind class detection](https://tailwindcss.com/docs/detecting-classes-in-source-files)

@@ -1,40 +1,95 @@
-## Share the intent across platforms
+## Read and refresh remote data
 
-In [State lifetime in React Native lists](/learn/software-engineering/react-native-virtualized-list-state), the screen could keep a draft after its row unmounted. A bookmark needs to last even after the screen closes. A reader saves a lesson on their phone in airplane mode, closes the app, and expects the saved lesson to appear when they reopen it. The bookmark needs a durable owner.
+Use `fetch` with an abort signal and check the response status before parsing. Validate response data at the boundary. With TanStack Query, include the resource ID and filters in the query key, pass its signal to the transport, and distinguish an initial pending state from a refresh of visible data. Connect native foreground state to `focusManager` and native connectivity to `onlineManager`. A connected network is a useful signal. A failed request can still mean the server is unreachable. [TanStack Query for React Native](https://tanstack.com/query/latest/docs/framework/react/react-native)
 
-A mobile reader can share catalog IDs, bookmark rules, and the math behind an experiment with a web reader. Each app still owns its navigation and controls. The web reader handles URLs and browser input. The React Native reader handles native navigation, gestures, and device storage.
+## Persist the right data
 
-Define what the feature is trying to persist before choosing how to store it. For a bookmark, “set this lesson as saved” describes the desired state. “Toggle this lesson” can reverse the result if a reconnect causes the same operation to run twice.
+AsyncStorage is asynchronous and unencrypted. Use it for small preferences or a non-sensitive cache. For relational data or a local outbox, Expo SQLite provides transactions and queries. SecureStore is for small sensitive values such as session credentials. Keep server secrets on the server. Public Expo environment variables are compiled into the app. A synchronous store such as MMKV changes the performance tradeoff and needs a compatible native build. Choose storage by data shape, sensitivity, compatibility, and measured cost. [Expo AsyncStorage](https://docs.expo.dev/versions/latest/sdk/async-storage/) · [Expo SQLite](https://docs.expo.dev/versions/latest/sdk/sqlite/) · [Expo SecureStore](https://docs.expo.dev/versions/latest/sdk/securestore/)
 
-```ts
-type BookmarkChange = {
-  lessonId: string
-  saved: boolean
+Restore stored preferences before writing defaults and validate persisted values as they are read. A persisted query cache can keep previously fetched screens useful on restart. An offline write needs more than a cached read: keep a durable outbox, give writes stable IDs for retries, and define ownership and conflict rules with the server. Scope or clear account data when the session changes.
+
+## Example · Refresh a cached native list
+
+Install `@tanstack/react-query@5` and use `npx expo install @react-native-community/netinfo`. Replace `src/app/index.tsx`. Pull down on a device or use Refresh on web. A local fixture keeps the demo independent of a backend. The query’s offline signals still apply.
+
+```tsx
+// src/app/index.tsx
+import { useEffect, useState } from 'react'
+import { AppState, FlatList, Platform, Text, View } from 'react-native'
+import NetInfo from '@react-native-community/netinfo'
+import { QueryClient, QueryClientProvider, focusManager, onlineManager, useQuery } from '@tanstack/react-query'
+import { Action, Copy, Heading, Page } from '../components/lab'
+
+const topics = [
+  { id: 'list', title: 'Virtualized lists' },
+  { id: 'cache', title: 'Cached queries' },
+  { id: 'offline', title: 'Offline outbox' },
+]
+
+async function loadTopics(signal: AbortSignal) {
+  await new Promise<void>((resolve) => setTimeout(resolve, 350))
+  signal.throwIfAborted()
+  return topics
 }
 
-function applyBookmark(saved: ReadonlySet<string>, change: BookmarkChange) {
-  const next = new Set(saved)
-  if (change.saved) next.add(change.lessonId)
-  else next.delete(change.lessonId)
-  return next
+function Catalog() {
+  const query = useQuery({
+    queryKey: ['topics'],
+    queryFn: ({ signal }) => loadTopics(signal),
+    staleTime: 30_000,
+  })
+
+  return (
+    <Page>
+      <Heading>Topic catalog</Heading>
+      {query.isPaused && <Copy>Offline. Showing any saved results.</Copy>}
+      {query.isPending && !query.isPaused && <Copy>Loading topics…</Copy>}
+      {query.isError && <Text accessibilityRole="alert">Could not refresh topics.</Text>}
+      <Action
+        label={query.isError ? 'Retry' : 'Refresh'}
+        disabled={query.isFetching || query.isPaused}
+        onPress={() => void query.refetch()}
+      />
+      <FlatList
+        data={query.data ?? []}
+        keyExtractor={(item) => item.id}
+        refreshing={query.isRefetching}
+        onRefresh={() => void query.refetch()}
+        renderItem={({ item }) => (
+          <View className="border-b border-slate-300 py-4 dark:border-slate-700"><Copy>{item.title}</Copy></View>
+        )}
+      />
+    </Page>
+  )
+}
+
+export default function CatalogScreen() {
+  const [client] = useState(() => new QueryClient())
+  useEffect(() => {
+    if (Platform.OS === 'web') return
+    const focus = AppState.addEventListener('change', (state) => focusManager.setFocused(state === 'active'))
+    if (AppState.currentState) focusManager.setFocused(AppState.currentState === 'active')
+    const stopNetwork = NetInfo.addEventListener((state) => {
+      if (state.isConnected !== null) {
+        onlineManager.setOnline(state.isConnected && state.isInternetReachable !== false)
+      }
+    })
+    return () => {
+      focus.remove()
+      stopNetwork()
+      focusManager.setFocused(undefined)
+      onlineManager.setOnline(true)
+    }
+  }, [])
+
+  return <QueryClientProvider client={client}><Catalog /></QueryClientProvider>
 }
 ```
 
-A web adapter can save the local collection using browser storage. A native adapter can use device storage behind the same feature interface. Keep storage imports inside each adapter. React Native supports platform-specific files when implementations need to diverge.
+## Related lessons
 
-## Decide what reconnect means
+For query keys, cancellation and cache freshness in the browser, see [Effects, refs, and server state](/learn/software-engineering/react-effects-and-server-state).
 
-If bookmarks are synchronized across devices, persist the pending desired state and give each submitted operation a stable ID. A client can show “Saved on this device” when a write is queued and update it after acknowledgement. Decide how conflicts are resolved. For example, a server might reject an update based on an outdated version and let the reader choose whether to apply it over the newer state.
+## Example setup
 
-For a single bookmark, the sequence is straightforward. The tap updates the local list and queues an operation such as `{ lessonId: "perceptron", saved: true }`. Reopening the app restores the list and the queue from storage. When the response arrives, the app removes the matching pending operation. If the connection drops before that response, the same desired state can be sent again.
-
-Use a separate rule for each failure. A transient connectivity error can leave the pending entry in the queue. An invalid lesson ID needs user-visible resolution. The [import retry lab](/learn/software-engineering/node-and-bun-service-boundaries) shows the related case where the server committed a change before the acknowledgement was lost.
-
-## Try it in a real feature
-
-Open a reader offline and save a lesson. Close and reopen it before reconnecting. Simulate receiving the acknowledgement only on the second attempt. Confirm that the bookmark stays saved and the UI stops showing a pending operation once the server responds.
-
-## Further reading
-
-- [React Native: Platform-specific code](https://reactnative.dev/docs/platform-specific-code)
-- [React: Choosing the state structure](https://react.dev/learn/choosing-the-state-structure)
+Use the practice project from [Expo, native components, and layout](/learn/software-engineering/react-native-expo-and-native-layout) and follow the file and dependency instructions in this lesson.

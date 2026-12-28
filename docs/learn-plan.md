@@ -191,9 +191,11 @@ Pause for review of the [chapter and URL map](learn/book-integration.md) and the
 
 ### Phase 13 — Expand Frontend and mobile
 
-- [ ] **React (`react`).** Continue from the two Phase 12 lessons on rendering and shared state. Add forms and validation, effects and server state, and measured rendering performance. Add typed routing and SSR, testing and project structure, then browser integrations and patterns such as workers, WebSockets and infinite scroll.
-- [ ] **React Native (`react-native`).** Build the path around Expo and native layout, navigation and deep links, forms, and offline data. Follow with list performance, gestures and animation, device permissions and APIs, notifications and background work, then testing, accessibility, diagnostics and delivery.
-- [ ] Cross-link shared React concepts and verify that the web and mobile examples make their platform-specific behavior visible.
+- [x] **React (`react`).** Publish the nine-chapter path, including the two Phase 12 imports. Cover forms and validation, effects and server state, rendering performance, typed routing and SSR, testing and project structure, and browser integrations. Include the Vite practice project setup.
+- [x] **React Native (`react-native`).** Publish the nine-chapter path with Expo setup, native layout, navigation, forms, offline data, rendering and gestures, device capabilities, testing and delivery. Replace the old lesson bodies at their mapped URLs and retire the virtualized-list lab.
+- [x] Cross-link shared React concepts. Verify all 18 lesson pages and their chapter order in the preview, and run representative React examples in the browser. The Expo examples cover device behavior and include their native setup requirements.
+
+Pause for review of the React and React Native paths before starting Phase 14.
 
 ### Phase 14 — Expand Backend services
 

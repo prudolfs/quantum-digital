@@ -13,7 +13,7 @@ Start with subject → path → lesson. Add one optional layer of paths when a b
 | Subject               | Browse area                     | Paths and lesson placement                                                                                                                                                                                     |
 | --------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Software engineering  | Architecture and code structure | The existing architecture lesson covers module and dependency boundaries.                                                                                                                                      |
-| Software engineering  | Frontend and mobile             | **React** and **React Native** each get a path with foundations followed by the existing feature-boundary lesson. Cross-link React state and identity as a prerequisite for the native path.                   |
+| Software engineering  | Frontend and mobile             | **React** and **React Native** each have a nine-lesson path organized into book sections. React state and identity are prerequisites for the native path.                                                      |
 | Software engineering  | Backend services                | **Node.js and Bun** starts with the Node event loop and streams, then links to the existing service and retry lesson. **Python and FastAPI** houses the existing validation and service-boundary lesson.       |
 | Software engineering  | Migration and interoperability  | Put the existing Rust port here. Grow a dedicated Rust path if later lessons form a sequence around migration, interoperability and parity.                                                                    |
 | Software engineering  | Applied AI                      | Put the existing AI workflows and evaluation lessons here. Make LangChain discoverable in the path summary and the relevant lesson. Add a dedicated path when there is a sequence around workflows or tooling. |
@@ -28,7 +28,7 @@ On `/learn`, use the same published subject list to populate the hero carousel a
 
 ### Breadcrumbs
 
-- On wide screens, show the full ancestry. For example, `Learn / Software engineering / Frontend and mobile / React / React feature boundaries`. Ancestors link to browse pages. The current item uses Quantum Digital blue and `aria-current="page"`.
+- On wide screens, show the full ancestry. For example, `Learn / Software engineering / Frontend and mobile / React / Testing and project structure`. Ancestors link to browse pages. The current item uses Quantum Digital blue and `aria-current="page"`.
 - On narrow screens, show a named ancestor disclosure and a link to the immediate parent, such as `[…] / React`. Keep the full current title in the page heading. If space is still tight, let the parent label truncate visually while preserving its full accessible name. Keep the row within the reading width.
 - List the hidden ancestor links in root-to-parent order in the disclosure. Use a keyboard-operable control with a visible focus state and make the links available in server-rendered HTML. On shallow pages, keep the short trail visible when it fits.
 
@@ -41,16 +41,16 @@ On `/learn`, use the same published subject list to populate the hero carousel a
 
 ```text
 Wide
-Learn / Software engineering / Frontend and mobile / React / React feature boundaries
+Learn / Software engineering / Frontend and mobile / React / Testing and project structure
 
-React                         React feature boundaries
-  Components, state and keys  Lesson introduction
-  React feature boundaries    …
+React                         Testing and project structure
+  Components, rendering, and identity  Lesson introduction
+  Testing and project structure    …
 
 Narrow
 […] / React
 ▸ Lessons in React
-React feature boundaries
+Testing and project structure
 ```
 
 ## Catalog and routes

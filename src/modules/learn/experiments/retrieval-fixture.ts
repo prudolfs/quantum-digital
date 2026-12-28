@@ -3,7 +3,7 @@ export const retrievalLessons = {
   activation: 'What an activation changes',
   fastapi: 'Service boundaries in Python and FastAPI',
   forward: 'Follow a prediction through a network',
-  native: 'React Native feature boundaries',
+  native: 'Queries, persistence, and offline behavior',
   node: 'Service boundaries in Node.js and Bun',
 } as const
 
@@ -18,7 +18,7 @@ type RetrievalCase = {
 
 export const retrievalCases: RetrievalCase[] = [
   {
-    question: 'Where do I learn to handle a lost acknowledgement?',
+    question: 'How do I recover when a connection drops during a request?',
     expected: ['node', 'native'],
     rankings: {
       lexical: ['architecture', 'node', 'fastapi'],

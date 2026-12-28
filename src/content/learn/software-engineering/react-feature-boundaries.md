@@ -1,55 +1,65 @@
-## Find the value's owner
+## Test transitions and user behavior
 
-A reader opens the perceptron lesson from a shared link, moves the threshold to 0.65, then follows the link to Activations. When they press Back, the previous lesson address should return. In this example the threshold starts fresh because it was a temporary experiment setting. If the product later promises shareable experiment settings, the threshold becomes part of the URL and should restore with it.
+Unit-test pure functions such as reducers and schemas. Use component integration tests for interactions across a form, router, provider, or cache. Use browser tests for real layout, focus, history, and APIs such as Intersection Observer. Mock the API boundary for error, retry, and out-of-order responses while keeping the component and query cache in the test. Give each test its own state or QueryClient.
 
-The [catalog module](/learn/software-engineering/architecture-and-code-structure) owns which lessons are published and their order. The React page puts those results together with the reader's temporary choices.
+Query controls the way a user finds them. Prefer roles and accessible names, use `getBy…` for current content, `findBy…` for content that will appear, and `queryBy…` to check absence. Wrap a context consumer in the provider it needs. Use a memory history to exercise route behavior without sharing global browser history. The same Testing Library habits apply with Vitest or Jest. [Testing Library queries](https://testing-library.com/docs/queries/about/) · [user-event](https://testing-library.com/docs/user-event/intro/)
 
-| Value                        | Owner                                                                                               |
-| ---------------------------- | --------------------------------------------------------------------------------------------------- |
-| Subject and lesson selection | The route, so Back, reload, and direct links work.                                                  |
-| Title and lesson order       | The [catalog](/learn/software-engineering/architecture-and-code-structure), so all consumers agree. |
-| Threshold                    | The experiment, so it resets when you leave the lesson.                                             |
-| Predicted class              | A calculation from the score and threshold.                                                         |
+## Organize by feature
 
-Try the [perceptron experiment](/learn/machine-learning/perceptron) while thinking about which of these values changes. Moving the slider updates the threshold. The URL, lesson title, and sample's weighted score stay fixed.
+Colocate route screens, feature components, tests, and query options so changes to a workflow stay easy to trace. Put transport and schema code at the data boundary. Keep app-wide providers and routing in composition files. Extract shared pieces when they have several real consumers. TypeScript models valid component props and actions, and Zod checks data that arrives at runtime. Start with a small feature layout and split large modules when the responsibilities become distinct.
 
-## Derive values during render
+## Example · Test history and async search
 
-```tsx
-import { useState } from 'react'
+Copy the **Counter history** example from [Chapter 2](/learn/software-engineering/react-state-and-reducers) to `src/History.tsx` and the search example from [Chapter 4](/learn/software-engineering/react-effects-and-server-state) to `src/Search.tsx`. Save the tests as `src/study.test.tsx`. The `@vitest-environment` annotation gives this file a DOM. [Vitest environments](https://vitest.dev/config/environment)
 
-function ThresholdExperiment({ score }: { score: number }) {
-  const [threshold, setThreshold] = useState(0.5)
-  const predictedClass = Number(score >= threshold)
-
-  return (
-    <label>
-      Threshold
-      <input
-        type="range"
-        min={0.3}
-        max={0.75}
-        step={0.01}
-        value={threshold}
-        onChange={(event) => setThreshold(event.currentTarget.valueAsNumber)}
-      />
-      <output>Class {predictedClass}</output>
-    </label>
-  )
-}
+```sh
+npm install -D vitest jsdom @testing-library/react @testing-library/user-event @testing-library/jest-dom
+npx vitest run
 ```
 
-The label gives the control a name. The range value is stored once, and the prediction is calculated from it during render. If separate controls and a plot both read the threshold, lift it into their nearest shared parent. Use an effect to synchronize with an external system, such as a browser event or a timer, with cleanup when the component unmounts.
+```tsx
+// src/study.test.tsx
+// @vitest-environment jsdom
+import '@testing-library/jest-dom/vitest'
+import { cleanup, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, expect, test } from 'vitest'
+import History, { historyReducer } from './History'
+import Search from './Search'
 
-A lesson change can remount the experiment using its lesson ID as a React key. Put a setting above that keyed subtree only if the product promises it will survive the transition. A theme setting, for example, belongs with the site shell because it applies to every lesson.
+afterEach(cleanup)
 
-Consider the bug if a page stores both the threshold and a separate predicted class. Changing a sample or resetting the slider has to update both values in the right order. Computing the class from the current score and threshold removes that coordination requirement. If the reader bookmarks the lesson from a phone, the bookmark has a different lifetime again. That is the problem explored in [React Native feature boundaries](/learn/software-engineering/react-native-feature-boundaries).
+test('a new edit discards redo history', () => {
+  const branch = { past: [0], present: 2, future: [4] }
+  expect(historyReducer(branch, { type: 'add', amount: 1 })).toEqual({
+    past: [0, 2], present: 3, future: [],
+  })
+})
 
-## Try it in a real feature
+test('undo and redo update the visible count', async () => {
+  const user = userEvent.setup()
+  render(<History />)
+  const redo = screen.getByRole('button', { name: 'Redo' })
+  expect(redo).toBeDisabled()
+  await user.click(screen.getByRole('button', { name: 'Increment' }))
+  await user.click(screen.getByRole('button', { name: 'Undo' }))
+  expect(screen.getByRole('status')).toHaveTextContent('Count: 0')
+  await user.click(redo)
+  expect(screen.getByRole('status')).toHaveTextContent('Count: 1')
+})
 
-Pick a screen with two values that can disagree. Decide which value is source data and whether the other can be derived. Then open the same screen by direct URL, change its inputs, navigate away, and use Back. Compare when route state and component state should be restored.
+test('search displays results for the current term and clears them', async () => {
+  const user = userEvent.setup()
+  render(<Search />)
+  const input = screen.getByRole('searchbox', { name: 'Search topics' })
+  await user.type(input, 'router')
+  expect(await screen.findByText('TanStack Router')).toBeInTheDocument()
+  await user.clear(input)
+  expect(screen.queryByText('TanStack Router')).toBeNull()
+  expect(screen.getByRole('status')).toHaveTextContent('Enter a topic to search.')
+})
+```
 
-## Further reading
+## Example setup
 
-- [React: Choosing the state structure](https://react.dev/learn/choosing-the-state-structure)
-- [React: Sharing state between components](https://react.dev/learn/sharing-state-between-components)
+Use the practice project from [Components, rendering, and identity](/learn/software-engineering/react-components-and-state) and follow the file and dependency instructions in this lesson.

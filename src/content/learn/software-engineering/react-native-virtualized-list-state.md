@@ -1,60 +1,69 @@
-## A draft outlives its row
+## Render the visible work
 
-A reader writes an unsaved note beside Activation, scrolls through the catalog, and comes back. The note belongs to the lesson. The row on screen is a temporary view of that lesson.
+A `ScrollView` renders all children and suits small screens or forms. `FlatList` renders a window of a long list. Use stable IDs, pass `extraData` when item rendering depends on state outside `data`, and keep durable row state in data or a parent. Add `getItemLayout` only if dimensions are predictable, including separators. Filter small collections during render. Measure before adding memoization or replacing the list with a recycler. [React Native FlatList](https://reactnative.dev/docs/flatlist)
 
-The [React state lesson](/learn/software-engineering/react-components-and-state) showed what happens when keyed rows move. A virtualized list adds a different question: what if the row is removed from the React tree entirely? On a phone, mounting every row of a large catalog can cost memory and time. React Native's `FlatList` uses a render window around the visible area and can unmount rows as they leave that window.
+Use `expo-image` for responsive decoding, placeholders, caching, and content fitting. Supply dimensions and request assets sized for the view. A carousel can use a horizontal list with snapping and accessible next and previous controls. Compare cold startup and scrolling in a release-like build on representative devices. Measure JS work, UI frames, and image or network cost separately. `React.lazy` can defer component loading, but bundle splitting and whether bytes are downloaded later depend on the target and bundler. [Expo Image](https://docs.expo.dev/versions/latest/sdk/image/) · [React Native DevTools](https://reactnative.dev/docs/react-native-devtools)
 
-## Scroll away, then return
+Use `expo-font` for custom fonts and a fallback while runtime fonts load. For fonts required at native startup, the config plugin can embed them in the binary. Choose icons with meaningful labels when they are the only control content. An accessible progress bar exposes its value as well as color or width. A modal needs a clear dismissal path and attention to focus, including Android’s back button.
 
-With **Inside the row** selected, type a draft for Activation. Predict what it will say after you scroll away and back. Scroll down in the lab or use **Jump to later lessons**. Check the render-window readout to see when Activation unmounts, then return to it.
+## Example · Drag a marker on a track
 
-Switch to **In the screen**, which starts a fresh comparison. Repeat with the same lesson ID. The browser lab uses fixed-height rows and a small render window to make the mount and unmount observable.
-
-<!-- learn:experiment -->
-
-## The owner determines what survives
-
-A stable key identifies a row among its siblings while React can match it to an existing component. Once the row unmounts, its local state is discarded. When it mounts again, it reads its initial state. Giving it the same key on the way back does not bring back that draft.
-
-A screen that stays mounted can hold drafts by lesson ID. When a row returns, it reads from the same screen-owned data. If drafts must also survive leaving that screen or restarting the app, put them in a store or persist them according to the product's requirements.
-
-A row just outside the viewport may still be mounted. `FlatList` renders ahead and keeps its initial batch mounted by default for quick scroll-to-top. When testing a real list, edit an item beyond the initial batch and scroll far enough for it to leave the render window. Clipping a native view alone does not establish that its React component unmounted.
-
-## Keep the draft in the screen
+Use `npx expo install react-native-gesture-handler react-native-reanimated react-native-worklets`. The current Expo stack uses Gesture Handler 3’s `usePanGesture` and Reanimated 4. Expo’s Babel preset configures worklet transformation. The drag keeps per-frame position in shared values. A button offers an alternative to dragging and respects the system’s reduced-motion preference. [Expo Reanimated](https://docs.expo.dev/versions/latest/sdk/reanimated/) · [Gesture Handler pan gesture](https://docs.swmansion.com/react-native-gesture-handler/docs/gestures/use-pan-gesture/)
 
 ```tsx
+// src/app/index.tsx
 import { useState } from 'react'
-import { FlatList, TextInput } from 'react-native'
+import { View } from 'react-native'
+import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler'
+import Animated, { ReduceMotion, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import { Action, Copy, Heading, Page } from '../components/lab'
 
-type Lesson = { id: string; title: string }
+const markerWidth = 48
 
-export function NotesScreen({ lessons }: { lessons: Lesson[] }) {
-  const [drafts, setDrafts] = useState<Record<string, string>>({})
+export default function MotionScreen() {
+  const [width, setWidth] = useState(0)
+  const position = useSharedValue(0)
+  const start = useSharedValue(0)
+  const max = Math.max(0, width - markerWidth)
+  const pan = usePanGesture({
+    onActivate: () => { start.set(position.get()) },
+    onUpdate: ({ translationX }) => {
+      position.set(Math.max(0, Math.min(max, start.get() + translationX)))
+    },
+  })
+  const markerStyle = useAnimatedStyle(() => ({
+    transform: [{ translateX: Math.min(max, position.get()) }],
+  }))
 
   return (
-    <FlatList
-      data={lessons}
-      keyExtractor={(lesson) => lesson.id}
-      extraData={drafts}
-      renderItem={({ item }) => (
-        <TextInput
-          accessibilityLabel={`Draft for ${item.title}`}
-          value={drafts[item.id] ?? ''}
-          onChangeText={(draft) =>
-            setDrafts((previous) => ({ ...previous, [item.id]: draft }))
-          }
-        />
-      )}
-    />
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <Page>
+        <Heading>Drag a marker</Heading>
+        <Copy>Drag the blue marker or move it with the button.</Copy>
+        <View className="h-12 rounded-md bg-slate-300 dark:bg-slate-700" onLayout={(event) => {
+          setWidth(event.nativeEvent.layout.width)
+        }}>
+          <GestureDetector gesture={pan}>
+            <Animated.View
+              className="h-12 rounded-md bg-blue-800"
+              style={[{ width: markerWidth }, markerStyle]}
+            />
+          </GestureDetector>
+        </View>
+        <Action label="Move marker" disabled={max === 0} onPress={() => {
+          const next = position.get() < max / 2 ? max : 0
+          position.set(withTiming(next, { duration: 250, reduceMotion: ReduceMotion.System }))
+        }} />
+      </Page>
+    </GestureHandlerRootView>
   )
 }
 ```
 
-The stable key still matches the lesson. The draft's lifetime now follows the screen. `extraData` makes the list's dependency on the draft map explicit, and the update gives that map a new identity. In a review, first decide what a user expects to survive. Then test that lifetime by scrolling away and returning, navigating away, or reopening the app as appropriate.
+## Related lessons
 
-In [React Native feature boundaries](/learn/software-engineering/react-native-feature-boundaries), apply that reasoning to bookmarks that must survive a restart and an offline reconnect.
+Compare native list windows with [React rendering performance](/learn/software-engineering/react-rendering-performance). For the underlying motion update, see [Make motion independent of frame rate](/learn/animation-and-physics/position-velocity-and-time).
 
-## Further reading
+## Example setup
 
-- [React Native: FlatList](https://reactnative.dev/docs/flatlist)
-- [React Native: VirtualizedList](https://reactnative.dev/docs/virtualizedlist)
+Use the practice project from [Expo, native components, and layout](/learn/software-engineering/react-native-expo-and-native-layout) and follow the file and dependency instructions in this lesson.

@@ -39,9 +39,6 @@ const experiments = {
   'backward-pass': lazyRouteComponent(() => import('./backprop-lab')),
   'training-run': lazyRouteComponent(() => import('./generalization-lab')),
   'node-event-loop': lazyRouteComponent(() => import('./node-event-loop-lab')),
-  'virtualized-list-state': lazyRouteComponent(
-    () => import('./virtualized-list-lab'),
-  ),
   'stream-backpressure': lazyRouteComponent(() => import('./backpressure-lab')),
   'network-capstone': lazyRouteComponent(
     () => import('./network-capstone-lab'),

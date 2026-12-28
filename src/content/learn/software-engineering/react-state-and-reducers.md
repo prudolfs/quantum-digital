@@ -116,4 +116,4 @@ export default function App() {
 
 ## Run the examples
 
-Use the React and TypeScript project from [Components, rendering, and identity](/learn/software-engineering/react-components-and-state). Paste one example at a time into `src/App.tsx`. For the shared notifications example, run `npm install zustand@5` in the project first.
+Use the practice project from [Components, rendering, and identity](/learn/software-engineering/react-components-and-state). Paste one example at a time into `src/App.tsx`. The shared notifications example uses `zustand@5`.
