@@ -98,6 +98,18 @@ The production build, type check, lint, formatting, 234 unit tests and 21 target
 | 15  | Why is a good measurement sometimes wrong?  | Delay a stamped range reading while the rover moves. Compare the map using the pose at capture time and at receipt.                                                          |
 | 16  | Which sensor should we trust?               | Combine a drifting gyro heading with noisy absolute fixes. Change uncertainty and inspect how a scalar Kalman update weights each observation.                               |
 
+#### 25D review
+
+[Mobile robots](/learn/robotics/topics/mobile-robots) follows Motors and feedback. Five articles use six experiments to follow one simulated rover from wheel speeds to a heading estimate. Each experiment isolates a source of motion or measurement error.
+
+- [x] [Differential drive](/learn/robotics/differential-drive#experiment). Set the wheels to 20 and 40 cm/s. Widen the track from 40 to 60 cm and watch the turning radius grow from 60 to 90 cm. Try straight travel and a spin in place.
+- [x] [Sensor frames](/learn/robotics/sensor-frames#experiment). Mount the sensor 20 cm forward and measure 1 m. Turning the rover from east to north moves the mapped hit from (3.2, 1) to (2, 2.2) m.
+- [x] [Wheel odometry](/learn/robotics/wheel-odometry#experiment) and [slip](/learn/robotics/wheel-odometry#experiment-wheel-slip). With a 3% larger right wheel, heading error accumulates to 39.8° over the square. With 25% slip on the second leg, the error changes only on the patch and stays at −14.3°. The final position errors are 0.90 m and 0.52 m respectively.
+- [x] [Sensor timing](/learn/robotics/sensor-timing#experiment). At 100 cm/s with 500 ms of delay, the receipt pose puts the wall at 4.5 m. Switch to the capture pose to recover 4 m.
+- [x] [Heading fusion](/learn/robotics/heading-fusion#experiment). Equal variances give the first fix a gain of 0.5. The 5° prediction and 1° fix yield a 3° estimate. Increase the fix variance to give the prediction more weight.
+
+The production build, type check, lint, formatting, 240 unit tests and 23 targeted browser checks passed. Three device-specific checks were skipped. Desktop and emulated mobile Chromium covered navigation, stable lab heights, keyboard and touch, independent resets and all 149 experiment anchors across 114 articles, including previews. Robotics now has 17 articles and 22 experiments.
+
 ### 25E — Perception and navigation
 
 | #   | Reader question                     | Try it                                                                                                                                                        |

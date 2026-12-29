@@ -1,3 +1,8 @@
+import drive from './differential-drive.md?lesson'
+import frames from './sensor-frames.md?lesson'
+import odometry from './wheel-odometry.md?lesson'
+import timing from './sensor-timing.md?lesson'
+import fusion from './heading-fusion.md?lesson'
 import switching from './motor-switch.md?lesson'
 import bridge from './motor-bridge.md?lesson'
 import gearing from './motor-gearing.md?lesson'
@@ -15,7 +20,7 @@ export const robotics = {
   slug: 'robotics',
   title: 'Robotics',
   summary:
-    'Trace a circuit, control a rover’s wheels and balance a quadcopter in flight.',
+    'Trace a circuit, steer a rover, estimate its position and balance a quadcopter in flight.',
   paths: [
     {
       slug: 'electronics-essentials',
@@ -103,7 +108,7 @@ export const robotics = {
       title: 'Motors and feedback',
       summary:
         'Drive a wheel, measure its speed and keep it steady as the load changes.',
-      nextPath: 'quadcopter-flight',
+      nextPath: 'mobile-robots',
       lessons: [
         {
           slug: 'motor-switch',
@@ -164,6 +169,75 @@ export const robotics = {
           status: 'published',
           experiments: ['wheel-feedback', 'motor-windup'],
           body: feedback,
+        },
+      ],
+    },
+    {
+      slug: 'mobile-robots',
+      title: 'Mobile robots',
+      summary:
+        'Steer a rover, map sensor readings and find out why a position estimate drifts.',
+      nextPath: 'quadcopter-flight',
+      lessons: [
+        {
+          slug: 'differential-drive',
+          title: 'Why does the rover turn in an arc?',
+          summary:
+            'Set wheel speeds and track width to predict the turning radius.',
+          introduction:
+            'The rover needs to round the end of a greenhouse aisle. Its wheels point straight ahead. How can it steer without changing their direction?',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiments: ['differential-drive'],
+          body: drive,
+        },
+        {
+          slug: 'sensor-frames',
+          title: 'Where is the obstacle on the map?',
+          summary:
+            'Transform one range reading from sensor coordinates to the rover and then to the map.',
+          introduction:
+            'The sensor sees something a metre ahead. Its idea of “ahead” changes every time the rover turns.',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiments: ['sensor-frames'],
+          body: frames,
+        },
+        {
+          slug: 'wheel-odometry',
+          title: 'Why does the rover miss its starting point?',
+          summary:
+            'Compare a persistent wheel-size error with a single loss of traction.',
+          introduction:
+            'The wheel encoders say the rover has completed a square and returned to the starting mark. The rover is almost a metre away. Which measurement went wrong?',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiments: ['wheel-odometry', 'wheel-slip'],
+          body: odometry,
+        },
+        {
+          slug: 'sensor-timing',
+          title: 'Why is a good measurement sometimes wrong?',
+          summary:
+            'Map the same range reading using the pose at capture and the pose at receipt.',
+          introduction:
+            'A wall appears in two places when the rover drives past it twice. The range readings look accurate. Check which moment each reading describes.',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiments: ['sensor-timing'],
+          body: timing,
+        },
+        {
+          slug: 'heading-fusion',
+          title: 'Which sensor should we trust?',
+          summary:
+            'Combine a drifting gyro with noisy heading fixes and inspect each correction.',
+          introduction:
+            'The gyro gives a smooth turn but slowly loses track of direction. An absolute reading jumps around. How much should each new reading change the estimate?',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiments: ['heading-fusion'],
+          body: fusion,
         },
       ],
     },

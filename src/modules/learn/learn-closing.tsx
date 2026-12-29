@@ -22,6 +22,19 @@ const controller = {
   title: 'Tune the wheel speed',
   summary: 'How quickly can the wheel recover when the load changes?',
 }
+const drive = {
+  subject: 'robotics',
+  lesson: 'differential-drive',
+  title: 'Steer the rover',
+  summary: 'How can the rover turn without moving its midpoint?',
+}
+const square = {
+  subject: 'robotics',
+  lesson: 'wheel-odometry',
+  title: 'Drive a square',
+  summary:
+    'How far from the start will the rover finish if one wheel is 3% larger?',
+}
 const hover = {
   subject: 'robotics',
   lesson: 'quadcopter-hover',
@@ -80,7 +93,13 @@ function related(
     ![slug, previous, next].includes(candidate.lesson)
   if (subject === rover.subject) {
     if (slug === rover.lesson || slug === hover.lesson) return controller
-    if (slug === controller.lesson) return hover
+    if (slug === controller.lesson) return drive
+    if (path === 'mobile-robots')
+      return available(square)
+        ? square
+        : slug === square.lesson
+          ? controller
+          : hover
     return available(rover) ? rover : controller
   }
   if (subject === launch.subject) return available(launch) ? launch : pressure

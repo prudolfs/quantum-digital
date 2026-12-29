@@ -1,4 +1,11 @@
 export const learnExperimentIds = [
+  'differential-drive',
+  'sensor-frames',
+  'wheel-odometry',
+  'sensor-timing',
+  'heading-fusion',
+  'wheel-slip',
+
   'motor-switch',
   'motor-bridge',
   'motor-pwm',

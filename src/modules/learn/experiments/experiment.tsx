@@ -3,6 +3,19 @@ import { Button } from '@/components/ui/button'
 import type { learnExperimentIds } from './ids'
 
 const experiments = {
+  'differential-drive': () =>
+    import('./robotics/mobile-labs').then((m) => ({ default: m.Arc })),
+  'sensor-frames': () =>
+    import('./robotics/mobile-labs').then((m) => ({ default: m.Frames })),
+  'wheel-odometry': () =>
+    import('./robotics/mobile-labs').then((m) => ({ default: m.Odometry })),
+  'sensor-timing': () =>
+    import('./robotics/mobile-labs').then((m) => ({ default: m.Delay })),
+  'heading-fusion': () =>
+    import('./robotics/mobile-labs').then((m) => ({ default: m.Fusion })),
+  'wheel-slip': () =>
+    import('./robotics/mobile-labs').then((m) => ({ default: m.Slip })),
+
   'motor-switch': () =>
     import('./robotics/motor-drive').then((m) => ({ default: m.Flyback })),
   'motor-bridge': () =>
