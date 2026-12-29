@@ -1,4 +1,12 @@
 export const learnExperimentIds = [
+  'led-circuit',
+  'measuring-current',
+  'voltage-divider',
+  'divider-load',
+  'capacitor-pulse',
+  'button-bounce',
+  'light-sensor',
+
   'rover-power',
   'quadcopter-hover',
   'batch-tail',

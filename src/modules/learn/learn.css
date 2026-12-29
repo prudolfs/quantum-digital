@@ -1684,3 +1684,38 @@
     grid-auto-rows: 1fr;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .learn-current {
+    animation: circuit-current 1.4s linear 3;
+  }
+}
+@keyframes circuit-current {
+  to {
+    stroke-dashoffset: -104;
+  }
+}
+
+.learn-bench .learn-lab-choices {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.learn-bench .robotics-result {
+  min-height: 3.2em;
+}
+@container (max-width: 37rem) {
+  .learn-bench .robotics-result {
+    min-height: 4.7em;
+  }
+}
+@container (max-width: 26rem) {
+  .learn-bench .robotics-result {
+    min-height: 6.3em;
+  }
+}
+@container (max-width: 20rem) {
+  .learn-bench .robotics-result {
+    min-height: 7.8em;
+  }
+}

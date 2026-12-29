@@ -1178,7 +1178,7 @@ test('subject, path and lesson symbols are distinct and wrapped rows share a hei
       heights.add(entry.height)
     }
   }
-  expect(icons.size).toBe(123)
+  expect(icons.size).toBe(128)
   expect(heights.size).toBe(1)
 })
 
@@ -1854,6 +1854,14 @@ test('Robotics preview compares power traces and preserves velocity through a ho
   expect(await height()).toEqual(roverHeight)
   await page
     .getByRole('navigation', { name: 'Lesson navigation' })
+    .getByRole('link', { name: 'Why does the button trigger twice?' })
+    .click()
+  await page
+    .getByRole('navigation', { name: 'Lesson navigation' })
+    .getByRole('link', { name: 'How does light become a number?' })
+    .click()
+  await page
+    .getByRole('navigation', { name: 'Lesson navigation' })
     .getByRole('link', { name: 'Quadcopter flight' })
     .click()
   await expect(page).toHaveURL('/learn/robotics/topics/quadcopter-flight')
@@ -1904,4 +1912,111 @@ test('the original robotics bookmarks open the corresponding article experiments
     await expect(page).toHaveURL('/learn/robotics/' + slug + '#experiment')
     await expect(page.locator('article #experiment')).toBeInViewport()
   }
+})
+
+test('electronics bench reproduces each reading and resets independent experiments', async ({
+  page,
+  isMobile,
+}) => {
+  await page.setViewportSize({ width: isMobile ? 320 : 1280, height: 840 })
+  if (isMobile)
+    await page.addInitScript(() => localStorage.setItem('qd-theme', 'light'))
+  const article = async (slug: string) => {
+    await page.goto('/learn/robotics/' + slug + '#experiment')
+    await page.evaluate(() => document.fonts.ready)
+    await expect(
+      page.locator('#experiment button:enabled').first(),
+    ).toBeVisible()
+  }
+  async function lab(id: string) {
+    const frame = page.locator('[data-experiment="' + id + '"]')
+    await frame.scrollIntoViewIfNeeded()
+    const stats = frame.locator('.learn-motion-stats')
+    const initial = await stats.innerText()
+    const size = () =>
+      frame.evaluate((el) => [el.clientHeight, el.scrollWidth, el.clientWidth])
+    const before = await size()
+    expect(before[1]).toBe(before[2])
+    async function press(name: string) {
+      const button = frame.getByRole('button', { name, exact: true })
+      if (isMobile) await button.tap()
+      else await button.click()
+      expect(await size()).toEqual(before)
+    }
+    return {
+      frame,
+      stats,
+      press,
+      slider: frame.getByRole('slider').first(),
+      async reset() {
+        await press('Reset experiment')
+        expect(await stats.innerText()).toBe(initial)
+      },
+    }
+  }
+
+  await article('led-circuit')
+  const led = await lab('led-circuit')
+  await led.press('Close switch')
+  await expect(led.stats).toContainText('10 mA')
+  await led.press('Flip LED')
+  await expect(led.stats).toContainText('0 mA')
+  await led.reset()
+
+  await article('measuring-current')
+  const meter = await lab('measuring-current')
+  await meter.press('In series · A')
+  await expect(meter.frame.getByRole('img')).toContainText('10.0 mA')
+  for (let i = 0; i < 10; i++) await meter.slider.press('ArrowRight')
+  await expect(meter.stats).toContainText('25.0 mW')
+  await meter.reset()
+
+  await article('voltage-divider')
+  const probe = await lab('voltage-divider')
+  await probe.press('Return')
+  await expect(probe.stats).toContainText('0.00 V')
+  await probe.press('Input')
+  await expect(probe.stats).toContainText('5.00 V')
+  const load = await lab('divider-load')
+  await load.press('Connect load')
+  await expect(load.stats).toContainText('1.67 V')
+  await probe.frame.scrollIntoViewIfNeeded()
+  await expect(probe.stats).toContainText('5.00 V')
+  await probe.reset()
+  await expect(load.stats).toContainText('1.67 V')
+  await load.reset()
+
+  await article('rover-power')
+  const buffer = await lab('capacitor-pulse')
+  await expect(buffer.stats).toContainText('4.637 V')
+  await buffer.slider.press('End')
+  await expect(buffer.stats).toContainText('Reset')
+  await buffer.frame.getByRole('slider').last().press('Home')
+  await expect(buffer.stats).toContainText('4.200 V')
+  await buffer.reset()
+
+  await article('button-bounce')
+  const bounce = await lab('button-bounce')
+  await bounce.press('Float input')
+  await expect(bounce.frame.getByRole('status')).toContainText('noise')
+  await bounce.press('Add pull-up')
+  for (let i = 0; i < 5; i++) await bounce.slider.press('ArrowRight')
+  await expect(bounce.stats).toContainText('Presses2')
+  await bounce.press('Replay')
+  await expect(
+    bounce.frame.getByRole('button', { name: 'Pause' }),
+  ).toBeVisible()
+  await bounce.slider.press('End')
+  await expect(bounce.stats).toContainText('Presses1')
+  await bounce.reset()
+
+  await article('light-sensor')
+  const light = await lab('light-sensor')
+  await light.slider.press('ArrowLeft')
+  await expect(light.stats).toContainText('100 (4)')
+  await light.slider.press('Home')
+  await expect(light.stats).toContainText('111 (7)')
+  await light.press('3.3 V ref')
+  await expect(light.frame.getByRole('status')).toContainText('exceeds')
+  await light.reset()
 })

@@ -53,6 +53,19 @@ Each numbered row is one article with one embedded experiment. The eight **Also*
 | 5   | Why does the button trigger twice? | Inspect floating and pulled-up inputs. Replay a bouncing switch and adjust the debounce interval until a real second press is lost.        |
 | 6   | How does light become a number?    | Shade a virtual sensor, inspect the divider output and change the ADC reference. Identify clipping and quantization in the sampled signal. |
 
+#### 25B review
+
+[Electronics essentials](/learn/robotics/topics/electronics-essentials) now has six articles and eight experiments. The first rover experiment keeps its original anchor. Each of the two extra experiments has separate controls and reset state.
+
+- [x] [LED circuit](/learn/robotics/led-circuit#experiment). Close the switch for 10 mA. Reverse the LED to block current without reopening the switch.
+- [x] [Meter placement](/learn/robotics/measuring-current#experiment). Exchange the voltmeter for an ammeter. Doubling 500 Ω to 1,000 Ω halves the power from 50 mW to 25 mW at 5 V.
+- [x] [Divider probe](/learn/robotics/voltage-divider#experiment) and [parallel load](/learn/robotics/voltage-divider#experiment-divider-load). Read 2.5 V at the tap, then connect a 10 kΩ load for 1.67 V.
+- [x] [Rover power](/learn/robotics/rover-power#experiment) and [capacitor pulse](/learn/robotics/rover-power#experiment-capacitor-pulse). A 100 mF capacitor keeps the model above 4.5 V for a 20 ms pulse. A 120 ms pulse trips the reset.
+- [x] [Button bounce](/learn/robotics/button-bounce#experiment). Compare the floating and pulled-up input. A 5 ms stability requirement turns six falling edges into two presses. At 20 ms the release is lost.
+- [x] [Light sensor](/learn/robotics/light-sensor#experiment). Compare 49% and 50% shade in the same bin, then reduce the reference in full light to see clipping.
+
+Verified the production build, 228 unit tests and 19 targeted browser checks with three device-specific skips. The desktop and emulated mobile checks covered 320 px, both themes, keyboard and touch, stable lab height, article navigation, reset and the published catalog plus preview articles. Robotics remains excluded from the sitemap and `/llms.txt` during review.
+
 ### 25C — Motors and feedback
 
 | #   | Reader question                         | Try it                                                                                                                                                                               |

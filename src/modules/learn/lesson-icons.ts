@@ -1,5 +1,10 @@
 import {
   Activity,
+  LampDesk,
+  ScanLine,
+  GitPullRequest,
+  ToggleLeft,
+  SunDim,
   BatteryWarning,
   CircuitBoard,
   Drone,
@@ -106,6 +111,11 @@ import {
 export const lessonIcons: Partial<Record<string, LucideIcon>> = {
   'electronics-essentials': CircuitBoard,
   'quadcopter-flight': Drone,
+  'led-circuit': LampDesk,
+  'measuring-current': ScanLine,
+  'voltage-divider': GitPullRequest,
+  'button-bounce': ToggleLeft,
+  'light-sensor': SunDim,
   'rover-power': BatteryWarning,
   'quadcopter-hover': Fan,
   'activation-functions': ChartSpline,

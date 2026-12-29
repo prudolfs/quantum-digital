@@ -3,6 +3,21 @@ import { Button } from '@/components/ui/button'
 import type { learnExperimentIds } from './ids'
 
 const experiments = {
+  'led-circuit': () =>
+    import('./robotics/bench').then((m) => ({ default: m.Led })),
+  'measuring-current': () =>
+    import('./robotics/bench').then((m) => ({ default: m.Meter })),
+  'voltage-divider': () =>
+    import('./robotics/bench').then((m) => ({ default: m.Probe })),
+  'divider-load': () =>
+    import('./robotics/bench').then((m) => ({ default: m.Load })),
+  'capacitor-pulse': () =>
+    import('./robotics/signals').then((m) => ({ default: m.BufferLab })),
+  'button-bounce': () =>
+    import('./robotics/signals').then((m) => ({ default: m.Bounce })),
+  'light-sensor': () =>
+    import('./robotics/signals').then((m) => ({ default: m.Light })),
+
   'rover-power': () =>
     import('./robotics/rover').then((m) => ({ default: m.RoverLab })),
   'quadcopter-hover': () =>
