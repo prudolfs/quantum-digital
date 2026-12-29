@@ -142,6 +142,18 @@ The production build, type check, lint, formatting, 246 unit tests and 25 target
 | 25  | Why does a position command take time? | Step through position, velocity, attitude and body-rate targets on one timeline. Add lag to the inner loop and locate the first tracking error.                           |
 | 26  | Why does the horizon slowly tilt?      | Inject gyro bias and compare integrated attitude with a complementary filter. Accelerate sideways to expose the limits of using the accelerometer as a gravity reference. |
 
+#### 25F review
+
+[Quadcopter flight](/learn/robotics/topics/quadcopter-flight) keeps the original payload challenge and adds four articles with five experiments. The force diagrams, mixer, feedback timeline and level test rig each isolate a different part of flight. All use simulated inputs.
+
+- [x] [Hover](/learn/robotics/quadcopter-hover#experiment). Add the camera. After the first second, matching weight preserves a downward speed of 1.635 m/s. Brake, then match weight again to hold the new height.
+- [x] [Tilt](/learn/robotics/quadcopter-tilt#experiment) and [yaw](/learn/robotics/quadcopter-tilt#experiment-quadcopter-yaw). At 30° the craft loses 0.66 m in one second. Hold height raises total thrust to 11.33 N. At 90° yaw, body forward points east while map north stays fixed.
+- [x] [Rotor mixing](/learn/robotics/rotor-mixing#experiment). A 1 N pair change gives 60 N·cm of roll or pitch torque and 8 N·cm of yaw torque. Raise the base to 3.5 N to clip two rotors and reduce total thrust to 13 N.
+- [x] [Flight control](/learn/robotics/flight-control#experiment). At 0.05 s increase rate lag from 50 to 350 ms. The response falls from 36.1 to 7.8°/s. Compare the four traces at 1 s to see how the lag propagates.
+- [x] [Horizon drift](/learn/robotics/horizon-drift#experiment). At 6 s, 1% correction reduces the estimate from 3° of gyro drift to 0.49°. Add a sideways push. The rig stays level but the filter reports 10.47° at 4 s.
+
+The production build, type check, lint, formatting, 252 unit tests and 27 targeted browser checks passed. Three device-specific checks were skipped. Desktop and emulated mobile Chromium covered stable lab heights, touch, keyboard, resets and navigation. The catalog check reached all 160 experiments across 123 articles, including previews. A further 32 direct visits verified secondary links at 320 and 1280 px after correcting scroll placement for streamed figures. Robotics now has 26 articles and 33 experiments.
+
 ### 25G — Drone missions
 
 | #   | Reader question                       | Try it                                                                                                                                                                                           |

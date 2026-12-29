@@ -1,8 +1,26 @@
-import { Component, createRef, lazy, Suspense, type ComponentType } from 'react'
+import {
+  Component,
+  createRef,
+  lazy,
+  Suspense,
+  useLayoutEffect,
+  type ComponentType,
+} from 'react'
 import { Button } from '@/components/ui/button'
 import type { learnExperimentIds } from './ids'
 
 const experiments = {
+  'quadcopter-tilt': () =>
+    import('./robotics/flight-labs').then((m) => ({ default: m.Tilt })),
+  'quadcopter-yaw': () =>
+    import('./robotics/flight-labs').then((m) => ({ default: m.Yaw })),
+  'rotor-mixing': () =>
+    import('./robotics/flight-labs').then((m) => ({ default: m.Mixer })),
+  'flight-control': () =>
+    import('./robotics/flight-labs').then((m) => ({ default: m.Loops })),
+  'horizon-drift': () =>
+    import('./robotics/flight-labs').then((m) => ({ default: m.Horizon })),
+
   'lidar-scan': () =>
     import('./robotics/navigation-labs').then((m) => ({ default: m.Lidar })),
   'stereo-depth': () =>
@@ -446,6 +464,44 @@ export function LessonExperiment({
   id: keyof typeof experiments
   anchor: string
 }) {
+  useLayoutEffect(() => {
+    // A streamed figure above a deep link can expand after native fragment
+    // scrolling. Correct once, before paint, and never follow a reader's scroll.
+    if (anchor === 'experiment' || location.hash !== '#' + anchor) return
+    const target = document.getElementById(anchor)
+    const article = target?.closest('article')
+    if (!target || !article) return
+    const frames = Array.from(article.querySelectorAll('.learn-experiment'))
+    const preceding = frames.slice(0, frames.indexOf(target) + 1)
+    const inputs = new AbortController()
+    const observer = new ResizeObserver(() => align())
+    function stop() {
+      inputs.abort()
+      observer.disconnect()
+    }
+    const align = () => {
+      if (inputs.signal.aborted) return
+      if (location.hash !== '#' + anchor) return stop()
+      if (preceding.some((el) => !el.clientHeight)) return
+      stop()
+      if (target.getBoundingClientRect().top >= window.innerHeight)
+        target.scrollIntoView({ behavior: 'instant' })
+    }
+    for (const event of [
+      'pointerdown',
+      'wheel',
+      'touchstart',
+      'keydown',
+      'hashchange',
+    ])
+      window.addEventListener(event, stop, {
+        signal: inputs.signal,
+        passive: true,
+      })
+    preceding.forEach((el) => observer.observe(el))
+    align()
+    return stop
+  }, [anchor])
   return (
     <section
       aria-label={

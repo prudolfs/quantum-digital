@@ -1,5 +1,5 @@
 import { learnExperimentIds } from '../src/modules/learn/experiments/ids'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 
 const software = '/learn/software-engineering'
 
@@ -1178,7 +1178,7 @@ test('subject, path and lesson symbols are distinct and wrapped rows share a hei
       heights.add(entry.height)
     }
   }
-  expect(icons.size).toBe(146)
+  expect(icons.size).toBe(150)
   expect(heights.size).toBe(1)
 })
 
@@ -1440,6 +1440,9 @@ test('published catalog experiment coverage', async ({
     for (const [index, id] of labs.entries()) {
       expect(registered.has(id), path + '#' + id).toBe(true)
       const anchor = index ? 'experiment-' + id : 'experiment'
+      // Test each deep link on entry. A fragment-only goto reuses the previous
+      // document and can race its initial scroll restoration during hydration.
+      if (index) await page.goto('about:blank')
       await page.goto(path + '#' + anchor)
       const lab = page.locator('#' + anchor)
       await expect(lab).toHaveAttribute('data-experiment', id)
@@ -1839,6 +1842,9 @@ test('Robotics preview compares power traces and preserves velocity through a ho
       .evaluateAll((nodes) => nodes.map((el) => el.clientHeight))
   await expect(rover.getByRole('slider').first()).toBeEnabled()
   await page.evaluate(() => document.fonts.ready)
+  await expect(
+    page.locator('[data-experiment=capacitor-pulse] .learn-figure'),
+  ).toBeVisible()
   const roverHeight = await height()
   const resistance = rover.getByRole('slider', { name: /Series resistance/ })
   await rover.getByRole('button', { name: 'Pin trace' }).click()
@@ -1891,6 +1897,7 @@ test('Robotics preview compares power traces and preserves velocity through a ho
     .getByRole('link', { name: 'Quadcopter flight' })
     .click()
   await expect(page).toHaveURL('/learn/robotics/topics/quadcopter-flight')
+  await expect(page.locator('.learn-row')).toHaveCount(5)
   await page
     .locator('.learn-row')
     .filter({ hasText: 'Can you hold a hover?' })
@@ -2249,4 +2256,79 @@ test('navigation experiments reveal occlusion, false matches and route limits', 
   await path.press('Replay')
   await expect(path.stats).toContainText('StatusEn route')
   await path.reset()
+})
+
+test('flight experiments separate tilt, yaw, motor limits, rate lag and drift', async ({
+  page,
+  isMobile,
+}) => {
+  const { article, lab } = await roboticsBench(page, isMobile)
+  await article('quadcopter-tilt')
+  const tilt = await lab('quadcopter-tilt')
+  await expect(tilt.stats).toContainText('Height-0.66 m')
+  await tilt.press('Hold height')
+  await expect(tilt.stats).toContainText('Thrust11.33 N')
+  await expect(tilt.stats).toContainText('Height0.00 m')
+  await page.goto('/learn/robotics/quadcopter-tilt#experiment-quadcopter-yaw')
+  await expect(page.locator('#experiment-quadcopter-yaw')).toBeInViewport()
+  const yaw = await lab('quadcopter-yaw')
+  await expect(yaw.stats).toContainText('East1.00 m')
+  await yaw.press('Map')
+  await expect(yaw.stats).toContainText('North1.00 m')
+  await yaw.slider.press('End')
+  await yaw.press('Body')
+  await expect(yaw.stats).toContainText('North-1.00 m')
+  await yaw.reset()
+  await expect(tilt.stats).toContainText('Thrust11.33 N')
+  await tilt.reset()
+  async function point(frame: Locator, x: number, y: number) {
+    const plot = frame.locator('.learn-launch svg')
+    await plot.scrollIntoViewIfNeeded()
+    const box = (await plot.boundingBox())!
+    const position = { x: (box.width * x) / 560, y: (box.height * y) / 278 }
+    if (isMobile) await plot.tap({ position })
+    else await plot.click({ position })
+  }
+  await point(tilt.frame, 190, 103)
+  await expect(tilt.stats).toContainText('Height-1.44 m')
+  await tilt.reset()
+
+  await article('rotor-mixing')
+  const mixer = await lab('rotor-mixing')
+  await expect(mixer.stats).toContainText('Roll60.0 N·cm')
+  await mixer.press('Pitch')
+  await expect(mixer.stats).toContainText('Pitch60.0 N·cm')
+  await mixer.press('Yaw')
+  await expect(mixer.stats).toContainText('Yaw8.0 N·cm')
+  await mixer.slider.press('ArrowRight')
+  await mixer.slider.press('ArrowRight')
+  await expect(mixer.stats).toContainText('Total13.0 N')
+  await expect(mixer.stats).toContainText('Clipped2 / 4')
+  await mixer.reset()
+  await point(mixer.frame, 321, 70)
+  // Each high motor clips at 4 N while the opposite pair drops to 0.5 N.
+  await expect(mixer.stats).toContainText('Roll-105.0 N·cm')
+  await expect(mixer.stats).toContainText('Clipped2 / 4')
+  await mixer.reset()
+
+  await article('flight-control')
+  const loops = await lab('flight-control')
+  await expect(loops.stats).toContainText('Actual36.1°/s')
+  await loops.frame.getByRole('slider').last().press('End')
+  await expect(loops.stats).toContainText('Actual7.8°/s')
+  await loops.press('Position')
+  await expect(loops.stats).toContainText('Target1.00 m')
+  await loops.press('Play')
+  await loops.press('Pause')
+  await loops.reset()
+
+  await article('horizon-drift')
+  const horizon = await lab('horizon-drift')
+  await expect(horizon.stats).toContainText('Fused0.49°')
+  await horizon.press('Push 2 m/s²')
+  await expect(horizon.stats).toContainText('Accel11.52°')
+  await expect(horizon.stats).toContainText('Fused10.47°')
+  await horizon.frame.getByRole('slider').last().press('Home')
+  await expect(horizon.stats).toContainText('Fused2.00°')
+  await horizon.reset()
 })

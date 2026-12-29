@@ -1,3 +1,7 @@
+import tilt from './quadcopter-tilt.md?lesson'
+import mixer from './rotor-mixing.md?lesson'
+import loops from './flight-control.md?lesson'
+import horizon from './horizon-drift.md?lesson'
 import lidar from './lidar-scan.md?lesson'
 import stereo from './stereo-depth.md?lesson'
 import closure from './loop-closure.md?lesson'
@@ -319,7 +323,7 @@ export const robotics = {
       slug: 'quadcopter-flight',
       title: 'Quadcopter flight',
       summary:
-        'Explore how rotor thrust, payload and velocity affect a quadcopter in flight.',
+        'Balance a payload, steer with four rotors and trace the feedback that keeps a camera level.',
       lessons: [
         {
           slug: 'quadcopter-hover',
@@ -332,6 +336,54 @@ export const robotics = {
           status: 'published',
           experiments: ['quadcopter-hover'],
           body: hover,
+        },
+        {
+          slug: 'quadcopter-tilt',
+          title: 'Why does flying forward cost altitude?',
+          summary:
+            'Split thrust into two components and compare body and map directions.',
+          introduction:
+            'The drone tips forward to inspect the next row. It gains speed but loses height. Where did the upward force go?',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiments: ['quadcopter-tilt', 'quadcopter-yaw'],
+          body: tilt,
+        },
+        {
+          slug: 'rotor-mixing',
+          title: 'Which rotors make the craft turn?',
+          summary:
+            'Trade thrust between pairs to roll, pitch or yaw and find the motor limits.',
+          introduction:
+            'Four propellers push in the same direction. How can the drone turn its nose while keeping the camera level?',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiments: ['rotor-mixing'],
+          body: mixer,
+        },
+        {
+          slug: 'flight-control',
+          title: 'Why does a position command take time?',
+          summary:
+            'Follow one move through position, velocity, pitch and angular rate.',
+          introduction:
+            'The camera needs to move one metre along a bench. The first thing to change is how fast the drone rotates. Trace the commands that connect those two events.',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiments: ['flight-control'],
+          body: loops,
+        },
+        {
+          slug: 'horizon-drift',
+          title: 'Why does the horizon slowly tilt?',
+          summary:
+            'Compare gyro drift and gravity correction while a level rig accelerates sideways.',
+          introduction:
+            'The camera sits level on a test rig, yet the artificial horizon slowly rotates. A second sensor can correct the drift, until the rig starts moving sideways.',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiments: ['horizon-drift'],
+          body: horizon,
         },
       ],
     },

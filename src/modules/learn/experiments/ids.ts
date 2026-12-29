@@ -1,4 +1,10 @@
 export const learnExperimentIds = [
+  'quadcopter-tilt',
+  'quadcopter-yaw',
+  'rotor-mixing',
+  'flight-control',
+  'horizon-drift',
+
   'lidar-scan',
   'stereo-depth',
   'loop-closure',

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Button } from '@/components/ui/button'
+import { Choices, Time } from './controls'
 import { LabRange } from '../lab'
 import { usePlayback } from '../playback'
 import { useDrag } from '../use-drag'
@@ -20,34 +20,8 @@ import {
   type Point,
 } from '../stage'
 import { Bench } from './bench'
-import { Rover, Time } from './rover-stage'
+import { Rover } from './rover-stage'
 import { scan, cols, stereo, loopPose, route, delivery } from './navigation'
-
-function Choices({
-  names,
-  value,
-  choose,
-}: {
-  names: string[]
-  value: number
-  choose: (i: number) => void
-}) {
-  return (
-    <div className="learn-lab-choices">
-      {names.map((name, i) => (
-        <Button
-          key={name}
-          size="sm"
-          aria-pressed={i === value}
-          variant={i === value ? 'default' : 'outline'}
-          onClick={() => choose(i)}
-        >
-          {name}
-        </Button>
-      ))}
-    </div>
-  )
-}
 
 const gx = (x: number) => 55 + x * 15
 const gy = (y: number) => 125 + (y - 7) * 15

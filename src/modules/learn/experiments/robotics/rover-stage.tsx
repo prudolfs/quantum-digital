@@ -1,8 +1,4 @@
-import { Button } from '@/components/ui/button'
-import { LabRange } from '../lab'
-import type { usePlayback } from '../playback'
 import { mint, gold, blue, ink, muted, line, dot, series, rad } from '../stage'
-import { tick } from './mobile'
 export function Rover({
   x,
   y,
@@ -54,33 +50,5 @@ export function Rover({
       <path d="M4 -11L19 0 4 11Z" fill={color} />
       {dot(0, 0, 4, mint)}
     </g>
-  )
-}
-
-export function Time({
-  clock,
-  scale = 1,
-}: {
-  clock: ReturnType<typeof usePlayback>
-  scale?: number
-}) {
-  return (
-    <LabRange
-      label="Time (s)"
-      min={0}
-      max={clock.duration * scale}
-      step={tick}
-      value={Number((clock.time * scale).toFixed(2))}
-      onChange={(v) => clock.seek(v / scale)}
-      action={
-        <Button size="sm" onClick={clock.toggle}>
-          {clock.playing
-            ? 'Pause'
-            : clock.time === clock.duration
-              ? 'Replay'
-              : 'Play'}
-        </Button>
-      }
-    />
   )
 }

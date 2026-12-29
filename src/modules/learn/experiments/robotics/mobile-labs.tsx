@@ -32,7 +32,8 @@ import {
   headings,
 } from './mobile'
 
-import { Rover, Time } from './rover-stage'
+import { Time } from './controls'
+import { Rover } from './rover-stage'
 const arcStart = { left: 20, right: 40, width: 40 }
 export function Arc() {
   const [drive, set] = useState(arcStart)
