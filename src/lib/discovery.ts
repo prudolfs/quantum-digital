@@ -1,3 +1,4 @@
+import { subjects } from '@/modules/learn/catalog.server'
 import type { PublishedContent } from '../../shared/content'
 import { servicePageRoute } from '../../shared/service-pages'
 import { workshopPaths, workshopCopy } from '../../shared/workshop'
@@ -51,6 +52,39 @@ export function publicSections({
       label: study.title,
       summary: study.summary,
     })),
+    Learn: [
+      {
+        path: '/learn',
+        label: 'Learn',
+        summary:
+          'Interactive engineering notes and experiments by Rudolfs Pukitis.',
+      },
+    ],
+    ...Object.fromEntries(
+      subjects.map((subject) => {
+        const root = '/learn/' + subject.slug
+        return [
+          'Learn · ' + subject.title,
+          [
+            { path: root, label: subject.title, summary: subject.summary },
+            ...subject.paths.flatMap((path) => [
+              {
+                path: root + '/topics/' + path.key,
+                label: path.title,
+                summary: path.summary,
+              },
+              ...path.sections.flatMap((section) =>
+                section.lessons.map((lesson) => ({
+                  path: root + '/' + lesson.slug,
+                  label: lesson.title,
+                  summary: lesson.summary,
+                })),
+              ),
+            ]),
+          ],
+        ]
+      }),
+    ),
     'Contact and privacy': [
       {
         path: '/chat',

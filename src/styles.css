@@ -3824,6 +3824,43 @@ a.booking-action:is(:hover, :focus-visible) {
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: clamp(36px, 7vw, 112px);
 }
+.engagement-intro {
+  align-items: center;
+}
+.engagement-intro .home-feature-art {
+  max-width: 32rem;
+  justify-self: center;
+  width: 100%;
+}
+.home-feature-art {
+  display: grid;
+  align-self: center;
+  justify-items: center;
+  gap: 20px;
+}
+.home-feature-art .work-model {
+  width: 100%;
+  margin: 0;
+}
+@media (min-width: 841px) {
+  #ai-guidance .guidance-section {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+  #ai-guidance .home-feature-art {
+    order: -1;
+  }
+}
+@media (max-width: 840px) {
+  .engagement-intro {
+    display: block;
+  }
+  .engagement-intro .home-feature-art {
+    margin: 2rem auto 0;
+  }
+  .home-feature-art {
+    justify-items: start;
+  }
+}
 .workshop-page h2:not(.marketing-title) {
   max-width: 23ch;
   text-wrap: balance;

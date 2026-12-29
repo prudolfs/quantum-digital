@@ -10,6 +10,8 @@ Place coarse body and connection limits at the edge and enforce application-leve
 
 For a small multipart upload, limit the body before invoking a buffering parser. For large objects, stream to storage or issue short-lived scoped upload URLs and verify the resulting object. Generate storage keys, validate allowed file types and sizes, and store uploads outside executable or publicly served paths unless intentionally published. Treat filenames and declared content types as client input. [Hono body-limit middleware](https://hono.dev/docs/middleware/builtin/body-limit) · [OWASP file uploads](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)
 
+<!-- learn:experiment upload-budget -->
+
 ## Example · Store and verify a password hash
 
 OWASP prefers Argon2id and provides scrypt settings for deployments using scrypt. This example uses Node’s asynchronous scrypt API with a random salt and an OWASP-listed parameter set. Save as `src/password.ts` and run `node src/password.ts`. It demonstrates a local hash round trip with dummy input. A complete login flow also needs rate limiting, account-recovery rules, and session management. Version stored records so that an application can migrate parameters later. [OWASP password storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) · [Node.js scrypt API](https://nodejs.org/api/crypto.html#cryptoscryptpassword-salt-keylen-options-callback)

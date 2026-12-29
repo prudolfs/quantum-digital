@@ -22,6 +22,13 @@ const person = {
 type Entity =
   | { type: 'Service'; name: string; serviceType: string }
   | { type: 'CreativeWork'; name: string; genre: string }
+  | {
+      type: 'LearningResource'
+      name: string
+      subject: string
+      level: string
+      anchors: string[]
+    }
   | { type: 'Person' }
 
 type Options = {
@@ -46,28 +53,50 @@ export function pageHead(
   const image = new URL(imagePath, origin).href
   const author = { '@id': person['@id'] }
   const main =
-    entity?.type === 'Service'
+    entity?.type === 'LearningResource'
       ? {
-          '@type': 'Service',
-          '@id': url + '#service',
-          name: entity.name,
-          serviceType: entity.serviceType,
-          description,
+          '@type': ['Article', 'LearningResource'],
+          '@id': url + '#article',
           url,
-          provider: author,
+          headline: entity.name,
+          name: entity.name,
+          description,
+          author,
+          publisher: author,
+          inLanguage: locale,
+          mainEntityOfPage: { '@id': url },
+          about: entity.subject,
+          educationalLevel: entity.level,
+          learningResourceType: 'Interactive lesson',
+          isAccessibleForFree: true,
+          hasPart: entity.anchors.map((anchor) => ({
+            '@type': 'WebPageElement',
+            url: url + '#' + anchor,
+            name: entity.name + ' experiment',
+          })),
         }
-      : entity?.type === 'CreativeWork'
+      : entity?.type === 'Service'
         ? {
-            '@type': 'CreativeWork',
-            '@id': url + '#case-study',
+            '@type': 'Service',
+            '@id': url + '#service',
             name: entity.name,
-            genre: entity.genre,
+            serviceType: entity.serviceType,
             description,
             url,
-            author,
-            inLanguage: locale,
+            provider: author,
           }
-        : undefined
+        : entity?.type === 'CreativeWork'
+          ? {
+              '@type': 'CreativeWork',
+              '@id': url + '#case-study',
+              name: entity.name,
+              genre: entity.genre,
+              description,
+              url,
+              author,
+              inLanguage: locale,
+            }
+          : undefined
   const graph = [
     person,
     ...(main ? [main] : []),
@@ -90,7 +119,10 @@ export function pageHead(
       { name: 'robots', content: 'max-image-preview:large' },
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },
-      { property: 'og:type', content: 'website' },
+      {
+        property: 'og:type',
+        content: entity?.type === 'LearningResource' ? 'article' : 'website',
+      },
       { property: 'og:url', content: url },
       { property: 'og:site_name', content: site.name },
       { property: 'og:locale', content: locale === 'lv' ? 'lv_LV' : 'en_GB' },

@@ -128,3 +128,40 @@ export const workArtBySlug: Partial<Record<string, WorkModelArt>> = {
   'care-coordination': careModelArt,
   'accounting-workflows': accountingModelArt,
 }
+
+function homeArt(
+  name: 'assistant' | 'learn' | 'partnership',
+  span: number,
+  alt: string,
+): WorkModelArt {
+  const poster = '/home/' + name + '.webp'
+  return {
+    model: '/home/' + name + '.glb',
+    poster,
+    mobilePoster: poster,
+    width: 960,
+    height: 540,
+    alt,
+    caption: '',
+    camera: [4, name === 'learn' ? 8 : 4, 12],
+    target: [0, 0, 0],
+    horizontalSpan: span,
+    verticalSpan: (span * 9) / 16,
+    cropShift: [0, name === 'assistant' ? span * 0.025 : 0],
+  }
+}
+export const guidanceArt = homeArt(
+  'assistant',
+  6.8,
+  'A conversation bubble beside a stack of notes.',
+)
+export const learnArt = homeArt(
+  'learn',
+  7.3,
+  'A ball follows a dotted arc across the pages of an open book.',
+)
+export const partnershipArt = homeArt(
+  'partnership',
+  6.8,
+  'Two puzzle pieces with a person on each side fitting together.',
+)

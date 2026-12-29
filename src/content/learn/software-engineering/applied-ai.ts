@@ -71,7 +71,7 @@ export const appliedAI = {
                 'Fuse two rankings and inspect what happens when the same result appears twice or falls outside the reader’s access scope.',
               difficulty: 'intermediate',
               status: 'published',
-              experiments: ['retrieval-depth'],
+              experiments: ['retrieval-depth', 'rank-fusion'],
               body: hybridRetrieval,
             },
             {
@@ -83,7 +83,7 @@ export const appliedAI = {
                 'Try a reply with a supported quote, then see what happens when the source ID or quote is unavailable.',
               difficulty: 'intermediate',
               status: 'published',
-              experiments: ['ai-grounded-answers'],
+              experiments: ['ai-grounded-answers', 'citation-span'],
               body: groundedAnswers,
             },
           ],
@@ -112,7 +112,7 @@ export const appliedAI = {
                 'Send a finite batch through a fixed worker pool and check how order and deadlines interact.',
               difficulty: 'intermediate',
               status: 'published',
-              experiments: ['ai-reliability'],
+              experiments: ['ai-reliability', 'batch-admission'],
               body: aiReliability,
             },
             {
@@ -219,7 +219,7 @@ export const appliedAI = {
                 'Write a preference in one thread, then start a second thread to see what carries over.',
               difficulty: 'intermediate',
               status: 'published',
-              experiments: ['langchain-state-and-memory'],
+              experiments: ['langchain-state-and-memory', 'prompt-window'],
               body: stateAndMemory,
             },
             {
@@ -288,7 +288,10 @@ export const appliedAI = {
                 'Inspect a trace payload that includes operational details while leaving the underlying request content out of the trace.',
               difficulty: 'intermediate',
               status: 'published',
-              experiments: ['langchain-observability-and-deployment'],
+              experiments: [
+                'langchain-observability-and-deployment',
+                'trace-fields',
+              ],
               body: langchainOperations,
             },
           ],

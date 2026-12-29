@@ -17,8 +17,21 @@ export const Route = createFileRoute('/learn/$subject/$lesson')({
     }
     return lesson
   },
-  head: ({ loaderData }) =>
-    learnHead(loaderData?.lesson.title ?? 'Learn', loaderData?.lesson.summary),
+  head: ({ loaderData, params }) =>
+    learnHead(
+      loaderData?.lesson.title ?? 'Learn',
+      loaderData?.lesson.summary,
+      '/learn/' + params.subject + '/' + params.lesson,
+      loaderData
+        ? {
+            subject: loaderData.subject.title + ' · ' + loaderData.path.title,
+            level: loaderData.lesson.difficulty,
+            anchors: loaderData.lesson.body.flatMap(({ lab }) =>
+              lab ? [lab.anchor] : [],
+            ),
+          }
+        : undefined,
+    ),
   component: LearnLessonRoute,
 })
 

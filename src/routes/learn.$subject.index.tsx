@@ -8,8 +8,12 @@ export const Route = createFileRoute('/learn/$subject/')({
     await SubjectPage.preload?.()
     return subject
   },
-  head: ({ loaderData }) =>
-    learnHead(loaderData?.title ?? 'Learn', loaderData?.summary),
+  head: ({ loaderData, params }) =>
+    learnHead(
+      loaderData?.title ?? 'Learn',
+      loaderData?.summary,
+      '/learn/' + params.subject,
+    ),
   component: LearnSubjectRoute,
 })
 

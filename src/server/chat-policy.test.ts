@@ -1,7 +1,12 @@
 import { describe, expect, it, test, vi } from 'vitest'
 import { convertToModelMessages, validateUIMessages, type UIMessage } from 'ai'
 import { defaultContent } from '../../shared/content-defaults'
-import { chatContext, conversationError, createChatTools } from './chat-policy'
+import {
+  chatInstructions,
+  chatContext,
+  conversationError,
+  createChatTools,
+} from './chat-policy'
 import { caseStudyResultSchema } from '../../shared/chat'
 import { findPublishedWork } from '../content/work-stories'
 
@@ -248,6 +253,17 @@ describe('published chat tools', () => {
     ).toMatchObject({ draftId: 'held-draft', details })
     expect(fixture.prepare).toHaveBeenCalledWith(details, options)
     expect('submitInquiry' in fixture.tools).toBe(false)
+  })
+  it('gives the assistant focused Learn examples without treating notes as client work', () => {
+    const refs = chatContext(defaultContent).learnReferences
+    expect(refs).toContainEqual(['Machine learning', '/learn/machine-learning'])
+    expect(refs.some(([, url]) => url.endsWith('/ai-hybrid-retrieval'))).toBe(
+      true,
+    )
+    expect(chatInstructions).toContain(
+      'Never treat a lesson as proof of client work',
+    )
+    expect(chatInstructions).toContain('Skip unsolicited reading lists')
   })
   it('indexes every selected work entry and returns its details on lookup', async () => {
     const context = chatContext(defaultContent)

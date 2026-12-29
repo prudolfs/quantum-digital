@@ -193,7 +193,7 @@ test('subject and nested path pages lead to existing lesson URLs', async ({
   await expect(page).toHaveURL(`${software}/react-components-and-state`)
   await expect(page.locator('meta[name=robots]')).toHaveAttribute(
     'content',
-    'noindex',
+    'max-image-preview:large',
   )
 
   const sequence = page.getByRole('navigation', { name: 'Lesson navigation' })
@@ -301,7 +301,7 @@ test('the desktop rail stays local and keeps the current lesson in view', async 
   ).toBeVisible()
 })
 
-test('invalid Learn paths stay unpublished and Learn stays out of site discovery', async ({
+test('published Learn pages enter discovery while invalid paths stay unpublished', async ({
   request,
 }) => {
   const [missing, tooDeep, sitemap, home] = await Promise.all([
@@ -312,8 +312,10 @@ test('invalid Learn paths stay unpublished and Learn stays out of site discovery
   ])
   expect(missing.status()).toBe(404)
   expect(tooDeep.status()).toBe(404)
-  expect(await sitemap.text()).not.toContain('/learn')
-  expect(await home.text()).not.toMatch(/href="\/learn(?:[/"?#])/)
+  const xml = await sitemap.text()
+  expect(xml).toContain('/learn</loc>')
+  expect(xml).not.toContain('/draft-branch')
+  expect(await home.text()).toContain('href="/learn"')
 })
 
 test('the book-based React lessons show their examples and link in chapter order', async ({
@@ -595,7 +597,7 @@ test('compare a burst and inspect the evidence sent to the assistant', async ({
   page,
 }) => {
   await page.goto(`${software}/node-streams-and-backpressure`)
-  const lab = page.locator('.learn-experiment')
+  const lab = page.locator('#experiment')
   const time = lab.getByRole('slider', { name: 'Time (s)' })
   await expect(time).toBeEnabled()
   await time.press('End')
@@ -1288,6 +1290,7 @@ test('published catalog experiment coverage', async ({
   test.setTimeout(150_000)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/learn')
+  await expect(page.locator('header a[href="/learn"]')).toHaveCount(0)
   const report = await page.evaluate(async () => {
     const pages = new Set(['/learn'])
     const lessons: { path: string; labs: string[] }[] = []
@@ -1325,6 +1328,22 @@ test('published catalog experiment coverage', async ({
         throw new Error('Missing server-rendered figure at ' + path)
       lessons.push({ path, labs })
     }
+    const sitemap = new DOMParser().parseFromString(
+      await (await fetch('/sitemap.xml')).text(),
+      'application/xml',
+    )
+    const indexed = new Set(
+      Array.from(
+        sitemap.querySelectorAll('loc'),
+        (node) => new URL(node.textContent!).pathname,
+      ).filter((path) => path === '/learn' || path.startsWith('/learn/')),
+    )
+    for (const path of pages)
+      if (!indexed.delete(path)) throw new Error('Missing sitemap URL ' + path)
+    if (indexed.size)
+      throw new Error(
+        'Unlisted Learn URLs in sitemap ' + [...indexed].join(', '),
+      )
     return lessons
   })
   const missing = report
@@ -1538,11 +1557,51 @@ for (const path of [
       }
       for (const href of links) {
         const id = href.split('/').pop()!
-        if (
-          ['node-streams-and-backpressure', 'ai-hybrid-retrieval'].includes(id)
-        )
-          continue
+        if (id === 'node-streams-and-backpressure') continue
         await page.goto(href)
+        const extra = page.locator('section[id^="experiment-"]')
+        if (await extra.count()) {
+          const primary = page.locator('#experiment')
+          const state = () =>
+            extra.evaluate(
+              (el) =>
+                el.querySelector('.learn-launch')!.innerHTML +
+                (el.querySelector('.software-result')?.textContent ?? ''),
+            )
+          const reset = extra.getByRole('button', { name: 'Reset experiment' })
+          await expect(reset).toBeEnabled()
+          await page.evaluate(() => document.fonts.ready)
+          const measure = () =>
+            extra.evaluate((el) => [
+              el.clientHeight,
+              el.scrollWidth - el.clientWidth,
+            ])
+          const [height] = await measure()
+          const initial = await state()
+          const slider = extra.getByRole('slider').first()
+          if (await slider.count()) {
+            await slider.press('Home')
+            if ((await state()) === initial) await slider.press('End')
+          } else if (await extra.getByRole('textbox').count())
+            await extra.getByRole('textbox').fill('Review')
+          else
+            await extra
+              .getByRole('button', { name: 'Save', exact: true })
+              .click()
+          const changed = await state()
+          expect(changed, href).not.toBe(initial)
+          expect(await measure(), href).toEqual([height, 0])
+          await page.locator('#learn-next').scrollIntoViewIfNeeded()
+          await expect(extra).not.toBeInViewport()
+          await primary
+            .getByRole('button', { name: 'Reset experiment' })
+            .click()
+          await extra.scrollIntoViewIfNeeded()
+          expect(await state(), href).toBe(changed)
+          await reset.click()
+          expect(await state(), href).toBe(initial)
+        }
+        if (id === 'ai-hybrid-retrieval') continue
         const lab = page.locator('#experiment .learn-stage')
         const reset = lab.getByRole('button', { name: 'Reset experiment' })
         await expect(reset).toBeEnabled()

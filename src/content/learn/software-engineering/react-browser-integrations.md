@@ -14,6 +14,8 @@ Open a WebSocket in an Effect or in a shared connection service. Identify the co
 
 A worker runs the computation on a separate thread. Keep rendering in React. Use structured-cloneable messages and consider transferable buffers for large arrays. Terminate workers on teardown. For overlapping jobs, include a request identifier or replace the worker so an old reply cannot overwrite current work. [Vite web workers](https://vite.dev/guide/features.html#web-workers)
 
+<!-- learn:experiment worker-bins -->
+
 ```ts
 // src/histogram.worker.ts
 /// <reference lib="webworker" />

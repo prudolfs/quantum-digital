@@ -10,8 +10,12 @@ export const Route = createFileRoute('/learn/$subject/topics/$')({
     await PathPage.preload?.()
     return path
   },
-  head: ({ loaderData }) =>
-    learnHead(loaderData?.title ?? 'Learn', loaderData?.summary),
+  head: ({ loaderData, params: { subject, _splat: key } }) =>
+    learnHead(
+      loaderData?.title ?? 'Learn',
+      loaderData?.summary,
+      '/learn/' + subject + '/topics/' + key,
+    ),
   component: LearnPathRoute,
 })
 

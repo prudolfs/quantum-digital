@@ -1,8 +1,8 @@
 # Learn architecture
 
-`/learn` runs inside the existing TanStack Start app. TanStack Start owns the route tree, server rendering and route loaders. Learn owns the lesson catalog, lesson pages and experiments. The direct-access preview includes machine learning, software engineering, and animation and physics. See the [Learn plan](../learn-plan.md) for milestones and the [website architecture](../architecture.md) for the current system.
+`/learn` runs inside the existing TanStack Start app. TanStack Start owns the route tree, server rendering and route loaders. Learn owns the lesson catalog, lesson pages and experiments. The library includes machine learning, software engineering, and animation and physics. See the [Learn plan](../learn-plan.md) for milestones and the [website architecture](../architecture.md) for the current system.
 
-The learning section is a direct-access preview for testing. It uses `noindex` and stays outside site navigation and discovery listings until launch.
+Section 06 on the homepage links to `/learn`. The header keeps Work and Services prominent. The filtered catalog supplies the public sitemap and `/llms.txt`. Every published page has a canonical URL, description, social metadata and a structured link to the publisher. Articles also expose their author, subject, level and interactive sections as JSON-LD. The [discovery test](../../e2e/discovery.spec.ts) checks the URLs against server-rendered pages, including the examples used by chat.
 
 ## What to borrow
 
@@ -44,7 +44,7 @@ The canonical lesson URL includes a subject and lesson slug. Browse paths under 
 
 ## Module interface
 
-Routes import page components, loaders and head metadata from `@/modules/learn`. The catalog runs behind Start server functions. It validates metadata and selects published subjects, topics and lessons before returning serializable page data. The routes translate a missing catalog entry into a 404 and add `noindex` to preview pages. Learn pages load on demand. The hero figures ship inline with the library. Experiment modules load by ID with the lesson, including the first frame and control layout. The launch scene keeps its SVG in place while canvas adds a trail during playback.
+Routes import page components, loaders and head metadata from `@/modules/learn`. The catalog runs behind Start server functions. It validates metadata and selects published subjects, topics and lessons before returning serializable page data. The routes translate a missing catalog entry into a 404. Learn pages load on demand. The hero figures ship inline with the library. Experiment modules load by ID with the lesson, including the first frame and control layout. The launch scene keeps its SVG in place while canvas adds a trail during playback.
 
 ## Markdown lessons and code examples
 
@@ -52,7 +52,7 @@ Lessons are plain Markdown. During dev and build, the `?lesson` import renders r
 
 Use single dollar signs for inline equations and put display equations between standalone double-dollar lines. The Markdown import uses KaTeX to render native MathML at build time, so equations are readable in the initial HTML. [TanStack Markdown extensions](https://tanstack.com/markdown/latest/docs/guides/extensions) · [KaTeX output options](https://katex.org/docs/options.html)
 
-Each subject has an ordered `subject.ts` file next to its Markdown lessons. It declares browsable paths and each lesson’s title, slug, summary, introduction, difficulty, publication status and ordered `experiments` array. Place each lesson once, directly under a path or under one of its named sections. Sections share the path URL. Start article headings at level two because the page renders the title. The catalog exposes only published lessons in the direct-access preview. [Machine learning subject definition](../../src/content/learn/machine-learning/subject.ts)
+Each subject has an ordered `subject.ts` file next to its Markdown lessons. It declares browsable paths and each lesson’s title, slug, summary, introduction, difficulty, publication status and ordered `experiments` array. Place each lesson once, directly under a path or under one of its named sections. Sections share the path URL. Start article headings at level two because the page renders the title. The catalog exposes only published lessons. [Machine learning subject definition](../../src/content/learn/machine-learning/subject.ts)
 
 ### Placing experiments
 
@@ -86,7 +86,7 @@ The [shared SVG stage](../../src/modules/learn/experiments/stage.tsx) for physic
 
 The [learning models](../../src/modules/learn/experiments/ml-models.ts) keep datasets, initialization and sampling deterministic. The [software scenarios](../../src/modules/learn/experiments/software/scenario.tsx) compute a diagram and a live result from ranges, choices, text and action history. Reserve enough space for each result at narrow widths. Keep simulated service calls, model responses and device events local and reproducible.
 
-On client navigation the lesson loader prepares the destination’s experiment modules before committing its content. Direct loads retain server-rendered figures while individual modules hydrate. For Three.js projections, the lab boundary waits until the frame is within 480 CSS pixels of the viewport before requesting the module. This also handles a direct link to a figure further down the page. If the opening SVG or IntersectionObserver is unavailable, the module loads immediately. The catalog coverage test in [the Learn suite](../../e2e/learn.spec.ts) walks the published directory and checks server output, registered IDs and unique anchors. It visits every experiment link and verifies a rendered figure and an enabled control. When adding a lab, include an interaction test that changes a meaningful input, observes the consequence and resets it. For stacked labs, also verify that changing or resetting one leaves the others intact after scrolling away and returning.
+On client navigation the lesson loader prepares the destination’s experiment modules before committing its content. Direct loads retain server-rendered figures while individual modules hydrate. For Three.js projections, the lab boundary waits until the frame is within 480 CSS pixels of the viewport before requesting the module. This also handles a direct link to a figure further down the page. The observer tracks the frame even when its SVG arrives in a later streamed segment. Browsers without IntersectionObserver request the module immediately. The catalog coverage test in [the Learn suite](../../e2e/learn.spec.ts) walks the published directory and checks server output, registered IDs and unique anchors. It visits every experiment link and verifies a rendered figure and an enabled control. When adding a lab, include an interaction test that changes a meaningful input, observes the consequence and resets it. For stacked labs, also verify that changing or resetting one leaves the others intact after scrolling away and returning.
 
 ## Animation and physics examples
 

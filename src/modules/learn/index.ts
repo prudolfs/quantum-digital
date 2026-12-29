@@ -1,3 +1,4 @@
+import { pageHead } from '@/lib/seo'
 import { lazyRouteComponent } from '@tanstack/react-router'
 import learnCss from './learn.css?url'
 
@@ -21,13 +22,24 @@ export const LessonPage = lazyRouteComponent(
   'LessonPage',
 )
 
-export function learnHead(title: string, description?: string) {
+export function learnHead(
+  title: string,
+  description: string | undefined,
+  path: string,
+  resource?: { subject: string; level: string; anchors: string[] },
+) {
+  const head = pageHead(
+    title + ' | Quantum Digital',
+    description ?? 'Explore interactive engineering notes and experiments.',
+    path,
+    {
+      entity: resource
+        ? { type: 'LearningResource', name: title, ...resource }
+        : undefined,
+    },
+  )
   return {
-    links: [{ rel: 'stylesheet', href: learnCss }],
-    meta: [
-      { title: `${title} | Quantum Digital` },
-      { name: 'robots', content: 'noindex' },
-      ...(description ? [{ name: 'description', content: description }] : []),
-    ],
+    ...head,
+    links: [...head.links, { rel: 'stylesheet', href: learnCss }],
   }
 }

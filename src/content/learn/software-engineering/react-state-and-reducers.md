@@ -64,6 +64,8 @@ export default function App() {
 
 Use this as an alternative `src/App.tsx`. The trigger writes to the store. The inbox subscribes to messages independently. A theme preference could use the same structure with a selector for the selected theme.
 
+<!-- learn:experiment store-selectors -->
+
 ```tsx
 // src/App.tsx
 import { create } from 'zustand'

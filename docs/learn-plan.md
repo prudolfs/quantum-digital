@@ -56,7 +56,7 @@ See the [software engineering path](learn/software-engineering/README.md) for th
 
 ## Technical direction
 
-During development, open `/learn` directly for testing. Keep it out of homepage links, site navigation and the sitemap, with `noindex` on the preview. Add public discovery when the learning section is ready to launch.
+Keep the library reachable from the homepage. Reserve the header for the business navigation. Include published pages in the sitemap and `/llms.txt`. Exclude drafts from lists, discovery and public routes.
 
 Use the existing TanStack Start app, React, Tailwind and shadcn/ui. Keep working drafts and Markdown lessons with structured metadata in Git. Give lessons stable URLs and group Learn behavior under `src/modules/learn/`, with a small public interface for routes. The [Learn architecture](learn/architecture.md) describes the content conventions and module boundaries. Revisit persistence, accounts, progress tracking and content-management tools when a lesson or publishing workflow requires them.
 
@@ -228,7 +228,7 @@ Pause for review of the Python and Deep learning paths before starting Phase 17.
 - [x] **Advanced Animation with PixiJS and TypeScript (`advanced-pixijs-animation`).** Publish all 10 chapters across Spatial simulation and Advanced graphics. Include the advanced scene helper and link back to the relevant foundations for collisions, projection, integration, and easing.
 - [x] Verify all 29 lessons and their order in the preview. Type-check and run the standalone examples, including fixed-input and fixed-step checks and simulated camera and microphone inputs. Use a static velocity figure and short worked explanations to clarify vector components and rendering order.
 
-**Current position.** Phases 1–17 delivered the preview curriculum, navigation and first labs. Phases 18–19 delivered the interaction prototypes and article experiments. Phase 20 delivered the interactive library and directory. Phase 21 refined lesson navigation, motion and the closing section. Phase 22 completed interactive coverage for every lesson. Phase 23 is the publication review. Earlier checks describe the preview at that time. Going forward, JavaScript-disabled testing covers article readability only.
+**Current position.** Phases 1–17 delivered the preview curriculum, navigation and first labs. Phases 18–19 delivered the interaction prototypes and article experiments. Phase 20 delivered the interactive library and directory. Phase 21 refined lesson navigation, motion and the closing section. Phase 22 completed interactive coverage for every lesson. Phase 23 added public discovery and reviewed the production build locally. Earlier checks describe the preview at that time. Going forward, JavaScript-disabled testing covers article readability only.
 
 ### Phase 18 — Prototype interactive visuals and stable loading
 
@@ -343,9 +343,18 @@ Pause for review before Phase 23.
 
 ### Phase 23 — Review publication readiness
 
-- [ ] Check the replacement curriculum against the chapter mapping, including explanations, examples, exercises, prerequisite links, order and URLs. Document substantive omissions. Follow each handoff from prose to experiment and onward to the next lesson.
-- [ ] Review cold and cached loads on desktop and mobile, both themes, keyboard, touch, zoom and reduced motion. Check recordings and layout-shift entries for movement from fonts, hero rotation, lazy scenes, controls and footer effects. Require stable reading position even on slow connections. Run the Learn suite and production build.
-- [ ] Keep preview discovery restrictions through review. At launch, remove preview `noindex`, add public navigation, homepage and sitemap entries, update discovery tests and verify published URLs and hidden drafts.
+- [x] Check the replacement curriculum against the chapter mapping, including explanations, examples, exercises, prerequisite links, order and URLs. Document substantive omissions. Follow each handoff from prose to experiment and onward to the next lesson.
+- [x] Review cold and cached loads on desktop and mobile, both themes, keyboard, touch, zoom and reduced motion. Check recordings and layout-shift entries for movement from fonts, hero rotation, lazy scenes, controls and footer effects. Require stable reading position even on slow connections. Run the Learn suite and production build.
+- [x] Keep preview discovery restrictions through review. At launch, remove preview `noindex`, add homepage and sitemap entries, update discovery tests and verify published URLs and hidden drafts.
+
+[Read the publication review](learn/phase-23.md). All 97 articles include experiments. The 118 public Learn URLs match the directory, sitemap and `/llms.txt`. The homepage now links to Learn alongside Working together and AI Guidance. The project assistant can cite selected experiments when they help with a visitor’s decision.
+
+The local production build passed review. Deployment and verification of live crawler access are separate release steps.
+
+#### Additional experiment review
+
+- [x] [Review the other 68 articles](learn/phase-23.md#second-experiments). Add a second section when it introduces a distinct decision or prediction. Keep the existing first anchor stable. Verify independent controls and resets. The library now has 127 experiments across 97 articles.
+- [x] Keep the Learn introduction on the homepage and remove Learn from the site header. Share the article experiment grid and theme colors with the carousel.
 
 ### Phase 24 — Add external learning-resource pages
 

@@ -53,7 +53,7 @@ export const frontendAndMobile = {
                 'Where should state live when several events change it or several components need it? Use an undoable counter and a shared inbox to compare two approaches.',
               difficulty: 'introductory',
               status: 'published',
-              experiments: ['react-state-and-reducers'],
+              experiments: ['react-state-and-reducers', 'store-selectors'],
               body: reactState,
             },
             {
@@ -82,7 +82,7 @@ export const frontendAndMobile = {
                 'Follow a search from the input through a debounce, an abortable request and the query cache.',
               difficulty: 'intermediate',
               status: 'published',
-              experiments: ['react-effects-and-server-state'],
+              experiments: ['react-effects-and-server-state', 'search-delay'],
               body: reactEffects,
             },
             {
@@ -140,7 +140,7 @@ export const frontendAndMobile = {
                 'Move a histogram calculation into a worker and see how a component sends requests and handles replies.',
               difficulty: 'intermediate',
               status: 'published',
-              experiments: ['react-browser-integrations'],
+              experiments: ['react-browser-integrations', 'worker-bins'],
               body: reactIntegrations,
             },
             {
@@ -152,7 +152,7 @@ export const frontendAndMobile = {
                 'Work through a list that fetches as you scroll and a timer that can pause and resume.',
               difficulty: 'intermediate',
               status: 'published',
-              experiments: ['react-browser-patterns'],
+              experiments: ['react-browser-patterns', 'timer-drift'],
               body: reactBrowserPatterns,
             },
           ],
@@ -230,7 +230,10 @@ export const frontendAndMobile = {
                 'Drag the marker, then use the button alternative. Compare what each input does when reduced motion is enabled.',
               difficulty: 'intermediate',
               status: 'published',
-              experiments: ['react-native-virtualized-list-state'],
+              experiments: [
+                'react-native-virtualized-list-state',
+                'drag-limits',
+              ],
               body: nativeMotion,
             },
           ],
@@ -276,7 +279,10 @@ export const frontendAndMobile = {
                 'Reuse the profile schema and counter to check a validation rule and a screen interaction.',
               difficulty: 'intermediate',
               status: 'published',
-              experiments: ['react-native-testing-and-diagnostics'],
+              experiments: [
+                'react-native-testing-and-diagnostics',
+                'text-scale',
+              ],
               body: nativeTesting,
             },
             {

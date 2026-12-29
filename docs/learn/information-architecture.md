@@ -1,6 +1,6 @@
 # Learn information architecture
 
-The direct-access preview uses this hierarchy for subjects and learning paths. Review navigation before adding the React and Node.js foundation lessons. See the [Learn plan](../learn-plan.md).
+The Learn library uses this hierarchy for subjects and learning paths. See the [Learn plan](../learn-plan.md).
 
 ## Subjects, paths and lessons
 
@@ -18,7 +18,7 @@ Start with subject → path → lesson. Add one optional layer of paths when a b
 | Machine learning      | Neural networks     | **Neural networks** covers the seven foundations lessons and the interactive capstone. Its follow-on link leads to **Neural networks with Python**, which builds a digit classifier. **Deep learning** follows with approximation, gradients through depth, and convolution. |
 | Animation and physics | Motion and graphics | **Motion in TypeScript**, **Simulation**, and **Graphics** follow the foundation book. **Spatial simulation** and **Advanced graphics** follow the advanced book. Each path links to the next sequence.                                                                      |
 
-Show only branches with lessons available in the preview. Subject pages describe what the reader will learn and offer links to the areas and paths they can enter. Path pages show an ordered sequence and any prerequisites or related paths. A short branch can show its first lesson directly.
+Show only branches with lessons published in the catalog. Subject pages describe what the reader will learn and offer links to the areas and paths they can enter. Path pages show an ordered sequence and any prerequisites or related paths. A short branch can show its first lesson directly.
 
 On `/learn`, use the same published subject list to populate the hero carousel and the subject directory. Each subject supplies a short reader-facing description and a link to its overview. See the [library hero design](design.md#library-hero).
 
@@ -55,11 +55,11 @@ Testing and project structure
 
 - Evolve the Learn catalog to own ordered paths and lesson placement. Derive subject and path listings, ancestor links, the local rail and previous/next from the same data. The route layer consumes those views through Learn’s existing module interface.
 - Existing lesson and subject URLs remain canonical. Browse URLs use the `topics` prefix, as in `/learn/software-engineering/topics/frontend-and-mobile/react`. The catalog reserves that slug within each subject.
-- Validate unique lesson slugs within a subject, unique path segments among siblings, a single home per lesson and valid cross-links. Keep draft-only branches out of listings and return a 404 for paths without visible content. Keep `noindex` and direct access during review.
+- Validate unique lesson slugs within a subject, unique path segments among siblings, a single home per lesson and valid cross-links. Keep draft-only branches out of listings and return a 404 for paths without visible content.
 
 ## Review cases
 
 - Open an existing lesson URL directly and navigate up to its path and subject. Check both ends of a sequence and check that cross-links reach the intended canonical lesson.
 - Exercise a long trail and a long lesson list in both themes. Use the React example above and a dense test fixture so the review covers overflow before the real paths grow.
 - At narrow widths, confirm the trail fits, the parent and hidden ancestors remain reachable, and the full title appears in the heading. On desktop, confirm the rail stays below the header and keyboard focus can reach every link.
-- Check navigation with JavaScript enabled using keyboard and touch. Confirm draft paths stay hidden and Learn stays out of the public homepage, navigation and sitemap.
+- Check navigation with JavaScript enabled using keyboard and touch. Confirm draft paths stay hidden and published pages are reachable through the homepage, Learn directory and sitemap.

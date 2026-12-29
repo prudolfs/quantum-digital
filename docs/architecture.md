@@ -2,7 +2,7 @@
 
 TanStack Start supplies server-rendered React, typed routes, and server functions. Vite builds assets and a Cloudflare Worker. Public metadata uses `https://quantum-digital.pukitis-rudolfs.workers.dev`; no deployment or domain changes have been made during local work.
 
-The `/learn` preview is accessible by direct URL in the same TanStack Start app. See [Learn architecture](learn/architecture.md) for the planned feature boundaries.
+The homepage links to the public `/learn` library in the same TanStack Start app. See [Learn architecture](learn/architecture.md) for the catalog, experiments and discovery rules.
 
 ## Public content and visuals
 

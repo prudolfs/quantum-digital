@@ -14,6 +14,8 @@ A mini-batch loop clears old gradients, computes logits and a loss, runs backpro
 
 For a separate MNIST experiment, use the standard training and test partitions provided by torchvision and hold validation examples out of the training partition. Keep images in `(batch, channels, height, width)` format. Two `2×2` pools on `28×28` input leave `7×7` features, so update the dense readout or add an adaptive pool. Scores from the `8×8` experiment and MNIST describe different datasets. [Torchvision MNIST](https://docs.pytorch.org/vision/stable/generated/torchvision.datasets.MNIST.html)
 
+<!-- learn:experiment pool-dimensions -->
+
 ## From early CNNs to current architectures
 
 Convolutional layers still offer locality and weight sharing. Residual blocks made much deeper convolutional models easier to optimize. Vision Transformers divide an image into patches and use attention to combine information across them. Attention computes content-dependent interactions. Convolution aggregates over a fixed local stencil for a given kernel and dilation. Hybrid architectures can combine these properties. [ResNet](https://arxiv.org/abs/1512.03385) · [Vision Transformer](https://arxiv.org/abs/2010.11929)

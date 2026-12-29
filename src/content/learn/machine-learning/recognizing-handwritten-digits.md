@@ -20,6 +20,8 @@ Train on the training set and use validation to monitor progress. Compare accura
 
 Save as `train_digits.py` and run `python train_digits.py`. It uses the two helpers listed in the [setup instructions](/learn/machine-learning/recognizing-handwritten-digits#run-the-examples). Watch validation accuracy over `25` epochs. Try changing the learning rate or hidden width and compare the validation curves.
 
+<!-- learn:experiment batch-tail -->
+
 ```python
 # train_digits.py
 import numpy as np

@@ -16,6 +16,8 @@ A custom Hook can share logic while each call keeps its own state. For a one-off
 
 Type `react` or `router`. The timer delays starting a search. Requests are keyed by term, and the local fixture honors cancellation. Changing `staleTime` lets you compare fresh cache hits with revalidation.
 
+<!-- learn:experiment search-delay -->
+
 ```tsx
 // src/App.tsx
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'

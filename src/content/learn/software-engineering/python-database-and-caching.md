@@ -4,11 +4,13 @@ Create an engine and pool per worker, then create a session per unit of work. A 
 
 Pool size multiplies by process count and replica count. Track time spent waiting for a connection separately from query latency. Look for N+1 queries, inspect execution plans, and test with realistic table sizes before adding indexes. For schema changes, apply a migration in a deployment step. `create_all()` is enough for the scratch database below.
 
+<!-- learn:experiment python-database-and-caching -->
+
 ## Cache for a defined freshness window
 
 Cache-aside reads from the cache, loads on a miss, and stores the result with a TTL. Include tenant, authorization scope, and query shape in a cache key if they affect the result. Invalidate after a committed write and decide what to do if invalidation fails. A shared cache such as Redis coordinates data across processes. Local caches have low latency but each worker sees its own values. For hot keys, coalesce concurrent misses or stagger expirations. Distinguish stale data that is acceptable for a display from state that must come from the authoritative store.
 
-<!-- learn:experiment python-database-and-caching -->
+<!-- learn:experiment cache-window -->
 
 ## Example · Roll back a batch on a constraint violation
 

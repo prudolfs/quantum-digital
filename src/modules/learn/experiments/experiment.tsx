@@ -3,6 +3,58 @@ import { Button } from '@/components/ui/button'
 import type { learnExperimentIds } from './ids'
 
 const experiments = {
+  'batch-tail': () =>
+    import('./learning-comparisons').then((m) => ({ default: m.Batches })),
+  'softmax-offset': () =>
+    import('./learning-comparisons').then((m) => ({ default: m.Softmax })),
+  'relu-knots': () =>
+    import('./learning-comparisons').then((m) => ({ default: m.Hinges })),
+  'residual-path': () =>
+    import('./learning-comparisons').then((m) => ({ default: m.Shortcut })),
+  'pool-dimensions': () =>
+    import('./learning-comparisons').then((m) => ({ default: m.Pooling })),
+  'store-selectors': () =>
+    import('./software/browser-examples').then((m) => ({
+      default: m.Selectors,
+    })),
+  'worker-bins': () =>
+    import('./software/browser-examples').then((m) => ({
+      default: m.Histogram,
+    })),
+  'timer-drift': () =>
+    import('./software/browser-examples').then((m) => ({
+      default: m.Countdown,
+    })),
+  'search-delay': () =>
+    import('./software/browser-examples').then((m) => ({
+      default: m.Debounce,
+    })),
+  'drag-limits': () =>
+    import('./software/browser-examples').then((m) => ({ default: m.Gesture })),
+  'text-scale': () =>
+    import('./software/browser-examples').then((m) => ({
+      default: m.TextScale,
+    })),
+  'atomic-write': () =>
+    import('./software/service-examples').then((m) => ({ default: m.Atomic })),
+  'upload-budget': () =>
+    import('./software/service-examples').then((m) => ({ default: m.Upload })),
+  'cursor-page': () =>
+    import('./software/service-examples').then((m) => ({ default: m.Cursor })),
+  'cache-window': () =>
+    import('./software/service-examples').then((m) => ({
+      default: m.Freshness,
+    })),
+  'rank-fusion': () =>
+    import('./software/agent-examples').then((m) => ({ default: m.Fusion })),
+  'citation-span': () =>
+    import('./software/agent-examples').then((m) => ({ default: m.Citation })),
+  'batch-admission': () =>
+    import('./software/agent-examples').then((m) => ({ default: m.Admission })),
+  'prompt-window': () =>
+    import('./software/agent-examples').then((m) => ({ default: m.Window })),
+  'trace-fields': () =>
+    import('./software/agent-examples').then((m) => ({ default: m.Redaction })),
   'recognizing-handwritten-digits': () =>
     import('./ml-labs').then((m) => ({ default: m.Mask })),
   'digit-classifier-backpropagation': () =>
@@ -257,10 +309,8 @@ class LabBoundary extends Component<
     const frame = this.frame.current
     const release = this.release
     if (!release || !frame) return
-    if (!frame.querySelector('svg')) {
-      release()
-      return
-    }
+    // During streaming the frame can mount before React inserts its SVG.
+    // Observe the frame itself so a pending segment cannot bypass deferral.
     this.observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return
@@ -338,9 +388,7 @@ export function LessonExperiment({
     <section
       aria-label={
         labels[id] ??
-        (id.startsWith('motion-')
-          ? id.slice(7).replaceAll('-', ' ') + ' experiment'
-          : 'Lesson experiment')
+        id.replace(/^motion-/, '').replaceAll('-', ' ') + ' experiment'
       }
       id={anchor}
       data-experiment={id}

@@ -12,6 +12,8 @@ With several inputs, $\sigma(k(w^{\mathsf T}x-t))$ transitions across a hyperpla
 
 Sigmoid is one way to get the required nonlinearity. In one dimension, ReLU gives exact continuous piecewise-linear interpolation. Start with a baseline line and add a hinge $\max(0,x-t)$ at each knot, weighted by the change in slope there. For compact domains in multiple dimensions, suitable ReLU networks also give universal approximation.
 
+<!-- learn:experiment relu-knots -->
+
 ## Example · Approximate a smooth curve
 
 Save as `approximate.py` and run `python approximate.py`. The two approximators use the same target. Sigmoid bumps use midpoint heights. ReLU hinges use slope changes between knots. Both sets of parameters are constructed from samples of the target function.

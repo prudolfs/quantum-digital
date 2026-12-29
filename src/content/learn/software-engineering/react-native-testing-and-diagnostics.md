@@ -49,6 +49,12 @@ test('rejects values that are not text', () => {
 })
 ```
 
+## Check the layout before pressing the button
+
+A passing interaction test can still leave part of the button label outside its bounds. Try increasing the text scale before running the counter test.
+
+<!-- learn:experiment text-scale -->
+
 ## Example · Test native counter controls
 
 For this test, save [the Expo counter](/learn/software-engineering/react-native-expo-and-native-layout) as `src/app/index.tsx`. Set `"jest": { "preset": "jest-expo" }` in `package.json` and place the test outside the route tree.

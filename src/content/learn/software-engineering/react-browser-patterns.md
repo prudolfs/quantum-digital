@@ -97,6 +97,8 @@ export default function App() {
 
 Use this as an alternative `src/App.tsx`. Treat the interval as a refresh signal. Compute remaining time from a deadline so delayed callbacks do not add time to the countdown. Pause stores the remaining duration. A resumed timer starts with a new deadline.
 
+<!-- learn:experiment timer-drift -->
+
 ```tsx
 // src/App.tsx
 import { useEffect, useState } from 'react'

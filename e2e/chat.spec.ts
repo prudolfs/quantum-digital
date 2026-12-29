@@ -820,7 +820,7 @@ test('restored tool results cannot reactivate unpublished or abstract project li
             parts: [
               {
                 type: 'text',
-                text: 'Saved context: [Old project](/work/no-longer-published), [Old repository](https://private.example/old-repository), [Client demo](https://private.example/client-demo).',
+                text: 'Saved context: [Retrieval experiment](/learn/software-engineering/ai-hybrid-retrieval), [Draft lesson](/learn/hidden), [Old project](/work/no-longer-published), [Old repository](https://private.example/old-repository), [Client demo](https://private.example/client-demo).',
               },
               {
                 type: 'tool-getCaseStudy',
@@ -853,7 +853,9 @@ test('restored tool results cannot reactivate unpublished or abstract project li
   await page.goto('/chat')
   await expect(page.locator('.chat-message')).toHaveCount(1)
   await expect(
-    page.getByRole('link', { name: /Old project|Old repository|Client demo/ }),
+    page.getByRole('link', {
+      name: /Old project|Old repository|Client demo|Draft lesson/,
+    }),
   ).toHaveCount(0)
   await expect(
     page.getByRole('complementary', { name: 'Referenced case study' }),
@@ -861,6 +863,9 @@ test('restored tool results cannot reactivate unpublished or abstract project li
   await expect(
     page.getByRole('link', { name: 'Read the case study' }),
   ).toHaveAttribute('href', '/work/care-coordination')
+  await expect(
+    page.getByRole('link', { name: 'Retrieval experiment' }),
+  ).toHaveAttribute('href', '/learn/software-engineering/ai-hybrid-retrieval')
   await expect(page.getByText('Saved context:', { exact: false })).toBeVisible()
 })
 

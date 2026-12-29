@@ -9,9 +9,11 @@ type Connection = { saveData?: boolean }
 export function WorkModel({
   art = financeModelArt,
   className = '',
+  deferred = false,
 }: {
   art?: WorkModelArt
   className?: string
+  deferred?: boolean
 }) {
   const light = useLightTheme()
   const lightPosters = light ? art.lightPosters : undefined
@@ -127,12 +129,24 @@ export function WorkModel({
     window.addEventListener('pointermove', touch, { passive: true })
     document.addEventListener('visibilitychange', visibility)
     motionPreference.addEventListener('change', preference)
-    if (document.readyState === 'complete') schedule()
+    const nearby = deferred
+      ? new IntersectionObserver(
+          ([entry]) => {
+            if (!entry.isIntersecting) return
+            nearby?.disconnect()
+            schedule()
+          },
+          { rootMargin: '400px 0px' },
+        )
+      : undefined
+    if (nearby) nearby.observe(element)
+    else if (document.readyState === 'complete') schedule()
     else window.addEventListener('load', schedule, { once: true })
     return () => {
       abort.abort()
       runtime?.dispose()
       observer.disconnect()
+      nearby?.disconnect()
       clearTimeout(timeout)
       if (idle !== undefined) window.cancelIdleCallback(idle)
       element.removeEventListener('pointermove', move)
@@ -143,7 +157,7 @@ export function WorkModel({
       window.removeEventListener('load', schedule)
       motionPreference.removeEventListener('change', preference)
     }
-  }, [art])
+  }, [art, deferred])
   return (
     <figure className={`work-model ${className}`} data-model-stage={stage}>
       <div
@@ -174,7 +188,8 @@ export function WorkModel({
             src={lightPosters?.desktop ?? art.poster}
             width={art.width}
             height={art.height}
-            fetchPriority="high"
+            loading={deferred ? 'lazy' : 'eager'}
+            fetchPriority={deferred ? 'auto' : 'high'}
             alt={art.alt}
           />
         </motion.picture>
@@ -187,9 +202,11 @@ export function WorkModel({
           transition={{ duration: reduced ? 0 : 0.4 }}
         />
       </div>
-      <figcaption>
-        {art.caption ?? 'Conceptual illustration · synthetic values'}
-      </figcaption>
+      {art.caption !== '' && (
+        <figcaption>
+          {art.caption ?? 'Conceptual illustration · synthetic values'}
+        </figcaption>
+      )}
     </figure>
   )
 }

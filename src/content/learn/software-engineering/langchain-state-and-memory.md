@@ -14,6 +14,8 @@ A persistent history can be larger than the model’s context window. Select rec
 
 Save as `app/memory.py` and run `uv run python -m app.memory`. The two invocations on thread A accumulate human messages. Thread B starts a new conversation and reads the same preference because the user namespace is the same. The graph uses a deterministic node to make both counts easy to verify.
 
+<!-- learn:experiment prompt-window -->
+
 ```python
 # app/memory.py
 from dataclasses import dataclass

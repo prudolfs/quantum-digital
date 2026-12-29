@@ -8,6 +8,8 @@ Trace retrieval, model calls, tools, checkpoints, and stop reasons. Track per-st
 
 Save as `app/telemetry.py` and run `uv run python -m app.telemetry`. The local run explicitly disables uploading. The example prints the transformed payload to make the distinction between the caller’s result and the trace payload visible. In a configured LangSmith environment, apply the allowlist to each relevant span before enabling tracing. [LangSmith custom instrumentation](https://docs.langchain.com/langsmith/annotate-code)
 
+<!-- learn:experiment trace-fields -->
+
 ```python
 # app/telemetry.py
 from collections.abc import Mapping

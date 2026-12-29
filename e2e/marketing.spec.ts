@@ -349,3 +349,57 @@ test('shared renderer cycles all shapes, pauses offscreen and restores HTML afte
   await expect(page.locator('[data-hero-fallback]').first()).toBeVisible()
   expect(errors).toEqual([])
 })
+
+test('home features alternate on desktop and preserve mobile reading order', async ({
+  page,
+  isMobile,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const heading = await page.locator('#engagements-heading').boundingBox()
+  const firstCard = await page.locator('.engagement-card').first().boundingBox()
+  expect(heading!.x).toBeCloseTo(firstCard!.x, 0)
+  for (const id of ['engagements', 'ai-guidance', 'learn']) {
+    const feature = page.locator('#' + id)
+    await feature.scrollIntoViewIfNeeded()
+    const title = await feature.locator('h2').boundingBox()
+    const art = await feature.locator('.work-model').boundingBox()
+    if (isMobile) expect(art!.y).toBeGreaterThan(title!.y)
+    else expect(art!.x < title!.x).toBe(id === 'ai-guidance')
+    await expect(feature.locator('.work-model')).toHaveAttribute(
+      'data-model-stage',
+      'static',
+    )
+  }
+  await page.locator('#learn a').click()
+  await expect(page).toHaveURL('/learn')
+})
+
+test('home illustrations load near the viewport without displacing following content', async ({
+  page,
+}) => {
+  test.setTimeout(60_000)
+  await page.goto('/')
+  await page.evaluate(() => document.fonts.ready)
+  await expect(page.locator('.home-feature-art canvas')).toHaveCount(0)
+  for (const id of ['engagements', 'ai-guidance', 'learn']) {
+    const feature = page.locator('#' + id)
+    const offset = () =>
+      feature
+        .locator(id === 'engagements' ? '.engagement-grid' : 'a')
+        .evaluate((el) => el.getBoundingClientRect().top + scrollY)
+    const start = await offset()
+    await feature.scrollIntoViewIfNeeded()
+    await expect(feature.locator('.work-model')).toHaveAttribute(
+      'data-model-stage',
+      'live',
+      { timeout: 15000 },
+    )
+    await expect(feature.locator('canvas')).toHaveCount(1)
+    await expect(feature.locator('.home-feature-art')).toHaveCSS(
+      'transform',
+      'none',
+    )
+    expect(await offset()).toBeCloseTo(start, 0)
+  }
+})

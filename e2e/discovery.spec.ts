@@ -1,3 +1,4 @@
+import { learnReferences } from '../src/lib/learn-references'
 import { expect, test } from '@playwright/test'
 
 test.use({ javaScriptEnabled: false })
@@ -6,10 +7,15 @@ test('public search and AI indexes match the server-rendered pages', async ({
   page,
   request,
 }) => {
+  test.setTimeout(120_000)
   const guide = await (await request.get('/llms.txt')).text()
   const xml = await (await request.get('/sitemap.xml')).text()
   const urls = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1]!)
-  expect(urls.length).toBeGreaterThan(5)
+  const learnPaths = urls
+    .map((url) => new URL(url).pathname)
+    .filter((path) => path.startsWith('/learn'))
+  for (const [, path] of learnReferences) expect(learnPaths).toContain(path)
+  expect(learnPaths.length).toBeGreaterThanOrEqual(118)
   expect(new Set(urls).size).toBe(urls.length)
   expect(xml.match(/<xhtml:link /g)).toHaveLength(6)
   expect(guide + xml).not.toMatch(
@@ -46,6 +52,23 @@ test('public search and AI indexes match the server-rendered pages', async ({
     expect(document.inLanguage).toBe(
       await page.locator('html').getAttribute('lang'),
     )
+    if (
+      path.startsWith('/learn/') &&
+      (await page.locator('article.learn-lesson').count())
+    ) {
+      const resource = graph.find((item: { '@type': string[] }) =>
+        item['@type'].includes('LearningResource'),
+      )
+      expect(resource.author['@id']).toBe(profile['@id'])
+      expect(resource.headline).toBe(
+        await page.locator('article h1').innerText(),
+      )
+      expect(resource.hasPart.map((part: { url: string }) => part.url)).toEqual(
+        await page
+          .locator('article .learn-experiment')
+          .evaluateAll((els, base) => els.map((el) => base + '#' + el.id), url),
+      )
+    }
     if (path.startsWith('/work/'))
       expect(entity('CreativeWork').author['@id']).toBe(profile['@id'])
     if (path.startsWith('/services/') || path.startsWith('/lv/'))

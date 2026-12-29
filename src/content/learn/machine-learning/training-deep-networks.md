@@ -12,6 +12,8 @@ ReLU with fan-in-aware initialization often preserves activation and gradient sc
 
 A residual block computes $x + F(x)$, so its local derivative includes the identity term in addition to the branch derivative. That gives gradients a direct path through many blocks. Residual branch scale still matters. For exploding gradients, clipping the global gradient norm limits the size of a single update. Review learning rate, initialization, and loss scaling when clipping happens continually. Stable gradients address signal propagation. Poor labels, an unsuitable architecture, or a distribution shift can still limit learning. [Deep residual learning](https://arxiv.org/abs/1512.03385)
 
+<!-- learn:experiment residual-path -->
+
 ## Example · Trace gradient scale through depth
 
 Save as `gradient_depth.py` and run `python gradient_depth.py`. It backpropagates the same random probe through three untrained networks. The fractional residual branch scale is the reciprocal of depth. Try increasing depth and compare the input and output gradient RMS at initialization.

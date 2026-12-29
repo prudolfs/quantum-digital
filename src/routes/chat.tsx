@@ -1,3 +1,4 @@
+import { learnReferences } from '@/lib/learn-references'
 import {
   legacyWorkshopSlug,
   workshopCopy,
@@ -307,6 +308,7 @@ export function ChatScreen({
       '/',
       '/about',
       '/#work',
+      ...learnReferences.map(([, path]) => path),
       '/#services',
       '/#engagements',
       '/privacy',

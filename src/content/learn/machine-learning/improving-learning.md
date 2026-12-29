@@ -90,6 +90,12 @@ if __name__ == "__main__":
     main()
 ```
 
+## Compare logit shifts
+
+Return to the loss function. A shared shift changes the raw scores but cancels out when the probabilities are normalized.
+
+<!-- learn:experiment softmax-offset -->
+
 ## Example setup
 
 Use the [shared practice project and digits data](/learn/machine-learning/recognizing-handwritten-digits#run-the-examples) and copy the [network helper](/learn/machine-learning/digit-classifier-backpropagation#example-check-backpropagation-with-finite-differences) into the same directory.

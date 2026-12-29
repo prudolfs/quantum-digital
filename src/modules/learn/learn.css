@@ -176,13 +176,7 @@
   align-self: stretch;
   gap: 1rem;
   padding: clamp(0.875rem, 2vw, 1.5rem);
-  background:
-    radial-gradient(
-      ellipse at top right,
-      color-mix(in srgb, var(--learn-teal) 8%, transparent),
-      transparent 80%
-    ),
-    var(--learn-technical);
+  background: var(--learn-technical);
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
 }
@@ -203,8 +197,6 @@
 }
 .learn-scene-plot {
   aspect-ratio: 2/1;
-  background-image: radial-gradient(var(--color-border) 1px, transparent 1px);
-  background-size: 16px 16px;
   min-width: 0;
 }
 .learn-scene-plot .learn-figure {
@@ -1187,6 +1179,7 @@
 .learn-demo {
   container-type: inline-size;
 }
+.learn-scene-plot,
 .learn-launch {
   position: relative;
   background-image:
@@ -1538,6 +1531,7 @@
     font-size: 27px;
   }
 }
+.learn-scene-plot,
 .learn-stage .learn-launch {
   border: 1px solid var(--color-border);
   overflow: hidden;
@@ -1551,6 +1545,10 @@
   stroke-width: 5px;
   pointer-events: none;
   user-select: none;
+}
+.learn-stage svg text.learn-counter-label {
+  font-size: 24px;
+  stroke: none;
 }
 .learn-stage .learn-motion-stats {
   margin-bottom: 0.7rem;

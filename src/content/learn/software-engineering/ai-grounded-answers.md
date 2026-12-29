@@ -14,6 +14,8 @@ Require claims with citations or an explicit abstention. Resolve identifiers aga
 
 Save as `app/grounding.py` and run `uv run python -m app.grounding`. The fixture counts whitespace-delimited words to demonstrate the budget. Supply your deployed model's counter for real requests. The output is extractive, returning an exact verified span with its trusted link.
 
+<!-- learn:experiment citation-span -->
+
 ```python
 # app/grounding.py
 import json

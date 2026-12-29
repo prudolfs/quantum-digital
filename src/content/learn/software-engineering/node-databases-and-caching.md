@@ -10,6 +10,8 @@ An ORM or query builder can help with migrations and typed queries. Inspect the 
 
 Save as `src/catalog-db.ts` and run `node src/catalog-db.ts`. The two inserts commit together. Try a duplicate slug in the batch and observe that the database rejects and rolls back both inserts. The type assertion bridges the gap between Node 26’s `Database` export and the current Node types, which still name it `DatabaseSync`.
 
+<!-- learn:experiment atomic-write -->
+
 ```ts
 // src/catalog-db.ts
 import * as sqlite from 'node:sqlite'

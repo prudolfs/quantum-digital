@@ -6,7 +6,12 @@ export const Route = createFileRoute('/learn/')({
     await LibraryPage.preload?.()
     return loadLearnLibrary()
   },
-  head: () => learnHead('Learn', 'Learn through diagrams and experiments.'),
+  head: () =>
+    learnHead(
+      'Learn',
+      'Explore interactive notes on machine learning, software engineering, animation and physics by Rudolfs Pukitis.',
+      '/learn',
+    ),
   component: LearnRoute,
 })
 

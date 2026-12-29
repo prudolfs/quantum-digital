@@ -6,6 +6,8 @@ import { ConversationSection } from '@/components/conversation-section'
 import { HorizontalSection } from '@/components/horizontal-section'
 import { FaqItem } from '@/components/faq-item'
 import { Hero } from '@/components/hero'
+import { WorkModel } from '@/components/work-model'
+import { guidanceArt, learnArt, partnershipArt } from '@/lib/work-model-config'
 import { WorkCard } from '@/components/work-card'
 import { ServiceArt } from '@/components/service-art'
 import { engagements } from '@/content/site'
@@ -169,13 +171,18 @@ function HomePage() {
         aria-labelledby="engagements-heading"
       >
         <div className="section-shell">
-          <div className="section-intro">
-            <p className="eyebrow">04 / Working together</p>
-            <h2 id="engagements-heading" className="marketing-title">
-              A clear scope.
-              <br />
-              Or a longer partnership.
-            </h2>
+          <div className="section-intro engagement-intro">
+            <div>
+              <p className="eyebrow">04 / Working together</p>
+              <h2 id="engagements-heading" className="marketing-title">
+                A clear scope.
+                <br />
+                Or a longer partnership.
+              </h2>
+            </div>
+            <div className="home-feature-art">
+              <WorkModel art={partnershipArt} deferred />
+            </div>
           </div>
           <div className="engagement-grid">
             {engagements.map((engagement) => (
@@ -213,24 +220,44 @@ function HomePage() {
               approach together and put the next steps on one page.
             </p>
           </div>
-          <div
-            className="grid self-center justify-items-start gap-5"
-            data-page-reveal
-          >
-            <img
-              className="w-full"
-              src="/workshop/assistant.webp"
-              alt=""
-              width="960"
-              height="440"
-              loading="lazy"
-            />
-            {/* The illustration starts 206px into the 960px canvas. */}
+          <div className="home-feature-art" data-page-reveal>
+            <WorkModel art={guidanceArt} deferred />
             <Link
-              className="text-link transition-colors min-[701px]:ms-[21.46%]"
+              className="text-link transition-colors"
               to="/services/ai-guidance"
             >
               Explore AI Guidance <ActionIcon icon={ArrowRight} />
+            </Link>
+          </div>
+        </div>
+      </section>
+      <section
+        id="learn"
+        className="marketing-section"
+        aria-labelledby="learn-heading"
+      >
+        <div className="section-shell guidance-section">
+          <div className="grid justify-items-start gap-5" data-page-reveal>
+            <p className="eyebrow">06 / Learn</p>
+            <h2 id="learn-heading" className="marketing-title">
+              Read a little.
+              <br />
+              <span>Try it out.</span>
+            </h2>
+            <p className="body-copy">
+              How far will a ball travel if you double its speed? What happens
+              when two search results arrive in the wrong order?
+            </p>
+            <p className="body-copy">
+              These are my working notes on animation and physics, machine
+              learning and software engineering. Each short article includes an
+              experiment you can run right here.
+            </p>
+          </div>
+          <div className="home-feature-art" data-page-reveal>
+            <WorkModel art={learnArt} deferred />
+            <Link className="text-link transition-colors" to="/learn">
+              Browse the lessons <ActionIcon icon={ArrowRight} />
             </Link>
           </div>
         </div>

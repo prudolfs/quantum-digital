@@ -14,6 +14,8 @@ Lexical search helps with exact names, versions, and error codes. Dense search h
 
 Save as `app/retrieval.py` and run `uv run python -m app.retrieval`. In this tiny fixture both search methods return precomputed ranks over the full corpus. The application filters them before fusion. Configure real search backends to filter before taking their top candidates, and recheck access when loading source text.
 
+<!-- learn:experiment rank-fusion -->
+
 ```python
 # app/retrieval.py
 from collections import defaultdict

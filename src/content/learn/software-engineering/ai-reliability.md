@@ -10,6 +10,8 @@ Retry classified transient errors on operations that are safe to repeat. Use a r
 
 Save as `app/reliability.py` and run `uv run python -m app.reliability`. Workers consume one synchronous input iterator in the event loop, with no await between fetching an item and claiming it. The batch deadline includes queued work and retry delays. It fails as a group when a permanent failure escapes a worker. For a live service, use a bounded admission queue and track deadlines per request.
 
+<!-- learn:experiment batch-admission -->
+
 ```python
 # app/reliability.py
 import asyncio

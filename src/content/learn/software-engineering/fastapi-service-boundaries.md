@@ -10,6 +10,8 @@ Use Pydantic v2’s `model_validate`, `model_validate_json`, and `model_dump` fo
 
 Save as `app/catalog.py`, run `uv run uvicorn app.catalog:app`, then open `http://127.0.0.1:8000/docs`. The catalog is per application instance and resets on restart. Its item IDs increase in creation order, including after a deletion. When using an `after` cursor, keep the same filter as on the previous page. `PUT` replaces the public fields of an existing item. The [service example](/learn/software-engineering/python-dependencies-and-lifespan) imports the router and creates its store during startup.
 
+<!-- learn:experiment cursor-page -->
+
 ```python
 # app/catalog.py
 from dataclasses import dataclass
