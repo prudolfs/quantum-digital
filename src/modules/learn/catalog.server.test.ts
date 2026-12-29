@@ -65,6 +65,15 @@ vi.mock('@/content/learn/machine-learning/subject', () => {
     },
   }
 })
+vi.mock('@/content/learn/robotics/subject', () => ({
+  robotics: {
+    slug: 'empty-robotics',
+    title: 'Robotics',
+    summary: 'No lessons',
+    paths: [],
+  },
+}))
+
 vi.mock('@/content/learn/software-engineering/subject', () => ({
   softwareEngineering: {
     slug: 'empty-subject',

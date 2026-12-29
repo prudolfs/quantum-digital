@@ -138,7 +138,9 @@ export function LabRange({
     <div className="learn-lab-range">
       <label htmlFor={id}>
         {label}{' '}
-        <span aria-hidden="true">{value.toFixed(step < 1 ? 2 : 0)}</span>
+        <span aria-hidden="true">
+          {value.toFixed(step < 0.01 ? 3 : step < 1 ? 2 : 0)}
+        </span>
       </label>
       <div className="learn-slider-row">
         <input

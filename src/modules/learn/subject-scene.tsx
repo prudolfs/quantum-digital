@@ -1,3 +1,4 @@
+import { HoverScene } from './experiments/robotics/quad'
 import { useState } from 'react'
 import { LabRange, LabReset } from './experiments/lab'
 import {
@@ -226,6 +227,8 @@ export function SubjectScene({
         <BoundaryScene />
       ) : subject === 'software-engineering' ? (
         <QueueScene />
+      ) : subject === 'robotics' ? (
+        <HoverScene />
       ) : (
         <LaunchScene />
       )}

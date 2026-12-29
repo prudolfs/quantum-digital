@@ -978,6 +978,7 @@ test('subject rotation pauses on focus, hover and visibility changes until it is
     Reflect.deleteProperty(document, 'hidden')
     document.dispatchEvent(new Event('visibilitychange'))
   })
+  await advance('Robotics')
   await advance('Machine learning')
   await carousel.getByRole('slider').press('End')
   await carousel.getByRole('slider').blur()
@@ -1003,6 +1004,7 @@ test('the compact scenes respond to the keyboard, reset and respect reduced moti
     ['Machine learning', 'Class 1', 'End', 'Class 0'],
     ['Software engineering', '2 pauses', 'Home', '0 pauses'],
     ['Animation and physics', '100 px off', 'Home', 'Hit!'],
+    ['Robotics', '0.82 m ↓', 'End', 'Hover'],
   ]) {
     await carousel.getByRole('button', { name: 'Show ' + title }).click()
     const output = carousel.locator('[data-active=true] output')
@@ -1057,12 +1059,12 @@ test('touch swipes change subjects while dragging a scene stays on the subject',
   ).not.toHaveValue('0.5')
   await gesture('.learn-carousel-copy p')
   await expect(
-    carousel.getByRole('heading', { name: 'Animation and physics' }),
+    carousel.getByRole('heading', { name: 'Robotics' }),
   ).toBeVisible()
   await gesture('.learn-carousel-copy p', true)
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0)
   await expect(
-    carousel.getByRole('heading', { name: 'Animation and physics' }),
+    carousel.getByRole('heading', { name: 'Robotics' }),
   ).toBeVisible()
 })
 
@@ -1123,6 +1125,7 @@ test('scene traces keep looping after selection and pause under the pointer', as
     ['Machine learning', '.learn-boundary'],
     ['Software engineering', '.learn-queue-bar'],
     ['Animation and physics', '.learn-flight'],
+    ['Robotics', '.learn-rotor'],
   ]) {
     const dot = carousel.getByRole('button', { name: 'Show ' + name })
     await dot.click()
@@ -1165,13 +1168,17 @@ test('subject, path and lesson symbols are distinct and wrapped rows share a hei
     )) {
       expect(entry.icon).toBeTruthy()
       expect(entry.overflow).toBe(false)
-      if (entry.href.split('/').length === 3 || entry.href.includes('/topics/'))
+      if (
+        (entry.href.split('/').length === 3 &&
+          entry.href !== '/learn/resources') ||
+        entry.href.includes('/topics/')
+      )
         directories.add(entry.href)
       icons.add(entry.icon!)
       heights.add(entry.height)
     }
   }
-  expect(icons.size).toBe(117)
+  expect(icons.size).toBe(123)
   expect(heights.size).toBe(1)
 })
 
@@ -1354,6 +1361,11 @@ test('published catalog experiment coverage', async ({
         await response.text(),
         'text/html',
       )
+      const preview = path.split('/')[2] === 'robotics'
+      if (
+        preview !== !!doc.querySelector('meta[name=robots][content*="noindex"]')
+      )
+        throw new Error('Unexpected indexing policy at ' + path)
       const rows = doc.querySelectorAll<HTMLAnchorElement>('.learn-row')
       if (rows.length) {
         for (const link of rows) pages.add(link.pathname)
@@ -1399,8 +1411,10 @@ test('published catalog experiment coverage', async ({
         (node) => new URL(node.textContent!).pathname,
       ).filter((path) => path === '/learn' || path.startsWith('/learn/')),
     )
-    for (const path of pages)
+    for (const path of pages) {
+      if (path.split('/')[2] === 'robotics') continue
       if (!indexed.delete(path)) throw new Error('Missing sitemap URL ' + path)
+    }
     if (indexed.size)
       throw new Error(
         'Unlisted Learn URLs in sitemap ' + [...indexed].join(', '),
@@ -1772,5 +1786,122 @@ test('touch changes the convolution window and resets it in both themes', async 
     await expect(column).toHaveValue('0')
     await lab.getByRole('button', { name: 'Reset experiment' }).tap()
     await expect(column).toHaveValue('1')
+  }
+})
+
+test('Robotics preview compares power traces and preserves velocity through a hover correction', async ({
+  page,
+  isMobile,
+  request,
+}) => {
+  await page.setViewportSize({ width: isMobile ? 320 : 1280, height: 840 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  if (isMobile)
+    await page.addInitScript(() => localStorage.setItem('qd-theme', 'light'))
+  await page.goto('/learn')
+  const rows = page.locator('.learn-rows .learn-row')
+  await expect(rows.nth(-2)).toHaveAttribute('href', '/learn/robotics')
+  await expect(rows.last()).toHaveAttribute('href', '/learn/resources')
+  await rows.nth(-2).click()
+  await expect(page).toHaveURL('/learn/robotics')
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute(
+    'content',
+    /noindex/,
+  )
+  for (const url of ['/sitemap.xml', '/llms.txt'])
+    expect(await (await request.get(url)).text()).not.toContain(
+      '/learn/robotics',
+    )
+  await expect(page.locator('.learn-experiment')).toHaveCount(0)
+  await page
+    .locator('.learn-row')
+    .filter({ hasText: 'Electronics essentials' })
+    .click()
+  await expect(page).toHaveURL('/learn/robotics/topics/electronics-essentials')
+  await page
+    .locator('.learn-row')
+    .filter({ hasText: 'Why does the rover restart?' })
+    .click()
+  await expect(page).toHaveURL('/learn/robotics/rover-power')
+  const rail = page.locator(
+    isMobile ? '.learn-mobile-lessons' : '.learn-lesson-rail',
+  )
+  if (isMobile) await rail.locator('summary').click()
+  await expect(rail.locator('[aria-current=page]')).toHaveText(
+    'Why does the rover restart?',
+  )
+  if (isMobile) await rail.locator('summary').click()
+  const rover = page.locator('[data-experiment=rover-power]')
+  const flight = page.locator('[data-experiment=quadcopter-hover]')
+  const height = async () =>
+    page
+      .locator('.learn-figure')
+      .evaluateAll((nodes) => nodes.map((el) => el.clientHeight))
+  await expect(rover.getByRole('slider').first()).toBeEnabled()
+  await page.evaluate(() => document.fonts.ready)
+  const roverHeight = await height()
+  const resistance = rover.getByRole('slider', { name: /Series resistance/ })
+  await rover.getByRole('button', { name: 'Pin trace' }).click()
+  await resistance.press('PageDown')
+  for (let i = 0; i < 9; i++) await resistance.press('ArrowLeft')
+  await expect(resistance).toHaveValue('0.25')
+  await expect(rover.getByRole('img')).toContainText('Pinned 0.40 Ω')
+  await expect(rover.getByRole('status')).toContainText('Exactly on the line')
+  await resistance.press('ArrowRight')
+  await expect(rover.getByRole('status')).toContainText('trips')
+  await rover.getByRole('button', { name: 'Reset experiment' }).click()
+  await expect(resistance).toHaveValue('0.4')
+  expect(await height()).toEqual(roverHeight)
+  await page
+    .getByRole('navigation', { name: 'Lesson navigation' })
+    .getByRole('link', { name: 'Quadcopter flight' })
+    .click()
+  await expect(page).toHaveURL('/learn/robotics/topics/quadcopter-flight')
+  await page
+    .locator('.learn-row')
+    .filter({ hasText: 'Can you hold a hover?' })
+    .click()
+  await expect(page).toHaveURL('/learn/robotics/quadcopter-hover')
+  await expect(flight.getByRole('slider').first()).toBeEnabled()
+  if (isMobile) await rail.locator('summary').click()
+  await expect(rail.locator('[aria-current=page]')).toHaveText(
+    'Can you hold a hover?',
+  )
+  if (isMobile) await rail.locator('summary').click()
+  const initial = await height()
+  const stats = flight.locator('.learn-motion-stats')
+  async function trial(name: string, position: string, velocity: string) {
+    const button = flight.getByRole('button', { name, exact: true })
+    if (isMobile) await button.tap()
+    else await button.click()
+    await expect(flight.getByRole('button', { name: 'Replay' })).toBeVisible()
+    await expect(stats).toContainText(position + ' m')
+    await expect(stats).toContainText(velocity + ' m/s')
+    expect(await height()).toEqual(initial)
+  }
+  await trial('Add camera', '−0.82', '−1.635')
+  await trial('Match weight', '−2.45', '−1.635')
+  await trial('Brake', '−3.27', '0.000')
+  await trial('Match weight', '−3.27', '0.000')
+  await trial('Hover from rest', '0.00', '0.000')
+  await flight.getByRole('button', { name: 'Reset experiment' }).click()
+  await expect(stats).toContainText('9.810 N')
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true)
+})
+
+test('the original robotics bookmarks open the corresponding article experiments', async ({
+  page,
+}) => {
+  for (const [hash, slug] of [
+    ['rover', 'rover-power'],
+    ['hover', 'quadcopter-hover'],
+  ]) {
+    await page.goto('/learn/robotics#' + hash)
+    await expect(page).toHaveURL('/learn/robotics/' + slug + '#experiment')
+    await expect(page.locator('article #experiment')).toBeInViewport()
   }
 })

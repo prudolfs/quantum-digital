@@ -1,5 +1,9 @@
 import {
   Activity,
+  BatteryWarning,
+  CircuitBoard,
+  Drone,
+  Fan,
   AudioLines,
   BellRing,
   BetweenHorizontalStart,
@@ -100,6 +104,10 @@ import {
 } from 'lucide-react'
 
 export const lessonIcons: Partial<Record<string, LucideIcon>> = {
+  'electronics-essentials': CircuitBoard,
+  'quadcopter-flight': Drone,
+  'rover-power': BatteryWarning,
+  'quadcopter-hover': Fan,
   'activation-functions': ChartSpline,
   'advanced-3d-transforms-and-perspective': Rotate3d,
   'advanced-camera-and-microphone': Video,

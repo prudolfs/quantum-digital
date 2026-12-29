@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { animationAndPhysics } from '@/content/learn/animation-and-physics/subject'
+import { robotics } from '@/content/learn/robotics/subject'
 import { machineLearning } from '@/content/learn/machine-learning/subject'
 import { softwareEngineering } from '@/content/learn/software-engineering/subject'
 import { learnExperimentIds } from './experiments/ids'
@@ -168,7 +169,7 @@ function indexSubject({ paths, ...subject }: z.infer<typeof subjectSchema>) {
 
 const catalog = z
   .array(subjectSchema)
-  .parse([machineLearning, softwareEngineering, animationAndPhysics])
+  .parse([machineLearning, softwareEngineering, animationAndPhysics, robotics])
 requireUnique(
   catalog.map((subject) => subject.slug),
   'subjects',

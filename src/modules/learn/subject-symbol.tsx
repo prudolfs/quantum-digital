@@ -50,6 +50,18 @@ function Atom({ scale = 1 }) {
 }
 
 const symbols: Record<string, React.ReactNode> = {
+  robotics: (
+    <>
+      <path d="M32 17V9M8 28v13m48-13v13" stroke={teal} />
+      <rect x="13" y="17" width="38" height="34" rx="9" stroke={blue} />
+      <path d="M26 42h12" stroke={gold} />
+      <g fill={teal}>
+        <circle cx="24" cy="31" r="3.5" />
+        <circle cx="40" cy="31" r="3.5" />
+      </g>
+      <circle cx="32" cy="8" r="4" fill={gold} />
+    </>
+  ),
   resources: (
     <>
       <path d="M5 51h54M9 11h10v36H9zM9 19h10" stroke={blue} />

@@ -1,4 +1,5 @@
 import { resources } from '@/modules/learn/resources'
+import { previewSubjects } from '@/modules/learn/preview'
 import { subjects } from '@/modules/learn/catalog.server'
 import type { PublishedContent } from '../../shared/content'
 import { servicePageRoute } from '../../shared/service-pages'
@@ -67,29 +68,31 @@ export function publicSections({
       },
     ],
     ...Object.fromEntries(
-      subjects.map((subject) => {
-        const root = '/learn/' + subject.slug
-        return [
-          'Learn · ' + subject.title,
-          [
-            { path: root, label: subject.title, summary: subject.summary },
-            ...subject.paths.flatMap((path) => [
-              {
-                path: root + '/topics/' + path.key,
-                label: path.title,
-                summary: path.summary,
-              },
-              ...path.sections.flatMap((section) =>
-                section.lessons.map((lesson) => ({
-                  path: root + '/' + lesson.slug,
-                  label: lesson.title,
-                  summary: lesson.summary,
-                })),
-              ),
-            ]),
-          ],
-        ]
-      }),
+      subjects
+        .filter((subject) => !previewSubjects.has(subject.slug))
+        .map((subject) => {
+          const root = '/learn/' + subject.slug
+          return [
+            'Learn · ' + subject.title,
+            [
+              { path: root, label: subject.title, summary: subject.summary },
+              ...subject.paths.flatMap((path) => [
+                {
+                  path: root + '/topics/' + path.key,
+                  label: path.title,
+                  summary: path.summary,
+                },
+                ...path.sections.flatMap((section) =>
+                  section.lessons.map((lesson) => ({
+                    path: root + '/' + lesson.slug,
+                    label: lesson.title,
+                    summary: lesson.summary,
+                  })),
+                ),
+              ]),
+            ],
+          ]
+        }),
     ),
     'Contact and privacy': [
       {

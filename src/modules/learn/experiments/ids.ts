@@ -1,4 +1,6 @@
 export const learnExperimentIds = [
+  'rover-power',
+  'quadcopter-hover',
   'batch-tail',
   'softmax-offset',
   'relu-knots',

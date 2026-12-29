@@ -9,6 +9,20 @@ type Entry = { title: string; summary: string } & (
   | { slug: string }
 )
 
+const rover = {
+  subject: 'robotics',
+  lesson: 'rover-power',
+  title: 'Start the motors',
+  summary:
+    'How much resistance can the rover tolerate before its controller resets?',
+}
+const hover = {
+  subject: 'robotics',
+  lesson: 'quadcopter-hover',
+  title: 'Hold a hover',
+  summary:
+    'Can you stop a descending quadcopter by matching its weight with thrust?',
+}
 const threshold = {
   subject: 'machine-learning',
   lesson: 'perceptron',
@@ -58,6 +72,7 @@ function related(
 ) {
   const available = (candidate: typeof threshold) =>
     ![slug, previous, next].includes(candidate.lesson)
+  if (subject === rover.subject) return slug === rover.lesson ? hover : rover
   if (subject === launch.subject) return available(launch) ? launch : pressure
   if (subject === threshold.subject)
     return available(gradient) ? gradient : threshold

@@ -3,6 +3,10 @@ import { Button } from '@/components/ui/button'
 import type { learnExperimentIds } from './ids'
 
 const experiments = {
+  'rover-power': () =>
+    import('./robotics/rover').then((m) => ({ default: m.RoverLab })),
+  'quadcopter-hover': () =>
+    import('./robotics/hover').then((m) => ({ default: m.HoverLab })),
   'batch-tail': () =>
     import('./learning-comparisons').then((m) => ({ default: m.Batches })),
   'softmax-offset': () =>

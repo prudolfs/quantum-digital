@@ -1,0 +1,126 @@
+# Phase 25 — Robotics
+
+**25A · Prototype review** · [Learn plan](../learn-plan.md#phase-25--robotics-from-electronics-to-drone-flight)
+
+**Why does the rover restart when its wheels start turning?** The code worked with the wheels off the floor. Put the rover down, ask it to move and the lights blink out. Freeze that instant. Which changed first, the command, the current or the supply voltage?
+
+Start with that mystery. Let the reader work backwards through a circuit, then forwards through a motor, a wheel, a sensor and a controller. Give the rover a job delivering a seed tray through a greenhouse. When the job changes to inspecting the canopy from above, swap the wheels for four rotors. The reader already knows what a noisy measurement and a limited actuator look like. Now a small tilt also costs altitude.
+
+## Where Learn stops and Robotics Lab begins
+
+Design for a reader with a minute to spare. Give them one prediction, a few controls and an immediate consequence they can measure. Put the signal, diagram and moving part on the same clock. A short equation and a visible assumption make the result explainable. Use detailed Blender artwork and readable annotations even when the underlying model is deliberately small.
+
+A hover lesson needs one vertical axis. Save full vehicle configuration, sensor pipelines, route editors and multi-system scenarios for Robotics Lab. Where the connection helps, end a lesson with an optional link to the relevant [Robotics Lab work](/work/robotics-lab). Keep every challenge solvable on the page.
+
+## How a reader enters
+
+- **New to electronics.** Start at the virtual bench. Assume basic programming and no circuit knowledge. Introduce units, symbols and equations when they help predict the next measurement.
+- **Returning to robotics.** Pick a path or a symptom such as a drifting rover, a doubled wall or a missed turn. Open each article with the short answer, then invite the reader to reproduce it.
+- **Here for drones.** Jump straight to lesson 22. Start with a level craft and one thrust control. Link back to force, frames, feedback and sensor bias as they become relevant. No prior article completion, hardware or installation required.
+
+Proposed subject copy for `/learn/robotics` is “Trace a signal from a circuit to a moving robot. Drive a rover, map a room and fly a quadcopter.” Use one Robotics row and one interactive hover preview in the existing Learn hero. Keep Resources in the directory only. Use the existing subject, path and article layouts with icons at every depth.
+
+## 25A — Two prototypes to judge first
+
+**The rover resets (lesson 4).** Show a cutaway rover, a simple circuit and a trace sharing one clock. Switch on a modeled load. With a 5 V source, 0.4 Ω of series resistance and a 2 A total load, the rail drops to 4.2 V. Mark the simulated reset threshold at 4.5 V. Ask the reader to find the largest resistance that keeps the rail at or above the line (0.25 Ω). Let them pin a trace and compare a second start. Label the assumed load and threshold as properties of this teaching model.
+
+**Hold a hover (lesson 22).** A 1 kg craft hovers at 9.81 N in the ideal level model. Add a 200 g camera while keeping thrust fixed. Freeze after one second and reveal a drop of about 0.82 m from rest. Restore hover from rest with 11.772 N. Then try the same thrust while descending. Why does it keep sinking? Show the velocity arrow beside the force balance. Give the reader a brake and a reset so they can recover without precise timing.
+
+For review, check whether a reader can predict the direction of change, reproduce the numbers, explain the surprising outcome and repeat the trial on a phone. Keep these as the actual first labs for their respective articles.
+
+### 25A review
+
+The [Robotics preview](/learn/robotics) sits immediately before Resources. Its fourth carousel slide asks the reader to compensate for a camera by adding 20% thrust. The subject, paths and articles are linked for review and marked `noindex`. They stay outside the sitemap and `/llms.txt` until publication. The catalog checks include both preview lessons.
+
+- [x] [Rover power](/learn/robotics/rover-power#experiment). Play the start, pin the 0.40 Ω trace and change resistance to 0.25 Ω. The minimum rises from 4.20 V to 4.50 V. One more 0.01 Ω step trips the reset. Scrub the plot or timeline to inspect current and voltage together.
+- [x] [Quadcopter flight](/learn/robotics/quadcopter-hover#experiment). Add the camera, let each second finish, then choose Match weight, Brake and Match weight again. The craft drops 0.82 m, keeps descending at 1.635 m/s, stops 3.27 m below the start and holds there. Compare with Hover from rest.
+- [x] Check desktop and emulated mobile Chromium, light and dark themes, touch, keyboard, reduced motion, narrow layouts and stable lab height. The production build, 223 unit tests and 17 targeted browser checks passed. Three device-specific checks were skipped.
+
+The artwork uses transparent orthographic Blender renders with SVG overlays for the moving rotors, vectors, circuit and traces. Regenerate the images with `blender -b -P scripts/learn/render-robotics.py`. Lessons 4 and 22 use the standard Markdown article, desktop lesson rail and mobile menu under [Electronics essentials](/learn/robotics/topics/electronics-essentials) and [Quadcopter flight](/learn/robotics/topics/quadcopter-flight). Both original preview bookmarks open the corresponding article experiment. Add future lessons to these same paths in curriculum order.
+
+## Lesson map
+
+Each numbered row is one article with one embedded experiment. The eight **Also** entries add an independent second question, bringing the proposal to **38 experiments in 30 articles**. Keep the primary experiment at `#experiment` and give secondary experiments stable named anchors.
+
+### 25B — Electronics essentials
+
+| #   | Reader question                    | Try it                                                                                                                                     |
+| --- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | Why does the LED stay dark?        | Close the return path in a current-limited virtual circuit. Reverse the LED and trace conventional current.                                |
+| 2   | How much current flows?            | Change resistance at fixed voltage. Place a virtual voltmeter across the resistor and an ammeter in series. Compare V, A and W.            |
+| 3   | Where does the voltage go?         | Move a probe along a series divider. **Also** connect a parallel load and explain why the reading changes.                                 |
+| 4   | Why does the rover reset?          | Run the supply sag prototype. **Also** compare a brief pulse with a sustained load using a capacitor and a voltage trace.                  |
+| 5   | Why does the button trigger twice? | Inspect floating and pulled-up inputs. Replay a bouncing switch and adjust the debounce interval until a real second press is lost.        |
+| 6   | How does light become a number?    | Shade a virtual sensor, inspect the divider output and change the ADC reference. Identify clipping and quantization in the sampled signal. |
+
+### 25C — Motors and feedback
+
+| #   | Reader question                         | Try it                                                                                                                                                                               |
+| --- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 7   | How does a small signal switch a motor? | Trace separate control and motor current paths through a transistor. Pause at switch-off and follow the inductive current through a flyback diode.                                   |
+| 8   | How does a wheel reverse?               | Choose valid H-bridge states and compare drive, coast and brake. **Also** vary PWM duty at fixed load and compare the pulse train with wheel speed.                                  |
+| 9   | Why does the wheel slow down uphill?    | Change slope and gearing. Compare torque, speed, current and mechanical power as the motor approaches stall.                                                                         |
+| 10  | How fast is the wheel really turning?   | Count encoder edges over different windows. Compare fast updates with coarse estimates at low speed.                                                                                 |
+| 11  | Why does speed oscillate?               | Add a load step and tune P, I and D separately. Plot target, measured speed and command. **Also** clamp the output and compare recovery with and without integral windup protection. |
+
+### 25D — Mobile robots
+
+| #   | Reader question                             | Try it                                                                                                                                                                       |
+| --- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 12  | Why does the rover turn in an arc?          | Set left and right wheel speeds. Change track width and predict the turning radius. Include straight travel and a spin in place.                                             |
+| 13  | Where is the obstacle relative to the map?  | Move a range sensor on the chassis, rotate the rover and transform the same hit through sensor, body and world frames.                                                       |
+| 14  | Why does the rover miss its starting point? | Drive a square with unequal wheel radii. Compare wheel odometry with simulated truth. **Also** introduce a single patch of slip and distinguish it from a calibration error. |
+| 15  | Why is a good measurement sometimes wrong?  | Delay a stamped range reading while the rover moves. Compare the map using the pose at capture time and at receipt.                                                          |
+| 16  | Which sensor should we trust?               | Combine a drifting gyro heading with noisy absolute fixes. Change uncertainty and inspect how a scalar Kalman update weights each observation.                               |
+
+### 25E — Perception and navigation
+
+| #   | Reader question                     | Try it                                                                                                                                                        |
+| --- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 17  | What can a range scan tell us?      | Sweep a lidar beam across a doorway. Mark traversed, occupied and unobserved cells, then move behind the wall.                                                |
+| 18  | How do two cameras measure depth?   | Drag a point away from a stereo pair. Compare disparity and depth error after shifting one match by a pixel.                                                  |
+| 19  | Why does one wall appear twice?     | Replay a drifting pose estimate and its map. Accept a verified loop closure and watch earlier poses move. **Also** test a false match between similar aisles. |
+| 20  | Can the rover fit through that gap? | Widen the footprint and inflate obstacles on a costmap. Compare the shortest grid route with a route the chassis can follow.                                  |
+| 21  | Why does the rover cut corners?     | Change lookahead on a path through the greenhouse. Compare cross-track error and delivery time. Block the aisle to see when tracking needs a new plan.        |
+
+### 25F — Quadcopter flight
+
+| #   | Reader question                        | Try it                                                                                                                                                                    |
+| --- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 22  | How much thrust holds a hover?         | Run the payload challenge. Compare balanced forces with zero velocity.                                                                                                    |
+| 23  | Why does flying forward cost altitude? | Tilt the thrust vector and resolve its vertical and horizontal components. **Also** yaw 90° and compare body-forward with map-forward commands.                           |
+| 24  | Which rotors make the craft turn?      | Inspect an X frame with labeled rotation directions. Change paired rotor thrusts and compare roll, pitch and reaction torque for yaw. Show the motor limits.              |
+| 25  | Why does a position command take time? | Step through position, velocity, attitude and body-rate targets on one timeline. Add lag to the inner loop and locate the first tracking error.                           |
+| 26  | Why does the horizon slowly tilt?      | Inject gyro bias and compare integrated attitude with a complementary filter. Accelerate sideways to expose the limits of using the accelerometer as a gravity reference. |
+
+### 25G — Drone missions
+
+| #   | Reader question                       | Try it                                                                                                                                                                                           |
+| --- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 27  | Can the craft follow these waypoints? | Drag a waypoint around the greenhouse. Compare a sharp polyline with a trajectory limited by speed and acceleration. Scrub the tightest turn.                                                    |
+| 28  | Did the camera see every plant?       | Change altitude, lens angle and route spacing. Project image footprints onto a flat canopy and inspect uncovered strips and loss of detail.                                                      |
+| 29  | Is there enough energy to return?     | Compare two routes using a supplied power curve, elapsed time and a simulated reserve. **Also** change the return headwind and revisit the turnaround decision.                                  |
+| 30  | Why did the inspection miss a row?    | Replay an original simulated flight log. Align commands, estimated pose, truth and camera triggers. Distinguish tracking lag from a late trigger, change one setting and rerun the same mission. |
+
+## Teaching and implementation choices
+
+- Reuse the greenhouse floor plan, rover and camera across paths. Draw on the [Robotics Lab case material](../../src/content/work-exploration-stories.ts) for the rover, stereo views and drone planner. Create small independent simulations with known answers. Label invented traces, simplified dynamics and ground truth clearly.
+- Link to Animation and physics on [elapsed time](/learn/animation-and-physics/position-velocity-and-time), [rotation](/learn/animation-and-physics/motion-coordinate-rotation) and [pathfinding](/learn/animation-and-physics/advanced-pathfinding). Spend article space on the new constraint, such as a sensor offset or a vehicle footprint. Keep manipulation, learned policies and full autopilot setup for a later proposal.
+- Write deterministic TypeScript models with explicit units, fixed simulation steps, seeded noise and documented coordinate conventions. Keep code, figures and prose on the same inputs. Explain how body and world axes differ before showing a ROS or flight-stack convention.
+- Use SVG for inspectable circuits, D3 for linked traces, PixiJS for dense map updates and Three.js with Blender assets for spatial questions. Use existing Learn controls and Motion. Prefer direct manipulation with keyboard equivalents, a visible result and reset. Offer stepping, pause and replay when timing matters.
+- Keep the drone labs in simulation. Distinguish the level-flight exercise, ideal motor mixer and simplified filters from a real autopilot. The mission reserve is an input to an exercise, never a real flight recommendation.
+
+## Reference plan
+
+Use public sources to check mechanisms and name the version used for any tool-specific example. Recheck supported combinations at implementation and publication. Keep the core explanations independent of tool versions.
+
+- **Electronics.** [All About Circuits](https://www.allaboutcircuits.com/TEXTBOOK/product/dc-circuits/) for DC circuits and [Arduino analog I/O](https://docs.arduino.cc/micropython/micropython-course/course/analog) for sampling and PWM. Check component-specific examples against the manufacturer's data sheet before writing them.
+- **Robots.** Use [Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) for motion and control, [Nav2 environmental representation](https://docs.nav2.org/jazzy/getting_started/navigation_concepts/environmental_representation/) for costmaps and [Gazebo’s ROS compatibility guide](https://gazebosim.org/docs/latest/ros_installation/) for optional simulator notes. Start the compatibility review with ROS 2 Lyrical and Gazebo Jetty.
+- **Drones.** Compare the teaching loops against [PX4 controller diagrams](https://docs.px4.io/v1.18/en/flight_stack/controller_diagrams) and use the [simulation guide](https://docs.px4.io/main/en/simulation/) to scope an optional software-in-the-loop comparison. Verify flight-stack compatibility separately from the ROS examples.
+
+## 25H — Ready for publication
+
+- [ ] Check numerical fixtures and limiting cases, including zero speed, equal wheel speeds, delayed observations, actuator saturation and level hover. Reproduce the two prototype results by hand.
+- [ ] Verify every article has a working experiment, every secondary lab tests a separate prediction and all example links land beside the relevant explanation. Check stable URLs, lesson order, sidebar, breadcrumbs and related experiments.
+- [ ] Review desktop and phone including 320 px, both themes, keyboard, touch and reduced motion. Reserve scene dimensions, defer heavy graphics and pause offscreen work. Check reading position under delayed and failed imports. Server-render article text and useful opening figures.
+- [ ] Review each slice before release. At publication, verify the directory, carousel, homepage copy, sitemap, `/llms.txt`, metadata and relevant assistant references. Keep the header focused on Work and Services. Leave drafts undiscoverable.

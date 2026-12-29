@@ -364,6 +364,23 @@ The local production build passed review. Deployment and verification of live cr
 - [x] Adapt homepage sections 05 and 06 with alternating text and Blender models, transparent fallback posters and a direct external link for each resource. Keep text first on phones.
 - [x] Include the page in discovery and check navigation, mobile and desktop layouts, both themes, reduced motion, fallback links and the production build.
 
+### Phase 25 — Robotics, from electronics to drone flight
+
+[Lesson map, experiments and sources](learn/phase-25.md). Plan for 30 condensed articles across six paths, including nine on drones. Each article has a first experiment and eight have a distinct second experiment.
+
+- [x] **25A — Prove the approach.** [Review the rover and hover prototypes](learn/phase-25.md#25a-review). Add Robotics before Resources and give it a hover challenge in the Learn carousel. Use the shared subject overview, learning paths, article template and lesson menus. Check both labs on desktop and phone.
+- [ ] **25B — Electronics essentials.** Trace power and signals through six virtual bench experiments, from closing a circuit to reading a sensor.
+- [ ] **25C — Motors and feedback.** Turn a command into measured wheel speed. Diagnose lag, overshoot and saturation across five lessons.
+- [ ] **25D — Mobile robots.** Drive a two-wheel rover, estimate its pose and find the causes of drift in five lessons.
+- [ ] **25E — Perception and navigation.** Build a map, close a loop, plan and follow a route through five lessons.
+- [ ] **25F — Quadcopter flight.** Explore lift, attitude, rotor forces, feedback and state estimation across five lessons.
+- [ ] **25G — Drone missions.** Fly a simulated inspection route, review the evidence and decide when to return across four lessons.
+- [ ] **25H — Integration and publication review.** Verify the complete subject, lab coverage, model assumptions, accessibility, performance, discovery and relevant chat references.
+
+Teach one mechanism at a time with a small number of controls, measured feedback and a repeatable challenge. Keep the visual quality of Robotics Lab while leaving complete missions and system configuration to the portfolio project. Link to it selectively when a full simulation helps the reader take the next step.
+
+Pause after each slice for review. The two prototypes count toward the lesson map.
+
 ## Ongoing maintenance
 
 - Use learner feedback and engineering experience to choose new lessons and clarify existing explanations or experiments.

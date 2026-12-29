@@ -1,3 +1,4 @@
+import { previewSubjects } from './preview'
 import { pageHead } from '@/lib/seo'
 import { lazyRouteComponent } from '@tanstack/react-router'
 import learnCss from './learn.css?url'
@@ -38,6 +39,13 @@ export function learnHead(
         : undefined,
     },
   )
+  if (previewSubjects.has(path.split('/')[2])) {
+    head.meta = head.meta.map((tag) =>
+      'name' in tag && tag.name === 'robots'
+        ? { ...tag, content: 'noindex, follow' }
+        : tag,
+    )
+  }
   return {
     ...head,
     links: [...head.links, { rel: 'stylesheet', href: learnCss }],
