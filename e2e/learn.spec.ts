@@ -1178,7 +1178,7 @@ test('subject, path and lesson symbols are distinct and wrapped rows share a hei
       heights.add(entry.height)
     }
   }
-  expect(icons.size).toBe(150)
+  expect(icons.size).toBe(155)
   expect(heights.size).toBe(1)
 })
 
@@ -1985,7 +1985,15 @@ async function roboticsBench(page: Page, isMobile: boolean) {
     }
   }
 
-  return { article, lab }
+  async function point(frame: Locator, x: number, y: number) {
+    const plot = frame.locator('.learn-launch svg')
+    await plot.scrollIntoViewIfNeeded()
+    const box = (await plot.boundingBox())!
+    const position = { x: (box.width * x) / 560, y: (box.height * y) / 278 }
+    if (isMobile) await plot.tap({ position })
+    else await plot.click({ position })
+  }
+  return { article, lab, point }
 }
 
 test('electronics bench reproduces each reading and resets independent experiments', async ({
@@ -2262,7 +2270,7 @@ test('flight experiments separate tilt, yaw, motor limits, rate lag and drift', 
   page,
   isMobile,
 }) => {
-  const { article, lab } = await roboticsBench(page, isMobile)
+  const { article, lab, point } = await roboticsBench(page, isMobile)
   await article('quadcopter-tilt')
   const tilt = await lab('quadcopter-tilt')
   await expect(tilt.stats).toContainText('Height-0.66 m')
@@ -2281,14 +2289,6 @@ test('flight experiments separate tilt, yaw, motor limits, rate lag and drift', 
   await yaw.reset()
   await expect(tilt.stats).toContainText('Thrust11.33 N')
   await tilt.reset()
-  async function point(frame: Locator, x: number, y: number) {
-    const plot = frame.locator('.learn-launch svg')
-    await plot.scrollIntoViewIfNeeded()
-    const box = (await plot.boundingBox())!
-    const position = { x: (box.width * x) / 560, y: (box.height * y) / 278 }
-    if (isMobile) await plot.tap({ position })
-    else await plot.click({ position })
-  }
   await point(tilt.frame, 190, 103)
   await expect(tilt.stats).toContainText('Height-1.44 m')
   await tilt.reset()
@@ -2331,4 +2331,69 @@ test('flight experiments separate tilt, yaw, motor limits, rate lag and drift', 
   await horizon.frame.getByRole('slider').last().press('Home')
   await expect(horizon.stats).toContainText('Fused2.00°')
   await horizon.reset()
+})
+
+test('mission experiments connect waypoints, image coverage, return energy and photo timing', async ({
+  page,
+  isMobile,
+}) => {
+  const { article, lab, point } = await roboticsBench(page, isMobile)
+  await article('horizon-drift')
+  await page
+    .getByRole('navigation', { name: 'Lesson navigation' })
+    .getByRole('link', { name: 'Drone missions' })
+    .click()
+  await expect(page).toHaveURL('/learn/robotics/topics/drone-missions')
+  await expect(page.locator('.learn-row')).toHaveCount(4)
+  await page.locator('.learn-row').first().click()
+  await expect(page).toHaveURL('/learn/robotics/drone-waypoints')
+  const route = await lab('drone-waypoints')
+  await expect(route.stats).toContainText('Speed1.68 m/s')
+  await point(route.frame, 280, 218)
+  await expect(route.stats).toContainText('Accel0.00 m/s²')
+  await route.reset()
+  await route.slider.press('Home')
+  await expect(route.stats).toContainText('Speed2.38 m/s')
+  await route.press('Turn')
+  await expect(route.stats).toContainText('Accel2.00 m/s²')
+
+  await article('camera-coverage')
+  const camera = await lab('camera-coverage')
+  await expect(camera.stats).toContainText('Covered75.0%')
+  await point(camera.frame, 433, 107)
+  await expect(camera.stats).toContainText('Covered100.0%')
+  await expect(camera.stats).toContainText('Detail2.31 mm/px')
+  await camera.frame.getByRole('slider').last().press('End')
+  await expect(camera.stats).toContainText('Covered93.6%')
+  await camera.reset()
+
+  await article('return-energy')
+  const energy = await lab('return-energy')
+  await expect(energy.stats).toContainText('Margin3.33 Wh')
+  await energy.press('Detour')
+  await energy.slider.press('Home')
+  await expect(energy.stats).toContainText('Margin-1.67 Wh')
+  await page.goto('/learn/robotics/return-energy#experiment-return-headwind')
+  await expect(page.locator('#experiment-return-headwind')).toBeInViewport()
+  const wind = await lab('return-headwind')
+  await expect(wind.stats).toContainText('Margin0.00 Wh')
+  await wind.slider.press('End')
+  await expect(wind.stats).toContainText('Margin-6.67 Wh')
+  await wind.frame.getByRole('slider').nth(1).press('Home')
+  await expect(wind.stats).toContainText('Margin5.83 Wh')
+  await wind.reset()
+  await expect(energy.stats).toContainText('Margin-1.67 Wh')
+  await energy.reset()
+
+  await article('inspection-log')
+  const log = await lab('inspection-log')
+  await expect(log.stats).toContainText('Offset-60 cm')
+  await log.press('Late photo')
+  await expect(log.stats).toContainText('Offset60 cm')
+  await log.frame.getByRole('slider').last().press('Home')
+  await log.press('Rerun')
+  await log.press('Pause')
+  await log.slider.press('End')
+  await expect(log.stats).toContainText('Hits4 / 4')
+  await log.reset()
 })

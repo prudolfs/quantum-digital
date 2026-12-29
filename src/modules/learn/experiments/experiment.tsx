@@ -10,6 +10,17 @@ import { Button } from '@/components/ui/button'
 import type { learnExperimentIds } from './ids'
 
 const experiments = {
+  'drone-waypoints': () =>
+    import('./robotics/mission-labs').then((m) => ({ default: m.Waypoints })),
+  'camera-coverage': () =>
+    import('./robotics/mission-labs').then((m) => ({ default: m.Coverage })),
+  'return-energy': () =>
+    import('./robotics/mission-labs').then((m) => ({ default: m.Energy })),
+  'return-headwind': () =>
+    import('./robotics/mission-labs').then((m) => ({ default: m.Wind })),
+  'inspection-log': () =>
+    import('./robotics/mission-labs').then((m) => ({ default: m.Log })),
+
   'quadcopter-tilt': () =>
     import('./robotics/flight-labs').then((m) => ({ default: m.Tilt })),
   'quadcopter-yaw': () =>

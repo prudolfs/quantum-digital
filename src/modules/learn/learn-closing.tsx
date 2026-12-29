@@ -41,6 +41,12 @@ const scan = {
   title: 'Scan a doorway',
   summary: 'Which cells stay hidden until the rover crosses the threshold?',
 }
+const coverage = {
+  subject: 'robotics',
+  lesson: 'camera-coverage',
+  title: 'Map the canopy',
+  summary: 'How much detail can the camera keep while covering every row?',
+}
 const mixer = {
   subject: 'robotics',
   lesson: 'rotor-mixing',
@@ -104,6 +110,7 @@ function related(
   const available = (candidate: typeof threshold) =>
     ![slug, previous, next].includes(candidate.lesson)
   if (subject === rover.subject) {
+    if (path === 'drone-missions') return available(coverage) ? coverage : hover
     if (path === 'quadcopter-flight')
       return available(mixer) ? mixer : available(hover) ? hover : drive
     if (slug === rover.lesson) return controller

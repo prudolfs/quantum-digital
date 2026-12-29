@@ -1,3 +1,7 @@
+import waypoints from './drone-waypoints.md?lesson'
+import coverage from './camera-coverage.md?lesson'
+import energy from './return-energy.md?lesson'
+import log from './inspection-log.md?lesson'
 import tilt from './quadcopter-tilt.md?lesson'
 import mixer from './rotor-mixing.md?lesson'
 import loops from './flight-control.md?lesson'
@@ -322,6 +326,7 @@ export const robotics = {
     {
       slug: 'quadcopter-flight',
       title: 'Quadcopter flight',
+      nextPath: 'drone-missions',
       summary:
         'Balance a payload, steer with four rotors and trace the feedback that keeps a camera level.',
       lessons: [
@@ -384,6 +389,62 @@ export const robotics = {
           status: 'published',
           experiments: ['horizon-drift'],
           body: horizon,
+        },
+      ],
+    },
+    {
+      slug: 'drone-missions',
+      title: 'Drone missions',
+      summary:
+        'Plan a greenhouse inspection, check image coverage and trace a missed row through the flight log.',
+      lessons: [
+        {
+          slug: 'drone-waypoints',
+          title: 'Can the craft follow these waypoints?',
+          summary:
+            'Drag a turn and compare a sharp path with an acceleration-limited trajectory.',
+          introduction:
+            'The inspection plan draws a corner above the planting beds. The drone can slow down, round the corner or stop. What would it take to follow the exact lines at speed?',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiments: ['drone-waypoints'],
+          body: waypoints,
+        },
+        {
+          slug: 'camera-coverage',
+          title: 'Did the camera see every plant?',
+          summary:
+            'Project twelve frames onto the canopy and look for gaps between passes.',
+          introduction:
+            'The drone flew every planned line and returned twelve sharp photos. A strip of seedlings is missing from every one. How can we see the gaps before the next run?',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiments: ['camera-coverage'],
+          body: coverage,
+        },
+        {
+          slug: 'return-energy',
+          title: 'Is there enough energy to return?',
+          summary:
+            'Compare two routes and move the turnaround when the return wind changes.',
+          introduction:
+            'An extra pass would capture the last bed. The battery still shows plenty of charge, but the drone has to travel back against the wind. How much energy does that leave?',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiments: ['return-energy', 'return-headwind'],
+          body: energy,
+        },
+        {
+          slug: 'inspection-log',
+          title: 'Why did the inspection miss a row?',
+          summary:
+            'Replay a flight log to distinguish a late arrival from a late camera trigger.',
+          introduction:
+            'The flight log contains four camera events for four rows. Every photo is off centre. Did the drone fall behind its command, or did the shutter fire too late?',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiments: ['inspection-log'],
+          body: log,
         },
       ],
     },

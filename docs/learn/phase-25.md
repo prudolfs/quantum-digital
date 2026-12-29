@@ -163,6 +163,17 @@ The production build, type check, lint, formatting, 252 unit tests and 27 target
 | 29  | Is there enough energy to return?     | Compare two routes using a supplied power curve, elapsed time and a simulated reserve. **Also** change the return headwind and revisit the turnaround decision.                                  |
 | 30  | Why did the inspection miss a row?    | Replay an original simulated flight log. Align commands, estimated pose, truth and camera triggers. Distinguish tracking lag from a late trigger, change one setting and rerun the same mission. |
 
+#### 25G review
+
+[Drone missions](/learn/robotics/topics/drone-missions) follows Quadcopter flight. Four articles and five experiments follow a greenhouse inspection from the first waypoint to the camera log. The motion, image coverage and energy models are independent exercises. The power curve and reserve are invented for the simulation.
+
+- [x] [Waypoints](/learn/robotics/drone-waypoints#experiment). Choose Turn. The curved trajectory passes 0.71 m inside the waypoint at 1.68 m/s. Drag the point onto the straight line and check that acceleration falls to zero.
+- [x] [Camera coverage](/learn/robotics/camera-coverage#experiment). Raise the camera from 3 to 4 m. Coverage rises from 75% to 100% as ground sampling distance increases from 1.73 to 2.31 mm/px. Set the passes 5 m apart to reopen gaps.
+- [x] [Return energy](/learn/robotics/return-energy#experiment) and [headwind](/learn/robotics/return-energy#experiment-return-headwind). At 4 m/s, the direct route leaves 3.33 Wh above reserve. A 2 m/s return headwind uses that margin. Increase the headwind to 3 m/s and move the turnaround to 140 m to recover 0.28 Wh.
+- [x] [Inspection log](/learn/robotics/inspection-log#experiment). Compare the second exposure in Lag and Late photo. The offset changes from −60 to +60 cm. Remove the trigger delay in Late photo and rerun to centre all four photos.
+
+The production build, type check, lint, formatting, 258 unit tests and 29 targeted browser checks passed. Three device-specific checks were skipped. Desktop and emulated mobile Chromium covered stable lab heights, touch, keyboard, resets, navigation and direct experiment links. The catalog check reached all 165 experiments across 127 articles, including previews. Robotics now has 30 articles and 38 experiments.
+
 ## Teaching and implementation choices
 
 - Reuse the greenhouse floor plan, rover and camera across paths. Draw on the [Robotics Lab case material](../../src/content/work-exploration-stories.ts) for the rover, stereo views and drone planner. Create small independent simulations with known answers. Label invented traces, simplified dynamics and ground truth clearly.

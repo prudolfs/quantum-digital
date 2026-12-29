@@ -374,7 +374,7 @@ The local production build passed review. Deployment and verification of live cr
 - [x] **25D — Mobile robots.** [Review five articles and six experiments](learn/phase-25.md#25d-review). Drive a two-wheel rover, estimate its pose and distinguish calibration error from slip.
 - [x] **25E — Perception and navigation.** [Review five articles and six experiments](learn/phase-25.md#25e-review). Build a map, close a loop, plan and follow a route.
 - [x] **25F — Quadcopter flight.** [Review five articles and six experiments](learn/phase-25.md#25f-review). Explore lift, attitude, rotor forces, feedback and state estimation.
-- [ ] **25G — Drone missions.** Fly a simulated inspection route, review the evidence and decide when to return across four lessons.
+- [x] **25G — Drone missions.** [Review four articles and five experiments](learn/phase-25.md#25g-review). Fly a simulated inspection route, review the evidence and decide when to return.
 - [ ] **25H — Integration and publication review.** Verify the complete subject, lab coverage, model assumptions, accessibility, performance, discovery and relevant chat references.
 
 Teach one mechanism at a time with a small number of controls, measured feedback and a repeatable challenge. Keep the visual quality of Robotics Lab while leaving complete missions and system configuration to the portfolio project. Link to it selectively when a full simulation helps the reader take the next step.
