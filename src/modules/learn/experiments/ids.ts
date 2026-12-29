@@ -1,4 +1,11 @@
 export const learnExperimentIds = [
+  'lidar-scan',
+  'stereo-depth',
+  'loop-closure',
+  'false-match',
+  'costmap',
+  'path-tracking',
+
   'differential-drive',
   'sensor-frames',
   'wheel-odometry',

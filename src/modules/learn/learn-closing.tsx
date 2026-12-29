@@ -35,6 +35,12 @@ const square = {
   summary:
     'How far from the start will the rover finish if one wheel is 3% larger?',
 }
+const scan = {
+  subject: 'robotics',
+  lesson: 'lidar-scan',
+  title: 'Scan a doorway',
+  summary: 'Which cells stay hidden until the rover crosses the threshold?',
+}
 const hover = {
   subject: 'robotics',
   lesson: 'quadcopter-hover',
@@ -94,6 +100,8 @@ function related(
   if (subject === rover.subject) {
     if (slug === rover.lesson || slug === hover.lesson) return controller
     if (slug === controller.lesson) return drive
+    if (path === 'perception-and-navigation')
+      return available(scan) ? scan : square
     if (path === 'mobile-robots')
       return available(square)
         ? square

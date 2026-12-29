@@ -3,6 +3,21 @@ import { Button } from '@/components/ui/button'
 import type { learnExperimentIds } from './ids'
 
 const experiments = {
+  'lidar-scan': () =>
+    import('./robotics/navigation-labs').then((m) => ({ default: m.Lidar })),
+  'stereo-depth': () =>
+    import('./robotics/navigation-labs').then((m) => ({ default: m.Stereo })),
+  'loop-closure': () =>
+    import('./robotics/navigation-labs').then((m) => ({ default: m.Closure })),
+  'false-match': () =>
+    import('./robotics/navigation-labs').then((m) => ({ default: m.Aliases })),
+  costmap: () =>
+    import('./robotics/navigation-labs').then((m) => ({
+      default: m.Clearance,
+    })),
+  'path-tracking': () =>
+    import('./robotics/navigation-labs').then((m) => ({ default: m.Pursuit })),
+
   'differential-drive': () =>
     import('./robotics/mobile-labs').then((m) => ({ default: m.Arc })),
   'sensor-frames': () =>

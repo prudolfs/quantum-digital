@@ -1,3 +1,8 @@
+import lidar from './lidar-scan.md?lesson'
+import stereo from './stereo-depth.md?lesson'
+import closure from './loop-closure.md?lesson'
+import clearance from './costmap.md?lesson'
+import pursuit from './path-tracking.md?lesson'
 import drive from './differential-drive.md?lesson'
 import frames from './sensor-frames.md?lesson'
 import odometry from './wheel-odometry.md?lesson'
@@ -177,7 +182,7 @@ export const robotics = {
       title: 'Mobile robots',
       summary:
         'Steer a rover, map sensor readings and find out why a position estimate drifts.',
-      nextPath: 'quadcopter-flight',
+      nextPath: 'perception-and-navigation',
       lessons: [
         {
           slug: 'differential-drive',
@@ -238,6 +243,75 @@ export const robotics = {
           status: 'published',
           experiments: ['heading-fusion'],
           body: fusion,
+        },
+      ],
+    },
+    {
+      slug: 'perception-and-navigation',
+      title: 'Perception and navigation',
+      summary:
+        'Map the greenhouse, check a doorway and guide a loaded rover through the aisles.',
+      nextPath: 'quadcopter-flight',
+      lessons: [
+        {
+          slug: 'lidar-scan',
+          title: 'What can a range scan tell us?',
+          summary:
+            'Sweep a doorway and separate free space from the parts of the room the sensor cannot see.',
+          introduction:
+            'The map looks empty behind a greenhouse wall. Can the rover drive there? First check which cells a laser beam actually crossed.',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiments: ['lidar-scan'],
+          body: lidar,
+        },
+        {
+          slug: 'stereo-depth',
+          title: 'How do two cameras measure depth?',
+          summary:
+            'Triangulate a seedling and see how a single pixel changes the distance estimate.',
+          introduction:
+            'Two cameras see the same leaf in slightly different places. That shift tells us how far away it is and how much a bad match can cost.',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiments: ['stereo-depth'],
+          body: stereo,
+        },
+        {
+          slug: 'loop-closure',
+          title: 'Why does one wall appear twice?',
+          summary:
+            'Correct a drifting map and test a false match between two similar aisles.',
+          introduction:
+            'The rover comes home to one wall. Its map shows two. Revisiting a familiar place gives us a way to correct the entire lap, provided we recognise the right place.',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiments: ['loop-closure', 'false-match'],
+          body: closure,
+        },
+        {
+          slug: 'costmap',
+          title: 'Can the rover fit through that gap?',
+          summary:
+            'Add the tray to the footprint and find the shortest route that clears the walls.',
+          introduction:
+            'An empty rover slips through the doorway. Load a wide tray and the same route clips both sides. How can a planner check the whole chassis at once?',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiments: ['costmap'],
+          body: clearance,
+        },
+        {
+          slug: 'path-tracking',
+          title: 'Why does the rover cut corners?',
+          summary:
+            'Change the steering target and trade delivery time against path accuracy.',
+          introduction:
+            'The route turns sharply around two planting beds. The rover starts steering before each corner. Watch the point it aims for to see why.',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiments: ['path-tracking'],
+          body: pursuit,
         },
       ],
     },

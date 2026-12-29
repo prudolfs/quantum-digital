@@ -1178,7 +1178,7 @@ test('subject, path and lesson symbols are distinct and wrapped rows share a hei
       heights.add(entry.height)
     }
   }
-  expect(icons.size).toBe(140)
+  expect(icons.size).toBe(146)
   expect(heights.size).toBe(1)
 })
 
@@ -1878,6 +1878,16 @@ test('Robotics preview compares power traces and preserves velocity through a ho
   await expect(page).toHaveURL('/learn/robotics/heading-fusion')
   await page
     .getByRole('navigation', { name: 'Lesson navigation' })
+    .getByRole('link', { name: 'Perception and navigation' })
+    .click()
+  await expect(page).toHaveURL(
+    '/learn/robotics/topics/perception-and-navigation',
+  )
+  await expect(page.locator('.learn-row')).toHaveCount(5)
+  await page.locator('.learn-row').last().click()
+  await expect(page).toHaveURL('/learn/robotics/path-tracking')
+  await page
+    .getByRole('navigation', { name: 'Lesson navigation' })
     .getByRole('link', { name: 'Quadcopter flight' })
     .click()
   await expect(page).toHaveURL('/learn/robotics/topics/quadcopter-flight')
@@ -2180,4 +2190,63 @@ test('mobile robot experiments isolate turning, pose drift, delay and heading un
   await fusion.frame.getByRole('slider').nth(1).press('End')
   await expect(fusion.stats).toContainText('Gain0.32')
   await fusion.reset()
+})
+
+test('navigation experiments reveal occlusion, false matches and route limits', async ({
+  page,
+  isMobile,
+}) => {
+  const { article, lab } = await roboticsBench(page, isMobile)
+  await article('lidar-scan')
+  const lidar = await lab('lidar-scan')
+  await expect(lidar.stats).toContainText('Hits19 cells')
+  await lidar.press('Far side')
+  await expect(lidar.stats).toContainText('Hits28 cells')
+  await lidar.slider.press('Home')
+  await expect(lidar.stats).toContainText('Hits19 cells')
+  await lidar.reset()
+
+  await article('stereo-depth')
+  const stereo = await lab('stereo-depth')
+  await expect(stereo.stats).toContainText('Error0.31 m')
+  await stereo.slider.press('End')
+  await expect(stereo.stats).toContainText('Error1.72 m')
+  await stereo.press('Exact')
+  await expect(stereo.stats).toContainText('Error0.00 m')
+  await stereo.reset()
+
+  await article('loop-closure')
+  const loop = await lab('loop-closure')
+  await loop.press('Accept A')
+  await expect(loop.stats).toContainText('Error0.00 m')
+  const wrong = await lab('false-match')
+  await wrong.press('Force B')
+  await expect(wrong.stats).toContainText('Error2.00 m')
+  await wrong.reset()
+  await expect(loop.stats).toContainText('Error0.00 m')
+  await loop.reset()
+
+  await article('costmap')
+  const map = await lab('costmap')
+  await expect(map.stats).toContainText('Route7.2 m')
+  await map.press('Point')
+  await expect(map.stats).toContainText('FitContact')
+  await map.slider.press('Home')
+  await expect(map.stats).toContainText('FitClear')
+  await map.press('Footprint')
+  await map.slider.press('End')
+  await expect(map.stats).toContainText('FitBlocked')
+  await map.reset()
+
+  await article('path-tracking')
+  const path = await lab('path-tracking')
+  await path.slider.press('Home')
+  await expect(path.stats).toContainText('Peak10 cm')
+  await path.slider.press('End')
+  await expect(path.stats).toContainText('Peak69 cm')
+  await path.press('Block aisle')
+  await expect(path.stats).toContainText('StatusReplan')
+  await path.press('Replay')
+  await expect(path.stats).toContainText('StatusEn route')
+  await path.reset()
 })

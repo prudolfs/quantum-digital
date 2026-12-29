@@ -47,8 +47,8 @@ export function usePlayback(duration: number, initial = 0) {
     ref,
     duration,
     seek,
-    restart() {
-      setTime(0)
+    restart(from = 0) {
+      setTime(from)
       setPlaying(true)
     },
     toggle() {

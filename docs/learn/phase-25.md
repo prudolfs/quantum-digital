@@ -120,6 +120,18 @@ The production build, type check, lint, formatting, 240 unit tests and 23 target
 | 20  | Can the rover fit through that gap? | Widen the footprint and inflate obstacles on a costmap. Compare the shortest grid route with a route the chassis can follow.                                  |
 | 21  | Why does the rover cut corners?     | Change lookahead on a path through the greenhouse. Compare cross-track error and delivery time. Block the aisle to see when tracking needs a new plan.        |
 
+#### 25E review
+
+[Perception and navigation](/learn/robotics/topics/perception-and-navigation) follows Mobile robots. Five articles and six experiments take the rover from a first scan of the greenhouse to a delivery through two bends. Each model isolates one decision. The tracker follows a supplied route and stops at a blockage. It leaves replanning to the planner.
+
+- [x] [Lidar](/learn/robotics/lidar-scan#experiment). Sweep the doorway from both sides. The combined map shows 28 occupied cells, up from 19 on the first scan. Find the shelf that was hidden by the wall.
+- [x] [Stereo depth](/learn/robotics/stereo-depth#experiment). Keep the 12 cm baseline and a one-pixel error. Drag the point from 4 to 8 m. The depth error grows from 0.31 to 1.14 m.
+- [x] [Loop closure](/learn/robotics/loop-closure#experiment) and [false match](/learn/robotics/loop-closure#experiment-false-match). Accept A to remove 0.80 m of drift. Force B in the second replay to see an exact match leave the rover 2 m from its true position.
+- [x] [Costmap](/learn/robotics/costmap#experiment). A 60 cm tray touches the edges of the direct passage. The footprint changes the shortest route from 4.4 to 7.2 m. At 100 cm neither passage works.
+- [x] [Path tracking](/learn/robotics/path-tracking#experiment). Increase lookahead from 0.5 to 2.5 m. Delivery time drops from 11.70 to 10.30 s as peak error rises from 10 to 69 cm. Block the final aisle and check that the rover stops.
+
+The production build, type check, lint, formatting, 246 unit tests and 25 targeted browser checks passed. Three device-specific checks were skipped. Desktop and emulated mobile Chromium covered navigation, stable lab heights, keyboard and touch, independent resets and all 155 experiment anchors across 119 articles, including previews. Robotics now has 22 articles and 28 experiments. The shared bench controls stay disabled until hydration so an early click cannot be lost.
+
 ### 25F — Quadcopter flight
 
 | #   | Reader question                        | Try it                                                                                                                                                                    |

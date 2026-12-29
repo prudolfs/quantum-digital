@@ -1,3 +1,4 @@
+import { useHydrated } from '@tanstack/react-router'
 import { type ReactNode, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { LabRange, LabReset } from '../lab'
@@ -37,6 +38,7 @@ export function Bench({
   result,
   drag,
 }: Props) {
+  const hydrated = useHydrated()
   return (
     <div className="learn-figure learn-demo learn-stage learn-bench">
       <h3 className="learn-figure-heading">{title}</h3>
@@ -65,7 +67,9 @@ export function Bench({
           </span>
         ))}
       </div>
-      {children}
+      <fieldset className="contents" disabled={!hydrated} aria-label={title}>
+        {children}
+      </fieldset>
       <div className="flex items-start gap-3 mt-3">
         <p className="robotics-result flex-1" role="status">
           {result}
