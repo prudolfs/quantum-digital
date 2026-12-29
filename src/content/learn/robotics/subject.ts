@@ -1,3 +1,8 @@
+import switching from './motor-switch.md?lesson'
+import bridge from './motor-bridge.md?lesson'
+import gearing from './motor-gearing.md?lesson'
+import encoder from './wheel-encoder.md?lesson'
+import feedback from './wheel-feedback.md?lesson'
 import led from './led-circuit.md?lesson'
 import meter from './measuring-current.md?lesson'
 import divider from './voltage-divider.md?lesson'
@@ -10,14 +15,14 @@ export const robotics = {
   slug: 'robotics',
   title: 'Robotics',
   summary:
-    'Trace a power drop in a rover and balance a quadcopter carrying a camera.',
+    'Trace a circuit, control a rover’s wheels and balance a quadcopter in flight.',
   paths: [
     {
       slug: 'electronics-essentials',
       title: 'Electronics essentials',
       summary:
         'Trace current, diagnose power dips and turn sensor signals into numbers.',
-      nextPath: 'quadcopter-flight',
+      nextPath: 'motors-and-feedback',
       lessons: [
         {
           slug: 'led-circuit',
@@ -90,6 +95,75 @@ export const robotics = {
           status: 'published',
           experiments: ['light-sensor'],
           body: light,
+        },
+      ],
+    },
+    {
+      slug: 'motors-and-feedback',
+      title: 'Motors and feedback',
+      summary:
+        'Drive a wheel, measure its speed and keep it steady as the load changes.',
+      nextPath: 'quadcopter-flight',
+      lessons: [
+        {
+          slug: 'motor-switch',
+          title: 'How does a small signal switch a motor?',
+          summary:
+            'Follow the gate signal and find where winding current goes at switch-off.',
+          introduction:
+            'A processor pin tells the rover when to move. The motor needs much more current than that pin supplies. How can one control the other?',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiments: ['motor-switch'],
+          body: switching,
+        },
+        {
+          slug: 'motor-bridge',
+          title: 'How does a wheel reverse?',
+          summary:
+            'Choose a bridge state, then use pulse width to change wheel speed.',
+          introduction:
+            'The rover reaches the end of an aisle. You can let the wheels coast, brake them or drive them backward. The difference starts with four switches.',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiments: ['motor-bridge', 'motor-pwm'],
+          body: bridge,
+        },
+        {
+          slug: 'motor-gearing',
+          title: 'Why does the wheel slow down uphill?',
+          summary:
+            'Compare torque, speed and power as a loaded rover approaches stall.',
+          introduction:
+            'The same motor command that carried the rover across a flat floor barely gets it up a ramp. Would a larger reduction make it faster?',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiments: ['motor-gearing'],
+          body: gearing,
+        },
+        {
+          slug: 'wheel-encoder',
+          title: 'How fast is the wheel really turning?',
+          summary:
+            'Count encoder edges and choose a measurement window for slow motion.',
+          introduction:
+            'The rover crawls smoothly, but the reported speed keeps jumping between zero and twice the actual speed. Look at when each measurement begins and ends.',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiments: ['wheel-encoder'],
+          body: encoder,
+        },
+        {
+          slug: 'wheel-feedback',
+          title: 'Why does speed oscillate?',
+          summary:
+            'Tune a speed controller and compare recovery after the motor reaches its limit.',
+          introduction:
+            'The rover slows as it climbs. You increase drive to compensate, then the wheel surges as it reaches the top. Which part of the controller held on to the extra effort?',
+          difficulty: 'intermediate',
+          status: 'published',
+          experiments: ['wheel-feedback', 'motor-windup'],
+          body: feedback,
         },
       ],
     },

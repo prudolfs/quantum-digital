@@ -1,5 +1,5 @@
 import { learnExperimentIds } from '../src/modules/learn/experiments/ids'
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 const software = '/learn/software-engineering'
 
@@ -1178,7 +1178,7 @@ test('subject, path and lesson symbols are distinct and wrapped rows share a hei
       heights.add(entry.height)
     }
   }
-  expect(icons.size).toBe(128)
+  expect(icons.size).toBe(134)
   expect(heights.size).toBe(1)
 })
 
@@ -1862,6 +1862,14 @@ test('Robotics preview compares power traces and preserves velocity through a ho
     .click()
   await page
     .getByRole('navigation', { name: 'Lesson navigation' })
+    .getByRole('link', { name: 'Motors and feedback' })
+    .click()
+  await expect(page).toHaveURL('/learn/robotics/topics/motors-and-feedback')
+  await expect(page.locator('.learn-row')).toHaveCount(5)
+  await page.locator('.learn-row').last().click()
+  await expect(page).toHaveURL('/learn/robotics/wheel-feedback')
+  await page
+    .getByRole('navigation', { name: 'Lesson navigation' })
     .getByRole('link', { name: 'Quadcopter flight' })
     .click()
   await expect(page).toHaveURL('/learn/robotics/topics/quadcopter-flight')
@@ -1914,10 +1922,7 @@ test('the original robotics bookmarks open the corresponding article experiments
   }
 })
 
-test('electronics bench reproduces each reading and resets independent experiments', async ({
-  page,
-  isMobile,
-}) => {
+async function roboticsBench(page: Page, isMobile: boolean) {
   await page.setViewportSize({ width: isMobile ? 320 : 1280, height: 840 })
   if (isMobile)
     await page.addInitScript(() => localStorage.setItem('qd-theme', 'light'))
@@ -1955,6 +1960,14 @@ test('electronics bench reproduces each reading and resets independent experimen
     }
   }
 
+  return { article, lab }
+}
+
+test('electronics bench reproduces each reading and resets independent experiments', async ({
+  page,
+  isMobile,
+}) => {
+  const { article, lab } = await roboticsBench(page, isMobile)
   await article('led-circuit')
   const led = await lab('led-circuit')
   await led.press('Close switch')
@@ -2019,4 +2032,78 @@ test('electronics bench reproduces each reading and resets independent experimen
   await light.press('3.3 V ref')
   await expect(light.frame.getByRole('status')).toContainText('exceeds')
   await light.reset()
+})
+
+test('motor experiments connect drive, encoder readings and feedback without moving the article', async ({
+  page,
+  isMobile,
+}) => {
+  const { article, lab } = await roboticsBench(page, isMobile)
+  await article('motor-switch')
+  const winding = await lab('motor-switch')
+  await winding.press('Before')
+  await expect(winding.stats).toContainText('Diode0.00 A')
+  await winding.press('At zero')
+  await expect(winding.stats).toContainText('Diode2.00 A')
+  await winding.slider.press('End')
+  await expect(winding.stats).toContainText('0.04 A')
+  await winding.reset()
+
+  await article('motor-bridge')
+  const bridge = await lab('motor-bridge')
+  await bridge.press('Reverse')
+  await bridge.slider.press('End')
+  await expect(bridge.stats).toContainText('−6 V')
+  await bridge.press('Coast')
+  await bridge.slider.press('End')
+  await expect(bridge.stats).toContainText('15.8 rpm')
+  await bridge.press('Brake')
+  await bridge.slider.press('End')
+  await expect(bridge.stats).toContainText('0.0 rpm')
+  const pwm = await lab('motor-pwm')
+  await pwm.slider.press('Home')
+  await expect(pwm.stats).toContainText('Wheel0 rpm')
+  await pwm.slider.press('End')
+  await expect(pwm.stats).toContainText('80 rpm')
+  await expect(bridge.stats).toContainText('Brake')
+  await pwm.reset()
+  await bridge.reset()
+
+  await article('motor-gearing')
+  const hill = await lab('motor-gearing')
+  await expect(hill.stats).toContainText('100.5 rpm')
+  await hill.frame.getByRole('slider', { name: 'Gear reduction' }).press('Home')
+  await expect(hill.stats).toContainText('2.00 A')
+  await expect(hill.stats).toContainText('0.00 W')
+  await hill.slider.press('Home')
+  await expect(hill.stats).toContainText('1.80 W')
+  await hill.reset()
+
+  await article('wheel-encoder')
+  const encoder = await lab('wheel-encoder')
+  await encoder.frame
+    .getByRole('slider', { name: 'Window number' })
+    .press('ArrowRight')
+  await expect(encoder.stats).toContainText('Estimate30 rpm')
+  await encoder.frame.getByRole('slider', { name: 'Window (ms)' }).press('End')
+  await expect(encoder.stats).toContainText('Estimate18 rpm')
+  await encoder.reset()
+
+  await article('wheel-feedback')
+  const pid = await lab('wheel-feedback')
+  await pid.frame.getByRole('slider', { name: 'I gain' }).press('Home')
+  await expect(pid.frame.getByRole('status')).toContainText(
+    'steady speed error',
+  )
+  await pid.slider.press('End')
+  await pid.frame.getByRole('slider', { name: 'D gain' }).press('ArrowRight')
+  const saved = await pid.stats.innerText()
+  const windup = await lab('motor-windup')
+  await expect(windup.stats).toContainText('71.2 rpm')
+  await windup.press('Protected')
+  await expect(windup.stats).toContainText('62.5 rpm')
+  await windup.slider.press('Home')
+  await windup.reset()
+  expect(await pid.stats.innerText()).toBe(saved)
+  await pid.reset()
 })

@@ -76,6 +76,18 @@ Verified the production build, 228 unit tests and 19 targeted browser checks wit
 | 10  | How fast is the wheel really turning?   | Count encoder edges over different windows. Compare fast updates with coarse estimates at low speed.                                                                                 |
 | 11  | Why does speed oscillate?               | Add a load step and tune P, I and D separately. Plot target, measured speed and command. **Also** clamp the output and compare recovery with and without integral windup protection. |
 
+#### 25C review
+
+[Motors and feedback](/learn/robotics/topics/motors-and-feedback) follows Electronics essentials. Five articles use seven experiments to connect a motor command to wheel motion, measurement and correction. The models isolate individual effects, so their constants describe each exercise independently.
+
+- [x] [Switch-off](/learn/robotics/motor-switch#experiment). Choose Before, then At zero. The diode takes the winding’s 2 A. At 2 ms the current has dropped to about 0.74 A.
+- [x] [H-bridge](/learn/robotics/motor-bridge#experiment) and [PWM](/learn/robotics/motor-bridge#experiment-motor-pwm). Compare coast and brake from the same initial speed. At 50% duty the second experiment gives 3 V average and 30 rpm under its fixed load.
+- [x] [Gearing](/learn/robotics/motor-gearing#experiment). At 20°, change the reduction from 4:1 to 2:1. The wheel stalls at 2 A and delivers zero mechanical power.
+- [x] [Encoder windows](/learn/robotics/wheel-encoder#experiment). At 15 rpm the 100 ms estimates alternate between 0 and 30 rpm. At 500 ms they alternate between 12 and 18 rpm.
+- [x] [Speed control](/learn/robotics/wheel-feedback#experiment) and [windup protection](/learn/robotics/wheel-feedback#experiment-motor-windup). Adjust each gain, then compare the limited controller at 4 s. Conditional integration brings speed down from 74.6 to 60.8 rpm in the comparison.
+
+The production build, type check, lint, formatting, 234 unit tests and 21 targeted browser checks passed. Three device-specific checks were skipped. Desktop and emulated mobile Chromium covered navigation, stable lab heights, keyboard and touch, independent resets and all 143 experiment anchors across 109 articles, including previews. Robotics now has 12 articles and 16 experiments.
+
 ### 25D — Mobile robots
 
 | #   | Reader question                             | Try it                                                                                                                                                                       |

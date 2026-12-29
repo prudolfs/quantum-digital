@@ -1,4 +1,12 @@
 export const learnExperimentIds = [
+  'motor-switch',
+  'motor-bridge',
+  'motor-pwm',
+  'motor-gearing',
+  'wheel-encoder',
+  'wheel-feedback',
+  'motor-windup',
+
   'led-circuit',
   'measuring-current',
   'voltage-divider',

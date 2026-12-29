@@ -16,6 +16,12 @@ const rover = {
   summary:
     'How much resistance can the rover tolerate before its controller resets?',
 }
+const controller = {
+  subject: 'robotics',
+  lesson: 'wheel-feedback',
+  title: 'Tune the wheel speed',
+  summary: 'How quickly can the wheel recover when the load changes?',
+}
 const hover = {
   subject: 'robotics',
   lesson: 'quadcopter-hover',
@@ -72,7 +78,11 @@ function related(
 ) {
   const available = (candidate: typeof threshold) =>
     ![slug, previous, next].includes(candidate.lesson)
-  if (subject === rover.subject) return slug === rover.lesson ? hover : rover
+  if (subject === rover.subject) {
+    if (slug === rover.lesson || slug === hover.lesson) return controller
+    if (slug === controller.lesson) return hover
+    return available(rover) ? rover : controller
+  }
   if (subject === launch.subject) return available(launch) ? launch : pressure
   if (subject === threshold.subject)
     return available(gradient) ? gradient : threshold

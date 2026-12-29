@@ -3,6 +3,21 @@ import { Button } from '@/components/ui/button'
 import type { learnExperimentIds } from './ids'
 
 const experiments = {
+  'motor-switch': () =>
+    import('./robotics/motor-drive').then((m) => ({ default: m.Flyback })),
+  'motor-bridge': () =>
+    import('./robotics/motor-drive').then((m) => ({ default: m.Bridge })),
+  'motor-pwm': () =>
+    import('./robotics/motor-drive').then((m) => ({ default: m.Pwm })),
+  'motor-gearing': () =>
+    import('./robotics/motor-drive').then((m) => ({ default: m.Hill })),
+  'wheel-encoder': () =>
+    import('./robotics/motor-drive').then((m) => ({ default: m.Encoder })),
+  'wheel-feedback': () =>
+    import('./robotics/feedback').then((m) => ({ default: m.SpeedControl })),
+  'motor-windup': () =>
+    import('./robotics/feedback').then((m) => ({ default: m.Windup })),
+
   'led-circuit': () =>
     import('./robotics/bench').then((m) => ({ default: m.Led })),
   'measuring-current': () =>

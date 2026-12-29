@@ -370,7 +370,7 @@ The local production build passed review. Deployment and verification of live cr
 
 - [x] **25A — Prove the approach.** [Review the rover and hover prototypes](learn/phase-25.md#25a-review). Add Robotics before Resources and give it a hover challenge in the Learn carousel. Use the shared subject overview, learning paths, article template and lesson menus. Check both labs on desktop and phone.
 - [x] **25B — Electronics essentials.** [Review six articles and eight experiments](learn/phase-25.md#25b-review), from closing a circuit to reading a sensor. Compare divider loading and capacitor response in separate labs.
-- [ ] **25C — Motors and feedback.** Turn a command into measured wheel speed. Diagnose lag, overshoot and saturation across five lessons.
+- [x] **25C — Motors and feedback.** [Review five articles and seven experiments](learn/phase-25.md#25c-review). Turn a command into measured wheel speed and diagnose lag, overshoot and saturation.
 - [ ] **25D — Mobile robots.** Drive a two-wheel rover, estimate its pose and find the causes of drift in five lessons.
 - [ ] **25E — Perception and navigation.** Build a map, close a loop, plan and follow a route through five lessons.
 - [ ] **25F — Quadcopter flight.** Explore lift, attitude, rotor forces, feedback and state estimation across five lessons.
