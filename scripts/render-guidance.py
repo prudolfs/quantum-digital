@@ -1,5 +1,5 @@
 """Run blender -b -P scripts/render-guidance.py for workshop headers.
-Append -- home for the homepage models and matching transparent posters.
+Append -- home or -- resources for interactive models and matching posters.
 """
 from pathlib import Path
 import math, sys
@@ -69,7 +69,9 @@ def window():
     tile(.4,.96,2.64,.09,slate,-.17)
 
 # Use -- home to export the interactive homepage scenes and their posters.
-home = 'home' in sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else False
+args = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+resources = 'resources' in args
+home = 'home' in args or resources
 
 def book():
     # Bound sheets rise at the spine and curl down at the outside edge.
@@ -146,8 +148,58 @@ def partnership():
             bpy.context.object.parent=piece
             bpy.context.object.location=(.5,-.285,0)
 
-for name in (['assistant','partnership','learn'] if home else ['assistant','tool','requests','website']):
-    if name == 'assistant':
+def cylinder(x,y,z,r,h,color):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48,radius=r,depth=h,location=(x,y,z))
+    obj = bpy.context.object
+    obj.data.materials.append(color)
+    bevel = obj.modifiers.new('Rim','BEVEL')
+    bevel.width, bevel.segments = .075, 3
+    obj.modifiers.new('Normals','WEIGHTED_NORMAL')
+
+def database():
+    for i, color in enumerate([navy, blue, ice]):
+        z = -.78+i*.76
+        cylinder(-.61,0,z,1.28,.65,color)
+        for j in range(3):
+            dot(-.8+j*.27,z,.072,gold if j==0 else snow,-1.27)
+    # A query result with one selected row.
+    tile(1.37,-.14,1.94,1.92,navy,-.94,.26)
+    for i in range(4):
+        color = gold if i==1 else ice
+        tile(.78,.42-i*.37,.16,.16,color,-1.1,.08)
+        tile(1.58,.42-i*.37,1.04,.1,color,-1.1,.08)
+
+def geometry():
+    cylinder(0,0,-1.08,1.84,.22,navy)
+    cylinder(0,0,-.94,1.75,.09,ice)
+    tile(-.73,-.17,1.54,1.54,blue,.12,1.54)
+    bpy.context.object.modifiers["Soft rim"].width = .09
+    bpy.ops.mesh.primitive_torus_add(major_segments=48,minor_segments=16,
+        major_radius=.78,minor_radius=.22,location=(.68,.22,.52),
+        rotation=(math.radians(69),math.radians(16),math.radians(-28)))
+    bpy.context.object.data.materials.append(gold)
+    bpy.ops.object.shade_smooth()
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.64,location=(1.03,-.89,-.25))
+    bpy.context.object.data.materials.append(slate)
+
+def review():
+    window()
+    # Indented lines of code and a floating review badge.
+    for i,(indent,width,color) in enumerate([(0,1.44,blue),(.4,2.1,ice),
+            (.4,1.4,gold),(.8,1.6,snow),(0,.72,blue)]):
+        tile(-1.78+indent+width/2,.53-i*.34,width,.11,color,-.18,.08)
+    tile(1.56,-.22,1.86,1.63,blue,-.58,.35)
+    tile(1.26,-.32,.62,.18,snow,-.79,.12,45)
+    tile(1.77,-.18,1.07,.18,snow,-.79,.12,-48)
+    for x,z,r in [(2.25,1.02,.16),(1.83,.77,.09),(2.57,.61,.07)]:
+        dot(x,z,r,gold,-.64)
+
+models = {'database': database, 'geometry': geometry, 'review': review}
+names = ['assistant','partnership','learn'] if home else ['assistant','tool','requests','website']
+for name in (models if resources else names):
+    if resources:
+        models[name]()
+    elif name == 'assistant':
         for i,c in enumerate([blue,ice,snow]):
             tile(-1.84+i*.34,.13-i*.07,1.93,2.31,c,.68-i*.32,.19)
         for i,w in enumerate([.68,1.42,1.12,1.35,.86]):
@@ -191,8 +243,8 @@ for name in (['assistant','partnership','learn'] if home else ['assistant','tool
     cam.data.ortho_scale = 8.6
     cam.data.shift_y = .025 if name == 'assistant' else 0
     if home:
-        output = Path(__file__).resolve().parents[1] / 'public/home'
-        output.mkdir(exist_ok=True)
+        output = Path(__file__).resolve().parents[1] / ('public/resources' if resources else 'public/home')
+        output.mkdir(parents=True,exist_ok=True)
         if name != 'learn':
             cam.location = (4,-12,4)
         if name == 'learn':

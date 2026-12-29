@@ -130,20 +130,23 @@ test.describe('server-rendered article text', () => {
   })
 })
 
-test('the hero showcases every subject and links to the selected overview', async ({
+test('the hero showcases every teaching subject and links to the selected overview', async ({
   page,
 }) => {
   await page.goto('/learn')
   const carousel = page.getByRole('region', { name: 'Explore Learn subjects' })
   const directory = page.getByRole('region', { name: 'Subjects', exact: true })
   await expect(directory.getByRole('link').first()).toBeVisible()
-  const entries = await directory.getByRole('link').evaluateAll((links) =>
-    links.map((link) => ({
-      title: link.querySelector('strong')!.textContent!,
-      summary: link.querySelector('strong')!.nextElementSibling!.textContent!,
-      href: link.getAttribute('href'),
-    })),
-  )
+  const entries = await directory
+    .getByRole('link')
+    .filter({ hasNotText: /^Resources/ })
+    .evaluateAll((links) =>
+      links.map((link) => ({
+        title: link.querySelector('strong')!.textContent!,
+        summary: link.querySelector('strong')!.nextElementSibling!.textContent!,
+        href: link.getAttribute('href'),
+      })),
+    )
   expect(entries.length).toBeGreaterThan(1)
   const dot = (title: string) =>
     carousel.getByRole('button', { name: 'Show ' + title, exact: true })
@@ -175,6 +178,56 @@ test('the hero showcases every subject and links to the selected overview', asyn
   await expect(
     page.getByRole('heading', { level: 1, name: last.title }),
   ).toBeVisible()
+})
+
+test('Resources opens a stacked directory of external courses', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/learn')
+  await page.getByRole('link', { name: /^Resources / }).click()
+  await expect(page).toHaveURL('/learn/resources')
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Resources' }),
+  ).toBeVisible()
+  await expect(page.locator('.learn-carousel')).toHaveCount(0)
+  const sections = page.locator('.guidance-section')
+  await expect(sections).toHaveCount(3)
+  let bottom = 0
+  for (const [i, [name, url]] of [
+    ['Database School', 'https://databaseschool.com/'],
+    ['Three.js Journey', 'https://threejs-journey.com/'],
+    ['AI Hero', 'https://www.aihero.dev/'],
+  ].entries()) {
+    const section = sections.nth(i)
+    await section.scrollIntoViewIfNeeded()
+    await expect(
+      section.getByRole('link', { name: 'Visit ' + name }),
+    ).toHaveAttribute('href', url)
+    await expect(section.locator('img')).toHaveJSProperty('complete', true)
+    await expect
+      .poll(() =>
+        section
+          .locator('img')
+          .evaluate((img: HTMLImageElement) => img.naturalWidth),
+      )
+      .toBeGreaterThan(0)
+    const box = (await section.boundingBox())!
+    expect(box.y + (await page.evaluate(() => scrollY))).toBeGreaterThanOrEqual(
+      bottom,
+    )
+    bottom = box.y + box.height + (await page.evaluate(() => scrollY))
+    const art = (await section.locator('figure').boundingBox())!
+    const copy = (await section.locator('h2').boundingBox())!
+    if (page.viewportSize()!.width > 840)
+      expect(art.x < copy.x).toBe(i % 2 === 0)
+    else expect(art.y).toBeGreaterThan(copy.y)
+  }
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true)
 })
 
 test('subject and nested path pages lead to existing lesson URLs', async ({
@@ -1304,6 +1357,14 @@ test('published catalog experiment coverage', async ({
       const rows = doc.querySelectorAll<HTMLAnchorElement>('.learn-row')
       if (rows.length) {
         for (const link of rows) pages.add(link.pathname)
+        continue
+      }
+      if (path === '/learn/resources') {
+        if (
+          doc.querySelectorAll('.guidance-section a[href^="https://"]')
+            .length !== 3
+        )
+          throw new Error('Missing resource links in server HTML')
         continue
       }
       if (!doc.querySelector('article.learn-lesson'))

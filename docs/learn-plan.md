@@ -47,6 +47,7 @@ See the [software engineering path](learn/software-engineering/README.md) for th
 
 - **Databases.** [Database School](https://databaseschool.com/)
 - **Three.js.** [Three.js Journey](https://threejs-journey.com/)
+- **AI coding agents.** [AI Hero](https://www.aihero.dev/)
 
 ### Visualization approach
 
@@ -356,11 +357,12 @@ The local production build passed review. Deployment and verification of live cr
 - [x] [Review the other 68 articles](learn/phase-23.md#second-experiments). Add a second section when it introduces a distinct decision or prediction. Keep the existing first anchor stable. Verify independent controls and resets. The library now has 127 experiments across 97 articles.
 - [x] Keep the Learn introduction on the homepage and remove Learn from the site header. Share the article experiment grid and theme colors with the carousel.
 
-### Phase 24 — Add external learning-resource pages
+### Phase 24 — Add Resources to Learn
 
-- [ ] Add a database resource page linking to [Database School](https://databaseschool.com/).
-- [ ] Add a Three.js resource page linking to [Three.js Journey](https://threejs-journey.com/).
-- [ ] Describe what each external course covers and when a Learn reader might want to visit it.
+- [x] Add Resources to the subject directory with its own icon. Keep it out of the carousel. Use the existing subject header and breadcrumb at `/learn/resources`.
+- [x] Present [Database School](https://databaseschool.com/), [Three.js Journey](https://threejs-journey.com/) and [AI Hero](https://www.aihero.dev/) in three stacked sections. Explain what each teaches and give a concrete reason to visit.
+- [x] Adapt homepage sections 05 and 06 with alternating text and Blender models, transparent fallback posters and a direct external link for each resource. Keep text first on phones.
+- [x] Include the page in discovery and check navigation, mobile and desktop layouts, both themes, reduced motion, fallback links and the production build.
 
 ## Ongoing maintenance
 

@@ -1,3 +1,4 @@
+import { resources } from './resources'
 import { LearnClosing } from './learn-closing'
 import { Link } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
@@ -66,6 +67,11 @@ export function LibraryPage({ subjects }: Library) {
                 </Link>
               </li>
             ))}
+            <li data-page-reveal>
+              <Link className="learn-row" to="/learn/resources">
+                <RowLabel entry={resources} />
+              </Link>
+            </li>
           </ul>
         </section>
       </div>
@@ -97,7 +103,7 @@ function PathRows({
   )
 }
 
-function OverviewHeader({
+export function OverviewHeader({
   title,
   summary,
 }: {

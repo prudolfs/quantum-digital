@@ -3843,10 +3843,12 @@ a.booking-action:is(:hover, :focus-visible) {
   margin: 0;
 }
 @media (min-width: 841px) {
-  #ai-guidance .guidance-section {
+  #ai-guidance .guidance-section,
+  .guidance-section--reverse {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   }
-  #ai-guidance .home-feature-art {
+  #ai-guidance .home-feature-art,
+  .guidance-section--reverse .home-feature-art {
     order: -1;
   }
 }

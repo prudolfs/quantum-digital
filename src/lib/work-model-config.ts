@@ -129,14 +129,23 @@ export const workArtBySlug: Partial<Record<string, WorkModelArt>> = {
   'accounting-workflows': accountingModelArt,
 }
 
-function homeArt(
-  name: 'assistant' | 'learn' | 'partnership',
+export function featureArt(
+  name:
+    | 'assistant'
+    | 'learn'
+    | 'partnership'
+    | 'database'
+    | 'geometry'
+    | 'review',
   span: number,
   alt: string,
 ): WorkModelArt {
-  const poster = '/home/' + name + '.webp'
+  const folder = ['database', 'geometry', 'review'].includes(name)
+    ? '/resources/'
+    : '/home/'
+  const poster = folder + name + '.webp'
   return {
-    model: '/home/' + name + '.glb',
+    model: folder + name + '.glb',
     poster,
     mobilePoster: poster,
     width: 960,
@@ -150,17 +159,17 @@ function homeArt(
     cropShift: [0, name === 'assistant' ? span * 0.025 : 0],
   }
 }
-export const guidanceArt = homeArt(
+export const guidanceArt = featureArt(
   'assistant',
   6.8,
   'A conversation bubble beside a stack of notes.',
 )
-export const learnArt = homeArt(
+export const learnArt = featureArt(
   'learn',
   7.3,
   'A ball follows a dotted arc across the pages of an open book.',
 )
-export const partnershipArt = homeArt(
+export const partnershipArt = featureArt(
   'partnership',
   6.8,
   'Two puzzle pieces with a person on each side fitting together.',

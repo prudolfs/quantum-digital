@@ -8,6 +8,8 @@ A **subject** is a broad area on the library page. A **path** is a named place t
 
 Start with subject → path → lesson. Add one optional layer of paths when a broader landing page helps readers choose between distinct sequences. A broad path can also hold shared lessons. Add smaller headings within a path if a sequence needs visual grouping. Give a grouping its own page once readers have a reason to browse it independently.
 
+The subject directory also links to `/learn/resources`. This page collects external courses in stacked sections. It has no lesson paths and stays outside the experiment carousel and article counts.
+
 ## Proposed curriculum map
 
 | Subject               | Browse area         | Paths and lesson placement                                                                                                                                                                                                                                                   |

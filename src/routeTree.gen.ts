@@ -27,6 +27,7 @@ import { Route as ApiInquiryDraftsRouteImport } from './routes/api.inquiry-draft
 import { Route as ApiMcpConnectionRouteImport } from './routes/api.mcp-connection'
 import { Route as ApiWorkshopCheckoutRouteImport } from './routes/api.workshop-checkout'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
+import { Route as LearnResourcesRouteImport } from './routes/learn.resources'
 import { Route as LvChatRouteImport } from './routes/lv.chat'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
@@ -131,6 +132,11 @@ const LearnIndexRoute = LearnIndexRouteImport.update({
   path: '/learn/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnResourcesRoute = LearnResourcesRouteImport.update({
+  id: '/learn/resources',
+  path: '/learn/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LvChatRoute = LvChatRouteImport.update({
   id: '/lv/chat',
   path: '/lv/chat',
@@ -220,6 +226,7 @@ export interface FileRoutesByFullPath {
   '/api/inquiry-drafts': typeof ApiInquiryDraftsRoute
   '/api/mcp-connection': typeof ApiMcpConnectionRoute
   '/api/workshop-checkout': typeof ApiWorkshopCheckoutRoute
+  '/learn/resources': typeof LearnResourcesRoute
   '/lv/chat': typeof LvChatRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
@@ -253,6 +260,7 @@ export interface FileRoutesByTo {
   '/api/inquiry-drafts': typeof ApiInquiryDraftsRoute
   '/api/mcp-connection': typeof ApiMcpConnectionRoute
   '/api/workshop-checkout': typeof ApiWorkshopCheckoutRoute
+  '/learn/resources': typeof LearnResourcesRoute
   '/lv/chat': typeof LvChatRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
@@ -287,6 +295,7 @@ export interface FileRoutesById {
   '/api/inquiry-drafts': typeof ApiInquiryDraftsRoute
   '/api/mcp-connection': typeof ApiMcpConnectionRoute
   '/api/workshop-checkout': typeof ApiWorkshopCheckoutRoute
+  '/learn/resources': typeof LearnResourcesRoute
   '/lv/chat': typeof LvChatRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
@@ -322,6 +331,7 @@ export interface FileRouteTypes {
     | '/api/inquiry-drafts'
     | '/api/mcp-connection'
     | '/api/workshop-checkout'
+    | '/learn/resources'
     | '/lv/chat'
     | '/services/$slug'
     | '/work/$slug'
@@ -355,6 +365,7 @@ export interface FileRouteTypes {
     | '/api/inquiry-drafts'
     | '/api/mcp-connection'
     | '/api/workshop-checkout'
+    | '/learn/resources'
     | '/lv/chat'
     | '/services/$slug'
     | '/work/$slug'
@@ -388,6 +399,7 @@ export interface FileRouteTypes {
     | '/api/inquiry-drafts'
     | '/api/mcp-connection'
     | '/api/workshop-checkout'
+    | '/learn/resources'
     | '/lv/chat'
     | '/services/$slug'
     | '/work/$slug'
@@ -422,6 +434,7 @@ export interface RootRouteChildren {
   ApiInquiryDraftsRoute: typeof ApiInquiryDraftsRoute
   ApiMcpConnectionRoute: typeof ApiMcpConnectionRoute
   ApiWorkshopCheckoutRoute: typeof ApiWorkshopCheckoutRoute
+  LearnResourcesRoute: typeof LearnResourcesRoute
   LvChatRoute: typeof LvChatRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   WorkSlugRoute: typeof WorkSlugRoute
@@ -566,6 +579,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/resources': {
+      id: '/learn/resources'
+      path: '/learn/resources'
+      fullPath: '/learn/resources'
+      preLoaderRoute: typeof LearnResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lv/chat': {
       id: '/lv/chat'
       path: '/lv/chat'
@@ -678,6 +698,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiInquiryDraftsRoute: ApiInquiryDraftsRoute,
   ApiMcpConnectionRoute: ApiMcpConnectionRoute,
   ApiWorkshopCheckoutRoute: ApiWorkshopCheckoutRoute,
+  LearnResourcesRoute: LearnResourcesRoute,
   LvChatRoute: LvChatRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   WorkSlugRoute: WorkSlugRoute,

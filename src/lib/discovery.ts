@@ -1,3 +1,4 @@
+import { resources } from '@/modules/learn/resources'
 import { subjects } from '@/modules/learn/catalog.server'
 import type { PublishedContent } from '../../shared/content'
 import { servicePageRoute } from '../../shared/service-pages'
@@ -58,6 +59,11 @@ export function publicSections({
         label: 'Learn',
         summary:
           'Interactive engineering notes and experiments by Rudolfs Pukitis.',
+      },
+      {
+        path: '/learn/resources',
+        label: resources.title,
+        summary: resources.summary,
       },
     ],
     ...Object.fromEntries(

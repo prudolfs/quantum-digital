@@ -50,6 +50,13 @@ function Atom({ scale = 1 }) {
 }
 
 const symbols: Record<string, React.ReactNode> = {
+  resources: (
+    <>
+      <path d="M5 51h54M9 11h10v36H9zM9 19h10" stroke={blue} />
+      <path d="M23 16h10v31H23zM23 38h10" stroke={teal} />
+      <path d="m37 14 10-3 10 33-10 3zM40 23l10-3" stroke={gold} />
+    </>
+  ),
   'machine-learning': (
     <>
       <path d="M7 47 51 9" stroke={violet} strokeDasharray="5 6" />
