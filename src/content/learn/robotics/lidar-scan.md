@@ -1,6 +1,6 @@
 ## Read one beam
 
-A **lidar** measures distance with light. In a simple time-of-flight sensor a pulse travels to a surface and back. Multiply the round-trip time by the speed of light and divide by **2** to get the range. Combine that range with the direction of the beam and the [sensor pose](/learn/robotics/sensor-frames) to place the hit on a map.
+A **lidar** measures distance with light. In a simple time-of-flight sensor a pulse travels to a surface and back. Multiply the round-trip time by the speed of light and divide by **2** to get the range. Combine that range with the direction of the beam and the [sensor pose](/learn/robotics/sensor-frames#experiment) to place the hit on a map.
 
 Replay the sweep and pause as the beam passes through the doorway. Follow the line from the rover to the first surface it meets.
 

@@ -1,3 +1,4 @@
+import { useHydrated } from '@tanstack/react-router'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { LabRange } from '../lab'
@@ -26,6 +27,7 @@ function signed(value: number, precision = 2) {
 }
 
 export function HoverLab() {
+  const hydrated = useHydrated()
   const clock = usePlayback(1)
   const [trial, set] = useState(opening)
   const { camera, thrust, initial, mode } = trial
@@ -117,7 +119,11 @@ export function HoverLab() {
           clock.seek(1)
         }}
       />
-      <div className="learn-lab-choices robotics-actions">
+      <fieldset
+        disabled={!hydrated}
+        aria-label="Hover controls"
+        className="learn-lab-choices robotics-actions"
+      >
         <Button
           size="sm"
           variant={camera ? 'outline' : 'default'}
@@ -168,7 +174,7 @@ export function HoverLab() {
         >
           Brake
         </Button>
-      </div>
+      </fieldset>
       <Playback clock={clock} reset={() => set(opening)} />
       <p className="robotics-result" role="status">
         {mode === 'brake'

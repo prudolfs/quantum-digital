@@ -16,6 +16,6 @@ At **0.5 m** lookahead the trip takes **11.70 s** with about **10 cm** peak erro
 
 ## Block the last aisle
 
-Select **Block aisle**. A separate stop rule halts the run before the crate. Changing the lookahead still leaves the planned route going through it. The rover needs an updated [costmap](/learn/robotics/costmap) and a new route.
+Select **Block aisle**. A separate stop rule halts the run before the crate. Changing the lookahead still leaves the planned route going through it. The rover needs an updated [costmap](/learn/robotics/costmap#experiment) and a new route.
 
 The model assumes instant steering response and constant speed until the stop. [Nav2’s regulated pure pursuit controller](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/controller_plugins/configuring_regulated_pp/) also considers speed, curvature and nearby obstacles.

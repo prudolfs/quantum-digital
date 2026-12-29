@@ -257,6 +257,11 @@ describe('published chat tools', () => {
   it('gives the assistant focused Learn examples without treating notes as client work', () => {
     const refs = chatContext(defaultContent).learnReferences
     expect(refs).toContainEqual(['Machine learning', '/learn/machine-learning'])
+    expect(refs).toContainEqual(['Robotics', '/learn/robotics'])
+    expect(
+      refs.some(([, url]) => url === '/learn/robotics/camera-coverage'),
+    ).toBe(true)
+    expect(chatInstructions).toContain('drone inspections in simulation')
     expect(refs.some(([, url]) => url.endsWith('/ai-hybrid-retrieval'))).toBe(
       true,
     )

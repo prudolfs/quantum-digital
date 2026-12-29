@@ -24,3 +24,5 @@ The craft drops about **0.82 m** and reaches a downward speed of **1.635 m/s**. 
 Matching weight makes acceleration zero. The craft keeps its downward velocity and drops another **1.635 m** in the next second. To stop, the rotors must briefly push harder than gravity pulls down.
 
 Choose **Brake**. The model calculates the thrust needed to cancel the current velocity in **one second**. Once the craft stops, choose **Match weight** again to hold the new height. Compare that with **Hover from rest**, which starts a fresh trial at the original height. Moving the thrust slider also starts a fresh trial from rest.
+
+To isolate the role of time, compare [velocity and acceleration](/learn/animation-and-physics/position-velocity-and-time#experiment) with the same starting speed over different intervals.

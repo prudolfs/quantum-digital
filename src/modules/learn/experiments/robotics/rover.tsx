@@ -1,3 +1,4 @@
+import { useHydrated } from '@tanstack/react-router'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { LabRange } from '../lab'
@@ -13,6 +14,7 @@ function path(resistance: number) {
 }
 
 export function RoverLab() {
+  const hydrated = useHydrated()
   const clock = usePlayback(2)
   const [resistance, set] = useState(0.4)
   const [pinned, pin] = useState<number | null>(null)
@@ -153,6 +155,7 @@ export function RoverLab() {
           <Button
             variant="outline"
             size="sm"
+            disabled={!hydrated}
             aria-pressed={pinned !== null}
             onClick={() => pin(pinned === null ? resistance : null)}
           >

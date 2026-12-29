@@ -17,3 +17,5 @@ Widen the tray to **60 cm**. The clearance falls to zero. This model rejects con
 This **costmap** uses a hard rule. A cell centre is either allowed or blocked. Moving one cell horizontally or vertically costs one step. A breadth-first search visits cells in order of step count, so the first route it finds to the goal is a shortest one under those rules.
 
 A real planner can also assign rising costs near obstacles to favour extra clearance. The [Nav2 tuning guide](https://docs.nav2.org/jazzy/configuration_and_development/tuning_guide/) explains that use of inflation. A rectangular tray may fit at one angle and catch at another. The disc trades some possible routes for a simpler check.
+
+Try the [pathfinding experiment](/learn/animation-and-physics/advanced-pathfinding#experiment) to see when a longer route costs less than a short one.

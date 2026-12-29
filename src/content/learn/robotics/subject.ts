@@ -33,7 +33,7 @@ export const robotics = {
   slug: 'robotics',
   title: 'Robotics',
   summary:
-    'Trace a circuit, steer a rover, estimate its position and balance a quadcopter in flight.',
+    'Trace a circuit, steer a rover, map a greenhouse and plan a drone inspection.',
   paths: [
     {
       slug: 'electronics-essentials',

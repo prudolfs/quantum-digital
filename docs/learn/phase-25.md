@@ -1,6 +1,6 @@
 # Phase 25 — Robotics
 
-**25A · Prototype review** · [Learn plan](../learn-plan.md#phase-25--robotics-from-electronics-to-drone-flight)
+**25H · Publication review complete** · [Learn plan](../learn-plan.md#phase-25--robotics-from-electronics-to-drone-flight)
 
 **Why does the rover restart when its wheels start turning?** The code worked with the wheels off the floor. Put the rover down, ask it to move and the lights blink out. Freeze that instant. Which changed first, the command, the current or the supply voltage?
 
@@ -192,7 +192,21 @@ Use public sources to check mechanisms and name the version used for any tool-sp
 
 ## 25H — Ready for publication
 
-- [ ] Check numerical fixtures and limiting cases, including zero speed, equal wheel speeds, delayed observations, actuator saturation and level hover. Reproduce the two prototype results by hand.
-- [ ] Verify every article has a working experiment, every secondary lab tests a separate prediction and all example links land beside the relevant explanation. Check stable URLs, lesson order, sidebar, breadcrumbs and related experiments.
-- [ ] Review desktop and phone including 320 px, both themes, keyboard, touch and reduced motion. Reserve scene dimensions, defer heavy graphics and pause offscreen work. Check reading position under delayed and failed imports. Server-render article text and useful opening figures.
-- [ ] Review each slice before release. At publication, verify the directory, carousel, homepage copy, sitemap, `/llms.txt`, metadata and relevant assistant references. Keep the header focused on Work and Services. Leave drafts undiscoverable.
+- [x] Check numerical fixtures and limiting cases, including zero speed, equal wheel speeds, delayed observations, actuator saturation and level hover. Reproduce the two prototype results by hand.
+- [x] Verify every article has a working experiment, every secondary lab tests a separate prediction and all example links land beside the relevant explanation. Check stable URLs, lesson order, sidebar, breadcrumbs and related experiments.
+- [x] Review desktop and phone including 320 px, both themes, keyboard, touch and reduced motion. Reserve scene dimensions, defer heavy graphics and pause offscreen work. Check reading position under delayed and failed imports. Server-render article text and useful opening figures.
+- [x] Review each slice before release. At publication, verify the directory, carousel, homepage copy, sitemap, `/llms.txt`, metadata and relevant assistant references. Keep the header focused on Work and Services. Leave drafts undiscoverable.
+
+### 25H review
+
+[Robotics](/learn/robotics) is ready for deployment. The local production build includes six paths, 30 articles and 38 experiments. This review covers the build. Live deployment and search engine indexing remain unverified.
+
+**Numerical checks.** With a 5 V source, 2 A through 0.4 Ω drops 0.8 V and leaves 4.2 V. The largest resistance that leaves 4.5 V is (5 − 4.5) / 2 = 0.25 Ω. Adding the 200 g camera gives a weight of 1.2 × 9.81 = 11.772 N. Keeping 9.81 N of thrust gives (9.81 − 11.772) / 1.2 = −1.635 m/s². From rest, half that acceleration times one second squared gives −0.8175 m. Matching weight then preserves −1.635 m/s. Unit tests also cover straight travel, a stationary turn, zero delay, stalled motors, saturation, level flight and reserve depletion.
+
+**Reading sequence.** The desktop and mobile menus match each path’s order. The review checks breadcrumbs, previous and next links, related experiments and internal example anchors. The eight second experiments isolate divider loading, capacitor discharge, PWM duty, integral windup, wheel slip, false loop closure, yaw and return headwind. The original rover and hover bookmarks still open the corresponding experiments. The final inspection replay links to the larger Robotics Lab project.
+
+**Interaction and accessibility.** Automated axe and overflow checks found no violations on the 37 Robotics pages at 320 px in light mode and 1280 px in dark mode with reduced motion. Chromium tests cover keyboard, touch, independent resets and direct links. Delaying or blocking the mission module preserved the following paragraph’s position. The replay paused offscreen and resumed in view. Loading the inspection article did not request the mobile robot, navigation or flight lab bundles. Server HTML contains the article text and opening figures.
+
+**Discovery and chat.** All 156 Learn URLs, including 37 for Robotics, match the sitemap and `/llms.txt`. The catalog has 127 articles and 165 experiments. Browser checks cover canonical URLs, crawl directives, authorship, LearningResource metadata and experiment anchors. Robotics appears before Resources and in the carousel. Resources stays out of the carousel. The homepage mentions Robotics and the header stays focused on Work and Services. The project assistant and MCP share selected notes on electronics, navigation and drones. They distinguish educational simulations from portfolio and client work.
+
+**Verification.** Production build, type check, lint, formatting and 258 unit tests passed. The Learn, discovery, homepage, chat and Robotics browser checks recorded 158 passes and six device-specific skips. Accessibility checks used desktop and emulated mobile Chromium.

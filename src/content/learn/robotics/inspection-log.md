@@ -1,6 +1,6 @@
 ## Read the evidence on one clock
 
-The drone crosses four rows centred at **2, 4, 6 and 8 m**. Its command advances at **1 m/s**. A photo counts as a hit if its centre falls within **25 cm** of the intended row. This is a separate close-up pass with a narrower frame than the [coverage survey](/learn/robotics/camera-coverage).
+The drone crosses four rows centred at **2, 4, 6 and 8 m**. Its command advances at **1 m/s**. A photo counts as a hit if its centre falls within **25 cm** of the intended row. This is a separate close-up pass with a narrower frame than the [coverage survey](/learn/robotics/camera-coverage#experiment).
 
 The replay generates a simulated log from two adjustable delays. Above the plot, the rectangles show where the photos landed. Below, the horizontal axis is time. The vertical axis shows position **relative to the command**, in metres. Gold marks camera events. Scrub to the second photo.
 
@@ -20,4 +20,6 @@ Set trigger delay to zero and replay. Then try **0.6 s** for both delays. Every 
 
 ## Check what the timestamp means
 
-The experiment treats a camera event as the instant of exposure. A real log might timestamp a request or record feedback from the camera. The [PX4 camera trigger message](https://docs.px4.io/main/en/msg_docs/CameraTrigger) distinguishes those sources. Check the event definition and align the clocks before comparing the image with a [pose at capture time](/learn/robotics/sensor-timing).
+The experiment treats a camera event as the instant of exposure. A real log might timestamp a request or record feedback from the camera. The [PX4 camera trigger message](https://docs.px4.io/main/en/msg_docs/CameraTrigger) distinguishes those sources. Check the event definition and align the clocks before comparing the image with a [pose at capture time](/learn/robotics/sensor-timing#experiment).
+
+To see how routes, camera views and replay fit into a larger simulator, explore the [Robotics Lab project](/work/robotics-lab).

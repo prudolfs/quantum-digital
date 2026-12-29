@@ -5,6 +5,12 @@ export const learnReferences = [
   ['Machine learning', '/learn/machine-learning'],
   ['Software engineering', '/learn/software-engineering'],
   ['Animation and physics', '/learn/animation-and-physics'],
+  ['Robotics', '/learn/robotics'],
+  ['Electronics and motor startup', '/learn/robotics/rover-power'],
+  ['Sensor timing and mapping', '/learn/robotics/sensor-timing'],
+  ['Rover navigation and clearance', '/learn/robotics/costmap'],
+  ['Quadcopter flight control', '/learn/robotics/flight-control'],
+  ['Drone inspection and camera coverage', '/learn/robotics/camera-coverage'],
   [
     'Training and testing a neural network',
     '/learn/machine-learning/train-a-small-network',

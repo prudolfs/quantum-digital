@@ -9,7 +9,7 @@ export const Route = createFileRoute('/learn/')({
   head: () =>
     learnHead(
       'Learn',
-      'Explore interactive notes on machine learning, software engineering, animation and physics by Rudolfs Pukitis.',
+      'Explore robotics, machine learning, software engineering, animation and physics through short notes and interactive experiments by Rudolfs Pukitis.',
       '/learn',
     ),
   component: LearnRoute,

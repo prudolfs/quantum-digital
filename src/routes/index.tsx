@@ -245,12 +245,12 @@ function HomePage() {
               <span>Try it out.</span>
             </h2>
             <p className="body-copy">
-              How far will a ball travel if you double its speed? What happens
+              Why does a drone lose height when it tips forward? What happens
               when two search results arrive in the wrong order?
             </p>
             <p className="body-copy">
-              These are my working notes on animation and physics, machine
-              learning and software engineering. Each short article includes an
+              My working notes cover robotics, machine learning, software
+              engineering, animation and physics. Each short article includes an
               experiment you can run right here.
             </p>
           </div>

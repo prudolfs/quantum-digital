@@ -724,6 +724,13 @@ test('save a velocity path, reflect off the wall and replay', async ({
 
 const learningScenes = [
   {
+    name: 'Robotics',
+    path: '/learn/robotics/inspection-log',
+    chunk: 'mission-labs',
+    anchor: 'experiment',
+    reset: 'Reset experiment',
+  },
+  {
     name: 'SVG',
     anchor: 'experiment',
     path: '/learn/machine-learning/perceptron',
@@ -1361,11 +1368,8 @@ test('published catalog experiment coverage', async ({
         await response.text(),
         'text/html',
       )
-      const preview = path.split('/')[2] === 'robotics'
-      if (
-        preview !== !!doc.querySelector('meta[name=robots][content*="noindex"]')
-      )
-        throw new Error('Unexpected indexing policy at ' + path)
+      if (doc.querySelector('meta[name=robots][content*="noindex"]'))
+        throw new Error('Unexpected noindex at ' + path)
       const rows = doc.querySelectorAll<HTMLAnchorElement>('.learn-row')
       if (rows.length) {
         for (const link of rows) pages.add(link.pathname)
@@ -1412,7 +1416,6 @@ test('published catalog experiment coverage', async ({
       ).filter((path) => path === '/learn' || path.startsWith('/learn/')),
     )
     for (const path of pages) {
-      if (path.split('/')[2] === 'robotics') continue
       if (!indexed.delete(path)) throw new Error('Missing sitemap URL ' + path)
     }
     if (indexed.size)
@@ -1792,7 +1795,7 @@ test('touch changes the convolution window and resets it in both themes', async 
   }
 })
 
-test('Robotics preview compares power traces and preserves velocity through a hover correction', async ({
+test('Robotics compares power traces and preserves velocity through a hover correction', async ({
   page,
   isMobile,
   request,
@@ -1809,12 +1812,17 @@ test('Robotics preview compares power traces and preserves velocity through a ho
   await expect(page).toHaveURL('/learn/robotics')
   await expect(page.locator('meta[name=robots]')).toHaveAttribute(
     'content',
-    /noindex/,
+    'max-image-preview:large',
   )
-  for (const url of ['/sitemap.xml', '/llms.txt'])
-    expect(await (await request.get(url)).text()).not.toContain(
-      '/learn/robotics',
-    )
+  for (const url of ['/sitemap.xml', '/llms.txt']) {
+    const index = await (await request.get(url)).text()
+    for (const entry of [
+      'topics/electronics-essentials',
+      'rover-power',
+      'inspection-log',
+    ])
+      expect(index).toContain('/learn/robotics/' + entry)
+  }
   await expect(page.locator('.learn-experiment')).toHaveCount(0)
   await page
     .locator('.learn-row')

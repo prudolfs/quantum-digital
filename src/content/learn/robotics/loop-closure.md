@@ -1,6 +1,6 @@
 ## Replay the second wall
 
-Each time the rover sees the wall, it draws the observation relative to its estimated position. If [wheel odometry](/learn/robotics/wheel-odometry) drifts, the wall moves on the map even when the range sensor is exact.
+Each time the rover sees the wall, it draws the observation relative to its estimated position. If [wheel odometry](/learn/robotics/wheel-odometry#experiment) drifts, the wall moves on the map even when the range sensor is exact.
 
 Here the rover travels **16** one-metre steps around a rectangle. Its position estimate drifts **5 cm** to the right per step. Replay the lap and look for the blue copy of the gold wall at **A**.
 

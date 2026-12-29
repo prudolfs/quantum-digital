@@ -18,4 +18,4 @@ This model blends the incoming and outgoing velocity vectors at a constant rate 
 
 The model caps acceleration at **2 m/s²**. It lowers cruise speed to **2.38 m/s** and takes about **1.68 s** for the blend. Halfway through, the craft moves at **1.68 m/s**. Try lowering the speed cap to **2 m/s**, then straighten the route by setting **Along** to zero.
 
-This is a planned motion with ideal tracking. It omits takeoff, braking at the finish and limits on how quickly acceleration changes. Compare the [rover’s corner cutting](/learn/robotics/path-tracking), where steering towards a point ahead changes the path during the run.
+This is a planned motion with ideal tracking. It omits takeoff, braking at the finish and limits on how quickly acceleration changes. Compare the [rover’s corner cutting](/learn/robotics/path-tracking#experiment), where steering towards a point ahead changes the path during the run.

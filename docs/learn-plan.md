@@ -366,7 +366,7 @@ The local production build passed review. Deployment and verification of live cr
 
 ### Phase 25 — Robotics, from electronics to drone flight
 
-[Lesson map, experiments and sources](learn/phase-25.md). Plan for 30 condensed articles across six paths, including nine on drones. Each article has a first experiment and eight have a distinct second experiment.
+[Lesson map, experiments and sources](learn/phase-25.md). Robotics has 30 condensed articles across six paths, including nine on drones. Each article has a first experiment and eight have a distinct second experiment.
 
 - [x] **25A — Prove the approach.** [Review the rover and hover prototypes](learn/phase-25.md#25a-review). Add Robotics before Resources and give it a hover challenge in the Learn carousel. Use the shared subject overview, learning paths, article template and lesson menus. Check both labs on desktop and phone.
 - [x] **25B — Electronics essentials.** [Review six articles and eight experiments](learn/phase-25.md#25b-review), from closing a circuit to reading a sensor. Compare divider loading and capacitor response in separate labs.
@@ -375,7 +375,7 @@ The local production build passed review. Deployment and verification of live cr
 - [x] **25E — Perception and navigation.** [Review five articles and six experiments](learn/phase-25.md#25e-review). Build a map, close a loop, plan and follow a route.
 - [x] **25F — Quadcopter flight.** [Review five articles and six experiments](learn/phase-25.md#25f-review). Explore lift, attitude, rotor forces, feedback and state estimation.
 - [x] **25G — Drone missions.** [Review four articles and five experiments](learn/phase-25.md#25g-review). Fly a simulated inspection route, review the evidence and decide when to return.
-- [ ] **25H — Integration and publication review.** Verify the complete subject, lab coverage, model assumptions, accessibility, performance, discovery and relevant chat references.
+- [x] **25H — Integration and publication review.** [Review the release checks](learn/phase-25.md#25h--ready-for-publication). All 37 Robotics URLs are discoverable in the production build. Verified 30 articles, 38 experiments, navigation, accessibility and project assistant references.
 
 Teach one mechanism at a time with a small number of controls, measured feedback and a repeatable challenge. Keep the visual quality of Robotics Lab while leaving complete missions and system configuration to the portfolio project. Link to it selectively when a full simulation helps the reader take the next step.
 

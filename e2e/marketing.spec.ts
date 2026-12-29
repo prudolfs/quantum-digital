@@ -371,6 +371,8 @@ test('home features alternate on desktop and preserve mobile reading order', asy
       'static',
     )
   }
+  await expect(page.locator('#learn')).toContainText('robotics')
+  await expect(page.locator('header a[href="/learn"]')).toHaveCount(0)
   await page.locator('#learn a').click()
   await expect(page).toHaveURL('/learn')
 })
