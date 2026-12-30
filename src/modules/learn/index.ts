@@ -34,6 +34,9 @@ export function learnHead(
     description ?? 'Explore interactive engineering notes and experiments.',
     path,
     {
+      imagePath: '/learn/social.png',
+      imageAlt:
+        'Quantum Digital Learn — Explore engineering concepts through interactive experiments. A quadcopter hovers above a landing target.',
       entity: resource
         ? { type: 'LearningResource', name: title, ...resource }
         : undefined,
