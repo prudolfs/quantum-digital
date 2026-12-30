@@ -1,6 +1,6 @@
 export type AnalyticsConsent = 'unknown' | 'accepted' | 'rejected'
 export const ANALYTICS_CONSENT_KEY = 'qd-analytics-consent:v1'
-let memory: AnalyticsConsent = 'unknown'
+let memory: AnalyticsConsent | undefined
 const listeners = new Set<() => void>()
 
 function parse(value: string | null): AnalyticsConsent {
@@ -8,16 +8,16 @@ function parse(value: string | null): AnalyticsConsent {
 }
 export function getAnalyticsConsent(): AnalyticsConsent {
   if (typeof window === 'undefined') return 'unknown'
+  if (memory) return memory
   try {
-    const stored = window.localStorage.getItem(ANALYTICS_CONSENT_KEY)
-    return stored ? parse(stored) : memory
+    return parse(window.localStorage.getItem(ANALYTICS_CONSENT_KEY))
   } catch {
-    return memory
+    return 'unknown'
   }
 }
 function storageChanged(event: StorageEvent) {
   if (event.key !== ANALYTICS_CONSENT_KEY && event.key !== null) return
-  memory = parse(event.newValue)
+  memory = undefined
   for (const listener of listeners) listener()
 }
 export function subscribeAnalyticsConsent(listener: () => void) {
@@ -33,11 +33,11 @@ export function subscribeAnalyticsConsent(listener: () => void) {
 export function setAnalyticsConsent(
   choice: Exclude<AnalyticsConsent, 'unknown'>,
 ) {
-  memory = choice
   try {
     window.localStorage.setItem(ANALYTICS_CONSENT_KEY, choice)
+    memory = undefined
   } catch {
-    // A blocked preference store must not prevent choosing or using the site.
+    memory = choice
   }
   for (const listener of listeners) listener()
 }

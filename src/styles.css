@@ -3245,10 +3245,9 @@ nav {
 }
 .analytics-consent-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  margin: 0 0 12px;
+  justify-content: space-between;
+  margin-bottom: 12px;
 }
 .analytics-consent h2 {
   margin: 0;
@@ -3272,6 +3271,9 @@ nav {
   align-items: center;
   gap: 12px;
 }
+.analytics-consent-actions > .qd-button {
+  flex: 1 1 auto;
+}
 .analytics-consent--chat {
   top: 100px;
   bottom: auto;
@@ -3280,9 +3282,6 @@ nav {
 @media (max-width: 600px) {
   .analytics-consent {
     padding: 20px;
-  }
-  .analytics-consent-actions > .qd-button {
-    flex: 1 1 auto;
   }
 }
 

@@ -358,6 +358,13 @@ test('does not track admin or send events when Global Privacy Control is enabled
     Object.defineProperty(navigator, 'globalPrivacyControl', { value: true }),
   )
   await page.goto('/about')
+  const dialog = page.getByRole('dialog', { name: 'Analytics cookies' })
+  await expect(
+    dialog.getByRole('button', { name: 'Reject analytics' }),
+  ).toBeEnabled()
+  await expect(dialog.getByText(/Analytics stay off/)).toBeVisible()
+  await dialog.getByRole('button', { name: 'Accept analytics' }).click()
+  await expect(dialog).toHaveCount(0)
   await page.waitForTimeout(3500)
   expect(events).toEqual([])
 })
@@ -468,14 +475,26 @@ test('tracks inline contact request, draft review and confirmed submission', asy
   ).toBe(true)
 })
 
-test('closes cookie preferences and restores focus without scrolling to the footer', async ({
+test('requires an analytics choice and restores focus without scrolling to the footer', async ({
   page,
 }) => {
   await interceptAnalytics(page)
   await page.goto('/privacy')
   const dialog = page.getByRole('dialog', { name: 'Analytics cookies' })
-  await dialog.getByRole('button', { name: 'Close cookie preferences' }).click()
-  await expect(dialog).toHaveCount(0)
+  await expect(dialog.getByRole('button')).toHaveCount(2)
+  const accept = dialog.getByRole('button', { name: 'Accept analytics' })
+  const reject = dialog.getByRole('button', { name: 'Reject analytics' })
+  await expect(accept).toHaveClass(/qd-button--filled/)
+  await expect(reject).not.toHaveClass(/qd-button--filled/)
+  await reject.focus()
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeVisible()
+  const actions = dialog.locator('.analytics-consent-actions')
+  const bounds = await actions.boundingBox()
+  const first = await reject.boundingBox()
+  const last = await accept.boundingBox()
+  expect(first!.x).toBeCloseTo(bounds!.x, 0)
+  expect(last!.x + last!.width).toBeCloseTo(bounds!.x + bounds!.width, 0)
   expect(
     await page.evaluate(() => localStorage.getItem('qd-analytics-consent:v1')),
   ).toBeNull()
@@ -483,7 +502,9 @@ test('closes cookie preferences and restores focus without scrolling to the foot
   const footerTrigger = page
     .getByRole('button', { name: 'Cookie preferences', exact: true })
     .last()
-  for (const action of ['Close cookie preferences', 'Reject analytics']) {
+  await reject.click()
+  await expect(dialog).toHaveCount(0)
+  for (const action of ['Accept analytics', 'Reject analytics']) {
     await footerTrigger.evaluate((element) => {
       window.scrollTo({ top: 0, behavior: 'instant' })
       element.focus({ preventScroll: true })
@@ -496,6 +517,49 @@ test('closes cookie preferences and restores focus without scrolling to the foot
     await expect(footerTrigger).toBeFocused()
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
   }
+})
+
+test('shows saved choices and resets the banner after clearing site data', async ({
+  page,
+}) => {
+  await interceptAnalytics(page)
+  await page.goto('/privacy')
+  const dialog = page.getByRole('dialog', { name: 'Analytics cookies' })
+  const accept = dialog.getByRole('button', { name: 'Accept analytics' })
+  const reject = dialog.getByRole('button', { name: 'Reject analytics' })
+  const close = dialog.getByRole('button', { name: 'Close cookie preferences' })
+  const preferences = page
+    .getByRole('button', { name: 'Cookie preferences', exact: true })
+    .last()
+  await expect(accept).toBeEnabled()
+  await reject.click()
+  await preferences.click()
+  await expect(reject).toBeDisabled()
+  await expect(reject).toHaveAttribute('aria-pressed', 'true')
+  await close.click()
+  await expect(preferences).toBeFocused()
+  await preferences.click()
+  await accept.click()
+  await preferences.click()
+  await expect(accept).toBeDisabled()
+  await expect(accept).toHaveAttribute('aria-pressed', 'true')
+  await expect(reject).toBeEnabled()
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+  expect(
+    await page.evaluate(() => localStorage.getItem('qd-analytics-consent:v1')),
+  ).toBe('accepted')
+  await page.evaluate(() => {
+    localStorage.clear()
+    window.dispatchEvent(new Event('focus'))
+  })
+  await expect(accept).toBeEnabled()
+  await expect(reject).toBeEnabled()
+  await expect(close).toHaveCount(0)
+  await page.reload()
+  await expect(accept).toBeEnabled()
+  await expect(reject).toBeEnabled()
+  await expect(close).toHaveCount(0)
 })
 
 test('rejects tracking, remembers consent, and clears cookies when consent is withdrawn', async ({
