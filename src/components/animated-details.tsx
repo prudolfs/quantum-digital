@@ -2,25 +2,28 @@ import { motion, useAnimationControls, useReducedMotion } from 'motion/react'
 import { useRef, type ReactNode } from 'react'
 
 export function AnimatedDetails({
+  name,
   summary,
   children,
 }: {
+  name?: string
   summary: ReactNode
   children: ReactNode
 }) {
   const controls = useAnimationControls()
   const reducedMotion = useReducedMotion()
-  const expanded = useRef(false)
+  const closing = useRef(false)
   const transitionId = useRef(0)
   return (
-    <details>
+    <details name={name}>
       <summary
         onClick={(event) => {
           event.preventDefault()
           const details = event.currentTarget
             .parentElement as HTMLDetailsElement
-          const opening = !expanded.current
-          expanded.current = opening
+          // A named sibling can close this panel without a click here.
+          const opening = !details.open || closing.current
+          closing.current = !opening
           const operation = ++transitionId.current
           controls.stop()
           if (opening && !details.open)
@@ -43,9 +46,10 @@ export function AnimatedDetails({
             .then(() => {
               if (
                 operation === transitionId.current &&
-                !expanded.current &&
+                closing.current &&
                 details.isConnected
               ) {
+                closing.current = false
                 details.open = false
               }
             })

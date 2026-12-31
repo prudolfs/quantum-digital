@@ -12,6 +12,7 @@ export function FaqItem({
 }) {
   return (
     <AnimatedDetails
+      name="faq"
       summary={
         <>
           <ChevronRight className="faq-icon" aria-hidden="true" />

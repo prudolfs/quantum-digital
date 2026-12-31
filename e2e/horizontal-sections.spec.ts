@@ -214,6 +214,18 @@ test('reduced motion keeps complete cards reachable with native horizontal scrol
   await expect(page).toHaveURL('/work/robotics-lab')
 })
 
+test('switching FAQ questions closes the previous answer', async ({ page }) => {
+  await page.goto('/')
+  const items = page.locator('.faq-list details')
+  for (const index of [0, 1, 0]) {
+    const item = items.nth(index)
+    await item.locator('summary').press('Enter')
+    await expect(item).toHaveAttribute('open', '')
+    await expect(page.locator('.faq-list details[open]')).toHaveCount(1)
+    await expect(item.locator('.body-copy')).toBeVisible()
+  }
+})
+
 test('FAQ opening and closing animate height smoothly', async ({ page }) => {
   await page.goto('/')
   const item = page.locator('.faq-list details').first()

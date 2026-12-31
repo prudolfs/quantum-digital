@@ -1243,6 +1243,7 @@ test('Learn closing invites a reader into a path, lesson and related lab', async
 }) => {
   const action = page.locator('#learn-next a')
   await page.goto('/learn')
+  await expect(page.locator('#learn-next')).toHaveCSS('border-top-width', '1px')
   await expect(action).toHaveAttribute(
     'href',
     '/learn/machine-learning/perceptron#experiment',
